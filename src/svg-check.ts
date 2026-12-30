@@ -19,12 +19,20 @@ import { utf8Length } from './util';
  *     values in quotes (a `<` inside is refused, and so is a backslash); no attribute twice; `style` is not in the list;
  *   - `xmlns` only with the value `http://www.w3.org/2000/svg`, `xmlns:xlink` only with `http://www.w3.org/1999/xlink`;
  *   - `href` and `xlink:href`: the decoded value is exactly `#` and an id (`[A-Za-z_][A-Za-z0-9_.:-]{0,127}`), nothing else;
- *   - every value whose ASCII-lower-case form holds `url(` is exactly `url(#id)`.
+ *   - every value whose ASCII-lower-case form holds `url(` is exactly `url(#id)`;
+ *   - a value that holds `(` uses only the functions `url(#id)`, `rgb`, `rgba`, `hsl`, `hsla`, `matrix`, `translate`, `scale`,
+ *     `rotate`, `skewX` and `skewY` (compared in ASCII lower case) and holds no quote (so no `image-set(`, `src(`, `var(`, `calc(`);
+ *   - the XML declaration names no encoding but UTF-8 (any case), or none;
+ *   - at most `SVG_MAX_USE` (64) `<use>` elements, and no `<use>` inside an element that another `<use>` points to (so `<use>` cannot
+ *     be chained to draw 10^9 copies from a small file).
  *
  * Case folding is ASCII only (a-z), so every port (JavaScript, Python, .NET) folds the same way.
  */
 export const SVG_MAX_BYTES = 512 * 1024;
 export const SVG_MAX_DEPTH = 64;
+export const SVG_MAX_USE = 64;
+/** The functions a value may call (besides `url(#id)`), in ASCII lower case. */
+const VALUE_FUNCTIONS: ReadonlySet<string> = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'matrix', 'translate', 'scale', 'rotate', 'skewx', 'skewy']);
 export const SVG_NS = 'http://www.w3.org/2000/svg';
 export const XLINK_NS = 'http://www.w3.org/1999/xlink';
 
@@ -124,9 +132,21 @@ export function svgProblem(text: string): string | null {
         if (end === -1 || s.slice(5, end).includes('<')) {
             return 'the XML declaration is not closed';
         }
+        const declaration = asciiLower(s.slice(5, end));
+        const at = declaration.indexOf('encoding');
+        if (at !== -1) {
+            const m = /^encoding\s*=\s*(["'])([^"']*)\1/.exec(declaration.slice(at));
+            if (!m || m[2] !== 'utf-8') {
+                return 'the XML declaration may only name the encoding UTF-8 (the checks read the file as UTF-8)';
+            }
+        }
         i = end + 2;
     }
     const stack: string[] = [];
+    // the id of each open element (null: none), and the <use> elements with the ids of the elements around them
+    const ids: Array<string | null> = [];
+    const useRefs: Array<{ target: string | null; ancestors: string[] }> = [];
+    let uses = 0;
     let root = false;
     let rootClosed = false;
     while (i < n) {
@@ -177,6 +197,7 @@ export function svgProblem(text: string): string | null {
                 return `</${name.slice(0, 30)}> closes nothing`;
             }
             stack.pop();
+            ids.pop();
             if (stack.length === 0) {
                 rootClosed = true;
             }
@@ -207,6 +228,8 @@ export function svgProblem(text: string): string | null {
         const isRoot = !root;
         root = true;
         const seen = new Set<string>();
+        let ownId: string | null = null;
+        let useTarget: string | null = null;
         let selfClosing = false;
         let rootNs = false;
         for (;;) {
@@ -305,16 +328,33 @@ export function svgProblem(text: string): string | null {
                 if (!(value.startsWith('url(#') && value.endsWith(')') && ID.test(value.slice(5, -1)))) {
                     return `the value of ${attr} holds a url( that is not url(#id)`;
                 }
+            } else if (value.includes('(')) {
+                const bad = functionProblem(value);
+                if (bad !== null) {
+                    return `the value of ${attr} ${bad}`;
+                }
+            }
+            if (attr === 'id') {
+                ownId = value;
+            } else if ((attr === 'href' || attr === 'xlink:href') && name === 'use') {
+                useTarget = value.slice(1);
             }
         }
         if (isRoot && !rootNs) {
             return 'the <svg> element needs xmlns="http://www.w3.org/2000/svg"';
+        }
+        if (name === 'use') {
+            if (++uses > SVG_MAX_USE) {
+                return `an SVG has at most ${SVG_MAX_USE} <use> elements`;
+            }
+            useRefs.push({ target: useTarget, ancestors: ids.filter((x): x is string => x !== null) });
         }
         if (!selfClosing) {
             if (stack.length >= SVG_MAX_DEPTH) {
                 return `elements nest at most ${SVG_MAX_DEPTH} levels`;
             }
             stack.push(name);
+            ids.push(ownId);
         } else if (stack.length === 0) {
             rootClosed = true;
         }
@@ -325,6 +365,29 @@ export function svgProblem(text: string): string | null {
     }
     if (stack.length > 0) {
         return `<${stack[stack.length - 1]}> is never closed`;
+    }
+    // a <use> inside an element that another <use> draws would multiply: refused
+    const targets = new Set(useRefs.map((u) => u.target).filter((t): t is string => t !== null));
+    if (useRefs.some((u) => u.ancestors.some((a) => targets.has(a)))) {
+        return 'a <use> sits inside an element that another <use> points to (<use> cannot be chained)';
+    }
+    return null;
+}
+
+/** Why the functions of a value are not allowed (it holds a `(`), or null. */
+function functionProblem(value: string): string | null {
+    if (value.includes('"') || value.includes("'")) {
+        return 'holds a function and a quote';
+    }
+    for (let k = value.indexOf('('); k !== -1; k = value.indexOf('(', k + 1)) {
+        let a = k;
+        while (a > 0 && (isAsciiLetter(value[a - 1]) || (value[a - 1] >= '0' && value[a - 1] <= '9') || value[a - 1] === '-' || value[a - 1] === '_')) {
+            a--;
+        }
+        const fn = asciiLower(value.slice(a, k));
+        if (!VALUE_FUNCTIONS.has(fn)) {
+            return `calls ${fn === '' ? 'a parenthesis' : fn + '('} (only url(#id), rgb, rgba, hsl, hsla, matrix, translate, scale, rotate, skewX and skewY are allowed)`;
+        }
     }
     return null;
 }

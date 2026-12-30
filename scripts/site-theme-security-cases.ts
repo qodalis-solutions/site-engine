@@ -98,6 +98,21 @@ export function svgCases(): SvgCase[] {
         bad('not xml at all', 'hello'),
         bad('an empty file', ''),
         bad('elements nested too deep', '<svg xmlns="http://www.w3.org/2000/svg">' + '<g>'.repeat(70) + '</g>'.repeat(70) + '</svg>'),
+        // the re-review (R5-R7)
+        bad('R5: image-set() in mask', svg('<rect mask="image-set(\'https://evil.example/x.png\' 1x)" width="1" height="1"/>')),
+        bad('R5: src() in fill', svg('<rect fill="src(\'https://evil.example/x\')"/>')),
+        bad('R5: a function that is not in the list', svg('<rect fill="var(--x)"/><rect width="calc(1px + 2px)"/>')),
+        bad('R5: a quote next to a function', svg('<rect fill="rgb(1,2,3)\'"/>')),
+        ok('R5: the functions that are in the list', svg('<g transform="translate(1 2) rotate(3) scale(2) skewX(1) skewY(1) matrix(1 0 0 1 0 0)" fill="rgb(1,2,3)" stroke="hsla(1,2%,3%,.5)"/>')),
+        ok('R5: a font family in quotes (no function)', svg('<text font-family="\'Open Sans\', sans-serif">x</text>')),
+        bad('R6: use elements chained to 10^9 copies', svg('<defs><g id="a0"><path d="M0 0h1v1z"/></g>' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<g id="a${k}">${'<use href="#a' + (k - 1) + '"/>'.repeat(1)}${'<use href="#a' + (k - 1) + '"/>'.repeat(9)}</g>`).join('') + '</defs><use href="#a9"/>')),
+        bad('R6: a use inside an element another use points to', svg('<defs><symbol id="s"><use href="#t"/></symbol><g id="t"/></defs><use href="#s"/>')),
+        bad('R6: more than 64 use elements', svg('<g id="a"/>' + '<use href="#a"/>'.repeat(65))),
+        ok('R6: 64 use elements of one symbol', svg('<defs><symbol id="a"><path d="M0 0h1v1z"/></symbol></defs>' + '<use href="#a"/>'.repeat(64))),
+        bad('R7: an xml declaration with Shift_JIS', `<?xml version="1.0" encoding="Shift_JIS"?>${svg('')}`),
+        bad('R7: an xml declaration with UTF-16', `<?xml version="1.0" encoding="UTF-16"?>${svg('')}`),
+        bad('R7: an xml declaration with an encoding that is not quoted', `<?xml version="1.0" encoding=utf-8?>${svg('')}`),
+        ok('R7: an xml declaration with utf-8 in lower case and single quotes', `<?xml version='1.0' encoding='utf-8'?>${svg('')}`),
         bad('a file over 512 KB', svg('<!--' + 'a'.repeat(512 * 1024) + '-->')),
     ];
 }
@@ -195,6 +210,27 @@ export function zipCases(): ZipCase[] {
         refused('an archive that is not a zip', new TextEncoder().encode('not a zip at all, just text of some length so the end record is searched'), 'invalid_archive'),
         refused('too many entries in the end record', patch(big(0), EOCD, 10, 2, 5000), 'too_many_files'),
         refused('a name that is not utf-8', patch(one(), CD, 46, 2, 0xffff), 'invalid_path'),
+        // the re-review (R9)
+        refused('R9: a local header with another name than the directory', patch(one(), LOCAL, 30, 2, 0x4242), 'invalid_archive'),
+        refused('R9: a local header with another method than the directory', patch(one(), LOCAL, 8, 2, 8), 'invalid_archive'),
+        refused('R9: bytes after the end record', (() => { const z = one(); const c = new Uint8Array(z.length + 3); c.set(z); c.set([1, 2, 3], z.length); return c; })(), 'invalid_archive'),
+        refused('R9: an end record that says it has a comment that is not there', patch(one(), EOCD, 20, 2, 5), 'invalid_archive'),
+        refused('R9: two entries that share one local header', (() => {
+            const z = writeZip([{ path: 'a.txt', content: 'hello' }, { path: 'a.txt', content: 'world' }]);
+            const dv = new DataView(z.buffer);
+            let second = -1;
+            let first = -1;
+            for (let i = 0; i < z.length - 4; i++) {
+                if (dv.getUint32(i, true) === CD) {
+                    if (first === -1) first = i;
+                    else second = i;
+                }
+            }
+            dv.setUint32(second + 42, dv.getUint32(first + 42, true), true);
+            return z;
+        })(), 'invalid_archive'),
+        refused('R9: an end record that does not point at the directory it says', patch(one(), EOCD, 12, 4, 7), 'invalid_archive'),
+        { name: 'R9: a comment in the end record that is long enough is fine', zip: b64((() => { const z = one(); const c = new Uint8Array(z.length + 3); c.set(z); c.set([1, 2, 3], z.length); new DataView(c.buffer).setUint16(z.length - 2, 3, true); return c; })()), code: null, files: ['a.txt'] },
     ];
 }
 

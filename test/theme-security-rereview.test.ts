@@ -16,10 +16,10 @@ const fields: Field[] = [
 ];
 const codes = (src: string): string[] => [...new Set(compileTemplate(src, { fields, container: false }).errors.map((e) => e.code))];
 const env: TemplateEnv = { link: () => null, media: () => null, markdown: (t) => t, asset: () => null, children: () => '' };
-const render = (src: string, settings: Record<string, unknown>): string => {
-    const c = compileTemplate(src, { fields, container: false });
+const render = (src: string, settings: Record<string, unknown>, container = false, e: TemplateEnv = env): string => {
+    const c = compileTemplate(src, { fields, container });
     expect(c.errors).toEqual([]);
-    return renderTemplate(c.template!, new Reader(settings, fields, '', false), env);
+    return renderTemplate(c.template!, new Reader(settings, fields, '', false), e);
 };
 
 describe('R1: a bare < is refused; no run joins the text around it', () => {
@@ -182,5 +182,65 @@ describe('R4: references are decoded before every address check, and srcset is s
         for (const src of ['<img src="&#104;ttps&colon;&sol;&sol;evil.example/x.png" alt="">', '<a href="java&Tab;script&colon;alert(1)">x</a>', '<a href="&#x6a;avascript&#58;alert(1)">x</a>', '<img src="&#47;&#47;evil.example/x.png" alt="">', '<img src="&sol;&bsol;evil.example/x.png" alt="">']) {
             expect(codes(src), src).toContain('unsafe_url');
         }
+    });
+});
+
+describe('R5-R11: the Lows (the vectors hold the cases; these are the reviewer\'s exact inputs)', () => {
+    it('R5: image-set() and src() in an SVG presentation attribute', async () => {
+        const { svgProblem } = await import('../src/svg-check');
+        expect(svgProblem(`<svg xmlns="http://www.w3.org/2000/svg"><rect mask="image-set('https://evil.example/x.png' 1x)" width="1" height="1"/></svg>`)).not.toBeNull();
+        expect(svgProblem(`<svg xmlns="http://www.w3.org/2000/svg"><rect fill="src('https://evil.example/x')"/></svg>`)).not.toBeNull();
+    });
+    it('R6: the use chain of the review (1.7 KB, 10^9 copies) and a short chain', async () => {
+        const { svgProblem } = await import('../src/svg-check');
+        let svg = '<svg xmlns="http://www.w3.org/2000/svg"><defs><g id="a0"><path d="M0 0h1v1z"/></g>';
+        for (let k = 1; k <= 9; k++) {
+            svg += `<g id="a${k}">${`<use href="#a${k - 1}"/>`.repeat(10)}</g>`;
+        }
+        svg += '</defs><use href="#a9"/></svg>';
+        expect(svgProblem(svg)).not.toBeNull();
+        // 3 uses in 3 levels: still refused (the nesting is what is refused, not only the count)
+        expect(svgProblem('<svg xmlns="http://www.w3.org/2000/svg"><defs><g id="a"/><g id="b"><use href="#a"/></g><g id="c"><use href="#b"/></g></defs><use href="#c"/></svg>')).not.toBeNull();
+    });
+    it('R7: the encoding of the declaration', async () => {
+        const { svgProblem } = await import('../src/svg-check');
+        for (const enc of ['Shift_JIS', 'UTF-16']) {
+            expect(svgProblem(`<?xml version="1.0" encoding="${enc}"?><svg xmlns="http://www.w3.org/2000/svg"></svg>`), enc).not.toBeNull();
+        }
+        expect(svgProblem('<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg"></svg>')).toBeNull();
+    });
+    it('R8: a stylesheet that ends in an at-rule prelude', async () => {
+        const { processCss } = await import('../src');
+        const run = (css: string) => processCss(css, { baseDir: 'css', resolve: () => null });
+        expect(run('a{b:c}\n@media print').errors.map((e) => e.code)).toContain('css_unfinished');
+        expect(run('a{b:c}\n@media print').css).toBe('');
+    });
+    it('R9: a zip whose local name differs, overlapping entries, bytes after the end', async () => {
+        const { zipCases } = await import('../scripts/site-theme-security-cases');
+        const { readZip } = await import('../src/zip');
+        const cases = zipCases().filter((c) => c.name.startsWith('R9'));
+        expect(cases.length).toBeGreaterThanOrEqual(6);
+        for (const c of cases) {
+            const run = (): unknown => readZip(new Uint8Array(Buffer.from(c.zip, 'base64')));
+            if (c.code === null) {
+                expect(run, c.name).not.toThrow();
+            } else {
+                expect(run, c.name).toThrow();
+            }
+        }
+    });
+    it('R10: a field cannot climb out of the fixed part of an address', () => {
+        const warnings: string[] = [];
+        const e: TemplateEnv = { ...env, warn: (m) => warnings.push(m) };
+        for (const f of ['../../api/v1/qd/identity', '%2e%2e/%2E%2e/api', '..\\..\\api', 'a/../../api']) {
+            expect(render('<img src="/x/{{f}}" alt="">', { f }, false, e), f).toBe('<img src="#" alt="">');
+        }
+        expect(warnings.length).toBe(4);
+        expect(render('<img src="/x/{{f}}" alt="">', { f: 'a..b/c.png' }, false, e)).toBe('<img src="/x/a..b/c.png" alt="">');
+    });
+    it('R11: data:image only on img and source', async () => {
+        const { checkBuiltScripts } = await import('../src');
+        expect(checkBuiltScripts('<svg><use href="data:image/svg+xml;base64,AAAA"></use></svg>', []).ok).toBe(false);
+        expect(checkBuiltScripts('<img src="data:image/png;base64,AAAA" alt="">', []).ok).toBe(true);
     });
 });

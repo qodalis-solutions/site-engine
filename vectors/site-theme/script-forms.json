@@ -140,6 +140,34 @@
     "scripts": []
   },
   {
+    "name": "R11: a data:image address in a use",
+    "html": "<!doctype html><html><head><title>x</title></head><body><svg><use href=\"data:image/svg+xml;base64,AAAA\"></use></svg></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "R11: a data:image address in a link",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"data:image/svg+xml;base64,AAAA\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "R11: a data:image address in the poster of a video",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img src=\"/a.png\"><video poster=\"data:image/png;base64,AAAA\"></video></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "R11: a data:image address in an img and in a source srcset",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img src=\"data:image/png;base64,AAAA\" alt=\"\"><picture><source srcset=\"data:image/png;base64,AAAA\"></picture></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
     "name": "M5: a script cut by another allowed tag, address order A B",
     "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" de<script src=\"/site/assets/pack.shop.abcdefabcdefabcdefab.js\" defer></script>fer></script></head><body><p>hi</p></body></html>",
     "allowed": [

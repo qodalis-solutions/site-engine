@@ -39,14 +39,15 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
     }
     const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
     let eocd = -1;
+    // the end record is the last one whose comment runs exactly to the end of the file (a signature inside a comment is no record)
     for (let i = buf.length - 22; i >= Math.max(0, buf.length - 22 - 0xffff); i--) {
-        if (dv.getUint32(i, true) === 0x06054b50) {
+        if (dv.getUint32(i, true) === 0x06054b50 && i + 22 + dv.getUint16(i + 20, true) === buf.length) {
             eocd = i;
             break;
         }
     }
     if (eocd === -1) {
-        throw new ZipError('invalid_archive', 'This is not a zip file.');
+        throw new ZipError('invalid_archive', 'This is not a zip file (or has bytes after its end record).');
     }
     const count = dv.getUint16(eocd + 10, true);
     const cdOffset = dv.getUint32(eocd + 16, true);
@@ -56,9 +57,14 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
     if (count > PACKAGE_LIMITS.files * 2) {
         throw new ZipError('too_many_files', `A package has at most ${PACKAGE_LIMITS.files} files.`);
     }
+    if (dv.getUint16(eocd + 4, true) !== 0 || dv.getUint16(eocd + 6, true) !== 0 || dv.getUint16(eocd + 8, true) !== dv.getUint16(eocd + 10, true)) {
+        throw new ZipError('invalid_archive', 'Zip archives in several parts are not supported.');
+    }
     const files: PackageFile[] = [];
     let p = cdOffset;
     let total = 0;
+    // the byte ranges of the entries (local header and data), which may not overlap
+    const ranges: Array<[number, number]> = [];
     for (let i = 0; i < count; i++) {
         if (p + 46 > buf.length || dv.getUint32(p, true) !== 0x02014b50) {
             throw new ZipError('invalid_archive', 'The zip directory is damaged.');
@@ -73,6 +79,7 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
         const commentLen = dv.getUint16(p + 32, true);
         const extAttr = dv.getUint32(p + 38, true);
         const local = dv.getUint32(p + 42, true);
+        const nameAt = p + 46;
         let name: string;
         try {
             name = new TextDecoder('utf-8', { fatal: true }).decode(buf.subarray(p + 46, p + 46 + nameLen));
@@ -102,10 +109,18 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
         if (local + 30 > buf.length || dv.getUint32(local, true) !== 0x04034b50) {
             throw new ZipError('invalid_archive', `The entry ${name} is damaged.`);
         }
-        const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
+        const localNameLen = dv.getUint16(local + 26, true);
+        const start = local + 30 + localNameLen + dv.getUint16(local + 28, true);
         if (start + csize > buf.length) {
             throw new ZipError('invalid_archive', `The entry ${name} is cut short.`);
         }
+        // the local header says the same as the directory: a reader that trusts either sees the same files
+        const localName = buf.subarray(local + 30, local + 30 + localNameLen);
+        const centralName = buf.subarray(nameAt, nameAt + nameLen);
+        if (localNameLen !== nameLen || localName.some((b, k) => b !== centralName[k]) || dv.getUint16(local + 8, true) !== method) {
+            throw new ZipError('invalid_archive', `The entry ${name} says something else in its local header than in the directory.`);
+        }
+        ranges.push([local, start + csize]);
         const raw = buf.subarray(start, start + csize);
         let data: Uint8Array;
         try {
@@ -117,6 +132,15 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
             throw new ZipError('invalid_archive', `The entry ${name} does not match its checksum.`);
         }
         files.push({ path: name, content: data });
+    }
+    if (p !== cdOffset + dv.getUint32(eocd + 12, true) || p > eocd) {
+        throw new ZipError('invalid_archive', 'The zip directory is damaged.');
+    }
+    ranges.sort((a, b) => a[0] - b[0]);
+    for (let k = 1; k < ranges.length; k++) {
+        if (ranges[k][0] < ranges[k - 1][1]) {
+            throw new ZipError('invalid_archive', 'Two entries of the zip overlap.');
+        }
     }
     return { files, packedSize: buf.length };
 }

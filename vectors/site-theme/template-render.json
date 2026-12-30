@@ -1401,6 +1401,192 @@
     "output": "[0:a>][1:b&lt;]"
   },
   {
+    "name": "R10: a field cannot climb out of the fixed part of an address",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      }
+    ],
+    "container": true,
+    "template": "<img src=\"/x/{{title}}\" alt=\"\"><img src=\"/x/{{note}}\" alt=\"\"><a href=\"/x/{{count}}/{{title}}\">a</a>",
+    "settings": {
+      "title": "../../api/v1",
+      "note": "%2e%2E/api",
+      "count": 3
+    },
+    "preview": false,
+    "env": {
+      "media": {
+        "m1": {
+          "url": "/media/m1/a.jpg",
+          "alt": "A \"quoted\" <alt>"
+        }
+      },
+      "assets": {
+        "assets/x.svg": "/assets/theme.0123456789ab.svg"
+      },
+      "children": "<i>kids</i>"
+    },
+    "output": "<img src=\"#\" alt=\"\"><img src=\"#\" alt=\"\"><a href=\"#\">a</a>"
+  },
+  {
+    "name": "R10: dots inside a name are fine",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      }
+    ],
+    "container": true,
+    "template": "<img src=\"/x/{{title}}\" alt=\"\">",
+    "settings": {
+      "title": "a..b/c.png"
+    },
+    "preview": false,
+    "env": {
+      "media": {
+        "m1": {
+          "url": "/media/m1/a.jpg",
+          "alt": "A \"quoted\" <alt>"
+        }
+      },
+      "assets": {
+        "assets/x.svg": "/assets/theme.0123456789ab.svg"
+      },
+      "children": "<i>kids</i>"
+    },
+    "output": "<img src=\"/x/a..b/c.png\" alt=\"\">"
+  },
+  {
     "name": "no private marker leaks",
     "fields": [
       {

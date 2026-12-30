@@ -480,6 +480,25 @@ export function processCss(input: string, options: CssOptions): { css: string; e
         const top = open[open.length - 1];
         fail(top.at, 'css_unbalanced', `A ${top.c} is never closed: every {, [ and ( is closed in the same file, so one stylesheet cannot change the next one.`);
     }
+    if (errors.length === 0) {
+        // the last token must end a rule (`}`) or a statement (`;`): an at-rule prelude left open would swallow the first rule of the
+        // next stylesheet when the two are put in one <style> (the preview)
+        const text = out.join('');
+        let end = text.length;
+        for (;;) {
+            while (end > 0 && isWs(text[end - 1])) {
+                end--;
+            }
+            if (end >= 4 && text.slice(end - 4, end) === '/**/') {
+                end -= 4;
+            } else {
+                break;
+            }
+        }
+        if (end > 0 && text[end - 1] !== '}' && text[end - 1] !== ';') {
+            fail(Math.max(0, n - 1), 'css_unfinished', 'A stylesheet ends with a rule (}) or a statement (;): this one ends in the middle of something, which would swallow the first rule of the next stylesheet.');
+        }
+    }
     return { css: errors.length === 0 ? out.join('') : '', errors };
 }
 

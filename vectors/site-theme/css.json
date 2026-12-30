@@ -259,6 +259,81 @@
     ]
   },
   {
+    "name": "R8: a stylesheet that ends in an at-rule prelude",
+    "css": ".a{b:c}\n@media print",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "R8: a stylesheet that ends in a selector",
+    "css": ".a{b:c}\n.b",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "R8: a stylesheet that ends in a comment after a prelude",
+    "css": ".a{b:c}@media print /* x */",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "R8: a stylesheet that ends with a rule, white space and comments",
+    "css": ".a{b:c}\n/* end */\n",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{b:c}\n/**/\n"
+  },
+  {
+    "name": "R8: a stylesheet that ends with a statement",
+    "css": "@charset \"utf-8\";",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": "@charset \"utf-8\";"
+  },
+  {
+    "name": "R8: an empty stylesheet and one with only a comment",
+    "css": "/* nothing */",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": "/**/"
+  },
+  {
     "name": "@import in capitals",
     "css": "@IMPORT \"a\";",
     "baseDir": "css",

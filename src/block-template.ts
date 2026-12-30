@@ -1120,7 +1120,18 @@ function safeAddress(value: string, absolute: boolean, env: TemplateEnv): string
         env.warn?.(`url_replaced: an address built from a field ("${v.slice(0, 40)}") would go to another site and was replaced by #`);
         return '#';
     }
+    if (!scheme && climbs(v)) {
+        env.warn?.(`url_replaced: an address built from a field ("${v.slice(0, 40)}") has a .. segment that could leave the part of the site the template points at and was replaced by #`);
+        return '#';
+    }
     return value;
+}
+
+/** Whether the path of a relative address has a `..` segment (also written `%2e%2e`, `.%2e`, with `\`). */
+function climbs(address: string): boolean {
+    const end = address.search(/[?#]/);
+    const path = (end === -1 ? address : address.slice(0, end)).replace(/%2e/gi, '.');
+    return path.split(/[/\\]/).includes('..');
 }
 
 function truthy(r: Reader, name: string, ftype: FieldType, env: TemplateEnv): boolean {
