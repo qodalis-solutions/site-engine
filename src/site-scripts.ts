@@ -22,7 +22,7 @@ export function isSiteScriptSrc(src: unknown): src is string {
 
 /**
  * The problem with the attributes of an external script, or null: `async` and `defer` (no value), `type` = `module`, `crossorigin`
- * (`anonymous`, `use-credentials` or none), `integrity` (sha256/384/512 hashes) and `data-*` (not `data-qs-*`; text up to 500 characters).
+ * (`anonymous` or none), `integrity` (sha256/384/512 hashes) and `data-*` (not `data-qs-*`, `data-src`, `data-type`; text up to 500 characters).
  */
 export function siteScriptAttributeProblem(name: string, value: unknown): string | null {
     if (name === 'async' || name === 'defer') {
@@ -35,10 +35,13 @@ export function siteScriptAttributeProblem(name: string, value: unknown): string
         return value === 'module' ? null : 'type may only be "module"';
     }
     if (name === 'crossorigin') {
-        return value === '' || value === 'anonymous' || value === 'use-credentials' ? null : 'crossorigin is "anonymous" or "use-credentials"';
+        return value === '' || value === 'anonymous' ? null : 'crossorigin is empty or "anonymous" (a built page may not ask for credentials)';
     }
     if (name === 'integrity') {
         return INTEGRITY.test(value) ? null : 'integrity is one or more sha256-, sha384- or sha512- hashes, base64, separated by a space';
+    }
+    if (name === 'data-src' || name === 'data-type') {
+        return `${name} belongs to the engine (it writes it on a script that waits for consent)`;
     }
     if (DATA_NAME.test(name)) {
         return value.length <= 500 && !CONTROL.test(value) ? null : `${name} is text of at most 500 characters without control characters`;

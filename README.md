@@ -854,7 +854,7 @@ blocks: **`bundle.site.scripts`** is a list of at most 20 entries `{ id, name, e
 |---|---|
 | `kind` | `preset` (`preset` + `values`), `external` (`src`, `attributes`) or `code` (`code`, at most 64 KB) |
 | `src` | an absolute `https` address (host with a dot, no credentials, no white space, quote or angle bracket, at most 2000 characters) |
-| `attributes` | `async`, `defer` (no value), `type: 'module'`, `crossorigin` (`anonymous`, `use-credentials`), `integrity` (sha256/384/512), `data-*` (not `data-qs-*`) |
+| `attributes` | `async`, `defer` (no value), `type: 'module'`, `crossorigin` (empty or `anonymous`), `integrity` (sha256/384/512), `data-*` (not `data-qs-*`, `data-src`, `data-type`: the engine writes those) |
 | `placement` | `head` or `bodyEnd` |
 | `pages` | `'all'`, `{ only: [pageId] }` or `{ except: [pageId] }` |
 | `consent` | `none`, or `analytics`, `marketing`, `preferences` |

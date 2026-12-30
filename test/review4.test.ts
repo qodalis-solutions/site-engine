@@ -226,3 +226,29 @@ describe('L2: an action field may not be named like a property of the form', () 
         expect(r.fetched).toEqual(['/api/qd/site/public/sites/S1/actions/a1']);
     });
 });
+
+describe('L3: what validation accepts, the build writes', () => {
+    it('refuses crossorigin=use-credentials, data-src and data-type in validation', async () => {
+        const { validateSiteScripts } = await import('../src');
+        for (const attributes of [{ crossorigin: 'use-credentials' }, { 'data-src': 'https://evil.example/x.js' }, { 'data-type': 'module' }]) {
+            const errs = validateSiteScripts([ext({ attributes })]);
+            expect(errs.map((e) => e.code), JSON.stringify(attributes)).toEqual(['invalid_script_attribute']);
+        }
+        expect(validateSiteScripts([ext({ attributes: { crossorigin: 'anonymous', 'data-srcset': 'x', 'data-types': 'y' } })])).toEqual([]);
+    });
+    it('every attribute set validation accepts builds, with and without a consent category', async () => {
+        const { validateSiteScripts } = await import('../src');
+        const values: Array<[string, unknown]> = [['async', true], ['async', ''], ['defer', true], ['type', 'module'], ['crossorigin', ''], ['crossorigin', 'anonymous'], ['crossorigin', 'use-credentials'], ['integrity', 'sha256-' + 'A'.repeat(43) + '='], ['data-a', 'x'], ['data-a', ''], ['data-a', '<&">\''], ['data-src', 'https://evil.example/x.js'], ['data-type', 'x'], ['data-qs-x', '1'], ['onload', 'x'], ['nonce', 'x'], ['src', 'x'], ['type', 'text/plain']];
+        for (const consent of ['none', 'analytics']) {
+            for (const [k, v] of values) {
+                const s = ext({ attributes: { [k]: v }, consent });
+                if (validateSiteScripts([s]).length === 0) {
+                    const b = bundle([s]);
+                    let out: ReturnType<typeof buildSite> | undefined;
+                    expect(() => { out = buildSite(b); }, `${k}=${String(v)} ${consent}`).not.toThrow();
+                    expect(checkBuiltScripts(pageOf(out!, '/'), [], siteBuiltPlan(b, 'P1')).ok, `${k}=${String(v)} ${consent}`).toBe(true);
+                }
+            }
+        }
+    });
+});

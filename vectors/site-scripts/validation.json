@@ -721,6 +721,78 @@
     ]
   },
   {
+    "name": "crossorigin use-credentials",
+    "scripts": [
+      {
+        "id": "e1",
+        "name": "Widget",
+        "kind": "external",
+        "src": "https://widget.example.com/w.js",
+        "enabled": true,
+        "placement": "head",
+        "pages": "all",
+        "consent": "none",
+        "attributes": {
+          "crossorigin": "use-credentials"
+        }
+      }
+    ],
+    "errors": [
+      {
+        "path": "scripts[0].attributes.crossorigin",
+        "code": "invalid_script_attribute"
+      }
+    ]
+  },
+  {
+    "name": "data-src is the engine's",
+    "scripts": [
+      {
+        "id": "e1",
+        "name": "Widget",
+        "kind": "external",
+        "src": "https://widget.example.com/w.js",
+        "enabled": true,
+        "placement": "head",
+        "pages": "all",
+        "consent": "none",
+        "attributes": {
+          "data-src": "https://evil.example/x.js"
+        }
+      }
+    ],
+    "errors": [
+      {
+        "path": "scripts[0].attributes.data-src",
+        "code": "invalid_script_attribute"
+      }
+    ]
+  },
+  {
+    "name": "data-type is the engine's",
+    "scripts": [
+      {
+        "id": "e1",
+        "name": "Widget",
+        "kind": "external",
+        "src": "https://widget.example.com/w.js",
+        "enabled": true,
+        "placement": "head",
+        "pages": "all",
+        "consent": "none",
+        "attributes": {
+          "data-type": "module"
+        }
+      }
+    ],
+    "errors": [
+      {
+        "path": "scripts[0].attributes.data-type",
+        "code": "invalid_script_attribute"
+      }
+    ]
+  },
+  {
     "name": "a bad integrity",
     "scripts": [
       {
