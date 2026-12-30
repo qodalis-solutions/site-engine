@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { compileTemplate, checkBuiltScripts, processCss, readThemePackage, renderTemplate } from '../src';
+import { buildSite, checkBlockPack, compileTemplate, checkBuiltScripts, svgProblem, processCss, readThemePackage, renderTemplate } from '../src';
 import { Reader } from '../src/context';
 import { siteThemeVectorFiles } from '../scripts/vector-files';
 import { cssCases, exampleFiles, packageCases, scriptFormCases, templateCheckCases, templateRenderCases } from '../scripts/site-theme-cases';
@@ -24,6 +24,8 @@ function applyChanges(base: VFile[], changes: ReturnType<typeof packageCases>[nu
     }
     return files.map(toFile);
 }
+import { buildCase, packCases, svgCases, zipCases } from '../scripts/site-theme-security-cases';
+import { readZip, ZipError } from '../src/zip';
 
 describe('vectors/site-theme', () => {
     it('the files on disk are up to date', () => {
@@ -97,5 +99,47 @@ describe('vectors/site-theme', () => {
                 expect(r.scripts, c.name).toEqual(c.scripts);
             }
         }
+    });
+});
+
+describe('vectors/site-theme (review of 2026-12-30)', () => {
+    it('svg: every case', () => {
+        for (const c of svgCases()) {
+            expect(svgProblem(c.svg) === null, c.name).toBe(c.ok);
+        }
+        expect(svgCases().filter((c) => !c.ok).length).toBeGreaterThanOrEqual(30);
+    });
+    it('packs: the errors of checkBlockPack', () => {
+        for (const c of packCases()) {
+            const r = checkBlockPack(c.pack as never);
+            expect(r.errors.map((e) => e.code), c.name).toEqual(c.errors);
+        }
+    });
+    it('zip: refusals and plain archives', () => {
+        for (const c of zipCases()) {
+            const bytes = new Uint8Array(Buffer.from(c.zip, 'base64'));
+            if (c.code === null) {
+                expect(readZip(bytes).files.map((f) => f.path), c.name).toEqual(c.files);
+            } else {
+                let code = 'none';
+                try {
+                    readZip(bytes);
+                } catch (e) {
+                    code = e instanceof ZipError ? e.code : 'other';
+                }
+                expect(code, c.name).toBe(c.code);
+            }
+        }
+    });
+    it('script forms: at least 40 cases', () => {
+        expect(scriptFormCases().length).toBeGreaterThanOrEqual(40);
+    });
+    it('build with a theme: the files, the heads and the scripts', () => {
+        const c = buildCase();
+        const built = buildSite(c.bundle);
+        expect(built.files.map((f) => f.path)).toEqual(c.files.map((f) => f.path));
+        expect(c.files.every((f) => f.path.startsWith('/assets/') ? /\/assets\/(?:theme|pack\.shop|site)\.[0-9a-f]{12,20}\.[a-z0-9]+$/.test(f.path) : true)).toBe(true);
+        expect(c.scripts['/']).toHaveLength(2);
+        expect(c.scripts['/about']).toHaveLength(1);
     });
 });

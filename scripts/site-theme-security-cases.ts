@@ -1,5 +1,13 @@
 // Cases of the review of 2026-12-30 (engine-themes-review): hostile SVG files, packs, zip files, built pages. Written by hand;
 // `vectors/site-theme/*.json` carries them for the Python and .NET ports, and the tests check that the engine agrees.
+import { checkBuiltScripts } from '../src/script-forms';
+import { buildSite } from '../src/site';
+import { sha256Hex } from '../src/sha256';
+import { readThemePackage } from '../src/theme-package';
+import { writeZip } from '../src/zip';
+import type { BundleTheme, PackageFile, SiteBundle } from '../src/types';
+import { block, doc, makeBundle, makePage } from './fixtures';
+import { exampleFiles } from './site-theme-cases';
 
 export interface SvgCase {
     name: string;
@@ -92,4 +100,146 @@ export function svgCases(): SvgCase[] {
         bad('elements nested too deep', '<svg xmlns="http://www.w3.org/2000/svg">' + '<g>'.repeat(70) + '</g>'.repeat(70) + '</svg>'),
         bad('a file over 512 KB', svg('<!--' + 'a'.repeat(512 * 1024) + '-->')),
     ];
+}
+
+// ---- packs (`checkBlockPack`) ----
+export interface PackCase {
+    name: string;
+    pack: unknown;
+    /** The codes of the errors, in order. */
+    errors: string[];
+}
+
+export function packCases(): PackCase[] {
+    const okPack = (over: Record<string, unknown> = {}): Record<string, unknown> => ({
+        id: 'shop',
+        name: 'Shop',
+        blocks: [{ type: 'shop:grid', name: 'Grid', category: 'Shop', template: 'blocks/grid.html', fields: [{ name: 'title', label: 'Title', type: 'string' }] }],
+        css: ['css/shop.css'],
+        js: ['js/shop.js'],
+        files: [
+            { path: 'blocks/grid.html', content: '<h2>{{title}}</h2>' },
+            { path: 'css/shop.css', content: '.shop-x{color:red}' },
+            { path: 'js/shop.js', content: 'void 0;' },
+            { path: 'assets/a.svg', content: `<svg ${NS}><rect width="1" height="1"/></svg>` },
+        ],
+        ...over,
+    });
+    const withFile = (path: string, content: string): Record<string, unknown> => {
+        const p = okPack();
+        (p.files as Array<{ path: string; content: string }>).push({ path, content });
+        return p;
+    };
+    return [
+        { name: 'a valid pack', pack: okPack(), errors: [] },
+        { name: 'a pack with a script svg', pack: withFile('assets/b.svg', `<svg ${NS}><script>alert(1)</script></svg>`), errors: ['unsafe_svg'] },
+        { name: 'a pack with an svg that has a handler', pack: withFile('assets/b.svg', `<svg ${NS} onload="x()"/>`), errors: ['unsafe_svg'] },
+        { name: 'a pack with an svg that loads another file', pack: withFile('assets/b.svg', `<svg ${NS}><image href="https://evil.example/x.png"/></svg>`), errors: ['unsafe_svg'] },
+        { name: 'a pack with a png that is not a png', pack: withFile('assets/b.png', 'not a png'), errors: ['invalid_file'] },
+        { name: 'a pack with a path that goes up', pack: withFile('../x.svg', '<svg/>'), errors: ['invalid_path'] },
+        { name: 'a pack with a block template that nests svg', pack: okPack({ files: [{ path: 'blocks/grid.html', content: '<svg></svg>' }, { path: 'css/shop.css', content: '.a{}' }, { path: 'js/shop.js', content: 'void 0;' }] }), errors: ['forbidden_element'] },
+        { name: 'a pack with a template that has a control block in an attribute', pack: okPack({ files: [{ path: 'blocks/grid.html', content: '<div {{#if title}}hidden{{/if}}>x</div>' }, { path: 'css/shop.css', content: '.a{}' }, { path: 'js/shop.js', content: 'void 0;' }] }), errors: ['control_tag_outside_content'] },
+        { name: 'a pack with a stylesheet that imports', pack: okPack({ files: [{ path: 'blocks/grid.html', content: '<p>x</p>' }, { path: 'css/shop.css', content: '@import url("https://evil.example/x.css");' }, { path: 'js/shop.js', content: 'void 0;' }] }), errors: ['css_import', 'css_url_external'] },
+        { name: 'a pack with an unbalanced stylesheet', pack: okPack({ files: [{ path: 'blocks/grid.html', content: '<p>x</p>' }, { path: 'css/shop.css', content: '.a{color:red' }, { path: 'js/shop.js', content: 'void 0;' }] }), errors: ['css_unbalanced'] },
+        { name: 'a pack with public routes that are not paths', pack: okPack({ publicRoutes: ['/api/ok', 'no-slash', '/a b'] }), errors: ['invalid_route'] },
+        { name: 'a pack with more than 8 public routes', pack: okPack({ publicRoutes: ['/a', '/b', '/c', '/d', '/e', '/f', '/g', '/h', '/i'] }), errors: ['invalid_route'] },
+        { name: 'a pack with a block whose container is not a boolean', pack: okPack({ blocks: [{ type: 'shop:grid', name: 'Grid', category: 'Shop', template: 'blocks/grid.html', container: 'yes', fields: [{ name: 'title', label: 'Title', type: 'string' }] }] }), errors: ['invalid_block'] },
+        { name: 'a pack with an id that is not valid', pack: okPack({ id: 'Bad Id' }), errors: ['invalid_id'] },
+    ];
+}
+
+// ---- zip archives (the command line reads them; the store's servers read them too) ----
+export interface ZipCase {
+    name: string;
+    /** The archive, base64. */
+    zip: string;
+    /** The code of the refusal, or null: the archive is read and `files` are its paths. */
+    code: string | null;
+    files?: string[];
+}
+
+export function zipCases(): ZipCase[] {
+    const b64 = (b: Uint8Array): string => Buffer.from(b).toString('base64');
+    const one = (): Uint8Array => writeZip([{ path: 'a.txt', content: 'hello world' }]);
+    const patch = (z: Uint8Array, signature: number, at: number, bytes: number, value: number): Uint8Array => {
+        const c = z.slice();
+        const dv = new DataView(c.buffer);
+        for (let i = 0; i < c.length - 4; i++) {
+            if (dv.getUint32(i, true) === signature) {
+                if (bytes === 4) dv.setUint32(i + at, value >>> 0, true);
+                else dv.setUint16(i + at, value, true);
+            }
+        }
+        return c;
+    };
+    const CD = 0x02014b50;
+    const LOCAL = 0x04034b50;
+    const EOCD = 0x06054b50;
+    const refused = (name: string, z: Uint8Array, code: string): ZipCase => ({ name, zip: b64(z), code });
+    const big = (n: number): Uint8Array => writeZip([{ path: 'a.txt', content: 'x' }, ...Array.from({ length: n }, (_, i) => ({ path: `f${i}.txt`, content: '' }))]);
+    return [
+        { name: 'a plain archive', zip: b64(one()), code: null, files: ['a.txt'] },
+        { name: 'two files', zip: b64(writeZip([{ path: 'b/c.txt', content: '1' }, { path: 'a.txt', content: '2' }])), code: null, files: ['a.txt', 'b/c.txt'] },
+        refused('a symbolic link (unix mode 0120777)', patch(one(), CD, 38, 4, 0o120777 << 16), 'invalid_path'),
+        refused('an entry that says it is smaller than it is', patch(one(), CD, 24, 4, 3), 'invalid_archive'),
+        refused('an entry that says it is larger than it is', patch(one(), CD, 24, 4, 20), 'invalid_archive'),
+        refused('a wrong checksum', patch(one(), CD, 16, 4, 1), 'invalid_archive'),
+        refused('an encrypted entry', patch(one(), CD, 8, 2, 0x0801), 'invalid_archive'),
+        refused('a compression method that is not supported (bzip2)', patch(one(), CD, 10, 2, 12), 'invalid_archive'),
+        refused('an entry that claims to be bigger than 5 MB', patch(one(), CD, 24, 4, 6 * 1024 * 1024), 'file_too_large'),
+        refused('a local header that is not where the directory says', patch(one(), CD, 42, 4, 5), 'invalid_archive'),
+        refused('a local header with a wrong signature', patch(one(), LOCAL, 0, 4, 0), 'invalid_archive'),
+        refused('a central directory that is damaged', patch(one(), CD, 0, 4, 0x12345678), 'invalid_archive'),
+        refused('a zip64 marker in the end record (entries)', patch(one(), EOCD, 10, 2, 0xffff), 'invalid_archive'),
+        refused('a zip64 marker in the end record (offset)', patch(one(), EOCD, 16, 4, 0xffffffff), 'invalid_archive'),
+        refused('an archive that is not a zip', new TextEncoder().encode('not a zip at all, just text of some length so the end record is searched'), 'invalid_archive'),
+        refused('too many entries in the end record', patch(big(0), EOCD, 10, 2, 5000), 'too_many_files'),
+        refused('a name that is not utf-8', patch(one(), CD, 46, 2, 0xffff), 'invalid_path'),
+    ];
+}
+
+// ---- one build with a theme and a pack: what a port must produce byte for byte ----
+export interface BuildCase {
+    /** The input of `buildSite`. */
+    bundle: SiteBundle;
+    /** Every file of the build: path, content type and the SHA-256 of its content (hex). */
+    files: Array<{ path: string; contentType: string; sha256: string }>;
+    /** The `<script>` and `<link rel="stylesheet">` lines of the head of each page, in order. */
+    heads: Record<string, string[]>;
+    /** The scripts `checkBuiltScripts` finds in each page, given the addresses of all the scripts of the build. */
+    scripts: Record<string, string[]>;
+    /** The addresses given to `checkBuiltScripts`. */
+    allowed: string[];
+}
+
+export function buildCase(): BuildCase {
+    const files: PackageFile[] = exampleFiles().map((f) => ({ path: f.path, content: f.base64 !== undefined ? new Uint8Array(Buffer.from(f.base64, 'base64')) : (f.text as string) }));
+    const theme = readThemePackage(files).theme as BundleTheme;
+    const pack = {
+        id: 'shop',
+        name: 'Shop',
+        blocks: [{ type: 'shop:grid', name: 'Grid', category: 'Shop', template: 'blocks/grid.html', fields: [{ name: 'title', label: 'Title', type: 'string' as const }] }],
+        css: ['css/shop.css'],
+        js: ['js/shop.js'],
+        files: [
+            { path: 'blocks/grid.html', content: '<h2>{{title}}</h2>' },
+            { path: 'css/shop.css', content: '.shop-x{color:red}' },
+            { path: 'js/shop.js', content: 'void 0;' },
+        ],
+    };
+    const bundle = makeBundle(
+        { homePageId: 'P1', basePath: '/site' },
+        [makePage('P1', '/', 'Home', doc(block('a', 'shop:grid', { title: 'Shelf' }))), makePage('P2', '/about', 'About', doc(block('b', 'hero', { title: 'About' })))],
+        { theme, packs: [pack] },
+    );
+    const built = buildSite(bundle);
+    const allowed = built.files.filter((f) => f.path.endsWith('.js')).map((f) => '/site' + f.path);
+    const heads: Record<string, string[]> = {};
+    const scripts: Record<string, string[]> = {};
+    for (const f of built.files.filter((x) => x.contentType === 'text/html')) {
+        heads[f.path] = (f.content.match(/<(?:script|link rel="stylesheet")[^>]*>(?:<\/script>)?/g) ?? []).slice();
+        const r = checkBuiltScripts(f.content, allowed);
+        scripts[f.path] = r.scripts;
+    }
+    return { bundle, files: built.files.map((f) => ({ path: f.path, contentType: f.contentType, sha256: sha256Hex(f.content) })), heads, scripts, allowed };
 }

@@ -651,19 +651,27 @@ import {
 - Documents that name an own block the bundle does not provide stay **valid** (checked for structure only). The preview shows
   a placeholder, the build leaves the block out and warns `block_unavailable: ...`. A block style id that is unknown is ignored
   when rendering; one that is not `[a-z][a-z0-9-]{0,31}` is `invalid_variant`.
-- **Building.** One stylesheet per site, `/assets/site.<hash>.css`: the engine's rules, then the theme's, then the CSS of every
-  pack that a page uses (sorted by id). Scripts: `/assets/theme.<hash12>.js` on every page (404 included) and
-  `/assets/pack-<id>.<hash12>.js` on the pages that use one of the pack's blocks, as `<script src="<basePath>/assets/..." defer></script>` in
-  the head after the stylesheet link. Referenced assets and fonts are hashed files (`/assets/theme.<hash12>.<ext>`); binary files
-  are `SiteFile`s with `encoding: 'base64'`. The same bundle gives the same bytes. Build warnings: `block_unavailable`,
-  `block_template_invalid`, `theme_css_invalid` (the stylesheet is left out), `theme_invalid`, `pack_invalid`, `asset_missing`,
-  `needs_storage` (a pack block that keeps data in the browser on a site with theme scripts). A bundle without `theme` and `packs`
-  is byte-identical to the bundles of earlier versions.
+- **Building.** The site stylesheet is `/assets/site.<hash12>.css` (the engine's rules, then the theme's). The CSS of a plugin is a file of its
+  own, `/assets/pack.<id>.<hash20>.css`, linked by the pages that use one of the pack's blocks only (links in the head after the site stylesheet, packs
+  sorted by id). Scripts: `/assets/theme.<hash20>.js` on every page (404 included) and `/assets/pack.<id>.<hash20>.js` on the pages that use one of the
+  pack's blocks, as `<script src="<basePath>/assets/..." defer></script>` in the head after the links. Referenced assets and fonts are hashed
+  files that carry their owner, `/assets/theme.<hash20>.<ext>` and `/assets/pack.<id>.<hash20>.<ext>`; the hash is the first 20 hex characters of the
+  SHA-256 of the content. Two different files with one address are a build error (`asset_collision: ...`). Binary files are `SiteFile`s with
+  `encoding: 'base64'`. The same bundle gives the same bytes. Build warnings: `block_unavailable`, `block_template_invalid`, `theme_css_invalid`
+  (the stylesheet is left out), `theme_invalid`, `pack_invalid`, `asset_missing`, `needs_storage` (a pack block that keeps data in the browser on a
+  site with theme scripts). A bundle without `theme` and `packs` is byte-identical to the bundles of earlier versions. A block or a page that
+  exceeds the work budget (see "Limits") is a build error that names the block (`template_output_limit`, `template_iteration_limit`,
+  `site_render_limit`); the build never hangs and never leaves a block empty silently.
 - **Previewing.** `renderPreview(bundle, pageId, { assets })` and `renderPreviewBlock(...)` take `assets: (ref: AssetRef) => string | null`
   (`ref` = `{ owner: 'theme' | 'pack', id, path, kind: 'asset' | 'script' }`), which gives the address of a file of the package; the CSS is
   inline. Without a resolver images and fonts of at most 2 MB become `data:` addresses and no script is linked. Own blocks carry
   `data-block-id` on their root and `data-qs-field="<field>"` on an element whose only content is one `{{field}}` of a `string` or
   `text` field (top level, not in `{{#each}}`), in the preview only.
+  **`renderPreviewDocument(bundle, pageId, options): { html, csp }`** is `renderPreview` plus the `Content-Security-Policy` the Console **must**
+  apply to the frame that shows the preview (as a response header, or a `<meta http-equiv>` in a `srcdoc`): `default-src 'none'`; scripts and
+  fonts only from the origins of the addresses the `assets` resolver returned (`'self'` for a relative one, none without a resolver); styles inline;
+  images `'self' data: https:`; frames only the YouTube and Vimeo embeds; `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`,
+  `frame-ancestors 'self'`. `previewCsp(origins)` builds the same string. A preview of a theme with scripts runs them: it is only safe in a frame with this policy.
 - `baseTheme`: the built-in theme `base` (`ThemeManifest`: the tokens of `defaultTheme`, the eight presets as schemes). No files; a
   package cannot use the id `base`.
 
@@ -671,15 +679,40 @@ import {
 
 `{{field}}` (escaped), `{{md f}}`, `{{link f}}`, `{{media f}}`, `{{media f "alt"}}`, `{{asset "assets/x.svg"}}`, `{{children}}`,
 `{{#if f}}...{{else}}...{{/if}}`, `{{#each list}}...{{/each}}`, `{{@index}}` (0-based). Nothing else: no `{{{raw}}}`, no expressions,
-no partials. Inside `{{#each}}` only the fields of the row are visible; `{{children}}` is not allowed there. Limits: 64 KB template, each
-depth 3, nesting 6, 2000 iterations, 256 KB output. The engine writes `<div class="qs-b qs-x-<id>-<name> ..." data-block-id>` around the
-template's output, so the editor markers and block styles work whatever the template is.
-The HTML is checked without a DOM: elements and attributes are refused by a denylist (script, style, iframe, object, embed, form, base,
-meta, link, html/head/body, math, SVG animation, `on*`, `style`, `srcdoc`, `formaction`), URL attributes may not start with
-`javascript:`, `vbscript:`, `data:` (except images) and the like (after decoding character references and removing tabs and line
-breaks), a helper tag may not make an element or attribute name, comments and `<!`/`<?` are refused (they could forge the engine's region
-markers), `data-block-id` and `data-qs-*` are reserved, and a URL attribute is either one `{{link}}`/`{{media}}`/`{{asset}}` tag or
-starts with fixed text that is `/`, `#`, `?`, `mailto:`, `tel:`, `http:` or `https:`.
+no partials. Inside `{{#each}}` only the fields of the row are visible; `{{children}}` is not allowed there. The engine writes
+`<div class="qs-b qs-x-<id>-<name> ..." data-block-id>` around the template's output, so the editor markers and block styles work whatever the template is.
+
+**Where a tag may stand (the template is checked per run).**
+- `{{#if}}`, `{{#each}}`, `{{else}}` and their closers stand **only in element content** (the data state): never inside a tag, an attribute name or value, a
+  comment, or the text of `<textarea>`/`<title>`/raw-text elements. A conditional attribute cannot be written (there is no helper for it); put the
+  condition around a whole element.
+- `{{children}}` and `{{md f}}` stand only in element content, never in a tag or attribute or in `<title>`/`<textarea>`. `{{children}}` is allowed once per template.
+- Each **run** is checked on its own: the top level, every `{{#if}}` branch and every `{{#each}}` body. In a run, every element opened is closed (the end
+  tags that HTML may omit: `p li dt dd tr td th thead tbody tfoot option optgroup colgroup caption rt rp` may stay open at the end of a run); an end tag with
+  no start, a mis-nested end tag, a void element with an end tag (`</br>`) and a self-closing non-void (`<div/>`) are errors (`unbalanced_element`). Element nesting is at most 64.
+- `<svg>` and `<math>` (any case, any prefix) are not allowed; icons are files in `assets/` used with `<img src="{{asset "assets/x.svg"}}" alt="">`.
+- `<title>` and `<textarea>` hold no `<` (`rcdata_markup`).
+
+**Refused elements and attributes** (denylist): script, style, iframe, object, embed, form, base, meta, link, html/head/body, math, svg, SVG animation, `on*`, `style`,
+`srcdoc`, `form`, `formaction`, `formtarget`, `formmethod`, `formenctype`, `ping`; `data-block-id` and `data-qs-*` are reserved; comments and `<!`/`<?` are refused (they
+could forge the engine's region markers); a helper tag may not make an element or attribute name; `target` is `_blank` (the engine adds
+`rel="noopener noreferrer"` right after the tag name) or `_self`.
+
+**Addresses.** A URL attribute is either one `{{link}}`/`{{media}}`/`{{asset}}` tag or text that starts with `/` (not `//` and not `/\`), `#`, `?` or an
+allowed scheme. After decoding character references and removing tabs, line breaks and control characters, a static address may have no scheme except:
+`http:`, `https:`, `mailto:`, `tel:` and only as the `href` of an `<a>`; `data:` only for `<img src>` (an image type); everything else is refused. An address built
+from a template (`{{link}}`, ...) is normalised after substitution; a result that starts with `//` or `/\` or has a scheme other than `http`, `https`, `mailto`, `tel`
+is replaced by `#` with a warning. `{{link}}` etc. wrap the whole value, so the normalised text is what is written.
+
+**Limits.** 64 KB template, each depth 3, nesting 6, at most 2000 iterations per `{{#each}}` (and the rows of the data, checked), 256 KB of own output per
+template (the output of `{{children}}` is not counted twice), and a work budget for the whole site: 2,000,000 nodes visited and 32 MB produced.
+Exceeding one is a build error (`template_output_limit`, `template_iteration_limit`, `site_render_limit`) naming the block; nothing is cut silently.
+A port must keep every pass over a template or package input linear in its size.
+
+**Intended refusals since the review of 2026-12-30.** Constructs that were accepted before and are now refused: a control tag
+(`{{#if}}`/`{{#each}}`/`{{else}}`) inside a tag, attribute or comment; `{{md}}`/`{{children}}` in an attribute or `<title>`/`<textarea>`; `<svg>` and `<math>`;
+unbalanced or mis-nested elements and `<div/>`; `{{children}}` twice; `http(s)`/`mailto`/`tel` addresses outside `<a href>`; `//host` addresses; `data:` addresses
+outside `<img src>`; a `target` other than `_blank`/`_self`; `ping`, `form`, `formtarget`, `formmethod`, `formenctype`; `<` in `<title>`/`<textarea>`; nesting deeper than 64.
 
 ### CSS
 
@@ -687,32 +720,59 @@ starts with fixed text that is `/`, `#`, `?`, `mailto:`, `tel:`, `http:` or `htt
 from tokens, so what the checker sees is what the browser sees. Refused: `@import`, any `url()` that is not a package file under
 `assets/` or `fonts/` (resolved from `baseDir`, rewritten with `resolve`), a `#fragment` or a `data:image/...`, `expression()`,
 `behavior`, `-moz-binding`, `image-set()`, `src()`, `image()`, `cross-fade()`, `<` outside strings, unterminated strings and comments.
-Escapes are decoded first (`@\69mport`, `u\72l(`). Limits: 512 KB per file.
+Escapes are decoded first (`@\69mport`, `u\72l(`). Each stylesheet must be balanced **by itself** (`( [ {` and their closers; `css_unbalanced`), so a stylesheet cannot
+swallow what the engine writes after it. The written CSS never contains `<`: every character of a name that is not `[A-Za-z0-9_-]` or non-ASCII is a hex
+escape with a closing space (`.md\3a flex`, `\3c `), and the engine writes `<` in the inline preview CSS as `\3c `. Limits: 512 KB per file.
 
 ### Package limits
 
 400 files, 5 MB a file, 512 KB a stylesheet or script (at most 8 of each), 40 MB unpacked, 20 MB packed; paths `[a-z0-9._/-]`, at most 160
-characters, no `..`, no hidden or empty segments. Fonts are `fonts/*.woff2`, images in `assets/` are png, jpeg, webp, gif, avif or svg
-(png/jpeg/webp are checked by their signature; svg by a best-effort checker: no script, no event handler, no `foreignObject`, no external
-address). The cover `screenshots/cover.png` is 1600x1000.
+characters, no `..`, no hidden or empty segments. Fonts are `fonts/*.woff2` (a font has a valid family, a weight `100`..`900` or two of them, and a style
+`normal` or `italic`), scripts `js/<name>.js`, images in `assets/` are png, jpeg, webp, gif, avif or svg
+(png/jpeg/webp are checked by their signature; svg by the allow-list below). The cover `screenshots/cover.png` is 1600x1000. A package may also hold
+`README.md`, `LICENSE`, `LICENSE.md` and `licenses/<name>.txt` (UTF-8 text, at most 64 KB each): accepted and never built. `theme check` and `theme pack` on a
+folder skip every entry whose name starts with `.`, `node_modules` and `*.zip`, and say which.
+
+**Serving the files of a theme or pack (required of every server).** The engine cannot enforce this, the servers must: every file under `/assets/` that a theme or a
+pack brought (and above all `.svg`) is served with `Content-Type` of its type, **`X-Content-Type-Options: nosniff`** and
+**`Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'`**. The policy keeps an SVG that someone opens directly from running script
+(and gives no origin to its links), whatever the checker missed.
+
+**The SVG allow-list** (`svgProblem(text)`, one pass over the characters, no regular expression over the file): UTF-8; an optional `<?xml ...?>` only at the start;
+comments only; no doctype, CDATA or other processing instruction; references: the five predefined and numeric ones (never 0, controls, surrogates, above U+10FFFF); at
+most 512 KB and depth 64. The root is `svg` with `xmlns="http://www.w3.org/2000/svg"`. Elements (no prefix): `svg g defs symbol use title desc marker path rect circle
+ellipse line polyline polygon text tspan textPath linearGradient radialGradient stop pattern clipPath mask`. Attributes: a fixed list of presentation and geometry
+attributes (`SVG_ATTRIBUTES` in `src/svg-check.ts`) plus `data-*` and `aria-*`; never `on*` (any ASCII case), never `style`; the only prefixed names are `xlink:href`,
+`xml:space`, `xmlns:xlink`; no duplicates; values quoted, no `<`, no backslash. `href`/`xlink:href` is exactly `#id`; any value that contains `url(` (ASCII case-folded) is exactly
+`url(#id)`; `id` and the target of a reference match `[A-Za-z_][A-Za-z0-9_.-]{0,63}` **anchored at both ends (`\z`/full match; Python `$` matches before a final newline)**.
+Case folding is ASCII only in every check (`A-Z` to `a-z`, nothing else). The same checks run on the SVG files of packs (`checkBlockPack`).
 
 ### The script form of a built page
 
-`checkBuiltScripts(html, allowedAddresses): { ok, code?, scripts }`. A server that cannot render checks the HTML it stores with the same rule:
-every `<script` in the page is exactly `<script src="<address>" defer></script>` with the address one of the scripts of the version
-(`/assets/theme.<12 hex>.js`, `/assets/pack-<id>.<12 hex>.js` under the base path); any other form (inline, other attributes, `async`,
-capitals, another address) is `script_not_allowed`.
+`checkBuiltScripts(html, allowedAddresses): { ok, code?, message?, scripts }` is the check a server that cannot render runs on the HTML it stores. It is **one
+left-to-right pass over the characters**, the same in every language; the specification is the comment at the top of `src/script-forms.ts` and the cases are
+`vectors/site-theme/script-forms.json` (60+). In short: ASCII case folding only; a tag starts at `<` followed by an ASCII letter; the start tag is read the way a
+browser reads it (name, attributes with quoted or unquoted values, `/`), and anything it cannot read is `markup_not_allowed`; **nothing is skipped** (comments, raw text,
+CDATA and svg content are scanned like text, so no state of a browser can hide a tag from the pass). Refused: every `<script` that is not exactly
+`<script src="<allowed address>" defer></script>` (`src` once, `defer` once without a value, nothing else, `</script>` right after) and any `</script`; any attribute
+starting with `on` and `srcdoc`; `base`, `frame`, `frameset`, `object`, `embed`, `applet`, `portal`, `fencedframe`, `noscript`, `xmp` and the SVG animation elements;
+`<iframe>` unless its `src` is the YouTube (no-cookie) or Vimeo embed the `video` block writes; `<meta http-equiv>`; `<link>` whose `rel` has `import` or `modulepreload`, or `preload`
+with `as=script`; `javascript:`, `vbscript:` and non-image `data:` in `href src srcset action formaction poster data cite background longdesc ping manifest codebase usemap icon
+dynsrc lowsrc xlink:href` after decoding character references and removing every character up to U+0020 and U+007F. The result does not depend on the order of the
+allowed addresses. An allowed address is `<basePath>/assets/theme.<16-64 hex>.js` or `<basePath>/assets/pack.<id>.<16-64 hex>.js` (else `invalid_script_address`).
+Codes: `script_not_allowed`, `markup_not_allowed`, `invalid_script_address`.
 
 ### Command line
 
 ```sh
-site-engine theme check <folder|file.zip>       # prints errors and warnings, exit code 1 on errors
+site-engine theme check <folder|file.zip>       # prints errors and warnings, exit code 1 on errors (hidden entries, node_modules and zips are skipped and named)
 site-engine theme pack <folder> [--out <dir>]   # writes <id>-<version>.zip
 ```
 
 `theme pack` writes a zip that is the same for the same folder: sorted entries, stored (not compressed), the timestamp 1980-01-01, mode 0644.
 Reading a zip refuses symbolic links, `..` and absolute paths, encrypted or zip64 entries, and entries that are larger than they say. The
-example theme `themes/_example` is a fixture of the tests, not a product theme.
+example theme `themes/_example` is a fixture of the tests, not a product theme. `theme dev` (a watching preview server) is **not** part of the engine; it
+belongs to the Console.
 
 
 ## Vectors
