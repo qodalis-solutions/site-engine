@@ -191,3 +191,26 @@ describe('the new tokens', () => {
         expect(css).not.toContain('@font-face');
     });
 });
+
+describe('presets differ in more than colour', () => {
+    const strip = (p: (typeof themePresets)[number]) => {
+        const { colors, darkColors, ...rest } = p.theme;
+        void colors;
+        void darkColors;
+        return JSON.stringify(rest);
+    };
+    it('no two presets are equal in everything but colours', () => {
+        const seen = new Set(themePresets.map(strip));
+        expect(seen.size).toBe(themePresets.length);
+    });
+    it('at least two presets are dark for every visitor', () => {
+        const dark = themePresets.filter((p) => p.theme.darkMode === 'off' && p.theme.colors?.background === p.theme.darkColors?.background);
+        expect(dark.length).toBeGreaterThanOrEqual(2);
+        expect(dark.map((p) => p.id)).toContain('midnight');
+    });
+    it('radius, buttons, shadow, density and heading weight each take at least 3 different values', () => {
+        for (const k of ['radius', 'buttons', 'shadow', 'density', 'headingWeight'] as const) {
+            expect(new Set(themePresets.map((p) => p.theme[k])).size, k).toBeGreaterThanOrEqual(3);
+        }
+    });
+});

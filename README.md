@@ -512,13 +512,20 @@ when `desktop` is listed, `tablet.hidden` when `tablet` differs from `desktop`, 
 So `["mobile"]` is `{ mobile: { hidden: true } }`, `["tablet"]` is `{ tablet: { hidden: true }, mobile: { hidden: false } }`, `["desktop"]` is
 `{ base: { hidden: true }, tablet: { hidden: false } }`, all three is `{ base: { hidden: true } }`. A `hidden` the style already
 sets wins; an empty list is just removed. The renderer reads an un-normalized `hideOn` the same way, so both render alike.
-(The widths changed with the style system: tablet is now 641 to 1024 px, mobile up to 640 px, desktop above 1024 px; the
-old widths were 640 to 959 and 959 and up.)
+**Breakpoints** are one set for the whole stylesheet (`BREAKPOINT_WIDTHS` in `src/styles.ts`): mobile up to 640 px, tablet 641 to
+1024 px, desktop 1025 px and up. Every media query (columns, galleries, the header menu, hero, the `qs-t:` / `qs-m:` classes and the
+`hidden` ranges) uses only the widths 640, 641, 1024 and 1025, so a block never collapses at one width while a style class
+switches at another; a test checks the generated stylesheet. (The older widths 640/760/900/959/960 are gone.)
 
 **Output** is classes only: `qs-pt-lg` (base), `qs-t:pt-md` (tablet), `qs-m:pt-sm` (mobile), `qs-bg-palette-<id>`,
 `qs-bgi-<10 hex>` (a background image), and for `hidden` after the cascade `qs-hide-desktop`, `qs-hide-tablet`, `qs-hide-mobile`.
 No inline style and no per-page stylesheet: the site stylesheet gets the rules of the classes the site uses (only those),
 and a background image is a rule with the media address.
+
+## Looking at it: the gallery
+
+`npx tsx scripts/gallery.ts [outDir]` writes one HTML file per theme preset (default `gallery/`, git-ignored) plus an `index.html`.
+Each file is a `renderPreview` of a page with every block in every variant, the header and footer, in that preset.
 
 ## Preview hooks
 

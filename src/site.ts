@@ -94,6 +94,10 @@ function builtinFooter(ctx: RenderCtx): BlockNode[] {
     const hasMenu = !!site.footerMenuId && menuHtml(ctx, site.footerMenuId, 'inline') !== '';
     ctx.warnings.length = before;
     const children: BlockNode[] = [];
+    const title = typeof site.title === 'string' ? site.title.trim() : '';
+    if (title && (hasMenu || text)) {
+        children.push({ id: 'builtin-footer-title', type: 'richText', settings: { body: `**${plainAsMarkdown(title)}**` } });
+    }
     if (hasMenu) {
         children.push({ id: 'builtin-footer-menu', type: 'menu', settings: { menu: site.footerMenuId, layout: 'inline' } });
     }

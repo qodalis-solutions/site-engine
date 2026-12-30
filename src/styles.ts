@@ -253,7 +253,12 @@ function declarations(key: string, value: string, top: boolean): string | null {
 }
 
 const BY_ABBR = new Map(Object.entries(STYLE_SPEC).map(([key, s]) => [s.abbr, key]));
-const BREAKPOINT_QUERY: Record<string, string> = { t: '@media(max-width:1024px)', m: '@media(max-width:640px)' };
+/**
+ * The one set of breakpoints of the site stylesheet: mobile is up to 640 px, tablet 641 to 1024 px, desktop 1025 px and up.
+ * Every media query in `css.ts`, `theme.ts` and here uses only these four widths (640, 641, 1024, 1025); a test checks it.
+ */
+export const BREAKPOINT_WIDTHS = { mobileMax: 640, tabletMin: 641, tabletMax: 1024, desktopMin: 1025 } as const;
+const BREAKPOINT_QUERY: Record<string, string> = { t: `@media(max-width:${BREAKPOINT_WIDTHS.tabletMax}px)`, m: `@media(max-width:${BREAKPOINT_WIDTHS.mobileMax}px)` };
 const CLASS = /^qs-(?:(t|m):)?([a-z]+)-([A-Za-z0-9-]+)$/;
 
 /**

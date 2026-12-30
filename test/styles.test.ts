@@ -96,3 +96,18 @@ describe('style classes', () => {
         expect(catalog.blocks.find((b) => b.type === 'spacer')!.styles).toEqual(['marginTop', 'marginBottom', 'hidden']);
     });
 });
+
+describe('one set of breakpoints', () => {
+    it('every media-query width of the generated stylesheet is 640, 641, 1024 or 1025', async () => {
+        const { buildSite } = await import('../src');
+        const { renderBundles } = await import('../scripts/fixtures');
+        for (const [name, bundle] of Object.entries(renderBundles())) {
+            const css = buildSite(bundle).files.find((f) => f.path.endsWith('.css'))!.content;
+            const widths = [...css.matchAll(/\((?:min|max)-width:\s*([0-9.]+)px\)/g)].map((m) => m[1]);
+            for (const w of widths) {
+                expect(['640', '641', '1024', '1025'], `${name}: ${w}`).toContain(w);
+            }
+            expect(css).not.toMatch(/\((?:min|max)-width:\s*[0-9.]+(?!px)[a-z]+\)/);
+        }
+    });
+});
