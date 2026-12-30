@@ -771,6 +771,90 @@
     ]
   },
   {
+    "name": "a field named like a property of the form (action)",
+    "actions": [
+      {
+        "id": "a1",
+        "name": "Request a callback",
+        "enabled": true,
+        "flowId": "F1",
+        "success": {
+          "message": "Thanks"
+        },
+        "failure": "Try later",
+        "fields": [
+          {
+            "name": "action",
+            "type": "text",
+            "maxLength": 5
+          }
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "path": "actions[0].fields[0].name",
+        "code": "invalid_field_name"
+      }
+    ]
+  },
+  {
+    "name": "a field named submit",
+    "actions": [
+      {
+        "id": "a1",
+        "name": "Request a callback",
+        "enabled": true,
+        "flowId": "F1",
+        "success": {
+          "message": "Thanks"
+        },
+        "failure": "Try later",
+        "fields": [
+          {
+            "name": "submit",
+            "type": "text",
+            "maxLength": 5
+          }
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "path": "actions[0].fields[0].name",
+        "code": "invalid_field_name"
+      }
+    ]
+  },
+  {
+    "name": "a field that starts with an underscore",
+    "actions": [
+      {
+        "id": "a1",
+        "name": "Request a callback",
+        "enabled": true,
+        "flowId": "F1",
+        "success": {
+          "message": "Thanks"
+        },
+        "failure": "Try later",
+        "fields": [
+          {
+            "name": "_x",
+            "type": "text",
+            "maxLength": 5
+          }
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "path": "actions[0].fields[0].name",
+        "code": "invalid_field_name"
+      }
+    ]
+  },
+  {
     "name": "an upper case field name",
     "actions": [
       {

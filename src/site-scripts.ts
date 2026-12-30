@@ -274,7 +274,7 @@ export const FORMS_SCRIPT_BODY =
     `var q=f.getAttribute('data-qs-confirm');if(q&&!window.confirm(q)){e.preventDefault();return}` +
     `stamp(f,Date.now()-T);if(!window.fetch||!window.FormData)return;e.preventDefault();` +
     `var b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;` +
-    `fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},credentials:'omit'})` +
+    `fetch(f.getAttribute('action'),{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},credentials:'omit'})` +
     `.then(function(r){return r.json().catch(function(){return{ok:r.ok}})})` +
     `.then(function(j){j=j||{};if(go(j.redirect))return;` +
     `show(f,typeof j.message==='string'&&j.message?j.message:f.getAttribute(j.ok?'data-qs-ok':'data-qs-fail'),j.ok===true)})` +

@@ -908,7 +908,7 @@ a button's link is `{ type: 'action', actionId, values? }` (a third kind beside 
 `validateSiteActions(actions, { pageIds? })` returns `{ path, code, message }[]` (codes: `invalid_type`, `too_many_actions`, `invalid_action`, `invalid_action_id`, `duplicate_action_id`,
 `invalid_action_name`, `invalid_flow_id`, `invalid_input`, `input_too_large`, `too_many_fields`, `invalid_field_name`, `duplicate_field_name`, `invalid_field_type`, `invalid_field_length`,
 `invalid_confirm`, `invalid_success`, `unknown_page`, `invalid_failure`, `invalid_limit`); the build skips an invalid entry with `site_action_invalid: actions[i] is skipped (<code>)`.
-`input` and `limit` belong to the server; the engine reads `name`, `enabled`, `flowId`, `fields`, `confirm`, `success` and `failure`.
+`input` and `limit` belong to the server; the engine reads `name`, `enabled`, `flowId`, `fields`, `confirm`, `success` and `failure`. A field name is `[a-z][a-z0-9_]{0,31}` and not one of `RESERVED_ACTION_FIELDS`: the names the form uses itself (`website`, `_page`, `_block`, `_t`, `_consent`, `_action`) and every lower case property of a form or an element (`action`, `method`, `target`, `submit`, `elements`, `length`, `name`, `id`, …), because a browser lets a control of that name take the property over; all give `invalid_field_name`.
 
 **Rendering.** Only a *button* can be an action (the `button` of `hero`, `cta`, `pricing`, `buttons`, … all go through one function); a link field that is written as an `<a>` (an image,
 a card title, a menu item, a social icon) cannot hold a form, so an action there writes no link. A button with a usable action is
@@ -926,7 +926,7 @@ theme's placeholder (`{ type: 'action', placeholder: '<name>' }`) or whose route
 **left out**. The page then links the engine's **forms script** (`engineScripts.forms`, one fixed file `/assets/site.<hash20>.js`, only on pages that have such a form; a host accepts exactly that file): it
 asks `data-qs-confirm` with `confirm()`, adds `_t` (milliseconds since the page opened: the time check for the server; without the script there is no `_t`, so a server must treat a missing `_t` as a
 visitor without script), posts with `fetch` (`Accept: application/json`, no credentials), shows `message` of the answer (else `data-qs-ok` / `data-qs-fail`) in a `span` beside the form, and follows
-`redirect` only when it is a path of this site. Without the script the form posts the usual way (the server answers with a redirect) and **the confirmation question is not asked** (no inline script is
+`redirect` only when it is a path of this site: one `/` followed by a character that is not `/`, `\`, white space or a control character (or nothing), no control character anywhere, and `new URL(redirect, location.origin)` has the page's origin. It reads the address of the form with `getAttribute('action')`. Without the script the form posts the usual way (the server answers with a redirect) and **the confirmation question is not asked** (no inline script is
 allowed, so the engine cannot do better).
 
 **Values from a data row.** A value of an action link is text or `{ "from": "row", "field": "<field of the collection>" }`. Where the data is known (any button on an item page, and the

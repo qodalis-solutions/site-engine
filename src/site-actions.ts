@@ -7,7 +7,14 @@ const FLOW_ID = /^[A-Za-z0-9_.:-]{1,64}$/;
 const PAGE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const FIELD_NAME = /^[a-z][a-z0-9_]{0,31}$/;
 /** Names the form of an action already uses. */
-export const RESERVED_ACTION_FIELDS = ['website', '_page', '_block', '_t', '_consent', '_action'];
+export const RESERVED_ACTION_FIELDS = [
+    'website', '_page', '_block', '_t', '_consent', '_action',
+    // a control named like a property of the form takes the property over in a browser (`form.action` becomes the input): every name of
+    // a form, an element or a node that is all lower case (a field name is `[a-z][a-z0-9_]*`)
+    'action', 'method', 'target', 'enctype', 'encoding', 'elements', 'length', 'name', 'id', 'submit', 'reset', 'autocomplete', 'novalidate',
+    'title', 'lang', 'dir', 'hidden', 'style', 'slot', 'part', 'children', 'attributes', 'dataset', 'inert', 'popover', 'translate', 'draggable', 'spellcheck', 'nonce', 'autofocus',
+    'click', 'focus', 'blur', 'remove', 'append', 'prepend', 'before', 'after', 'closest', 'matches', 'contains', 'normalize', 'animate',
+];
 const CONTROL = /[\u0000-\u001f\u007f]/;
 
 const text = (v: unknown, max: number, min = 1): v is string => typeof v === 'string' && [...v.trim()].length >= min && [...v].length <= max && !CONTROL.test(v);

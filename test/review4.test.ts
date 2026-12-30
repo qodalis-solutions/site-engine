@@ -210,3 +210,19 @@ describe('the engine scripts are valid JavaScript', () => {
         }
     });
 });
+
+describe('L2: an action field may not be named like a property of the form', () => {
+    const act = (name: string) => ({ id: 'a1', name: 'Call', enabled: true, flowId: 'f1', fields: [{ name, type: 'text', maxLength: 5 }] });
+    it('refuses the names of the form\'s own properties and names that start with _', async () => {
+        const { validateSiteActions } = await import('../src');
+        for (const n of ['action', 'method', 'target', 'enctype', 'encoding', 'elements', 'length', 'name', 'id', 'submit', 'reset', 'title', '_x', '_', 'Action']) {
+            expect(validateSiteActions([act(n)]).map((e) => e.code), n).toEqual(['invalid_field_name']);
+        }
+        expect(validateSiteActions([act('phone')])).toEqual([]);
+        expect(validateSiteActions([act('city_2')])).toEqual([]);
+    });
+    it('the forms script reads the address from the attribute, not from the property a control could take over', async () => {
+        const r = await pressWith({ ok: true }, { shadowAction: true });
+        expect(r.fetched).toEqual(['/api/qd/site/public/sites/S1/actions/a1']);
+    });
+});
