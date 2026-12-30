@@ -257,6 +257,41 @@ Nothing else is changed: invalid values stay for the validator. `vectors/normali
 `#rrggbb` is `invalid_type`, a value outside the options `invalid_option`, `radius` outside 0..24 or
 `containerWidth` outside 960..1440 `out_of_range`; not an object → `invalid_document` at `''`.
 
+**Optional tokens** (absent, `null` or `''` is fine, so every older theme stays valid; `resolveTheme` gives each its default):
+
+| token | values | default |
+|---|---|---|
+| `buttons` | `solid`, `outline`, `pill` | `buttonStyle` |
+| `shadow` | `none`, `sm`, `md`, `lg` (elevation of cards and panels) | `md` |
+| `density` | `compact`, `normal`, `airy` (vertical rhythm: x0.75, x1, x1.3) | `normal` |
+| `headingWeight` | 400, 500, 600, 700, 800 | 700 |
+| `palette` | up to 12 `{ id, name, light, dark }`; id `[a-z0-9-]{1,32}` unique, name up to 40 characters, colours `#rgb`/`#rrggbb` | none |
+| `fonts.custom` | up to 4 `{ id, family, media, weight? }`; id as above, family `[A-Za-z0-9 ._-]{1,40}`, `media` a `font/woff2` media id, weight 100..900 (default 400) | none |
+
+`fontBody` and `fontHeading` may also be `custom:<id>` of a font in `fonts.custom`. Errors come after `buttonStyle`, in
+the order buttons, shadow, density, headingWeight, palette, fonts: `invalid_type` / `invalid_option` as above,
+`too_many_items` at `palette` or `fonts.custom`, `invalid_id` and `duplicate_id` at `<entry>.id`, `required`, `too_long`
+(palette name, media longer than 64), `unknown_media` at `fonts.custom[i].media` when `validateTheme(tokens, { mediaIds })`
+is given the media ids (not checked without it). A palette colour is used in styles as `palette:<id>` and is written as
+`--qs-pal-<id>` and `--qs-pal-<id>-on` (black or white, whichever reads better) in the light set and in the dark set.
+`vectors/theme.json` pins all of this (`{ name, theme, mediaIds?, errors }`).
+
+**Custom fonts** are written as `@font-face{font-family:"<family>";src:url("<media address>") format("woff2");font-display:swap}` at
+the start of the site stylesheet, with the address of the media in the bundle. A font whose media is not in the bundle is
+left out and the stack falls back to the system one. **Content-Security-Policy:** pages that use a custom font need
+`font-src 'self'` in addition to the policy of earlier versions (nothing else changes: still no script, inline style or
+external host). The media type `font/woff2` (`woff2` joins the media types; a server should sniff it by the signature `wOF2`
+and accept at most 2 MB) is the one a server must allow for uploads.
+
+**Presets.** `themePresets` is a list of at least eight `{ id, name, description, theme }` (`default`, `editorial`, `forest`,
+`midnight`, `sunset`, `mono`, `ocean`, `rose`, `slate`); the first one is the default theme, every one is valid and meets WCAG AA
+(4.5:1) for text, muted text, links and button text, on the background and the surface, in light and in dark mode. They use only
+system font stacks.
+
+**The default look** (type scale with fluid headings, spacing rhythm from the density token, buttons with the pill option,
+cards with hover elevation, form controls with hover and focus states, a translucent sticky header, dark mode) changed with
+this version, so every render vector's hashes changed.
+
 ## Dynamic data
 
 A site can show rows of collections (articles, data sets, form submissions, anything a server source offers). The page

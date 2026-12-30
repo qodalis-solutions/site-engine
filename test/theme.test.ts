@@ -99,3 +99,95 @@ describe('compileTheme', () => {
         expect(compileTheme(defaultTheme)).toBe(compileTheme(JSON.parse(JSON.stringify(defaultTheme))));
     });
 });
+
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { themeCases } from '../scripts/theme-cases';
+import { themeVectorFile } from '../scripts/vector-files';
+import { buildSite, themePresets } from '../src';
+import { resolveTheme } from '../src/theme';
+import { block, doc, makeBundle, makePage, MEDIA } from '../scripts/fixtures';
+
+describe('vectors/theme.json', () => {
+    const file = join(__dirname, '..', 'vectors', 'theme.json');
+    const cases = JSON.parse(readFileSync(file, 'utf8')) as ReturnType<typeof themeCases>;
+    it('is up to date (run `npm run vectors`)', () => {
+        expect(readFileSync(file, 'utf8')).toBe(themeVectorFile());
+        expect(cases.length).toBeGreaterThanOrEqual(30);
+    });
+    for (const c of cases) {
+        it(c.name, () => {
+            const errors = validateTheme(c.theme, c.mediaIds ? { mediaIds: c.mediaIds } : undefined).map((e) => ({ path: e.path, code: e.code }));
+            expect(errors).toEqual(c.errors);
+        });
+    }
+});
+
+describe('themePresets', () => {
+    it('has at least eight, with unique ids, all valid', () => {
+        expect(themePresets.length).toBeGreaterThanOrEqual(8);
+        expect(new Set(themePresets.map((p) => p.id)).size).toBe(themePresets.length);
+        expect(themePresets[0].theme).toMatchObject(defaultTheme);
+        for (const p of themePresets) {
+            expect(validateTheme(p.theme), p.id).toEqual([]);
+            expect(p.name.length).toBeGreaterThan(0);
+            expect(p.description.length).toBeGreaterThan(0);
+        }
+    });
+    it('meet WCAG AA in light and dark mode', () => {
+        for (const p of themePresets) {
+            for (const set of [p.theme.colors, p.theme.darkColors]) {
+                for (const [fg, bg] of [[set.text, set.background], [set.text, set.surface], [set.muted, set.background], [set.muted, set.surface], [set.primary, set.background], [set.primary, set.surface], [set.primaryText, set.primary]]) {
+                    expect(contrastRatio(fg, bg), `${p.id} ${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
+                }
+            }
+        }
+    });
+    it('compile and build a page', () => {
+        for (const p of themePresets) {
+            const b = makeBundle({ theme: p.theme }, [makePage('P1', '/', 'Home', doc(block('a', 'hero', { title: 'T' })))]);
+            expect(buildSite(b).files.some((f) => f.contentType === 'text/css'), p.id).toBe(true);
+        }
+    });
+});
+
+describe('the new tokens', () => {
+    it('resolve to their defaults when absent', () => {
+        const r = resolveTheme(defaultTheme);
+        expect(r).toMatchObject({ buttons: 'solid', shadow: 'md', density: 'normal', headingWeight: 700, palette: [], fonts: { custom: [] } });
+        expect(resolveTheme({ ...defaultTheme, buttonStyle: 'outline' }).buttons).toBe('outline');
+    });
+    it('write palette colours for light and dark, with a readable text colour', () => {
+        const css = compileTheme({ ...defaultTheme, palette: [{ id: 'brand', name: 'Brand', light: '#fff1e6', dark: '#3a1a08' }] });
+        expect(css).toMatch(/--qs-pal-brand: #fff1e6;\n\s+--qs-pal-brand-on: #111111;/);
+        expect(css).toMatch(/--qs-pal-brand: #3a1a08;\n\s+--qs-pal-brand-on: #ffffff;/);
+    });
+    it('write density, heading weight, shadows and the pill radius', () => {
+        const css = compileTheme({ ...defaultTheme, density: 'airy', headingWeight: 800, shadow: 'none', buttons: 'pill' });
+        expect(css).toContain('--qs-density: 1.3;');
+        expect(css).toContain('--qs-heading-weight: 800;');
+        expect(css).toContain('--qs-shadow-md: none;');
+        expect(css).toContain('--qs-btn-radius: 9999px;');
+        expect(css).toContain('--qs-btn-bg: #2f5bea;');
+    });
+    it('write @font-face with the media address, and fall back when the media is missing', () => {
+        const theme = { ...defaultTheme, fontBody: 'custom:f', fonts: { custom: [{ id: 'f', family: 'My Font', media: 'F1', weight: 500 }] } };
+        const css = compileTheme(theme, { F1: '/media/f1.woff2' });
+        expect(css).toContain('@font-face{font-family:"My Font";src:url("/media/f1.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}');
+        expect(css).toContain('--qs-font-body: "My Font", system-ui');
+        const missing = compileTheme(theme, {});
+        expect(missing).not.toContain('@font-face');
+        expect(missing).toContain('--qs-font-body: system-ui');
+    });
+    it('build a site with a custom font from the bundle media', () => {
+        const media = { ...MEDIA, F1: { ...MEDIA.M1, id: 'F1', url: '/media/f1.woff2' } };
+        const b = makeBundle({ theme: { ...defaultTheme, fontHeading: 'custom:f', fonts: { custom: [{ id: 'f', family: 'My Font', media: 'F1' }] } } }, [makePage('P1', '/', 'Home', doc(block('a', 'hero', { title: 'T' })))], { media });
+        const css = buildSite(b).files.find((f) => f.contentType === 'text/css')!.content;
+        expect(css).toContain('@font-face{font-family:"My Font";src:url("/media/f1.woff2")');
+    });
+    it('ignore invalid palette colours and fonts while compiling', () => {
+        const css = compileTheme({ ...defaultTheme, palette: [{ id: 'Bad', name: 'x', light: 'red', dark: '#000' }], fonts: { custom: [{ id: 'f', family: 'a;b', media: 'F1' }] } } as ThemeTokens, { F1: '/f.woff2' });
+        expect(css).not.toContain('Bad');
+        expect(css).not.toContain('@font-face');
+    });
+});

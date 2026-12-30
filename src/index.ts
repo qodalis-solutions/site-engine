@@ -13,3 +13,5 @@ export type { PreviewOptions } from './site';
 export { templates, newBlock } from './templates';
 export { sha256Hex } from './sha256';
 export type * from './types';
+export { themePresets } from './presets';
+export type { ThemePreset } from './presets';

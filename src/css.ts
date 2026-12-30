@@ -4,28 +4,29 @@ import { compileTheme } from './theme';
 import type { BundleMedia, ThemeTokens } from './types';
 
 const BASE = `*,*::before,*::after{box-sizing:border-box}
-:root{--qs-gutter:clamp(1rem,4vw,2rem);--qs-y-sm:calc(1.25rem*var(--qs-scale));--qs-y-md:calc(clamp(1.75rem,4vw,2.75rem)*var(--qs-scale));--qs-y-lg:calc(clamp(2.5rem,6vw,4.5rem)*var(--qs-scale));--qs-y-xl:calc(clamp(3.5rem,9vw,7rem)*var(--qs-scale));--qs-shadow:0 1px 2px rgba(15,18,30,.06),0 8px 24px rgba(15,18,30,.08);--qs-shadow-sm:0 1px 2px rgba(15,18,30,.08);--qs-shadow-md:var(--qs-shadow);--qs-shadow-lg:0 4px 8px rgba(15,18,30,.08),0 24px 56px rgba(15,18,30,.16);--qs-dark:#101420;--qs-s-xs:.25rem;--qs-s-sm:.75rem;--qs-s-md:1.5rem;--qs-s-lg:clamp(2rem,5vw,3.25rem);--qs-s-xl:clamp(3rem,8vw,5.5rem);--qs-s-2xl:clamp(4rem,12vw,8rem)}
+:root{--qs-gutter:clamp(1rem,4vw,2rem);--qs-d:var(--qs-density,1);--qs-y-sm:calc(1.25rem*var(--qs-scale)*var(--qs-d));--qs-y-md:calc(clamp(1.75rem,4vw,2.75rem)*var(--qs-scale)*var(--qs-d));--qs-y-lg:calc(clamp(2.5rem,6vw,4.5rem)*var(--qs-scale)*var(--qs-d));--qs-y-xl:calc(clamp(3.5rem,9vw,7rem)*var(--qs-scale)*var(--qs-d));--qs-shadow:var(--qs-shadow-md);--qs-s-xs:calc(.25rem*var(--qs-d));--qs-s-sm:calc(.75rem*var(--qs-d));--qs-s-md:calc(1.5rem*var(--qs-d));--qs-s-lg:calc(clamp(2rem,5vw,3.25rem)*var(--qs-d));--qs-s-xl:calc(clamp(3rem,8vw,5.5rem)*var(--qs-d));--qs-s-2xl:calc(clamp(4rem,12vw,8rem)*var(--qs-d))}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;overflow-wrap:anywhere;min-height:100vh;display:flex;flex-direction:column;background:var(--qs-bg);color:var(--qs-text);font-family:var(--qs-font-body);font-size:var(--qs-fs);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .qs-main{flex:1 0 auto;width:100%}
 .qs-main-narrow{--qs-container:46rem}
 img,svg,video,iframe{max-width:100%}
 img{height:auto}
-h1,h2,h3,h4{font-family:var(--qs-font-heading);line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(2rem,1.45rem + 2.8vw,3.25rem)}
-h2{font-size:clamp(1.55rem,1.25rem + 1.5vw,2.25rem)}
-h3{font-size:1.25rem}
-h4{font-size:1.1rem}
+h1,h2,h3,h4{font-family:var(--qs-font-heading);font-weight:var(--qs-heading-weight,700);line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,1.5rem + 3vw,3.5rem);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,1.25rem + 1.6vw,2.4rem);line-height:1.15}
+h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.01em}
+h4{font-size:1.1rem;line-height:1.3;letter-spacing:0}
 p{margin:0 0 1em}
 ul,ol{margin:0 0 1em}
 a{color:var(--qs-primary);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--qs-primary);outline-offset:3px;border-radius:3px}
+:focus-visible{outline:3px solid var(--qs-primary);outline-offset:3px;border-radius:calc(var(--qs-radius)*.5)}
 ::selection{background:var(--qs-primary);color:var(--qs-primary-text)}
 .qs-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .qs-skip{position:absolute;left:1rem;top:-5rem;z-index:100;padding:.65rem 1rem;border-radius:var(--qs-radius);background:var(--qs-primary);color:var(--qs-primary-text);font-weight:600;text-decoration:none}
 .qs-skip:focus{top:1rem}
 .qs-header{position:sticky;top:0;z-index:50;background:var(--qs-bg);border-bottom:1px solid var(--qs-border)}
+@supports(backdrop-filter:blur(8px)){.qs-header{background:color-mix(in srgb,var(--qs-bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px)}}
 .qs-header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:var(--qs-container);min-height:4rem;margin:0 auto;padding:.5rem var(--qs-gutter)}
 .qs-brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--qs-text);font-family:var(--qs-font-heading);font-size:1.2rem;font-weight:700;letter-spacing:-.01em;text-decoration:none}
 .qs-brand img{display:block;width:auto;max-height:2.5rem}
@@ -51,8 +52,9 @@ a:hover{text-decoration-thickness:2px}
 .qs-footer-menu a{color:var(--qs-text);text-decoration:none}
 .qs-footer-menu a:hover{text-decoration:underline}
 .qs-footer-text{margin:0}
-.qs-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.3rem;border:2px solid transparent;border-radius:var(--qs-radius);font:inherit;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+.qs-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.4rem;border:2px solid transparent;border-radius:var(--qs-btn-radius,var(--qs-radius));font:inherit;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
 .qs-btn-primary{background:var(--qs-btn-bg);color:var(--qs-btn-fg);border-color:var(--qs-btn-border)}
+.qs-btn:active{transform:translateY(1px)}
 .qs-btn-primary:hover{background:var(--qs-btn-hover-bg);color:var(--qs-btn-hover-fg);border-color:var(--qs-btn-hover-border)}
 .qs-btn-secondary{background:transparent;color:var(--qs-text);border-color:var(--qs-border)}
 .qs-btn-secondary:hover{color:var(--qs-primary);border-color:var(--qs-primary)}
@@ -196,7 +198,8 @@ const BLOCKS: Record<string, string> = {
 .qs-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .qs-video-link{text-align:center}
 `,
-    cards: `.qs-card{display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--qs-radius)*1.4);background:var(--qs-bg)}
+    cards: `.qs-card{display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--qs-radius)*1.4);background:var(--qs-bg);transition:box-shadow .2s,transform .2s}
+.qs-cards-elevated .qs-card:hover{box-shadow:var(--qs-shadow-lg);transform:translateY(-2px)}
 .qs-cards-outlined .qs-card{border:1px solid var(--qs-border)}
 .qs-cards-elevated .qs-card{box-shadow:var(--qs-shadow)}
 .qs-card-img img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
@@ -275,9 +278,10 @@ const BLOCKS: Record<string, string> = {
 .qs-form-el{display:grid;gap:1rem;margin-top:1.25rem}
 .qs-field label{display:block;margin-bottom:.35rem;font-weight:600}
 .qs-req{color:var(--qs-primary)}
-.qs-field input:not([type=checkbox]),.qs-field select,.qs-field textarea{display:block;width:100%;padding:.7rem .85rem;border:1px solid var(--qs-field-border);border-radius:var(--qs-radius);background:var(--qs-bg);color:var(--qs-text);font:inherit}
+.qs-field input:not([type=checkbox]),.qs-field select,.qs-field textarea{display:block;width:100%;padding:.7rem .85rem;border:1px solid var(--qs-field-border);border-radius:var(--qs-radius);background:var(--qs-bg);color:var(--qs-text);font:inherit;transition:border-color .15s,box-shadow .15s}
+.qs-field input:not([type=checkbox]):hover,.qs-field select:hover,.qs-field textarea:hover{border-color:var(--qs-text)}
 .qs-field textarea{min-height:8rem;resize:vertical}
-.qs-field input:not([type=checkbox]):focus-visible,.qs-field select:focus-visible,.qs-field textarea:focus-visible{outline:3px solid var(--qs-primary);outline-offset:1px}
+.qs-field input:not([type=checkbox]):focus-visible,.qs-field select:focus-visible,.qs-field textarea:focus-visible{outline:3px solid var(--qs-primary);outline-offset:1px;border-color:var(--qs-primary)}
 .qs-check{display:flex;align-items:flex-start;gap:.6rem;margin:0;font-weight:400}
 .qs-check input{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--qs-primary)}
 .qs-field-check label{margin-bottom:0}
@@ -305,7 +309,14 @@ export function buildCss(
     media: Record<string, BundleMedia> = {},
 ): string {
     const set = new Set(used);
-    let css = compileTheme(theme) + BASE;
+    const fontUrls: Record<string, string> = {};
+    for (const id of Object.keys(media)) {
+        const url = safeAssetUrl(media[id].url);
+        if (url) {
+            fontUrls[id] = url;
+        }
+    }
+    let css = compileTheme(theme, fontUrls) + BASE;
     for (const type of order) {
         if (set.has(type) && BLOCKS[type]) {
             css += BLOCKS[type];

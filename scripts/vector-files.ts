@@ -5,6 +5,7 @@ import { renderBundles } from './fixtures';
 import { dateCases, markdownCases, numberCases, queryCases, segmentCases } from './data-cases';
 import { templateFiles } from './template-cases';
 import { normalizeCases } from './normalize-cases';
+import { themeCases } from './theme-cases';
 import { validationCases } from './validation-cases';
 
 export function validationVectorFile(): string {
@@ -22,6 +23,10 @@ export function renderVectorFiles(): Record<string, string> {
         out[`render/${name}.json`] = JSON.stringify({ bundle, files }, null, 2) + '\n';
     }
     return out;
+}
+
+export function themeVectorFile(): string {
+    return JSON.stringify(themeCases(), null, 2) + '\n';
 }
 
 export function normalizeVectorFile(): string {

@@ -167,18 +167,52 @@ export interface Palette {
     border: string;
 }
 
+/** A named colour of the site (`palette:<id>` in a style): one value for light and one for dark mode. */
+export interface PaletteColor {
+    /** `[a-z0-9-]{1,32}`, unique. */
+    id: string;
+    /** 1 to 40 characters. */
+    name: string;
+    light: string;
+    dark: string;
+}
+
+/** A font the site uploaded (a `woff2` media). */
+export interface CustomFont {
+    /** `[a-z0-9-]{1,32}`, unique; `fontBody` and `fontHeading` use it as `custom:<id>`. */
+    id: string;
+    /** The CSS family name: `[A-Za-z0-9 ._-]{1,40}`. */
+    family: string;
+    /** The id of a `font/woff2` media. */
+    media: string;
+    /** 100 to 900 in steps of 100; default 400. */
+    weight?: number;
+}
+
 export interface ThemeTokens {
     colors: Palette;
     darkMode: 'off' | 'auto';
     darkColors: Palette;
-    fontBody: FontKey;
-    fontHeading: FontKey;
+    /** A `FontKey`, or `custom:<id>` of `fonts.custom`. */
+    fontBody: FontKey | string;
+    fontHeading: FontKey | string;
     scale: 'compact' | 'regular' | 'spacious';
     /** 0..24 px. */
     radius: number;
     /** 960..1440 px. */
     containerWidth: number;
     buttonStyle: 'solid' | 'outline';
+    /** Absent: `buttonStyle`. */
+    buttons?: 'solid' | 'outline' | 'pill';
+    /** Elevation of cards and panels; default `md`. */
+    shadow?: 'none' | 'sm' | 'md' | 'lg';
+    /** Vertical rhythm; default `normal`. */
+    density?: 'compact' | 'normal' | 'airy';
+    /** 400, 500, 600, 700 (default) or 800. */
+    headingWeight?: number;
+    /** Up to 12 named colours. */
+    palette?: PaletteColor[];
+    fonts?: { custom?: CustomFont[] };
 }
 
 export interface MenuItem {
