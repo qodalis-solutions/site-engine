@@ -4,7 +4,7 @@ import { checkBlockMarkup, checkBuiltScripts } from '../src/script-forms';
 import type { BlockNode, BlockPack, Field, SiteBundle } from '../src/types';
 import { renderBundles } from '../scripts/fixtures';
 import { buildSite, processCss } from '../src';
-import { MAX_PAGE_NODES, MAX_SITE_BYTES, MAX_SITE_NODES } from '../src/block-template';
+import { MAX_PAGE_NODES, MAX_SITE_BYTES, MAX_SITE_NODES, RESERVED_DOM_NAMES } from '../src/block-template';
 import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
 import { blockMarkupCases } from '../scripts/site-theme-security-cases';
 import { catalog } from '../src/catalog';
@@ -216,5 +216,30 @@ describe('N6: the render budget bounds the work of a hostile theme to seconds', 
     });
     it('a page of a size a real theme reaches still builds (about 48,000 parts)', () => {
         expect(() => buildSite(hostile(1, 1))).not.toThrow();
+    });
+});
+
+describe('N7: id and name cannot clobber the names scripts read from document and window', () => {
+    it('the reviewer input: a name on an img (refused as an attribute the engine does not know) and an id from a field', () => {
+        expect(codes('<div><img name="getElementById" src="/a.png" alt=""></div>', false).length).toBeGreaterThan(0);
+        expect(codes('<div id="{{x}}">x</div>', false)).toContain('dom_name_needs_prefix');
+        expect(codes('<div id="{{x}}-box">x</div>', false)).toContain('dom_name_needs_prefix');
+    });
+    it('an id built from a field needs a fixed prefix that ends in - or _', () => {
+        expect(codes('<div id="item-{{x}}">x</div>', false)).toEqual([]);
+        expect(codes('<div id="item_{{x}}">x</div>', false)).toEqual([]);
+        expect(codes('<div id="item{{x}}">x</div>', false)).toContain('dom_name_needs_prefix');
+        expect(codes('<div id="-{{x}}">x</div>', false)).toContain('dom_name_needs_prefix');
+        expect(codes('<button name="{{x}}">x</button>', false)).toContain('dom_name_needs_prefix');
+        expect(codes('<button name="b-{{x}}">x</button>', false)).toEqual([]);
+    });
+    it('a fixed id or name that a script reads is refused, in any case', () => {
+        for (const name of ['getElementById', 'querySelector', 'cookie', 'body', 'forms', 'location', 'document', 'window', 'top', 'parent', 'name', 'fetch', 'localStorage', 'dataLayer', 'GETELEMENTBYID']) {
+            expect(codes(`<div id="${name}">x</div>`, false), name).toContain('reserved_dom_name');
+        }
+        expect(codes('<div><button name="cookie">x</button></div>', false)).toContain('reserved_dom_name');
+        expect(codes('<div id="qs-menu">x</div>', false)).toContain('reserved_dom_name');
+        expect(codes('<div id="shop-grid">x</div>', false)).toEqual([]);
+        expect(RESERVED_DOM_NAMES.has('getelementbyid')).toBe(true);
     });
 });

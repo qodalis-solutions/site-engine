@@ -348,6 +348,25 @@ const ELEMENT_ATTRIBUTES: Record<string, ReadonlySet<string>> = {
     meter: new Set(['value', 'min', 'max', 'low', 'high', 'optimum']),
     progress: new Set(['value', 'max']),
 };
+/**
+ * Names that scripts read from `document` and `window` (an element with this `id` or `name` can take their place: DOM clobbering). The
+ * engine writes no script itself; the list holds what theme and pack scripts, the editor's frame and the Console's scripts read. Compared in lower case.
+ */
+export const RESERVED_DOM_NAMES: ReadonlySet<string> = new Set(
+    [
+        // document
+        'getElementById', 'getElementsByClassName', 'getElementsByName', 'getElementsByTagName', 'querySelector', 'querySelectorAll', 'createElement', 'createTextNode', 'createEvent', 'cookie', 'body', 'head',
+        'forms', 'images', 'links', 'scripts', 'all', 'anchors', 'embeds', 'plugins', 'applets', 'documentElement', 'defaultView', 'currentScript', 'readyState', 'title', 'URL', 'domain', 'referrer', 'implementation',
+        'activeElement', 'styleSheets', 'fonts', 'write', 'writeln', 'open', 'close', 'addEventListener', 'removeEventListener', 'dispatchEvent', 'designMode', 'compatMode', 'characterSet',
+        // window
+        'window', 'self', 'top', 'parent', 'frames', 'opener', 'location', 'name', 'document', 'history', 'navigator', 'fetch', 'localStorage', 'sessionStorage', 'postMessage', 'setTimeout', 'setInterval',
+        'clearTimeout', 'clearInterval', 'XMLHttpRequest', 'dataLayer', 'matchMedia', 'getComputedStyle', 'requestAnimationFrame', 'IntersectionObserver', 'MutationObserver', 'customElements', 'crypto', 'performance',
+        'origin', 'length', 'status', 'event', 'console', 'screen', 'alert', 'confirm', 'prompt',
+        // the engine's and the Console's own namespaces
+        'qs', 'qd', 'qodalis', '__qs', '__qd',
+    ].map((x) => x.toLowerCase()),
+);
+const RESERVED_DOM_PREFIX = /^(?:(?:qs|qd)[-_]|__)/;
 /** What a `referrerpolicy` may say: the policies that send no more than the default does. */
 const REFERRER_POLICIES = new Set(['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']);
 const FORBIDDEN_ATTRIBUTES = new Set(['style', 'srcdoc', 'formaction', 'form', 'formtarget', 'formmethod', 'formenctype', 'ping']);
@@ -607,6 +626,19 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             if (!v.ok) {
                 valueTagOutside(v.name, at);
                 return none;
+            }
+        }
+        if (lname === 'id' || lname === 'name') {
+            if (tags.length > 0) {
+                const first = parts[0];
+                if (!first || !('s' in first) || !/^[A-Za-z][A-Za-z0-9]*[-_]/.test(first.s) || RESERVED_DOM_PREFIX.test(first.s.toLowerCase())) {
+                    err('dom_name_needs_prefix', `An ${lname} built from a field starts with a fixed prefix of letters and digits that ends in - or _ (${lname}="item-{{x}}"): a value an editor types could be the name of something a script reads (DOM clobbering). Not qs-, qd- or __.`, at);
+                }
+            } else {
+                const fixed = parts.map((p) => ('s' in p ? p.s : '')).join('').toLowerCase();
+                if (RESERVED_DOM_NAMES.has(fixed) || RESERVED_DOM_PREFIX.test(fixed) && fixed !== '') {
+                    err('reserved_dom_name', `The ${lname} "${fixed.slice(0, 30)}" is the name of something that scripts read from the document or the window (or starts with qs-, qd-, __, which are the engine's): choose another one.`, at);
+                }
             }
         }
         if (lname === 'target') {
