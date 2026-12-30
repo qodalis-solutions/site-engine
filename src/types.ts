@@ -161,7 +161,39 @@ export interface Catalog {
     engineScripts?: Record<string, { address: string; sha256: string; body: string }>;
 }
 
-export type LinkValue = { type: 'page'; pageId: string } | { type: 'url'; url: string };
+/**
+ * Where a link goes. `action`: a button that starts something on the server ("Buttons that start a flow"): `actionId` is an entry of
+ * `site.actions`, `values` the visitor-sendable values the action's `fields` allow. `placeholder` (no `actionId`) is a button a theme ships
+ * for an action the owner has not made yet: it is written disabled.
+ */
+export type LinkValue =
+    | { type: 'page'; pageId: string }
+    | { type: 'url'; url: string }
+    | { type: 'action'; actionId: string; values?: Record<string, string> }
+    | { type: 'action'; placeholder: string };
+
+/** What the visitor of an action sees afterwards. */
+export type SiteActionSuccess = { message: string } | { pageId: string };
+
+/** A thing a button of the site starts (see "Buttons that start a flow" in the design). The engine uses `name`, `enabled`, `flowId` (bound or not), `fields`, `confirm`, `success` and `failure`; `input` and `limit` are the server's. */
+export interface SiteAction {
+    /** `[A-Za-z0-9_-]{1,32}`, unique in the list. */
+    id: string;
+    name: string;
+    enabled: boolean;
+    /** The flow to start; `null` or absent: not bound yet (its buttons are written disabled). */
+    flowId?: string | null;
+    /** Fixed values handed to the flow (JSON, at most 4 KB). */
+    input?: Record<string, unknown>;
+    /** The names the visitor may send, with a type and a length limit. */
+    fields?: Array<{ name: string; type: 'text' | 'number'; maxLength: number }>;
+    /** The question asked before it runs. */
+    confirm?: string;
+    success?: SiteActionSuccess;
+    failure?: string;
+    /** Runs per visitor address per hour (default 10) and per site per hour (default 1000). */
+    limit?: { perVisitor?: number; perSite?: number };
+}
 
 export interface ValidationError {
     path: string;
@@ -174,6 +206,8 @@ export interface Refs {
     mediaIds: Iterable<string>;
     formIds: Iterable<string>;
     pageIds: Iterable<string>;
+    /** Ids of the site's actions (`action` link targets); absent: not checked. */
+    actionIds?: Iterable<string>;
     /** Ids of the site's menus (`menu` fields); absent: not checked. */
     menuIds?: Iterable<string>;
     /** Part id → `{ kind }`: the parts of the site (`part` fields and the `header`/`footer` of a page); absent: not checked. */
@@ -408,6 +442,12 @@ export interface SiteBundle {
         scripts?: SiteScript[];
         /** The banner texts for the scripts that need consent. */
         consent?: SiteConsentTexts;
+        /** The actions buttons start (at most 50). */
+        actions?: SiteAction[];
+        /** `false`: the host has no flows plugin, and buttons that start a flow are left out of the page. Absent: available. */
+        flows?: boolean;
+        /** The route the actions post to (root-relative, no trailing slash); default `/api/qd/site/public/sites/<site id>/actions`. */
+        actionsPath?: string;
     };
     /** The pages to render. */
     pages: BundlePage[];

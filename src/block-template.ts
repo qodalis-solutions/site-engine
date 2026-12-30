@@ -16,7 +16,7 @@ export interface TplIssue {
     line: number;
 }
 
-export type TplHelper = 'text' | 'md' | 'link' | 'media' | 'alt';
+export type TplHelper = 'text' | 'md' | 'link' | 'media' | 'alt' | 'button';
 
 export type TplNode =
     | { t: 'text'; text: string; line: number; markers?: Array<{ at: number; field: string }> }
@@ -61,7 +61,7 @@ const RE_IF = new RegExp(`^#if\\s+(${NAME})$`);
 // {{#if (eq field "text")}} or {{#if (eq field 12)}}: a literal on the right only; the text has no quote, backslash, < > & or control character
 const RE_IF_EQ = new RegExp(`^#if\\s+\\(\\s*eq\\s+(${NAME})\\s+(?:"([^"\\\\<>&\\u0000-\\u001f\\u007f\\uE000-\\uE1FF{}]{0,64})"|(-?\\d{1,9}(?:\\.\\d{1,6})?))\\s*\\)$`);
 const RE_EACH = new RegExp(`^#each\\s+(${NAME})$`);
-const RE_HELPER = new RegExp(`^(md|link|media)\\s+(${NAME})$`);
+const RE_HELPER = new RegExp(`^(md|link|media|button)\\s+(${NAME})$`);
 const RE_ALT = new RegExp(`^media\\s+(${NAME})\\s+"alt"$`);
 const RE_NAME = new RegExp(`^${NAME}$`);
 
@@ -226,7 +226,7 @@ function checkFields(nodes: TplNode[], fields: Field[], inEach: boolean, o: Comp
                     break;
                 }
                 node.ftype = f.type;
-                const allowed = node.helper === 'text' ? PLAIN_TYPES : node.helper === 'md' ? MD_TYPES : node.helper === 'link' ? ['link'] : ['media'];
+                const allowed = node.helper === 'text' ? PLAIN_TYPES : node.helper === 'md' ? MD_TYPES : node.helper === 'link' || node.helper === 'button' ? ['link'] : ['media'];
                 if (!allowed.includes(f.type)) {
                     const helper = node.helper === 'text' ? '' : node.helper === 'alt' ? 'media … "alt" ' : node.helper + ' ';
                     out.errors.push({ code: 'wrong_field_type', message: `{{${helper}${node.name}}} needs a field of type ${allowed.join(', ')}, but ${node.name} is ${f.type}.`, line: node.line });
@@ -377,6 +377,8 @@ const MAX_ELEMENT_DEPTH = 64;
 /** Where `{{children}}` may stand: the direct parent must be flow content that accepts any block (the child's own wrapper is a `div`). */
 const CHILDREN_PARENTS = new Set(['div', 'section', 'article', 'li', 'td', 'figure', 'main', 'aside', 'header', 'footer', 'nav', 'form', 'fieldset', 'details', 'blockquote']);
 /** Where `{{md}}` (paragraphs, lists, headings, tables) would be moved, closed or foster-parented by the HTML parser. */
+/** Where `{{button f}}` (a form with a button) cannot stand besides the parents of markdown: inside a link, a label or another form. */
+const BUTTON_BAD_PARENTS = new Set(['a', 'label', 'form', 'dt', 'figcaption', 'legend', 'address']);
 const MARKDOWN_BAD_PARENTS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'menu', 'dl', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'colgroup', 'select', 'optgroup', 'datalist', 'option', 'button', 'summary', 'caption']);
 /** Elements that are not allowed as a root of a template: they need a parent of their own (a list, a table, a select), and in a `div` the parser would move or drop them. */
 const ROOT_NEEDS_PARENT = new Set(['li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'colgroup', 'col', 'caption', 'option', 'optgroup', 'rt', 'rp']);
@@ -580,8 +582,8 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
         if (node.t === 'children') {
             return { ok: false, name: 'children' };
         }
-        if (node.t === 'var' && node.helper === 'md') {
-            return { ok: false, name: `md ${node.name}` };
+        if (node.t === 'var' && (node.helper === 'md' || node.helper === 'button')) {
+            return { ok: false, name: `${node.helper} ${node.name}` };
         }
         return { ok: true, name: '' };
     };
@@ -1078,7 +1080,7 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
         const parentOf = new Map<TplNode, string | null>();
         if (html.errors.length === 0) {
             // the content model: the element a slot stands in, and the elements this run starts with
-            const probes = nodes.filter((nd) => nd.t === 'children' || nd.t === 'if' || nd.t === 'each' || (nd.t === 'var' && nd.helper === 'md'));
+            const probes = nodes.filter((nd) => nd.t === 'children' || nd.t === 'if' || nd.t === 'each' || (nd.t === 'var' && (nd.helper === 'md' || nd.helper === 'button')));
             const stack: string[] = [];
             let ti = 0;
             const sweep = (upTo: number): void => {
@@ -1105,7 +1107,9 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
                 parentOf.set(nd, parent);
                 if (nd.t === 'children' && parent !== null && !CHILDREN_PARENTS.has(parent)) {
                     errors.push({ code: 'children_in_restricted_element', message: `{{children}} cannot stand directly inside <${parent}>: the HTML parser would move the child blocks out of it. Put it in a <div>, <section>, <article>, <li>, <td>, <figure>, <main>, <aside>, <header>, <footer>, <nav>, <fieldset>, <details> or <blockquote>.`, line: nd.line });
-                } else if (nd.t === 'var' && parent !== null && MARKDOWN_BAD_PARENTS.has(parent)) {
+                } else if (nd.t === 'var' && nd.helper === 'button' && parent !== null && (MARKDOWN_BAD_PARENTS.has(parent) || BUTTON_BAD_PARENTS.has(parent))) {
+                    errors.push({ code: 'button_in_restricted_element', message: `{{button ${nd.name}}} writes a small form, which cannot stand inside <${parent}>: put it in a <div>, <li>, <td> or <section>.`, line: nd.line });
+                } else if (nd.t === 'var' && nd.helper === 'md' && parent !== null && MARKDOWN_BAD_PARENTS.has(parent)) {
                     errors.push({ code: 'markdown_in_restricted_element', message: `{{md ${nd.name}}} writes paragraphs, lists and headings, which cannot stand directly inside <${parent}>: put it in a <div> or <section>.`, line: nd.line });
                 }
             }
@@ -1205,8 +1209,10 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
 // ---------------------------------------------------------------- renderer
 
 export interface TemplateEnv {
-    /** The address of a link value, or null when it cannot be resolved. */
+    /** The address of a link value, or null when it cannot be resolved. An action has none: see `button`. */
     link(value: LinkValue | null): string | null;
+    /** The HTML of a link value that is an action (a small form with a button), or '' for any other link (and for an action that is left out). */
+    button?(value: LinkValue | null): string;
     media(id: string): { url: string; alt: string } | null;
     markdown(text: string): string;
     /** The built address of a package file, or null when it has none. */
@@ -1418,6 +1424,8 @@ function renderVar(node: Extract<TplNode, { t: 'var' }>, r: Reader, env: Templat
             return esc(node.ftype === 'select' ? r.sel(node.name) : r.str(node.name));
         case 'md':
             return r.has(node.name) ? env.markdown(r.str(node.name)) : '';
+        case 'button':
+            return env.button ? env.button(r.link(node.name)) : '';
         case 'link': {
             const href = env.link(r.link(node.name));
             return href === null ? '' : esc(href);

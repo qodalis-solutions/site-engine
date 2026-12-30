@@ -1,8 +1,9 @@
 import { DEFAULT_MAX_ITEMS } from './catalog';
 import { esc, safeAssetUrl } from './html';
 import { isExternalUrl, isValidUrl } from './links';
+import { actionLink } from './site-actions';
 import type { ThemeView } from './theme-view';
-import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, Field, LinkValue, SiteBundle } from './types';
+import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, Field, LinkValue, SiteAction, SiteBundle } from './types';
 import { isObject } from './util';
 
 export interface RenderCtx {
@@ -12,6 +13,8 @@ export interface RenderCtx {
     warnings: string[];
     pagesById: Map<string, BundlePage>;
     formsById: Map<string, BundleForm>;
+    /** The site's actions by id (valid ones). */
+    actionsById: Map<string, SiteAction>;
     /** The parts of the site by id. */
     partsById: Map<string, BundlePart>;
     /** A prefix for the element ids a block writes (tabs): '' on the page, another one inside a part, so a part used twice never repeats an id. */
@@ -228,6 +231,9 @@ export function toLink(v: unknown): LinkValue | null {
     if (v.type === 'url' && typeof v.url === 'string' && isValidUrl(v.url)) {
         return { type: 'url', url: v.url };
     }
+    if (v.type === 'action') {
+        return actionLink(v);
+    }
     return null;
 }
 
@@ -260,6 +266,9 @@ export function resolveLink(ctx: RenderCtx, link: LinkValue | null): ResolvedLin
     if (link.type === 'page') {
         const page = ctx.pagesById.get(link.pageId);
         return page ? { href: pageHref(ctx.basePath, page.path), external: false, pageId: page.id } : null;
+    }
+    if (link.type === 'action') {
+        return null;
     }
     const url = link.url;
     if (url.charAt(0) === '/') {

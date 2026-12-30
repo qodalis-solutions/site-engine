@@ -1,3 +1,4 @@
+import { actionLink } from './site-actions';
 import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableTooBig } from './table';
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES, MAX_SHARED_BLOCKS } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
@@ -21,6 +22,7 @@ interface Ctx {
     palette?: Set<string>;
     forms?: Set<string>;
     pages?: Set<string>;
+    actions?: Set<string>;
     collections?: Record<string, CollectionInfo>;
     itemPages?: Record<string, string>;
     page: PageContext;
@@ -71,6 +73,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs, pa
         ctx.palette = refs.paletteIds === undefined || refs.paletteIds === null ? undefined : toSet(refs.paletteIds);
         ctx.forms = toSet(refs.formIds);
         ctx.pages = toSet(refs.pageIds);
+        ctx.actions = refs.actionIds === undefined || refs.actionIds === null ? undefined : toSet(refs.actionIds);
     }
     if (page) {
         validatePage(ctx, page);
@@ -556,8 +559,29 @@ function validateLink(ctx: Ctx, field: Field, value: unknown, path: string, bloc
         } else if (urlTooLong(value.url)) {
             add(ctx, `${path}.url`, 'too_long', 'The address has at most 2000 characters.', blockId);
         }
+    } else if (value.type === 'action') {
+        const keys = Object.keys(value);
+        if (typeof value.actionId === 'string' && keys.every((k) => k === 'type' || k === 'actionId' || k === 'values')) {
+            if (!/^[A-Za-z0-9_-]{1,32}$/.test(value.actionId)) {
+                add(ctx, `${path}.actionId`, 'invalid_link', 'An action link needs the id of an action.', blockId);
+            } else if (ctx.actions && !ctx.actions.has(value.actionId)) {
+                add(ctx, `${path}.actionId`, 'unknown_action', 'The action does not exist.', blockId);
+            }
+            if (value.values !== undefined) {
+                const v = value.values;
+                if (!isObject(v) || Object.keys(v).length > 10 || Object.entries(v).some(([k, x]) => !('values' in (actionLink({ type: 'action', actionId: 'a', values: { [k]: x } }) ?? {})))) {
+                    add(ctx, `${path}.values`, 'invalid_link', 'values are text for the names the action allows (at most 10, 500 characters each).', blockId);
+                }
+            }
+        } else if (typeof value.placeholder === 'string' && keys.every((k) => k === 'type' || k === 'placeholder')) {
+            if (actionLink(value) === null) {
+                add(ctx, `${path}.placeholder`, 'invalid_link', 'The placeholder is a name of 1 to 80 characters.', blockId);
+            }
+        } else {
+            add(ctx, `${path}`, 'invalid_link', 'An action link is { type: "action", actionId } (or { type: "action", placeholder: name } in a theme).', blockId);
+        }
     } else {
-        add(ctx, `${path}.type`, 'invalid_type', 'A link is a page or a url.', blockId);
+        add(ctx, `${path}.type`, 'invalid_type', 'A link is a page, a url or an action.', blockId);
     }
 }
 
