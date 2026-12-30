@@ -1,0 +1,805 @@
+[
+  {
+    "name": "a bound action",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Request a callback",
+            "enabled": true,
+            "flowId": "F1",
+            "success": {
+              "message": "Thanks"
+            },
+            "failure": "Try later",
+            "confirm": "Sure?",
+            "fields": [
+              {
+                "name": "product_id",
+                "type": "text",
+                "maxLength": 10
+              }
+            ]
+          }
+        ]
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1",
+                    "values": {
+                      "product_id": "p-7",
+                      "other": "x"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><form class=\"qs-action\" method=\"post\" action=\"/api/qd/site/public/sites/S1/actions/a1\" data-qs-confirm=\"Sure?\" data-qs-ok=\"Thanks\" data-qs-fail=\"Try later\"><input type=\"hidden\" name=\"product_id\" value=\"p-7\"><div class=\"qs-hp\" aria-hidden=\"true\"><label>Leave this field empty<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label></div><input type=\"hidden\" name=\"_page\" value=\"/\"><input type=\"hidden\" name=\"_block\" value=\"h\"><button type=\"submit\" class=\"qs-btn qs-btn-primary\">Call me</button></form></div></div></div></section></main>\n<script src=\"/assets/site.6292a19b4081aa12ff76.js\" defer></script>\n</body>\n</html>\n",
+    "formsScript": true,
+    "warnings": []
+  },
+  {
+    "name": "a disabled action",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Request a callback",
+            "enabled": false,
+            "flowId": "F1",
+            "success": {
+              "message": "Thanks"
+            },
+            "failure": "Try later"
+          }
+        ]
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><button type=\"button\" class=\"qs-btn qs-btn-primary\" disabled aria-disabled=\"true\">Call me</button></div></div></div></section></main>\n</body>\n</html>\n",
+    "formsScript": false,
+    "warnings": []
+  },
+  {
+    "name": "an unbound action",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Request a callback",
+            "enabled": true,
+            "flowId": null,
+            "success": {
+              "message": "Thanks"
+            },
+            "failure": "Try later"
+          }
+        ]
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><button type=\"button\" class=\"qs-btn qs-btn-primary\" disabled aria-disabled=\"true\">Call me</button></div></div></div></section></main>\n</body>\n</html>\n",
+    "formsScript": false,
+    "warnings": []
+  },
+  {
+    "name": "an action that does not exist",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": []
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><button type=\"button\" class=\"qs-btn qs-btn-primary\" disabled aria-disabled=\"true\">Call me</button></div></div></div></section></main>\n</body>\n</html>\n",
+    "formsScript": false,
+    "warnings": [
+      "unknown_action: a button uses the action a1, which the site does not have"
+    ]
+  },
+  {
+    "name": "a placeholder",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": []
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "placeholder": "Notify me"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><button type=\"button\" class=\"qs-btn qs-btn-primary\" disabled aria-disabled=\"true\">Call me</button></div></div></div></section></main>\n</body>\n</html>\n",
+    "formsScript": false,
+    "warnings": []
+  },
+  {
+    "name": "no flows plugin",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Request a callback",
+            "enabled": true,
+            "flowId": "F1",
+            "success": {
+              "message": "Thanks"
+            },
+            "failure": "Try later"
+          }
+        ],
+        "flows": false
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1></div></div></section></main>\n</body>\n</html>\n",
+    "formsScript": false,
+    "warnings": []
+  },
+  {
+    "name": "a base path and a route of the host",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "/site",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Request a callback",
+            "enabled": true,
+            "flowId": "F1",
+            "success": {
+              "message": "Thanks"
+            },
+            "failure": "Try later"
+          }
+        ],
+        "actionsPath": "/x/actions"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com\">\n<link rel=\"stylesheet\" href=\"/site/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/site\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><form class=\"qs-action\" method=\"post\" action=\"/x/actions/a1\" data-qs-ok=\"Thanks\" data-qs-fail=\"Try later\"><div class=\"qs-hp\" aria-hidden=\"true\"><label>Leave this field empty<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label></div><input type=\"hidden\" name=\"_page\" value=\"/\"><input type=\"hidden\" name=\"_block\" value=\"h\"><button type=\"submit\" class=\"qs-btn qs-btn-primary\">Call me</button></form></div></div></div></section></main>\n<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>\n</body>\n</html>\n",
+    "formsScript": true,
+    "warnings": []
+  },
+  {
+    "name": "a route that is not a path",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Request a callback",
+            "enabled": true,
+            "flowId": "F1",
+            "success": {
+              "message": "Thanks"
+            },
+            "failure": "Try later"
+          }
+        ],
+        "actionsPath": "//evil.example/a"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "h",
+                "type": "hero",
+                "settings": {
+                  "title": "Hi",
+                  "primaryLabel": "Call me",
+                  "primaryLink": {
+                    "type": "action",
+                    "actionId": "a1"
+                  }
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [],
+      "media": {}
+    },
+    "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Acme Inc.</title>\n<meta name=\"description\" content=\"We make everything.\">\n<link rel=\"canonical\" href=\"https://example.com/\">\n<meta property=\"og:title\" content=\"Acme Inc.\">\n<meta property=\"og:description\" content=\"We make everything.\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://example.com/\">\n<link rel=\"stylesheet\" href=\"/assets/site.badeea1dd627.css\">\n</head>\n<body class=\"qs-page-default\">\n<a class=\"qs-skip\" href=\"#main\">Skip to content</a>\n<header class=\"qs-header\"><div class=\"qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-top\"><div class=\"qs-b qs-logo qs-logo-medium qs-nested\"><a class=\"qs-brand\" href=\"/\">Acme Inc.</a></div></div></header>\n<main id=\"main\" class=\"qs-main\"><section class=\"qs-b qs-hero qs-hero-centered qs-v-centered qs-top\"><div class=\"qs-hero-inner\"><div class=\"qs-hero-copy\"><h1 class=\"qs-hero-title\">Hi</h1><div class=\"qs-actions\"><button type=\"button\" class=\"qs-btn qs-btn-primary\" disabled aria-disabled=\"true\">Call me</button></div></div></div></section></main>\n</body>\n</html>\n",
+    "formsScript": false,
+    "warnings": []
+  }
+]

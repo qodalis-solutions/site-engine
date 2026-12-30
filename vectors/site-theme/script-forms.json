@@ -1,5 +1,66 @@
 [
   {
+    "name": "A1: a form that posts to a path of the server",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form class=\"qs-action\" method=\"post\" action=\"/api/qd/site/public/sites/S1/actions/a1\"><button type=\"submit\">x</button></form></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "A1: a form without a method",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form action=\"/x\"></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "A1: a form that gets",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form method=\"get\" action=\"/x\"></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "A1: a form without an action",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form method=\"post\"></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "A1: a form to another site",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form method=\"post\" action=\"https://evil.example/\"></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "A1: a form to a protocol relative address",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form method=\"post\" action=\"//evil.example/\"></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "A1: a formaction to another site",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form method=\"post\" action=\"/x\"><button formaction=\"https://evil.example/\">x</button></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "A1: the forms script of the engine, a site script address",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/site.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "/site/assets/site.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/site.0123456789abcdef0123.js"
+    ]
+  },
+  {
     "name": "S1: an absolute address is refused for a theme or pack script",
     "html": "<!doctype html><html><head><title>x</title><script src=\"https://widget.example.com/w.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
@@ -294,7 +355,7 @@
   },
   {
     "name": "a link, an image and a form with plain addresses",
-    "html": "<!doctype html><html><head><title>x</title><link rel=\"stylesheet\" href=\"/site/assets/site.0123456789ab.css\"></head><body><a href=\"/a?b=1&amp;c=2\">x</a><img src=\"data:image/png;base64,AAAA\" alt=\"\"><form action=\"/x\"></form><link rel=\"preload\" as=\"style\" href=\"/x.css\"></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"stylesheet\" href=\"/site/assets/site.0123456789ab.css\"></head><body><a href=\"/a?b=1&amp;c=2\">x</a><img src=\"data:image/png;base64,AAAA\" alt=\"\"><form method=\"post\" action=\"/x\"></form><link rel=\"preload\" as=\"style\" href=\"/x.css\"></body></html>",
     "allowed": [],
     "ok": true,
     "scripts": []

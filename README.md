@@ -879,6 +879,44 @@ script there is no banner and no file.
 Presets are the vendors' documented loaders as of December 2026; **Meta Pixel, Hotjar and Clarity** use the vendors' standard minified loader and track only the page view, **Matomo** the
 standard async loader (`trackPageView`, `enableLinkTracking`), and GTM omits the `<noscript>` iframe (not allowed in a built page). Vectors: `vectors/site-scripts/{validation,presets,build}.json`.
 
+### Buttons that start a flow
+
+`bundle.site.actions` is a list of at most 50 **actions** (`{ id, name, enabled, flowId?, input?, fields?, confirm?, success?, failure?, limit? }`, see `SiteAction`). A visitor never names a flow:
+a button's link is `{ type: 'action', actionId, values? }` (a third kind beside `page` and `url`, valid in every `link` field; `refs.actionIds` makes an unknown id `unknown_action`).
+`validateSiteActions(actions, { pageIds? })` returns `{ path, code, message }[]` (codes: `invalid_type`, `too_many_actions`, `invalid_action`, `invalid_action_id`, `duplicate_action_id`,
+`invalid_action_name`, `invalid_flow_id`, `invalid_input`, `input_too_large`, `too_many_fields`, `invalid_field_name`, `duplicate_field_name`, `invalid_field_type`, `invalid_field_length`,
+`invalid_confirm`, `invalid_success`, `unknown_page`, `invalid_failure`, `invalid_limit`); the build skips an invalid entry with `site_action_invalid: actions[i] is skipped (<code>)`.
+`input` and `limit` belong to the server; the engine reads `name`, `enabled`, `flowId`, `fields`, `confirm`, `success` and `failure`.
+
+**Rendering.** Only a *button* can be an action (the `button` of `hero`, `cta`, `pricing`, `buttons`, … all go through one function); a link field that is written as an `<a>` (an image,
+a card title, a menu item, a social icon) cannot hold a form, so an action there writes no link. A button with a usable action is
+
+```html
+<form class="qs-action" method="post" action="<actionsPath>/<actionId>" data-qs-confirm="…" data-qs-ok="…" data-qs-fail="…">
+  <input type="hidden" name="<field>" value="…"> (only the values the action's `fields` allow, text of at most `maxLength`, numbers as numbers)
+  <div class="qs-hp">…<input name="website">…</div> <input type="hidden" name="_page"> <input type="hidden" name="_block">
+  <button type="submit" class="qs-btn qs-btn-…">label</button>
+</form>
+```
+
+`<actionsPath>` is `site.actionsPath` (a path of the server, no trailing slash) else `/api/qd/site/public/sites/<site id>/actions`. An action that is off, not bound (`flowId` empty), unknown, a
+theme's placeholder (`{ type: 'action', placeholder: '<name>' }`) or whose route is not a safe path is a **plain disabled button**; with `site.flows === false` (the host has no flows plugin) the button is
+**left out**. The page then links the engine's **forms script** (`engineScripts.forms`, one fixed file `/assets/site.<hash20>.js`, only on pages that have such a form; a host accepts exactly that file): it
+asks `data-qs-confirm` with `confirm()`, adds `_t` (milliseconds since the page opened: the time check for the server; without the script there is no `_t`, so a server must treat a missing `_t` as a
+visitor without script), posts with `fetch` (`Accept: application/json`, no credentials), shows `message` of the answer (else `data-qs-ok` / `data-qs-fail`) in a `span` beside the form, and follows
+`redirect` only when it is a path of this site. Without the script the form posts the usual way (the server answers with a redirect) and **the confirmation question is not asked** (no inline script is
+allowed, so the engine cannot do better).
+
+**Own blocks of a theme or a plugin.** `{{link f}}` of an action is empty and `{{#if f}}` is false for it (a link that cannot be an address); `{{button f}}` writes the form above for an action (its
+label is the action's `name`) and nothing for any other link. A theme writes `{{#if cta}}<a href="{{link cta}}">…</a>{{/if}}{{button cta}}`. `{{button f}}` stands in the content of an element, never in an
+attribute, `a`, `p`, `label`, `button` and the other elements that restrict their children (`button_in_restricted_element`).
+
+**Themes and export.** A theme's pages may carry `{ type: 'action', placeholder: '<name>' }` (a disabled button until the owner binds an action); an action id in a theme package is `action_in_theme`.
+`placeholderActionLinks(document, actions)` returns a copy of a document in which every action link is a placeholder named after its action: what an export uses, so it carries no action.
+
+**The check of a built page** (`checkBuiltScripts`): every `<form>` needs `method="post"` and an `action` that is a path of this server (one `/`, not `//`, no backslash or white space), and a `formaction`
+the same; a form to another site is `markup_not_allowed`. Vectors: `vectors/site-actions/{validation,links,build}.json` and the `A1:` cases of `site-theme/script-forms.json` and `template-check.json`.
+
 ### Bundled themes (Node only)
 
 The ten product themes ship inside the package (`themes/<id>/`, `_example` excluded; about 2.1 MB packed). `import { listBundledThemes, bundledThemeDir } from '@qodalis/site-engine/themes'`:
@@ -935,6 +973,8 @@ belongs to the Console.
   the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`; and, from Phase 4, `designs`: every variant, styles with tablet/mobile overrides, `hideOn` in normalized form, palette colours and a dark-preset theme with custom tokens; `parts`: a header part, a footer part, a shared part used twice, a page with `header: 'none'`, a landing page and a theme with `buttons: 'outline'`).
 - `warnings.json`: see "Parts". `theme.json` (46 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
 
+- `site-actions/validation.json` `[{ name, actions, pageIds?, errors: [{ path, code }] }]` (`validateSiteActions`); `links.json` `[{ name, link, actionIds, errors }]` (the link in the `primaryLink` of a `hero`, `validateDocument` with `refs.actionIds`);
+  `build.json` `[{ name, bundle, html, formsScript, warnings }]` (the page `/` byte for byte, whether the forms script file is written, and the warnings).
 - `site-theme/*.json` (from `scripts/site-theme-cases.ts`): `packages.json` `{ base: [{ path, text | base64 }], cases: [{ name, changes, errors, warnings? }] }`
   (the files of the example theme, and per case the changes to apply: a file with `text`/`base64` replaces or adds, `delete: true` removes,
   `append: true` adds even when the path exists; `errors` are `{ path, code }`, compared as sets; `warnings` only when present);
