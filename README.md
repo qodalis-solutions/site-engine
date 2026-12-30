@@ -891,6 +891,7 @@ belongs to the Console.
   link is its address, a page link is `/p/<pageId>`; markdown is the identity); `css.json` `[{ name, css, baseDir, files, errors, output? }]`
   (a `url()` to a package file becomes `/built/<path>`; errors compared as sets of codes); `script-forms.json`
   `[{ name, html, allowed, ok, code? }]`: which `<script>` forms a server must accept and which refuse.
+  `block-markup.json` `[{ name, html, ok }]`: `checkBlockMarkup(html)` (the output of an own block, wrapper included) is null exactly when `ok`: the read of a block's output with the tree rules of the HTML parser.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk
