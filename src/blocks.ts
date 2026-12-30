@@ -521,7 +521,7 @@ const tabs: Renderer = (node, r, ctx, nested) => {
         labels += `<label class="qs-tab-label" for="${id}_${i}"${it.fa('label')}>${esc(it.str('label'))}</label>`;
         panels += `<div class="qs-tab-panel">${prose(ctx, it.str('body'))}</div>`;
     });
-    return open('div', node, ctx, nested, [vcls(r)]) + radios + `<div class="qs-tab-list">${labels}</div><div class="qs-tab-panels">${panels}</div></div>`;
+    return open('div', node, ctx, nested, [vcls(r)]) + sectionHead(r.str('title'), r.str('text'), r.fa('title'), r.fa('text')) + radios + `<div class="qs-tab-list">${labels}</div><div class="qs-tab-panels">${panels}</div></div>`;
 };
 
 const carousel: Renderer = (node, r, ctx, nested) => {

@@ -445,6 +445,8 @@ const blocks: BlockDefinition[] = [
         title: 'Tabs',
         category: 'content',
         fields: [
+            str('title', 'Title'),
+            text('text', 'Text'),
             list(
                 'items',
                 'Tabs',

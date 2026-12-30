@@ -31,6 +31,8 @@ a:hover{text-decoration-thickness:2px}
 .qs-header>.qs-b{min-height:4rem}
 .qs-header .qs-container-block{gap:1rem}
 .qs-header .qs-container-block.qs-dir-row{flex-wrap:nowrap}
+.qs-header .qs-container-block.qs-dir-row>.qs-nested{flex:0 1 auto}
+.qs-header .qs-container-block.qs-dir-row>.qs-logo{margin-right:auto}
 .qs-brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--qs-text);font-family:var(--qs-font-heading);font-size:1.2rem;font-weight:700;letter-spacing:-.01em;text-decoration:none}
 .qs-brand img{display:block;width:auto;max-height:2.5rem}
 .qs-menu,.qs-sub,.qs-mobile-list,.qs-footer-menu{margin:0;padding:0;list-style:none}
@@ -395,7 +397,8 @@ const BLOCKS: Record<string, string> = {
 .qs-tab-list{display:flex;flex-wrap:wrap;gap:.25rem;border-bottom:1px solid var(--qs-border)}
 .qs-tab-label{padding:.7rem 1.1rem;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--qs-muted);font-weight:600;cursor:pointer}
 .qs-tab-label:hover{color:var(--qs-text)}
-.qs-tab-panel{display:none;padding-top:1.25rem}
+.qs-tab-panel{display:none;margin-top:1rem;padding:1.5rem;border:1px solid var(--qs-border);border-radius:calc(var(--qs-radius)*1.4);background:var(--qs-surface)}
+.qs-tab-panel>.qs-prose>:last-child{margin-bottom:0}
 .qs-v-pills .qs-tab-list{border-bottom:0;gap:.5rem}
 .qs-v-pills .qs-tab-label{margin:0;border:0;border-radius:var(--qs-btn-radius,var(--qs-radius));background:var(--qs-surface)}
 .qs-tab-input:nth-of-type(1):checked~.qs-tab-list .qs-tab-label:nth-child(1){color:var(--qs-text);border-bottom-color:var(--qs-primary)}
@@ -455,7 +458,7 @@ const BLOCKS: Record<string, string> = {
 .qs-step-text{color:var(--qs-muted)}
 .qs-step-text>:last-child{margin-bottom:0}
 .qs-v-vertical .qs-step:not(:last-child)::after{content:"";position:absolute;left:1.1rem;top:2.6rem;bottom:-1.3rem;border-left:2px solid var(--qs-border)}
-@media(min-width:641px){.qs-v-horizontal .qs-steps-list{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}.qs-v-horizontal .qs-step{flex-direction:column}}
+@media(min-width:641px){.qs-v-horizontal .qs-steps-list{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}.qs-v-horizontal .qs-step{flex-direction:column;align-items:center;text-align:center}}
 `,
     team: `.qs-member{text-align:center}
 .qs-member-photo img{display:block;width:100%;max-width:12rem;aspect-ratio:1;margin:0 auto 1rem;object-fit:cover;border-radius:50%}

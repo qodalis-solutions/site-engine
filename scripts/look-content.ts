@@ -199,13 +199,13 @@ export function showcaseBundle(): SiteBundle {
         block('features', 'features', { variant: 'grid', title: 'Everything you need, nothing you do not', text: lorem.two, columns: '3', items: features }),
         block('steps', 'steps', { variant: 'horizontal', title: 'From zero to live in four steps', numbered: true, anchor: 'steps', items: steps }),
         block('stats', 'stats', { variant: 'cards', columns: '4', items: stats }),
-        block('tabs', 'tabs', { variant: 'pills', items: tabs }),
+        block('tabs', 'tabs', { variant: 'pills', title: 'Everything in one place', text: 'Switch between the stages of a release.', items: tabs }),
         block('pricing', 'pricing', { variant: 'cards', title: 'Simple, honest pricing', text: 'Start free. Upgrade when your team grows. Cancel any time.', plans }),
         block('testimonials', 'testimonials', { variant: 'cards', title: 'Teams like yours ship faster', columns: '3', items: testimonials }),
         block('faq', 'faq', { variant: 'accordion', title: 'Frequently asked questions', items: faq }),
         block('cta', 'cta', { variant: 'centered', title: 'Ship something today', text: 'Create a free project in under a minute. No card needed.', primaryLabel: 'Start free', primaryLink: u('/signup'), secondaryLabel: 'Talk to us', secondaryLink: u('/contact'), style: 'band' }),
     );
-    const header = { id: 'HD1', kind: 'header' as const, name: 'Header', document: doc(block('hd', 'container', { direction: 'row', align: 'center', justify: 'between' }, [block('hd-l', 'logo', { text: 'Northwind Cloud', size: 'medium' }), block('hd-m', 'menu', { menu: 'MENU1', layout: 'bar' })])) };
+    const header = { id: 'HD1', kind: 'header' as const, name: 'Header', document: doc(block('hd', 'container', { direction: 'row', align: 'center', justify: 'between' }, [block('hd-l', 'logo', { text: 'Northwind Cloud', size: 'medium' }), block('hd-m', 'menu', { menu: 'MENU1', layout: 'bar' }), block('hd-b', 'buttons', { items: [{ label: 'Start free', link: u('/signup'), style: 'primary' }] })])) };
     const footer = {
         id: 'FT1',
         kind: 'footer' as const,
