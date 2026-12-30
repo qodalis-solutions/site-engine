@@ -155,6 +155,10 @@ export interface Catalog {
     blocks: BlockDefinition[];
     /** The style system: the breakpoints and, in the order the rules are written, every style key with its values. Which keys a block takes is `BlockDefinition.styles`. */
     styles?: { breakpoints: string[]; keys: Record<string, StyleKeyDefinition> };
+    /** The presets of "Site scripts", with their templates (`fillPresetTemplate`). */
+    siteScriptPresets?: unknown[];
+    /** The scripts of the engine itself (the consent file): address, SHA-256 and body. */
+    engineScripts?: Record<string, { address: string; sha256: string; body: string }>;
 }
 
 export type LinkValue = { type: 'page'; pageId: string } | { type: 'url'; url: string };

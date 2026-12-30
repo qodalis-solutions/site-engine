@@ -1,6 +1,7 @@
 // Cases of "Site scripts" (the scripts a site's owner adds), for the Python and .NET ports. Written by hand; the engine agrees.
 import { siteScriptPresets } from '../src/site-script-presets';
 import { renderPreset, presetHosts } from '../src/site-script-presets';
+import { engineScripts, siteScriptFiles } from '../src/site-scripts';
 import { sha256Hex } from '../src/sha256';
 import { validateSiteScripts } from '../src/site-scripts';
 import { buildSite } from '../src/site';
@@ -81,8 +82,20 @@ const GOOD: Record<string, Record<string, string>> = {
 };
 
 /** The catalogue and what every preset writes for the example values. */
-export function presetCases(): { presets: typeof siteScriptPresets; cases: PresetCase[] } {
-    return { presets: siteScriptPresets, cases: Object.entries(GOOD).map(([id, values]) => ({ id, values, hosts: presetHosts(id, values), parts: renderPreset(id, values) })) };
+export function presetCases(): { presets: typeof siteScriptPresets; engineScripts: typeof engineScripts; cases: PresetCase[]; files: Array<{ name: string; scripts: unknown[]; files: Array<{ address: string; sha256: string; entryId: string }> }> } {
+    const filesOf = (name: string, scripts: unknown[]) => ({ name, scripts, files: siteScriptFiles({ scripts: scripts as SiteScript[] }).map((f) => ({ address: f.address, sha256: sha256Hex(f.body), entryId: f.entryId })) });
+    return {
+        presets: siteScriptPresets,
+        engineScripts,
+        cases: Object.entries(GOOD).map(([id, values]) => ({ id, values, hosts: presetHosts(id, values), parts: renderPreset(id, values) })),
+        files: [
+            filesOf('code', [cod()]),
+            filesOf('every preset', Object.entries(GOOD).map(([id, values], i) => pre(id, values, { id: `p${i}` }))),
+            filesOf('a disabled script and an external one have no file', [cod({ enabled: false }), ext()]),
+            filesOf('a category adds the consent file', [cod({ consent: 'analytics' })]),
+            filesOf('an invalid entry has no file', [cod({ code: 5 })]),
+        ],
+    };
 }
 
 export interface ScriptsBuildCase {

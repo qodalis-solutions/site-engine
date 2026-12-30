@@ -294,6 +294,8 @@ function checkTag(tag: StartTag): void {
 
 /** The relative address of a script the site's own list wrote (`code` and the inline parts of presets, the consent file). */
 const SITE_ADDRESS = /^(?:\/[a-z0-9][a-z0-9-]{0,62}){0,3}\/assets\/site\.[0-9a-f]{20}\.js$/;
+/** The texts of the consent banner, on the tag of the engine's consent file. */
+const CONSENT_TEXT_ATTRS = new Set(['data-qs-text', 'data-qs-accept', 'data-qs-reject']);
 const CONSENT_CATEGORIES = new Set(['analytics', 'marketing', 'preferences']);
 
 /** A value as the engine wrote it: the five basic references decoded. */
@@ -333,6 +335,10 @@ function siteScriptForm(tag: StartTag, html: string, site: Set<string>): string 
             consent = true;
         } else if (a.name === 'type' && v === 'text/plain') {
             plain = true;
+        } else if (CONSENT_TEXT_ATTRS.has(a.name)) {
+            if (v.length > 500 || /[\u0000-\u001f\u007f]/.test(v)) {
+                return null;
+            }
         } else if (siteScriptAttributeProblem(a.name, a.name === 'async' || a.name === 'defer' ? (a.value === null ? true : v) : v) !== null) {
             return null;
         }

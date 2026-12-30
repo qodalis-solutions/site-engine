@@ -114,7 +114,7 @@ describe('site scripts: the presets', () => {
     it('the values land in the snippets', () => {
         expect(renderPreset('ga4', good.ga4)).toEqual([
             { kind: 'external', src: 'https://www.googletagmanager.com/gtag/js?id=G-ABC123DEF4', attributes: { async: true } },
-            { kind: 'code', code: expect.stringContaining("gtag('config',\"G-ABC123DEF4\")") },
+            { kind: 'code', code: expect.stringContaining("gtag('config','G-ABC123DEF4')") },
         ]);
         expect(presetHosts('matomo', good.matomo)).toEqual(['stats.example.com']);
         expect(presetHosts('umami', good.umami)).toEqual(['cloud.umami.is']);

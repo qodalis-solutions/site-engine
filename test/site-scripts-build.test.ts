@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildSite, checkBuiltScripts, renderPreview, renderPreviewBlock, renderPreviewDocument } from '../src';
+import { engineScripts, siteScriptFiles, buildSite, checkBuiltScripts, renderPreview, renderPreviewBlock, renderPreviewDocument } from '../src';
+import { sha256Hex } from '../src/sha256';
 import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
 import type { SiteBundle, SiteScript } from '../src/types';
 
@@ -137,23 +138,28 @@ describe('site scripts: consent', () => {
         expect(html).toContain('<script src="https://free.example.com/f.js" async data-k="a&amp;b"></script>');
         expect(html).not.toMatch(/<script src="https:\/\/widget/);
         const tail = html.slice(html.lastIndexOf('<script'));
-        const consentFile = out.files.find((f) => f.content.includes("'qs-consent'"))!;
-        expect(tail).toBe(`<script src="${consentFile.path}" defer></script>\n</body>\n</html>\n`);
+        const consentFile = out.files.find((f) => f.path === engineScripts.consent.address)!;
+        expect(tail).toMatch(new RegExp(`^<script src="${consentFile.path}" defer data-qs-text="[^"]+" data-qs-accept="[^"]+" data-qs-reject="[^"]+"></script>\\n</body>\\n</html>\\n$`));
         const site = [...html.matchAll(/(?:src|data-src)="([^"]+)"/g)].map((m) => m[1]).filter((a) => a.startsWith('/assets/site.') || /^https:\/\/(?:widget|free)/.test(a));
         expect(checkBuiltScripts(html, [], site).ok).toBe(true);
     });
-    it('the consent file reads the site\'s texts, else the default of its language, and uses no innerHTML', () => {
-        const mk = (over: Partial<SiteBundle['site']>) => buildSite(bundle(scripts(), over, false)).files.find((f) => f.content.includes("'qs-consent'"))!.content;
-        expect(mk({})).toContain('This site uses scripts');
-        expect(mk({ language: 'ro' })).toContain('Acest site folosește');
-        expect(mk({ consent: { text: 'We count visits </script><b>', accept: 'Yes', reject: 'No' } })).toContain('"t":"We count visits </script><b>"');
-        const js = mk({});
-        expect(js).not.toMatch(/innerHTML|eval\(|document\.write/);
-        expect(js).toContain('"c":["analytics","marketing"]');
+    it('the consent file is one fixed file; the texts are attributes of its tag (the site\'s own, else the language default)', () => {
+        const mk = (over: Partial<SiteBundle['site']>) => buildSite(bundle(scripts(), over, false));
+        const tagOf = (o: ReturnType<typeof buildSite>): string => page(o, '/').match(/<script src="[^"]*" defer data-qs-text[^>]*><\/script>/)![0];
+        expect(tagOf(mk({}))).toContain('data-qs-text="This site uses scripts');
+        expect(tagOf(mk({ language: 'ro' }))).toContain('Acest site folosește');
+        expect(tagOf(mk({ consent: { text: 'We count </script><b>', accept: 'Yes', reject: 'No' } }))).toContain('data-qs-text="We count &lt;/script&gt;&lt;b&gt;" data-qs-accept="Yes" data-qs-reject="No"');
+        const a = mk({}).files.find((f) => f.path === engineScripts.consent.address)!;
+        const b = mk({ language: 'de' }).files.find((f) => f.path === engineScripts.consent.address)!;
+        expect(a.content).toBe(b.content);
+        expect(a.content).toBe(engineScripts.consent.body);
+        expect(sha256Hex(a.content)).toBe(engineScripts.consent.sha256);
+        expect(a.path).toBe(`/assets/site.${engineScripts.consent.sha256.slice(0, 20)}.js`);
+        expect(a.content).not.toMatch(/innerHTML|eval\(|document\.write/);
     });
     it('no category: no banner, no consent file, no text/plain script', () => {
         const out = buildSite(bundle([ext(), code('x=1')], {}, false));
-        expect(out.files.some((f) => f.content.includes("'qs-consent'"))).toBe(false);
+        expect(out.files.some((f) => f.path === engineScripts.consent.address)).toBe(false);
         expect(page(out, '/')).not.toContain('text/plain');
     });
     it('the consent file is linked only on the pages that have a categorised script', () => {
@@ -174,5 +180,29 @@ describe('site scripts: never in a preview', () => {
             expect(html).not.toContain('/assets/site.');
         }
         expect(renderPreviewDocument(b, 'P1').sandbox).toBe('');
+    });
+});
+
+describe('site scripts: every file is verifiable without rendering', () => {
+    it('siteScriptFiles lists one file per entry with inline code, the body is the code or the filled template', () => {
+        const scripts = [
+            code('window.__a = 1;'),
+            { id: 'g', name: 'GA', kind: 'preset', preset: 'ga4', values: { measurementId: 'G-ABC123DEF4' }, ...base, consent: 'analytics' } as SiteScript,
+            { id: 'pl', name: 'P', kind: 'preset', preset: 'plausible', values: { domain: 'example.com' }, ...base } as SiteScript,
+            ext({ id: 'x' }),
+            code('off', { id: 'o', enabled: false }),
+        ];
+        const files = siteScriptFiles({ scripts });
+        expect(files.map((f) => f.entryId)).toEqual(['c1', 'g', 'qs-consent']);
+        expect(files[0]).toEqual({ address: `/assets/site.${sha256Hex('window.__a = 1;').slice(0, 20)}.js`, body: 'window.__a = 1;', entryId: 'c1' });
+        expect(files[1].body).toContain("gtag('config','G-ABC123DEF4')");
+        expect(files[1].body).not.toContain('{{');
+        const out = buildSite(bundle(scripts, {}, false));
+        expect(out.files.filter((f) => /^\/assets\/site\..*\.js$/.test(f.path)).map((f) => [f.path, f.content])).toEqual(files.map((f) => [f.address, f.body]).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    });
+    it('the catalogue carries the presets with templates and the engine scripts', async () => {
+        const { catalog } = await import('../src');
+        expect((catalog.siteScriptPresets as Array<{ id: string; inline?: string }>).find((p) => p.id === 'ga4')!.inline).toContain('{{measurementId}}');
+        expect(catalog.engineScripts!.consent.body).toBe(engineScripts.consent.body);
     });
 });

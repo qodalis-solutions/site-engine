@@ -26,7 +26,8 @@ function applyChanges(base: VFile[], changes: ReturnType<typeof packageCases>[nu
 }
 import { blockMarkupCases, buildCase, packCases, svgCases, zipCases } from '../scripts/site-theme-security-cases';
 import { checkBlockMarkup } from '../src/script-forms';
-import { validateSiteScripts } from '../src/site-scripts';
+import { sha256Hex } from '../src/sha256';
+import { siteScriptFiles, validateSiteScripts } from '../src/site-scripts';
 import { presetCases, scriptsBuildCases, scriptsValidationCases } from '../scripts/site-scripts-cases';
 import { readZip, ZipError } from '../src/zip';
 
@@ -156,8 +157,12 @@ describe('vectors/site-theme (review of 2026-12-30)', () => {
         for (const c of scriptsValidationCases()) {
             expect(validateSiteScripts(c.scripts, c.pageIds ? { pageIds: c.pageIds } : {}).map((e) => ({ path: e.path, code: e.code })), c.name).toEqual(c.errors);
         }
-        const { cases } = presetCases();
+        const { cases, files, engineScripts: eng } = presetCases();
         expect(cases).toHaveLength(10);
+        expect(eng.consent.address).toBe(`/assets/site.${sha256Hex(eng.consent.body).slice(0, 20)}.js`);
+        for (const f of files) {
+            expect(siteScriptFiles({ scripts: f.scripts as never }).map((x) => ({ address: x.address, sha256: sha256Hex(x.body), entryId: x.entryId })), f.name).toEqual(f.files);
+        }
         for (const c of scriptsBuildCases()) {
             const out = buildSite(c.bundle);
             expect(out.scriptHosts, c.name).toEqual(c.scriptHosts);

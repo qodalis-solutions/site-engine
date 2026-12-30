@@ -1,3 +1,5 @@
+import { siteScriptPresets } from './site-script-presets';
+import { engineScripts } from './site-scripts';
 import { ICON_NAMES, SOCIAL_NAMES } from './icons';
 import { BREAKPOINTS, CONTAINER_STYLES, DEFAULT_STYLES, PALETTE_REF, STYLE_SPEC } from './styles';
 import type { BlockDefinition, Catalog, Field, StyleKeyDefinition } from './types';
@@ -676,7 +678,7 @@ function styleDefinitions(): NonNullable<Catalog['styles']> {
     return { breakpoints: [...BREAKPOINTS], keys };
 }
 
-export const catalog: Catalog = { version: 1, blocks, styles: styleDefinitions() };
+export const catalog: Catalog = { version: 1, blocks, styles: styleDefinitions(), siteScriptPresets, engineScripts };
 
 /** Default `maxLength` per text field type, `maxItems` for lists. */
 export const DEFAULT_MAX_LENGTH = { string: 300, text: 2000, markdown: 20000 } as const;

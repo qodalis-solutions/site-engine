@@ -859,13 +859,17 @@ Analytics 4 (`ga4`), Google Tag Manager (`gtm`), Plausible, Matomo, Umami, Fatho
 whose host is added to the hosts (a self-hosted Matomo or Umami).
 
 **Rendering** (`buildSite`): a built page never holds an inline script. An `external` script is a `<script src>`; `code` and the inline part of a preset are written to
-`/assets/site.<sha256 first 20 hex>.js` (the same content is one file) and loaded with `<script src>`. The tags come after the theme's and the packs' script tags,
+**one file per entry**, `/assets/site.<first 20 hex of the SHA-256 of the body>.js`, loaded with `<script src>`. The body of a `code` entry is exactly its `code`; the body of a preset
+is its `inline` template with every `{{name}}` replaced, in one left-to-right pass and without reading the result again, by the value of `name` (valid by its pattern, or its default); the
+`external` template (`src` and attribute values) is filled the same way. The templates are in `siteScriptPresets` (and in `dist/catalog.json`, with `engineScripts`). **`siteScriptFiles({ scripts })`**
+returns `[{ address, body, entryId }]` (address without `basePath`; the engine's consent file has `entryId: 'qs-consent'`): a host serves these and a server that does not run the engine refuses
+every `/assets/site.<hash>.js` of an uploaded version that is not in that list or in `engineScripts`. The tags come after the theme's and the packs' script tags,
 in list order, in the `<head>` (`head`) or just before `</body>` (`bodyEnd`), on the pages the filter selects (the 404 page counts as a page without an id: `all` and `except`
 apply). `BuildResult.scriptHosts` is the sorted list of the hosts of the enabled scripts (their `src` and what each preset talks to); a server adds them to its `script-src`,
 `connect-src` and `img-src`. Every built page with a site script is checked with `checkBuiltScripts` and the site's addresses.
 
 **Consent**: a script with a `consent` category is written as `<script type="text/plain" data-qs-consent="<category>" data-src="<address>" …>` (a browser does not run it), and the
-engine's consent file (`/assets/site.<hash>.js`, linked with `defer` last at the end of the body) is added only on pages that have such a script. It shows a banner (texts:
+engine's consent file (**fixed**: `engineScripts.consent` has its address, SHA-256 and body; it is linked with `defer` last at the end of the body, and the banner texts are the `data-qs-text`, `data-qs-accept` and `data-qs-reject` attributes of that tag) is added only on pages that have such a script. It shows a banner (texts:
 `bundle.site.consent` `{ text, accept, reject }`, else the default of the site's language, 11 languages), keeps the choice in `localStorage` (`qs-consent`), and on consent turns the
 scripts of the accepted categories into real scripts; an element with `data-qs-consent-open` shows the banner again. It uses no `innerHTML` and no `eval`. Without a categorised
 script there is no banner and no file.
@@ -941,7 +945,7 @@ belongs to the Console.
   `[{ name, html, allowed, ok, code? }]`: which `<script>` forms a server must accept and which refuse.
   `script-forms.json` cases may carry `site` (the addresses of the site's own list, the third argument of `checkBuiltScripts`).
   `vectors/site-scripts/validation.json` `[{ name, scripts, pageIds?, errors: [{ path, code }] }]` (`validateSiteScripts`, compare in order); `presets.json` `{ presets, cases: [{ id, values, hosts, parts }] }`
-  (the catalogue, and what each preset writes for its example values: `parts` are `{ kind: 'external', src, attributes }` or `{ kind: 'code', code }`); `build.json` `[{ name, bundle, scriptHosts,
+  (the catalogue with the templates, `engineScripts`, what each preset writes for its example values: `parts` are `{ kind: 'external', src, attributes }` or `{ kind: 'code', code }`); `build.json` `[{ name, bundle, scriptHosts,
   scriptFiles: [{ path, sha256 }], pages: [{ path, html }] }]` (a build must write exactly these script files and pages, byte for byte).
   `block-markup.json` `[{ name, html, ok }]`: `checkBlockMarkup(html)` (the output of an own block, wrapper included) is null exactly when `ok`: the read of a block's output with the tree rules of the HTML parser.
 
