@@ -148,7 +148,8 @@ const BLOCKS: Record<string, string> = {
 `,
     'data-text': `.qs-data-text{--qs-b-y:var(--qs-y-sm)}
 `,
-    'data-image': `.qs-data-image{--qs-b-y:var(--qs-y-sm);margin:0}
+    'data-image': `.qs-data-image{--qs-b-y:var(--qs-y-sm)}
+:where(.qs-data-image){margin:0}
 .qs-di-img{display:block;max-width:100%;height:auto;margin-inline:auto;border-radius:var(--qs-radius)}
 `,
     columns: `.qs-columns{--qs-b-y:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
@@ -191,7 +192,8 @@ const BLOCKS: Record<string, string> = {
 .qs-prose-narrow{max-width:42rem}
 .qs-ta-center .qs-prose-narrow{margin-inline:auto}
 `,
-    image: `.qs-image{--qs-b-y:var(--qs-y-sm);margin-block:0}
+    image: `.qs-image{--qs-b-y:var(--qs-y-sm)}
+:where(.qs-image){margin-block:0}
 .qs-image img{display:block;width:100%}
 .qs-iw-normal img{max-width:46rem;margin-inline:auto}
 .qs-iw-wide img{max-width:100%}
@@ -211,7 +213,8 @@ const BLOCKS: Record<string, string> = {
 .qs-v-rows li{flex:1 1 12rem}
 .qs-v-rows img{height:14rem;aspect-ratio:auto}
 `,
-    video: `.qs-video{--qs-b-y:var(--qs-y-sm);margin-block:0}
+    video: `.qs-video{--qs-b-y:var(--qs-y-sm)}
+:where(.qs-video){margin-block:0}
 .qs-video-frame{position:relative;max-width:56rem;margin-inline:auto;aspect-ratio:16/9;overflow:hidden;border-radius:calc(var(--qs-radius)*1.5);background:#000}
 .qs-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .qs-video-link{text-align:center}
@@ -376,7 +379,8 @@ const BLOCKS: Record<string, string> = {
 .qs-il-text{font-weight:600}
 .qs-il-desc{color:var(--qs-muted)}
 `,
-    quote: `.qs-quote-block{--qs-b-y:var(--qs-y-sm);margin-block:0}
+    quote: `.qs-quote-block{--qs-b-y:var(--qs-y-sm)}
+:where(.qs-quote-block){margin-block:0}
 .qs-quote-block blockquote{margin:0 0 1rem;font-size:1.2rem;line-height:1.55}
 .qs-quote-block blockquote>:last-child{margin-bottom:0}
 .qs-quote-block figcaption{display:flex;align-items:center;gap:.75rem;color:var(--qs-muted)}
@@ -387,7 +391,8 @@ const BLOCKS: Record<string, string> = {
 .qs-quote-block.qs-v-large blockquote{font-family:var(--qs-font-heading);font-size:clamp(1.5rem,1.1rem + 1.8vw,2.25rem);line-height:1.35;letter-spacing:-.01em}
 .qs-quote-block.qs-v-large figcaption{justify-content:center}
 `,
-    table: `.qs-table{--qs-b-y:var(--qs-y-sm);margin-block:0}
+    table: `.qs-table{--qs-b-y:var(--qs-y-sm)}
+:where(.qs-table){margin-block:0}
 .qs-tbl-caption{margin-bottom:.5rem;color:var(--qs-muted);font-size:.9em}
 .qs-tbl table{margin:0;font-size:.95em}
 .qs-tbl-striped tbody tr:nth-child(even){background:var(--qs-surface)}

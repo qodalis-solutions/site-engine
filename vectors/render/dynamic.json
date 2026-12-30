@@ -439,13 +439,13 @@
     }
   },
   "files": {
-    "/": "5c30df661a86db4bbb6f8b787c60b369fadbcdc1988066cdd527114b6e8a9533",
-    "/blog": "bd93bbfec26d333c5eb298d30aebba2ff0f44ce1ad900831b83a70fa10afed4f",
-    "/blog/[key]": "e61eed2a5c6570bda16c7dd94a1076fc02e98e577a7ab17bfba1d201f6e23656",
-    "/people": "7d8c26fea0e704304625efc22e92cd37596a74d31d525692cc8e9e1d05729495",
-    "/404": "d1086263ae3f37fa5aa05420ec0986def5eb94703f852d18137ac40db52dab10",
+    "/": "dc694e995c0e54c2bd46714a4afaac6fb4091c9dc7fb9426c4757da73dc2e4c1",
+    "/blog": "4d15448fceea28afb493e9ae8dd8518776470bcaa66a31fb89af8df6b5617d6f",
+    "/blog/[key]": "fd754f5d65c6830a7a80edee04561e1088584d4aa4ba9426a04abf78e7b340d0",
+    "/people": "06570107d8d4d307dc5bf02c7cabec5b4ce307a896530fb87332dda507cbd0de",
+    "/404": "785fa77a1dde2d2183620b7f0d184cdceb0aad5dfc3adeae6c419e6420d4804a",
     "/sitemap.xml": "baadb3576921c1dccdb8ed9b116c64a1a0006add5de8a5269ee7ca7cc5d9d380",
     "/robots.txt": "5802d52ab8689f3eb67ca83c5b62680be27c368b537b3b2120fa5c03ae287def",
-    "/assets/site.9f70cdaf5bf0.css": "9f70cdaf5bf02b25b24bc5f489704fce8c86f49aca8f2811115a6677f26e2511"
+    "/assets/site.a82a5f6044b1.css": "a82a5f6044b14632920c14559f2414f5b0f2e681fd3e09851b48f2b245813756"
   }
 }

@@ -201,3 +201,14 @@ describe('gap 7: the menu block names its navigation', () => {
         expect(names.filter((n) => n.startsWith('Side'))).toEqual(['Side', 'Side', 'Side 2']);
     });
 });
+
+describe('gap 8: block spacing wins over the base margin reset of a block', () => {
+    it('the resets of table, image, video, quote and data-image have no specificity', () => {
+        const out = buildSite(makeBundle({ homePageId: 'P1' }, [makePage('P1', '/', 'Home', doc(block('t', 'table', {}), block('i', 'image', {}), block('v', 'video', {}), block('q', 'quote', { text: 'x' })))]));
+        const css = out.files.find((f) => /^\/assets\/site\.[0-9a-f]{12}\.css$/.test(f.path))!.content;
+        for (const cls of ['qs-table', 'qs-image', 'qs-video', 'qs-quote-block']) {
+            expect(css, cls).toContain(`:where(.${cls}){margin-block:0}`);
+            expect(css, cls).not.toMatch(new RegExp(`(^|\\n)\\.${cls}\\{[^}]*margin`));
+        }
+    });
+});

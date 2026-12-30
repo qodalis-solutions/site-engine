@@ -690,6 +690,8 @@ import {
   `--qs-brand-hover`, `--qs-brand-text` (text on `--qs-brand`), `--qs-root-text` and `--qs-root-bg` (the page's text and background). Use them to reach the brand colour
   inside such a section, e.g. `.qs-on-dark .my-badge { background: var(--qs-brand); color: var(--qs-brand-text) }`.
 - **Base styles.** `figure` has no default margin (the image, table, video and quote blocks are `figure`s).
+  The margin reset of those blocks (`:where(.qs-table){margin-block:0}`, also image, video, quote, data-image) has zero specificity, so the block spacing settings (`.qs-b.qs-mt-*`) and your own
+  block-style rules always win over it, whatever the order of the stylesheets.
 - **Alt text of a picture named by a package path.** A site's picture has its alt text on the media item; a package's picture has no media item, so the alt is a setting
   next to the media field: the field `image` has `imageAlt` (also inside list items). `""` marks a decoration. `theme check` warns `missing_alt` for a picture without one and
   fails `invalid_alt` for a value that is not text, longer than 300 characters or has control characters. `packageMediaAlt(settings, 'image')` gives the declared alt
