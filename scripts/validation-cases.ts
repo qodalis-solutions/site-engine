@@ -14,6 +14,8 @@ export interface ValidationCase {
         collections?: Record<string, CollectionInfo>;
         itemPages?: Record<string, string>;
         paletteIds?: string[];
+        menuIds?: string[];
+        parts?: Record<string, { kind: 'header' | 'footer' | 'shared' }>;
     };
     /** The page that holds the document; its own errors (`kind`, `itemCollection`) come first. */
     page?: PageContext;
@@ -618,6 +620,32 @@ export function validationCases(): ValidationCase[] {
     add({ name: 'style: a style on a nested block', document: doc(block('a', 'section', {}, [styled(block('b', 'richText', { body: 'x' }), { mobile: { textSize: 'huge' } })])), errors: [e('blocks[0].children[0].style.mobile.textSize', 'invalid_style')] });
     add({ name: 'style: comes after hideOn and before settings', document: doc(hide(styled(block('a', 'hero', { title: rep('x', 201) }), { base: { gap: 'md' } }), ['phone'])), errors: [e('blocks[0].hideOn[0]', 'invalid_option'), e('blocks[0].style.base.gap', 'unknown_style'), e('blocks[0].settings.title', 'too_long')] });
     add({ name: 'style: not checked on a block of unknown type', document: doc(styled(block('a', 'nope'), { base: { zzz: 1 } })), errors: [e('blocks[0].type', 'unknown_block')] });
+
+    // ---- menu and part references, shared blocks
+    const mrefs = { ...ALL_BLOCKS_REFS };
+    const mk = (type: string, settings: Record<string, unknown>) => doc(block('a', type, settings));
+    add({ name: 'menu: a menu of the site', document: mk('menu', { menu: 'MENU1' }), refs: mrefs, errors: [] });
+    add({ name: 'menu: without refs the menu is not checked', document: mk('menu', { menu: 'NOPE' }), errors: [] });
+    add({ name: 'menu: unknown', document: mk('menu', { menu: 'NOPE' }), refs: mrefs, errors: [e('blocks[0].settings.menu', 'unknown_menu')] });
+    add({ name: 'menu: required', document: mk('menu', {}), errors: [e('blocks[0].settings.menu', 'required')] });
+    add({ name: 'menu: not text', document: mk('menu', { menu: 5 }), errors: [e('blocks[0].settings.menu', 'invalid_type')] });
+    add({ name: 'menu: longer than 64 characters', document: mk('menu', { menu: rep('m', 65) }), errors: [e('blocks[0].settings.menu', 'too_long')] });
+    add({ name: 'menu: options', document: mk('menu', { menu: 'MENU1', layout: 'tabs', align: 'middle' }), refs: mrefs, errors: [e('blocks[0].settings.layout', 'invalid_option'), e('blocks[0].settings.align', 'invalid_option')] });
+    add({ name: 'logo: the defaults', document: mk('logo', {}), refs: mrefs, errors: [] });
+    add({ name: 'logo: an image and a size', document: mk('logo', { image: 'M1', text: 'Acme', size: 'large' }), refs: mrefs, errors: [] });
+    add({ name: 'logo: unknown image, bad size', document: mk('logo', { image: 'M99', size: 'huge' }), refs: mrefs, errors: [e('blocks[0].settings.image', 'unknown_media'), e('blocks[0].settings.size', 'invalid_option')] });
+    add({ name: 'shared: a shared part', document: mk('shared', { part: 'SH1' }), refs: mrefs, errors: [] });
+    add({ name: 'shared: without refs the part is not checked', document: mk('shared', { part: 'NOPE' }), errors: [] });
+    add({ name: 'shared: unknown part', document: mk('shared', { part: 'NOPE' }), refs: mrefs, errors: [e('blocks[0].settings.part', 'unknown_part')] });
+    add({ name: 'shared: a header is the wrong kind', document: mk('shared', { part: 'HD1' }), refs: mrefs, errors: [e('blocks[0].settings.part', 'wrong_part_kind')] });
+    add({ name: 'shared: a footer is the wrong kind', document: mk('shared', { part: 'FT1' }), refs: mrefs, errors: [e('blocks[0].settings.part', 'wrong_part_kind')] });
+    add({ name: 'shared: required, text, length', document: doc(block('a', 'shared', {}), block('b', 'shared', { part: 3 }), block('c', 'shared', { part: rep('p', 65) })), errors: [e('blocks[0].settings.part', 'required'), e('blocks[1].settings.part', 'invalid_type'), e('blocks[2].settings.part', 'too_long')] });
+    add({ name: 'shared: in a header part', document: mk('shared', { part: 'SH1' }), refs: mrefs, page: { part: 'header' }, errors: [e('blocks[0].type', 'shared_in_part')] });
+    add({ name: 'shared: in a footer part', document: mk('shared', { part: 'SH1' }), refs: mrefs, page: { part: 'footer' }, errors: [e('blocks[0].type', 'shared_in_part')] });
+    add({ name: 'shared: in a shared part', document: mk('shared', { part: 'SH1' }), page: { part: 'shared' }, errors: [e('blocks[0].type', 'shared_in_part')] });
+    add({ name: 'shared: nested in a container of a part, the error comes before the settings', document: doc(block('c', 'container', {}, [block('a', 'shared', {})])), page: { part: 'header' }, errors: [e('blocks[0].children[0].type', 'shared_in_part'), e('blocks[0].children[0].settings.part', 'required')] });
+    add({ name: 'part document: menu, logo and the other blocks are fine in a header', document: doc(block('c', 'container', { direction: 'row' }, [block('l', 'logo', {}), block('m', 'menu', { menu: 'MENU1' })])), refs: mrefs, page: { part: 'header' }, errors: [] });
+    add({ name: 'part document: an item block is still an item block', document: mk('data-text', { field: 'body' }), page: { part: 'footer' }, errors: [e('blocks[0].type', 'item_block_outside_item_page')] });
 
     // custom catalogue: number, required lists, maxLength, allowedChildren
     const c = (name: string, document: unknown, errors: ValidationCase['errors']) =>

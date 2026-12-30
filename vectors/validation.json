@@ -1017,6 +1017,30 @@
           }
         },
         {
+          "id": "menu1",
+          "type": "menu",
+          "settings": {
+            "menu": "MENU2",
+            "layout": "inline",
+            "align": "center"
+          }
+        },
+        {
+          "id": "logo1",
+          "type": "logo",
+          "settings": {
+            "size": "small",
+            "text": "Acme"
+          }
+        },
+        {
+          "id": "shared1",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
           "id": "form1",
           "type": "form",
           "settings": {
@@ -1042,7 +1066,22 @@
       "pageIds": [
         "P1",
         "P2"
-      ]
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
     },
     "errors": []
   },
@@ -1628,6 +1667,30 @@
           "settings": {
             "separator": "chevron",
             "showHome": true
+          }
+        },
+        {
+          "id": "menu1",
+          "type": "menu",
+          "settings": {
+            "menu": "MENU2",
+            "layout": "inline",
+            "align": "center"
+          }
+        },
+        {
+          "id": "logo1",
+          "type": "logo",
+          "settings": {
+            "size": "small",
+            "text": "Acme"
+          }
+        },
+        {
+          "id": "shared1",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
           }
         },
         {
@@ -26235,7 +26298,22 @@
       "pageIds": [
         "P1",
         "P2"
-      ]
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
     }
   },
   {
@@ -26276,7 +26354,22 @@
       "pageIds": [
         "P1",
         "P2"
-      ]
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
     }
   },
   {
@@ -26336,7 +26429,22 @@
       "pageIds": [
         "P1",
         "P2"
-      ]
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
     }
   },
   {
@@ -26421,6 +26529,21 @@
         "P1",
         "P2"
       ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      },
       "paletteIds": [
         "brand"
       ]
@@ -26465,6 +26588,21 @@
         "P1",
         "P2"
       ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      },
       "paletteIds": [
         "brand"
       ]
@@ -26503,7 +26641,22 @@
       "pageIds": [
         "P1",
         "P2"
-      ]
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
     }
   },
   {
@@ -26673,6 +26826,919 @@
       {
         "path": "blocks[0].type",
         "code": "unknown_block"
+      }
+    ]
+  },
+  {
+    "name": "menu: a menu of the site",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {
+            "menu": "MENU1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "menu: without refs the menu is not checked",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {
+            "menu": "NOPE"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "menu: unknown",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {
+            "menu": "NOPE"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.menu",
+        "code": "unknown_menu"
+      }
+    ]
+  },
+  {
+    "name": "menu: required",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {}
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.menu",
+        "code": "required"
+      }
+    ]
+  },
+  {
+    "name": "menu: not text",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {
+            "menu": 5
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.menu",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "menu: longer than 64 characters",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {
+            "menu": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.menu",
+        "code": "too_long"
+      }
+    ]
+  },
+  {
+    "name": "menu: options",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "menu",
+          "settings": {
+            "menu": "MENU1",
+            "layout": "tabs",
+            "align": "middle"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.layout",
+        "code": "invalid_option"
+      },
+      {
+        "path": "blocks[0].settings.align",
+        "code": "invalid_option"
+      }
+    ]
+  },
+  {
+    "name": "logo: the defaults",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "logo",
+          "settings": {}
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "logo: an image and a size",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "logo",
+          "settings": {
+            "image": "M1",
+            "text": "Acme",
+            "size": "large"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "logo: unknown image, bad size",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "logo",
+          "settings": {
+            "image": "M99",
+            "size": "huge"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.image",
+        "code": "unknown_media"
+      },
+      {
+        "path": "blocks[0].settings.size",
+        "code": "invalid_option"
+      }
+    ]
+  },
+  {
+    "name": "shared: a shared part",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "shared: without refs the part is not checked",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "NOPE"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "shared: unknown part",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "NOPE"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.part",
+        "code": "unknown_part"
+      }
+    ]
+  },
+  {
+    "name": "shared: a header is the wrong kind",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "HD1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.part",
+        "code": "wrong_part_kind"
+      }
+    ]
+  },
+  {
+    "name": "shared: a footer is the wrong kind",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "FT1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.part",
+        "code": "wrong_part_kind"
+      }
+    ]
+  },
+  {
+    "name": "shared: required, text, length",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {}
+        },
+        {
+          "id": "b",
+          "type": "shared",
+          "settings": {
+            "part": 3
+          }
+        },
+        {
+          "id": "c",
+          "type": "shared",
+          "settings": {
+            "part": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.part",
+        "code": "required"
+      },
+      {
+        "path": "blocks[1].settings.part",
+        "code": "invalid_type"
+      },
+      {
+        "path": "blocks[2].settings.part",
+        "code": "too_long"
+      }
+    ]
+  },
+  {
+    "name": "shared: in a header part",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "page": {
+      "part": "header"
+    },
+    "errors": [
+      {
+        "path": "blocks[0].type",
+        "code": "shared_in_part"
+      }
+    ]
+  },
+  {
+    "name": "shared: in a footer part",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "page": {
+      "part": "footer"
+    },
+    "errors": [
+      {
+        "path": "blocks[0].type",
+        "code": "shared_in_part"
+      }
+    ]
+  },
+  {
+    "name": "shared: in a shared part",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "page": {
+      "part": "shared"
+    },
+    "errors": [
+      {
+        "path": "blocks[0].type",
+        "code": "shared_in_part"
+      }
+    ]
+  },
+  {
+    "name": "shared: nested in a container of a part, the error comes before the settings",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "c",
+          "type": "container",
+          "settings": {},
+          "children": [
+            {
+              "id": "a",
+              "type": "shared",
+              "settings": {}
+            }
+          ]
+        }
+      ]
+    },
+    "page": {
+      "part": "header"
+    },
+    "errors": [
+      {
+        "path": "blocks[0].children[0].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[0].children[0].settings.part",
+        "code": "required"
+      }
+    ]
+  },
+  {
+    "name": "part document: menu, logo and the other blocks are fine in a header",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "c",
+          "type": "container",
+          "settings": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "id": "l",
+              "type": "logo",
+              "settings": {}
+            },
+            {
+              "id": "m",
+              "type": "menu",
+              "settings": {
+                "menu": "MENU1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "page": {
+      "part": "header"
+    },
+    "errors": []
+  },
+  {
+    "name": "part document: an item block is still an item block",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "data-text",
+          "settings": {
+            "field": "body"
+          }
+        }
+      ]
+    },
+    "page": {
+      "part": "footer"
+    },
+    "errors": [
+      {
+        "path": "blocks[0].type",
+        "code": "item_block_outside_item_page"
       }
     ]
   },

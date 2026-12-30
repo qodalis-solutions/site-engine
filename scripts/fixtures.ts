@@ -170,6 +170,9 @@ export function allBlocksDocument(): PageDocument {
         block('team1', 'team', { variant: 'cards', title: 'Team', columns: '3', items: [{ name: 'Ana Pop', role: 'Founder', image: 'M4', text: 'Builds things.', link: url('/ana') }, { name: 'Ion Rus' }] }),
         block('banner1', 'banner', { tone: 'warning', text: 'Maintenance on Friday.', linkLabel: 'Details', link: url('/status') }),
         block('crumbs1', 'breadcrumbs', { separator: 'chevron', showHome: true }),
+        block('menu1', 'menu', { menu: 'MENU2', layout: 'inline', align: 'center' }),
+        block('logo1', 'logo', { size: 'small', text: 'Acme' }),
+        block('shared1', 'shared', { part: 'SH1' }),
         block('form1', 'form', { form: 'F1', title: 'Write to us', text: 'We answer in a day.' }),
     );
 }
@@ -178,6 +181,8 @@ export const ALL_BLOCKS_REFS = {
     mediaIds: Object.keys(MEDIA),
     formIds: ['F1'],
     pageIds: ['P1', 'P2'],
+    menuIds: ['MENU1', 'MENU2'],
+    parts: { SH1: { kind: 'shared' as const }, HD1: { kind: 'header' as const }, FT1: { kind: 'footer' as const } },
 };
 
 const emptySeo = { title: '', description: '', ogImageMediaId: null, canonicalUrl: '', noindex: false };
@@ -304,6 +309,7 @@ export function renderBundles(): Record<string, SiteBundle> {
             ],
             forms: [FORM],
             media: MEDIA,
+            parts: [{ id: 'SH1', kind: 'shared', name: 'Contact strip', document: doc(block('sh-t', 'richText', { body: 'Call **us**: 0123' }), block('sh-b', 'buttons', { items: [{ label: 'Write', link: url('/contact'), style: 'primary' }] })) }],
         },
     );
 

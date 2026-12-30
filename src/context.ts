@@ -1,7 +1,7 @@
 import { DEFAULT_MAX_ITEMS } from './catalog';
 import { esc, safeAssetUrl } from './html';
 import { isExternalUrl, isValidUrl } from './links';
-import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, CollectionInfo, Field, LinkValue, SiteBundle } from './types';
+import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, Field, LinkValue, SiteBundle } from './types';
 import { isObject } from './util';
 
 export interface RenderCtx {
@@ -11,6 +11,15 @@ export interface RenderCtx {
     warnings: string[];
     pagesById: Map<string, BundlePage>;
     formsById: Map<string, BundleForm>;
+    /** The parts of the site by id. */
+    partsById: Map<string, BundlePart>;
+    /** A prefix for the element ids a block writes (tabs): '' on the page, another one inside a part, so a part used twice never repeats an id. */
+    scope: string;
+    scopeCounter: number;
+    /** Built-in header and footer blocks are not the author's: they carry no `data-block-id`. */
+    builtin: boolean;
+    /** The kind of the part being rendered inside a `shared` block (a part cannot hold another `shared`). */
+    part: 'shared' | null;
     defs: Map<string, BlockDefinition>;
     usedTypes: Set<string>;
     /** Style classes (`qs-pt-lg`, `qs-t:bg-primary`...) the blocks of the page use: the stylesheet gets their rules. */

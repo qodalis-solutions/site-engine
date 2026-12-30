@@ -14,6 +14,8 @@ interface Ctx {
     ids: Set<string>;
     anchors: Set<string>;
     media?: Set<string>;
+    menus?: Set<string>;
+    parts?: Record<string, { kind: string }>;
     palette?: Set<string>;
     forms?: Set<string>;
     pages?: Set<string>;
@@ -62,6 +64,8 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs, pa
         ctx.collections = isObject(refs.collections) ? refs.collections : {};
         ctx.itemPages = isObject(refs.itemPages) ? refs.itemPages : undefined;
         ctx.media = toSet(refs.mediaIds);
+        ctx.menus = refs.menuIds === undefined || refs.menuIds === null ? undefined : toSet(refs.menuIds);
+        ctx.parts = isObject(refs.parts) ? (refs.parts as Record<string, { kind: string }>) : undefined;
         ctx.palette = refs.paletteIds === undefined || refs.paletteIds === null ? undefined : toSet(refs.paletteIds);
         ctx.forms = toSet(refs.formIds);
         ctx.pages = toSet(refs.pageIds);
@@ -156,6 +160,9 @@ function validateBlock(
     }
     if (def.itemPageOnly && ctx.page.kind !== 'item') {
         add(ctx, `${path}.type`, 'item_block_outside_item_page', `A ${def.type} block belongs on an item page.`, blockId);
+    }
+    if (def.type === 'shared' && ctx.page.part) {
+        add(ctx, `${path}.type`, 'shared_in_part', 'A shared block cannot be placed in a header, a footer or a shared part.', blockId);
     }
     if (parent) {
         const allowed = parent.allowedChildren
@@ -384,6 +391,30 @@ function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blo
             }
             return;
         }
+        case 'menu': {
+            if (typeof value !== 'string') {
+                add(ctx, path, 'invalid_type', `${field.label} must be an id.`, blockId);
+            } else if (codePointLength(value) > MAX_REF_LENGTH) {
+                add(ctx, path, 'too_long', `${field.label} is not a valid id.`, blockId);
+            } else if (ctx.menus && !ctx.menus.has(value)) {
+                add(ctx, path, 'unknown_menu', `${field.label} does not exist.`, blockId);
+            }
+            return;
+        }
+        case 'part': {
+            if (typeof value !== 'string') {
+                add(ctx, path, 'invalid_type', `${field.label} must be an id.`, blockId);
+            } else if (codePointLength(value) > MAX_REF_LENGTH) {
+                add(ctx, path, 'too_long', `${field.label} is not a valid id.`, blockId);
+            } else if (ctx.parts) {
+                if (!has(ctx.parts, value)) {
+                    add(ctx, path, 'unknown_part', `${field.label} does not exist.`, blockId);
+                } else if (!isObject(ctx.parts[value]) || ctx.parts[value].kind !== 'shared') {
+                    add(ctx, path, 'wrong_part_kind', `${field.label} is not a shared part.`, blockId);
+                }
+            }
+            return;
+        }
         case 'collection': {
             if (typeof value !== 'string') {
                 add(ctx, path, 'invalid_type', `${field.label} must be text.`, blockId);
@@ -459,4 +490,85 @@ function validateLink(ctx: Ctx, field: Field, value: unknown, path: string, bloc
     } else {
         add(ctx, `${path}.type`, 'invalid_type', 'A link is a page or a url.', blockId);
     }
+}
+
+const PART_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const PART_KINDS = ['header', 'footer', 'shared'];
+
+/**
+ * The `header` and `footer` settings of a page (or, with `site: true`, the site's default header and footer).
+ * A page says `default`, `none` or the id of a part of that kind; the site says `null`/absent (the built-in one) or the
+ * id of a part. Errors, `header` first, at `header` or `footer`: not text → `invalid_type`; not `default`/`none` (page
+ * only) and not a part id → `unknown_part` (only when `parts` is given); a part of another kind → `wrong_part_kind`.
+ * A value that is `null` or `''` is absent.
+ */
+export function validateChrome(
+    value: { header?: unknown; footer?: unknown },
+    parts?: Record<string, { kind: string }>,
+    options: { site?: boolean } = {},
+): ValidationError[] {
+    const errors: ValidationError[] = [];
+    const v = isObject(value) ? value : {};
+    for (const kind of ['header', 'footer'] as const) {
+        const x = v[kind];
+        if (isEmpty(x)) {
+            continue;
+        }
+        const path = kind;
+        if (typeof x !== 'string') {
+            errors.push({ path, code: 'invalid_type', message: `The ${kind} must be text.` });
+        } else if (!options.site && (x === 'default' || x === 'none')) {
+            continue;
+        } else if (codePointLength(x) > MAX_REF_LENGTH) {
+            errors.push({ path, code: 'too_long', message: `The ${kind} is not a valid id.` });
+        } else if (parts) {
+            if (!has(parts, x)) {
+                errors.push({ path, code: 'unknown_part', message: `The ${kind} does not exist.` });
+            } else if (!isObject(parts[x]) || parts[x].kind !== kind) {
+                errors.push({ path, code: 'wrong_part_kind', message: `That part is not a ${kind}.` });
+            }
+        }
+    }
+    return errors;
+}
+
+/**
+ * The list of parts of a site: not a list → `invalid_type` at `parts`; per entry, at `parts[i]`: not an object →
+ * `invalid_type`; `id` missing → `required`, not text → `invalid_type`, not `[A-Za-z0-9_-]{1,64}` → `invalid_id`, used before →
+ * `duplicate_id` (at `.id`); `kind` missing → `required`, not `header`, `footer` or `shared` → `invalid_option` (at `.kind`).
+ * Documents are validated with `validateDocument(doc, catalog, refs, { part: kind })`.
+ */
+export function validateParts(parts: unknown): ValidationError[] {
+    const errors: ValidationError[] = [];
+    if (parts === undefined || parts === null) {
+        return errors;
+    }
+    if (!Array.isArray(parts)) {
+        return [{ path: 'parts', code: 'invalid_type', message: 'The parts must be a list.' }];
+    }
+    const seen = new Set<string>();
+    parts.forEach((p, i) => {
+        const base = `parts[${i}]`;
+        if (!isObject(p)) {
+            errors.push({ path: base, code: 'invalid_type', message: 'A part must be an object.' });
+            return;
+        }
+        if (isEmpty(p.id)) {
+            errors.push({ path: `${base}.id`, code: 'required', message: 'id is required.' });
+        } else if (typeof p.id !== 'string') {
+            errors.push({ path: `${base}.id`, code: 'invalid_type', message: 'id must be text.' });
+        } else if (!PART_ID.test(p.id)) {
+            errors.push({ path: `${base}.id`, code: 'invalid_id', message: 'An id has 1 to 64 characters of a-z, A-Z, 0-9, _ and -.' });
+        } else if (seen.has(p.id)) {
+            errors.push({ path: `${base}.id`, code: 'duplicate_id', message: `The id "${p.id}" is used twice.` });
+        } else {
+            seen.add(p.id);
+        }
+        if (isEmpty(p.kind)) {
+            errors.push({ path: `${base}.kind`, code: 'required', message: 'kind is required.' });
+        } else if (typeof p.kind !== 'string' || !PART_KINDS.includes(p.kind)) {
+            errors.push({ path: `${base}.kind`, code: 'invalid_option', message: 'A part is a header, a footer or a shared part.' });
+        }
+    });
+    return errors;
 }

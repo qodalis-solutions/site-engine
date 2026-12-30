@@ -59,7 +59,11 @@ exports[`a snapshot per block > iconList 1`] = `"<h1 class="qs-sr">Home</h1><sec
 
 exports[`a snapshot per block > image 1`] = `"<h1 class="qs-sr">Home</h1><figure class="qs-b qs-image qs-iw-normal qs-rounded qs-top"><a class="qs-image-link" href="/team"><img src="/api/qd/site/public/media/M2/team.webp" alt="The team" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async"></a><figcaption>Our team</figcaption></figure>"`;
 
+exports[`a snapshot per block > logo 1`] = `"<h1 class="qs-sr">Home</h1><div class="qs-b qs-logo qs-logo-small qs-top"><a class="qs-brand" href="/">Acme</a></div>"`;
+
 exports[`a snapshot per block > logos 1`] = `"<h1 class="qs-sr">Home</h1><section class="qs-b qs-logos qs-v-row qs-gray qs-top"><div class="qs-sec-head"><h2 class="qs-sec-title">Trusted by</h2></div><ul class="qs-logo-row"><li><a href="https://example.org" rel="noopener"><img src="/api/qd/site/public/media/M3/logo.png" alt="Acme logo" width="240" height="80" loading="eager" fetchpriority="high" decoding="async"></a></li><li><img src="/api/qd/site/public/media/M3/logo.png" alt="Acme logo" width="240" height="80" loading="lazy" decoding="async"></li></ul></section>"`;
+
+exports[`a snapshot per block > menu 1`] = `"<h1 class="qs-sr">Home</h1>"`;
 
 exports[`a snapshot per block > pricing 1`] = `"<h1 class="qs-sr">Home</h1><section class="qs-b qs-pricing qs-v-cards qs-top"><div class="qs-sec-head"><h2 class="qs-sec-title">Pricing</h2><div class="qs-sec-text"><p>Pick one.</p></div></div><ul class="qs-grid qs-g2 qs-plans"><li class="qs-plan"><h3 class="qs-plan-name">Free</h3><p class="qs-plan-price"><span class="qs-price">$0</span> <span class="qs-period">forever</span></p><p class="qs-plan-desc">To try</p><ul class="qs-plan-features"><li>One</li><li>Two</li></ul><div class="qs-plan-action"><a class="qs-btn qs-btn-secondary" href="/start">Start</a></div></li><li class="qs-plan qs-plan-hl"><h3 class="qs-plan-name">Pro</h3><p class="qs-plan-price"><span class="qs-price">$20</span> <span class="qs-period">per month</span></p><ul class="qs-plan-features"><li>Everything</li><li>Support</li></ul><div class="qs-plan-action"><a class="qs-btn qs-btn-primary" href="/buy">Buy</a></div></li></ul></section>"`;
 
@@ -92,6 +96,8 @@ exports[`a snapshot per block > section 1`] = `
 <p>[bad](javascript:alert(1))</p>
 </div></div></div><div class="qs-col"><figure class="qs-b qs-image qs-iw-normal qs-rounded qs-nested"><a class="qs-image-link" href="/team"><img src="/api/qd/site/public/media/M2/team.webp" alt="The team" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async"></a><figcaption>Our team</figcaption></figure></div></div><div class="qs-b qs-spacer qs-sp-small qs-nested"><hr class="qs-hr"></div></div></section>"
 `;
+
+exports[`a snapshot per block > shared 1`] = `"<h1 class="qs-sr">Home</h1>"`;
 
 exports[`a snapshot per block > social 1`] = `"<h1 class="qs-sr">Home</h1><nav class="qs-b qs-social qs-soc-right qs-top" aria-label="Social links"><ul class="qs-soc"><li><a class="qs-soc-link" href="https://github.com/acme" rel="noopener" aria-label="GitHub"><svg class="qs-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li><li><a class="qs-soc-link" href="mailto:hello@example.org" aria-label="Email"><svg class="qs-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3zM3 7l9 7 9-7"/></svg></a></li></ul></nav>"`;
 

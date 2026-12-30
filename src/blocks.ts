@@ -8,13 +8,16 @@ import { siteTexts } from './i18n';
 import { renderMarkdown } from './markdown';
 import type { BlockDefinition, BlockNode, CollectionFieldType, CollectionInfo, FormField, LinkValue } from './types';
 import { isValidAnchor } from './links';
+import { menuHtml } from './menu';
 import { DEFAULT_STYLES, styleClasses } from './styles';
 import { isObject } from './util';
+import { validateDocument } from './validate';
+import { catalog } from './catalog';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
 
 /** Block types whose class is not `qs-<type>` (a clash with another class, or camel case). */
-const TYPE_CLASS: Record<string, string> = { richText: 'rich-text', iconList: 'icon-list', grid: 'grid-block', quote: 'quote-block' };
+const TYPE_CLASS: Record<string, string> = { richText: 'rich-text', iconList: 'icon-list', grid: 'grid-block', quote: 'quote-block', menu: 'menu-block' };
 
 /** The class of the design (variant) of a block. */
 const vcls = (r: Reader): string => `qs-v-${r.sel('variant')}`;
@@ -36,7 +39,7 @@ function open(
     if (anchor && isValidAnchor(anchor)) {
         h += ` id="${anchor}"`;
     }
-    if (ctx.preview) {
+    if (ctx.preview && !ctx.builtin) {
         h += ` data-block-id="${esc(node.id)}"`;
     }
     return h + '>';
@@ -492,7 +495,7 @@ const table: Renderer = (node, r, ctx, nested) => {
 
 const tabs: Renderer = (node, r, ctx, nested) => {
     const items = r.list('items').slice(0, 8);
-    const id = esc(node.id);
+    const id = esc(ctx.scope + node.id);
     let radios = '';
     let labels = '';
     let panels = '';
@@ -647,6 +650,50 @@ const social: Renderer = (node, r, ctx, nested) => {
     }
     const label = esc(siteTexts(ctx.bundle.site.language).social);
     return items ? open('nav', node, ctx, nested, [`qs-soc-${r.sel('align')}`]).replace('>', ` aria-label="${label}">`) + `<ul class="qs-soc">${items}</ul></nav>` : '';
+};
+
+const menu: Renderer = (node, r, ctx, nested) => {
+    const html = menuHtml(ctx, r.str('menu'), r.sel('layout') as 'bar' | 'vertical' | 'inline');
+    return html ? open('div', node, ctx, nested, [`qs-menu-${r.sel('layout')}`, `qs-ma-${r.sel('align')}`]) + html + '</div>' : '';
+};
+
+const logo: Renderer = (node, r, ctx, nested) => {
+    const site = ctx.bundle.site;
+    const mediaId = r.has('image') ? r.str('image') : (site.logoMediaId ?? '');
+    const img = mediaId ? imageHtml(ctx, node.id, mediaId, { logo: true, alt: ctx.bundle.media[mediaId]?.alt || site.title }) : null;
+    const text = r.str('text') || site.title || site.name;
+    return open('div', node, ctx, nested, [`qs-logo-${r.sel('size')}`]) + `<a class="qs-brand" href="${esc(pageHref(ctx.basePath, '/'))}">${img ?? esc(text)}</a></div>`;
+};
+
+const shared: Renderer = (node, r, ctx, nested, depth) => {
+    const part = ctx.partsById.get(r.str('part'));
+    if (!part || part.kind !== 'shared' || !isObject(part.document) || !Array.isArray(part.document.blocks)) {
+        warn(ctx, node.id, `the shared part ${r.str('part') || '(none)'} is not a shared part of the site`);
+        return '';
+    }
+    if (ctx.part) {
+        warn(ctx, node.id, 'a shared block cannot be placed in a header, a footer or a shared part');
+        return '';
+    }
+    const saved = ctx.scope;
+    ctx.scope = `s${++ctx.scopeCounter}-`;
+    ctx.part = 'shared';
+    let inner = '';
+    if (depth < MAX_DEPTH) {
+        for (const child of part.document.blocks) {
+            inner += renderBlock(child, ctx, nested, depth + 1);
+        }
+    }
+    ctx.part = null;
+    ctx.scope = saved;
+    for (const e of validateDocument(part.document, catalog, undefined, { part: 'shared' })) {
+        const m = `Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`;
+        if (!ctx.warnings.includes(m)) {
+            ctx.warnings.push(m);
+        }
+    }
+    const head = open('div', node, ctx, nested, []);
+    return (ctx.preview ? head.replace('>', ` data-qs-part="${esc(part.id)}">`) : head) + inner + '</div>';
 };
 
 const FIELD_NAME = /^[a-z][a-z0-9_]{0,39}$/;
@@ -937,6 +984,9 @@ const RENDERERS: Record<string, Renderer> = {
     banner,
     breadcrumbs,
     social,
+    menu,
+    logo,
+    shared,
     form: formBlock,
 };
 

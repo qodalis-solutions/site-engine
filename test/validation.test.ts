@@ -39,7 +39,7 @@ describe('vectors/validation.json', () => {
         }));
         visit(catalog);
         vectors.forEach((v) => v.catalog && visit(v.catalog));
-        expect([...used].sort()).toEqual(['anchor', 'boolean', 'collection', 'datafield', 'form', 'link', 'list', 'markdown', 'media', 'number', 'select', 'string', 'text']);
+        expect([...used].sort()).toEqual(['anchor', 'boolean', 'collection', 'datafield', 'form', 'link', 'list', 'markdown', 'media', 'menu', 'number', 'part', 'select', 'string', 'text']);
     });
 
     it('has a valid case for each template', () => {

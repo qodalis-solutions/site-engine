@@ -5,22 +5,19 @@ import type { RenderCtx } from './context';
 import { prepareBundle } from './bundle';
 import { buildCss } from './css';
 import type { StyleBag } from './css';
+import { menuHtml } from './menu';
 import { collectionInfo, markerJson, tokenizeDocument, tokenizeString } from './dynamic';
 import { esc, safeAssetUrl } from './html';
 import { siteTexts } from './i18n';
 import { ENGLISH_MONTHS, fillTemplate } from './template';
 import type { RowSource } from './template';
 import { sha256Hex } from './sha256';
-import type { BuildResult, BundlePage, DataRow, MenuItem, SiteBundle, SiteFile } from './types';
+import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
 import { isObject } from './util';
 
 const PAGE_PATH = /^(?:\/|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)$/;
 const BLOCK_ORDER = [...catalog.blocks.map((b) => b.type), 'placeholder'];
-const MENU_ICON =
-    '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" ' +
-    'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
-
 interface Rendered {
     page: BundlePage;
     /** The whole document, given the stylesheet's `<link>` or `<style>` element. */
@@ -37,90 +34,104 @@ function absolute(bundle: SiteBundle, basePath: string, path: string): string {
     return path === '/' ? (basePath ? base : base + '/') : base + path;
 }
 
-function menuItemsHtml(
-    ctx: RenderCtx,
-    items: MenuItem[],
-    kind: 'desktop' | 'mobile' | 'footer',
-    menuId: string,
-    nestedLevel = false,
-): string {
-    const here = pageHref(ctx.basePath, ctx.page.path);
-    let out = '';
-    for (const item of Array.isArray(items) ? items.filter(isObject) : []) {
-        const label = typeof item.label === 'string' ? item.label : '';
-        const link = toLink(item.link);
-        const resolved = resolveLink(ctx, link);
-        if (!label || !resolved) {
-            if (label) {
-                ctx.warnings.push(`Menu ${menuId}: "${label}" is left out (its page is not in the site)`);
-            }
-            continue;
-        }
-        const current = resolved.href === here ? ' aria-current="page"' : '';
-        const a = `<a${linkAttrs(resolved, item.newTab === true)}${current}>${esc(label)}</a>`;
-        const kids =
-            !nestedLevel && Array.isArray(item.children) && item.children.length > 0
-                ? menuItemsHtml(ctx, item.children, kind === 'footer' ? 'footer' : kind, menuId, true)
-                : '';
-        if (kind === 'footer') {
-            out += `<li>${a}</li>${kids ? kids : ''}`;
-        } else if (kind === 'mobile') {
-            out += `<li>${a}${kids ? `<ul class="qs-mobile-list">${kids}</ul>` : ''}</li>`;
-        } else {
-            out += kids
-                ? `<li class="qs-has-sub">${a}<ul class="qs-sub">${kids}</ul></li>`
-                : `<li>${a}</li>`;
-        }
-    }
-    return out;
+/** Escapes everything that is punctuation in Markdown, and turns line breaks into hard breaks: the footer text as a rich text body. */
+function plainAsMarkdown(text: string): string {
+    return text.replace(/[!-/:-@[-`{-~]/g, '\\$&').replace(/\r?\n/g, '\\\n');
 }
 
-function menuById(ctx: RenderCtx, id: string | null): MenuItem[] | null {
-    if (!id) {
+type Chrome = { part: BundlePart } | { builtin: true } | null;
+
+/** What a page shows as its header or footer: its own part, the site's, the built-in one, or nothing. */
+function chromeChoice(ctx: RenderCtx, kind: 'header' | 'footer'): Chrome {
+    const page = ctx.page;
+    if (page.layout === 'landing') {
         return null;
     }
-    const m = Array.isArray(ctx.bundle.menus) ? ctx.bundle.menus.find((x) => x && x.id === id) : undefined;
-    if (!m) {
-        ctx.warnings.push(`Menu ${id} is not in the bundle`);
+    const own = page[kind];
+    if (own === 'none') {
         return null;
     }
-    return Array.isArray(m.items) ? m.items : [];
-}
-
-function headerHtml(ctx: RenderCtx): string {
-    const site = ctx.bundle.site;
-    const home = pageHref(ctx.basePath, '/');
-    const logo = site.logoMediaId ? imageHtml(ctx, null, site.logoMediaId, { logo: true, alt: ctx.bundle.media[site.logoMediaId]?.alt || site.title }) : null;
-    const brand = `<a class="qs-brand" href="${esc(home)}">${logo ?? esc(site.title || site.name)}</a>`;
-    const items = menuById(ctx, site.headerMenuId);
-    let nav = '';
-    if (items) {
-        const desktop = menuItemsHtml(ctx, items, 'desktop', site.headerMenuId as string);
-        if (desktop) {
-            const mobile = menuItemsHtml(ctx, items, 'mobile', site.headerMenuId as string);
-            nav =
-                `<nav class="qs-nav-desktop" aria-label="Main"><ul class="qs-menu">${desktop}</ul></nav>` +
-                `<details class="qs-mobile"><summary><span class="qs-sr">Menu</span>${MENU_ICON}</summary>` +
-                `<nav class="qs-mobile-panel" aria-label="Main"><ul class="qs-mobile-list">${mobile}</ul></nav></details>`;
+    const wanted = typeof own === 'string' && own !== '' && own !== 'default' ? own : ctx.bundle.site[kind];
+    if (typeof wanted === 'string' && wanted !== '') {
+        const part = ctx.partsById.get(wanted);
+        if (part && part.kind === kind && isObject(part.document) && Array.isArray(part.document.blocks)) {
+            return { part };
         }
+        warnOnce(ctx, `The ${kind} "${wanted}" is not a ${kind} part of the site: the built-in ${kind} is used`);
     }
-    return `<header class="qs-header"><div class="qs-header-inner">${brand}${nav}</div></header>`;
+    return { builtin: true };
 }
 
-function footerHtml(ctx: RenderCtx): string {
+function warnOnce(ctx: RenderCtx, message: string): void {
+    if (!ctx.warnings.includes(message)) {
+        ctx.warnings.push(message);
+    }
+}
+
+/** The built-in header: the logo and the header menu, on one line. */
+function builtinHeader(ctx: RenderCtx): BlockNode[] {
+    const menu = ctx.bundle.site.headerMenuId;
+    return [
+        {
+            id: 'builtin-header',
+            type: 'container',
+            settings: { direction: 'row', align: 'center', justify: 'between', wrap: false },
+            children: [
+                { id: 'builtin-header-logo', type: 'logo', settings: {} },
+                ...(menu ? [{ id: 'builtin-header-menu', type: 'menu', settings: { menu, layout: 'bar', align: 'right' } }] : []),
+            ],
+        },
+    ];
+}
+
+/** The built-in footer: the footer menu and the footer text; no blocks when there is neither. */
+function builtinFooter(ctx: RenderCtx): BlockNode[] {
     const site = ctx.bundle.site;
-    const items = menuById(ctx, site.footerMenuId);
-    const list = items ? menuItemsHtml(ctx, items, 'footer', site.footerMenuId as string) : '';
     const text = typeof site.footerText === 'string' ? site.footerText.trim() : '';
-    if (!list && !text) {
+    const before = ctx.warnings.length;
+    const hasMenu = !!site.footerMenuId && menuHtml(ctx, site.footerMenuId, 'inline') !== '';
+    ctx.warnings.length = before;
+    const children: BlockNode[] = [];
+    if (hasMenu) {
+        children.push({ id: 'builtin-footer-menu', type: 'menu', settings: { menu: site.footerMenuId, layout: 'inline' } });
+    }
+    if (text) {
+        children.push({ id: 'builtin-footer-text', type: 'richText', settings: { body: plainAsMarkdown(text) } });
+    }
+    return children.length
+        ? [{ id: 'builtin-footer', type: 'container', settings: { direction: 'column', align: 'stretch', justify: 'start', wrap: false }, children }]
+        : [];
+}
+
+/** The header or footer element of a page ('' when the page has none). */
+function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
+    const choice = chromeChoice(ctx, kind);
+    if (!choice) {
         return '';
     }
-    return (
-        '<footer class="qs-footer"><div class="qs-footer-inner">' +
-        (list ? `<nav aria-label="Footer"><ul class="qs-footer-menu">${list}</ul></nav>` : '') +
-        (text ? `<p class="qs-footer-text">${esc(text).replace(/\r?\n/g, '<br>')}</p>` : '') +
-        '</div></footer>'
-    );
+    const part = 'part' in choice ? choice.part : null;
+    const blocks = part ? (part.document.blocks as BlockNode[]) : kind === 'header' ? builtinHeader(ctx) : builtinFooter(ctx);
+    if (part) {
+        for (const e of validateDocument(part.document, catalog, undefined, { part: part.kind })) {
+            warnOnce(ctx, `Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
+        }
+    }
+    const savedScope = ctx.scope;
+    const savedFirst = ctx.firstImage;
+    ctx.scope = kind === 'header' ? 'h-' : 'f-';
+    ctx.part = 'shared';
+    ctx.firstImage = false;
+    ctx.builtin = !part;
+    const inner = blocks.map((b) => renderBlock(b, ctx, false, 1)).join('');
+    ctx.scope = savedScope;
+    ctx.part = null;
+    ctx.builtin = false;
+    ctx.firstImage = savedFirst;
+    if (inner === '') {
+        return '';
+    }
+    const mark = ctx.preview ? ` data-qs-part="${part ? esc(part.id) : 'builtin-' + kind}"` : '';
+    return `<${kind} class="qs-${kind}"${mark}>${inner}</${kind}>`;
 }
 
 function headHtml(ctx: RenderCtx, page: BundlePage, title: string, opts: { notFound?: boolean; itemKey?: string }, stylesheet: string): string {
@@ -190,6 +201,11 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         preview,
         warnings,
         pagesById,
+        partsById: new Map((Array.isArray(bundle.parts) ? bundle.parts : []).filter(isObject).map((p) => [p.id, p])),
+        scope: '',
+        scopeCounter: 0,
+        part: null,
+        builtin: false,
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
         defs: new Map(catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
@@ -236,13 +252,13 @@ function renderPage(
     const title = seoTitle || (isHome || !page.title ? siteTitle : `${page.title} · ${siteTitle}`);
 
     const layout = page.layout === 'narrow' || page.layout === 'landing' ? page.layout : 'default';
-    const header = layout === 'landing' ? '' : headerHtml(ctx);
+    const header = chromeHtml(ctx, 'header');
     const main =
         `<main id="main" class="qs-main${layout === 'narrow' ? ' qs-main-narrow' : ''}">` +
         (ctx.h1Block ? '' : `<h1 class="qs-sr">${esc((ctx.item && seoTitle) || page.title || siteTitle)}</h1>`) +
         blocks.map((b) => renderBlock(b, ctx, false, 1)).join('') +
         '</main>';
-    const footer = layout === 'landing' ? '' : footerHtml(ctx);
+    const footer = chromeHtml(ctx, 'footer');
     const itemKey = ctx.item && ctx.item.info.keyField ? token(ctx, ctx.item.info.keyField, 'seg') : undefined;
     return {
         page,
@@ -284,7 +300,7 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
         html: (stylesheet) =>
             finalizeHtml(
                 headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, raw(ctx, stylesheet)) +
-                    bodyHtml('qs-page-default', headerHtml(ctx), main, footerHtml(ctx)),
+                    bodyHtml('qs-page-default', chromeHtml(ctx, 'header'), main, chromeHtml(ctx, 'footer')),
                 ctx,
             ),
     };

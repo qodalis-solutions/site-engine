@@ -1,5 +1,5 @@
 import { resolveTheme } from './theme';
-import type { BundleForm, BundleMedia, BundlePage, CollectionInfo, MenuItem, SiteBundle } from './types';
+import type { BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, MenuItem, SiteBundle } from './types';
 import { isObject } from './util';
 
 export const BASE_PATH = /^(\/[a-z0-9][a-z0-9-]{0,62}){0,3}$/;
@@ -102,6 +102,8 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
             updatedAt: str(p, 'updatedAt'),
             kind: own(p, 'kind') === 'item' ? 'item' : 'page',
             itemCollection: idOrNull(p, 'itemCollection'),
+            header: idOrNull(p, 'header') ?? 'default',
+            footer: idOrNull(p, 'footer') ?? 'default',
         });
     }
 
@@ -136,6 +138,23 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
                     contentType: str(m, 'contentType'),
                 };
             }
+        }
+    }
+
+    const partsIn = own(input, 'parts');
+    const parts: BundlePart[] = [];
+    const partIds = new Set<string>();
+    for (const p of Array.isArray(partsIn) ? partsIn : []) {
+        const kind = isObject(p) ? own(p, 'kind') : undefined;
+        const id = isObject(p) ? str(p, 'id') : '';
+        if (!isObject(p) || id === '' || (kind !== 'header' && kind !== 'footer' && kind !== 'shared')) {
+            warnings.push('A part without an id or with an unknown kind is skipped');
+        } else if (partIds.has(id)) {
+            warnings.push(`The part ${id} is listed twice: the first one is used`);
+        } else {
+            partIds.add(id);
+            const doc = own(p, 'document');
+            parts.push({ id, kind, name: str(p, 'name'), document: (isObject(doc) ? doc : { version: 1, blocks: [] }) as unknown as BundlePart['document'] });
         }
     }
 
@@ -176,11 +195,14 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
                 indexable: own(site, 'indexable') === true,
                 theme: resolveTheme(own(site, 'theme')),
                 homePageId: str(site, 'homePageId'),
+                header: idOrNull(site, 'header'),
+                footer: idOrNull(site, 'footer'),
             },
             pages,
             menus,
             forms,
             media,
+            parts,
             collections,
         },
     };

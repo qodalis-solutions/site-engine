@@ -1,0 +1,164 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { partsCases } from '../scripts/parts-cases';
+import { partsVectorFile } from '../scripts/vector-files';
+import { block, doc, makeBundle, makePage, MEDIA, url } from '../scripts/fixtures';
+import { buildSite, renderPreview, validateChrome, validateParts } from '../src';
+import type { BundlePart, SiteBundle } from '../src';
+import { assertSafeHtml } from './helpers';
+
+describe('vectors/parts.json', () => {
+    const file = join(__dirname, '..', 'vectors', 'parts.json');
+    const cases = JSON.parse(readFileSync(file, 'utf8')) as ReturnType<typeof partsCases>;
+    it('is up to date (run `npm run vectors`)', () => {
+        expect(readFileSync(file, 'utf8')).toBe(partsVectorFile());
+        expect(cases.length).toBeGreaterThanOrEqual(25);
+    });
+    for (const c of cases) {
+        it(c.name, () => {
+            const errors =
+                c.fn === 'parts'
+                    ? validateParts(c.input)
+                    : validateChrome(c.input as { header?: unknown; footer?: unknown }, c.parts, { site: c.fn === 'site' });
+            expect(errors.map((e) => ({ path: e.path, code: e.code }))).toEqual(c.errors);
+        });
+    }
+});
+
+const header: BundlePart = {
+    id: 'HD1',
+    kind: 'header',
+    document: doc(block('hd', 'container', { direction: 'row', justify: 'between' }, [block('hd-l', 'logo', { text: 'Custom brand' }), block('hd-m', 'menu', { menu: 'MENU1', layout: 'bar' })])),
+};
+const footer: BundlePart = { id: 'FT1', kind: 'footer', document: doc(block('ft', 'richText', { body: 'Custom footer' }), block('ft-s', 'social', { items: [{ network: 'github', link: url('https://github.com/x') }] })) };
+const shared: BundlePart = { id: 'SH1', kind: 'shared', document: doc(block('sh-t', 'tabs', { items: [{ label: 'A', body: 'a' }, { label: 'B', body: 'b' }] })) };
+const menus = [{ id: 'MENU1', items: [{ label: 'About', link: { type: 'page' as const, pageId: 'P2' } }] }];
+
+const withParts = (pages: SiteBundle['pages'], site: Partial<SiteBundle['site']> = {}, parts = [header, footer, shared]): SiteBundle =>
+    makeBundle({ headerMenuId: 'MENU1', footerText: 'Built-in footer', ...site }, pages, { menus, media: MEDIA, parts });
+const at = (b: SiteBundle, path: string): string => buildSite(b).files.find((f) => f.path === path)!.content;
+
+describe('headers and footers from parts', () => {
+    it('a site without parts gets the built-in header and footer, with the content of the fixed ones', () => {
+        const html = at(makeBundle({ headerMenuId: 'MENU1', footerMenuId: 'MENU1', footerText: 'Line one\nLine *two*', logoMediaId: 'M3', title: 'Acme Inc.' }, [makePage('P1', '/', 'Home', doc()), makePage('P2', '/about', 'About', doc())], { menus, media: MEDIA }), '/');
+        expect(html).toMatch(/<header class="qs-header"><div class="qs-b qs-container qs-dir-row [^"]*qs-top">/);
+        expect(html).toContain('<a class="qs-brand" href="/"><img');
+        expect(html).toContain('<nav class="qs-nav-desktop" aria-label="Main"><ul class="qs-menu"><li><a href="/about">About</a></li></ul></nav>');
+        expect(html).toContain('<details class="qs-mobile">');
+        expect(html).toContain('<nav aria-label="Footer"><ul class="qs-footer-menu"><li><a href="/about">About</a></li></ul></nav>');
+        expect(html).toMatch(/<p>Line one<br>\s*Line \*two\*<\/p>/);
+        expect(html).not.toContain('<em>');
+    });
+
+    it('the built-in header has no menu when there is none, and no footer when there is nothing to show', () => {
+        const html = at(makeBundle({}, [makePage('P1', '/', 'Home', doc())]), '/');
+        expect(html).toContain('<header class="qs-header">');
+        expect(html).not.toContain('qs-nav-desktop');
+        expect(html).not.toContain('<footer');
+    });
+
+    it('the site header and footer parts replace the built-in ones on every page', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc()), makePage('P2', '/about', 'About', doc())], { header: 'HD1', footer: 'FT1' });
+        for (const path of ['/', '/about', '/404']) {
+            const html = at(b, path);
+            expect(html, path).toContain('Custom brand');
+            expect(html, path).toContain('Custom footer');
+            expect(html, path).not.toContain('Built-in footer');
+            expect(html, path).toContain('aria-label="GitHub"');
+        }
+    });
+
+    it('a page chooses none, default or a part', () => {
+        const b = withParts(
+            [
+                makePage('P1', '/', 'Home', doc()),
+                makePage('P2', '/about', 'About', doc(), { header: 'none', footer: 'none' }),
+                makePage('P3', '/own', 'Own', doc(), { header: 'HD1', footer: 'default' }),
+                makePage('P4', '/promo', 'Promo', doc(), { layout: 'landing', header: 'HD1' }),
+            ],
+        );
+        expect(at(b, '/')).toContain('qs-nav-desktop');
+        expect(at(b, '/')).toContain('Built-in footer');
+        const none = at(b, '/about');
+        expect(none).not.toContain('<header');
+        expect(none).not.toContain('<footer');
+        expect(at(b, '/own')).toContain('Custom brand');
+        expect(at(b, '/own')).toContain('Built-in footer');
+        const landing = at(b, '/promo');
+        expect(landing).not.toContain('<header');
+        expect(landing).not.toContain('<footer');
+    });
+
+    it('an unknown part or one of the wrong kind falls back to the built-in one, with a warning', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc(), { header: 'NOPE', footer: 'HD1' }), makePage('P2', '/about', 'About', doc())]);
+        const out = buildSite(b);
+        const html = out.files.find((f) => f.path === '/')!.content;
+        expect(html).toContain('qs-nav-desktop');
+        expect(html).toContain('Built-in footer');
+        expect(out.warnings.join('\n')).toContain('"NOPE" is not a header part');
+        expect(out.warnings.join('\n')).toContain('"HD1" is not a footer part');
+    });
+
+    it('a part that is invalid is rendered as far as possible, with warnings once', () => {
+        const bad: BundlePart = { id: 'HD1', kind: 'header', document: doc(block('x', 'shared', { part: 'SH1' }), block('y', 'richText', { body: 'Kept' })) };
+        const b = withParts([makePage('P1', '/', 'Home', doc()), makePage('P2', '/a', 'A', doc())], { header: 'HD1' }, [bad, shared]);
+        const out = buildSite(b);
+        expect(out.files.find((f) => f.path === '/')!.content).toContain('Kept');
+        expect(out.warnings.filter((w) => w.includes('shared_in_part'))).toHaveLength(1);
+    });
+
+    it('parts are normalized: unknown kinds and repeated ids are skipped with a warning', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc())], {}, [header, { ...header, kind: 'footer' }, { id: 'X', kind: 'nope' } as unknown as BundlePart]);
+        const out = buildSite(b);
+        expect(out.warnings.join('\n')).toMatch(/listed twice/);
+        expect(out.warnings.join('\n')).toMatch(/unknown kind/);
+    });
+});
+
+describe('the shared block', () => {
+    it('renders the blocks of a shared part where it stands', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc(block('s', 'shared', { part: 'SH1' })))]);
+        const html = at(b, '/');
+        expect(html).toMatch(/<div class="qs-b qs-shared qs-top">/);
+        expect(html).toContain('qs-tab-label');
+    });
+
+    it('two uses on a page never repeat an id', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc(block('s1', 'shared', { part: 'SH1' }), block('s2', 'shared', { part: 'SH1' })))]);
+        const html = at(b, '/');
+        const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+        expect(new Set(ids).size).toBe(ids.length);
+        expect(html).toContain('id="s1-sh-t-t0"');
+        expect(html).toContain('id="s2-sh-t-t0"');
+    });
+
+    it('an unknown part, or one of another kind, shows nothing (a placeholder in the preview) and warns', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc(block('s', 'shared', { part: 'HD1' }), block('t', 'shared', { part: 'NOPE' })))]);
+        const out = buildSite(b);
+        expect(out.files.find((f) => f.path === '/')!.content).not.toContain('qs-shared');
+        expect(out.warnings.join('\n')).toContain('the shared part HD1');
+        expect(renderPreview(b, 'P1')).toContain('qs-placeholder');
+    });
+});
+
+describe('preview of parts', () => {
+    it('marks the part roots and keeps data-block-id on the blocks of parts, but not on the built-in ones', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc(block('s', 'shared', { part: 'SH1' })))], { header: 'HD1' });
+        const html = renderPreview(b, 'P1');
+        expect(html).toContain('<header class="qs-header" data-qs-part="HD1">');
+        expect(html).toContain('data-block-id="hd-l"');
+        expect(html).toMatch(/<footer class="qs-footer" data-qs-part="builtin-footer">/);
+        expect(html).not.toContain('data-block-id="builtin-');
+        expect(html).toMatch(/qs-shared qs-top" data-block-id="s" data-qs-part="SH1"/);
+        expect(html).toContain('data-block-id="sh-t"');
+        assertSafeHtml(html, { allowStyleElement: true });
+    });
+
+    it('none of it is in a real build', () => {
+        const b = withParts([makePage('P1', '/', 'Home', doc(block('s', 'shared', { part: 'SH1' })))], { header: 'HD1' });
+        const html = at(b, '/');
+        expect(html).not.toContain('data-qs-part');
+        expect(html).not.toContain('data-block-id');
+    });
+});

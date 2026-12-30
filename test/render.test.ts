@@ -258,7 +258,7 @@ describe('page structure', () => {
 
     it('sets the language and writes the footer text escaped with line breaks', () => {
         expect(byPath(renderBundles().prefixed)['/'].content).toContain('<html lang="ro">');
-        expect(byPath(renderBundles()['all-blocks'])['/'].content).toContain('<p class="qs-footer-text">Copyright Acme.<br>All rights reserved.</p>');
+        expect(byPath(renderBundles()['all-blocks'])['/'].content).toMatch(/<footer class="qs-footer"[^>]*>.*<p>Copyright Acme\.<br>\s*All rights reserved\.<\/p>/s);
     });
 });
 
@@ -383,7 +383,8 @@ describe('renderPreview', () => {
         expect(html).not.toContain('rel="stylesheet"');
         expect(html).toContain('--qs-primary: #2f5bea;');
         const count = (bs: BlockNode[]): number => bs.reduce((n, b) => n + 1 + count(b.children ?? []), 0);
-        const expected = count(allBlocksDocument().blocks);
+        // the shared part of the bundle adds two blocks (shared1 renders sh-t and sh-b)
+        const expected = count(allBlocksDocument().blocks) + 2;
         expect(html.match(/ data-block-id="/g)).toHaveLength(expected);
         for (const id of ['hero1', 'intro-s', 'intro-c', 'intro-t', 'form1', 'stats1']) {
             expect(html).toMatch(new RegExp(`<[a-z0-9]+ class="qs-b [^"]*"(?: id="[^"]*")? data-block-id="${id}">`));

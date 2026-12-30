@@ -633,6 +633,30 @@
               }
             },
             {
+              "id": "menu1",
+              "type": "menu",
+              "settings": {
+                "menu": "MENU2",
+                "layout": "inline",
+                "align": "center"
+              }
+            },
+            {
+              "id": "logo1",
+              "type": "logo",
+              "settings": {
+                "size": "small",
+                "text": "Acme"
+              }
+            },
+            {
+              "id": "shared1",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
               "id": "form1",
               "type": "form",
               "settings": {
@@ -888,15 +912,50 @@
         "height": null,
         "contentType": "image/gif"
       }
-    }
+    },
+    "parts": [
+      {
+        "id": "SH1",
+        "kind": "shared",
+        "name": "Contact strip",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "sh-t",
+              "type": "richText",
+              "settings": {
+                "body": "Call **us**: 0123"
+              }
+            },
+            {
+              "id": "sh-b",
+              "type": "buttons",
+              "settings": {
+                "items": [
+                  {
+                    "label": "Write",
+                    "link": {
+                      "type": "url",
+                      "url": "/contact"
+                    },
+                    "style": "primary"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
   },
   "files": {
-    "/": "565a9d8f753be17de0469b1cb105de3553bd26e1b4fcba53d76531345a62e3ec",
-    "/about": "ceb5de46a9ebef3aae0eb0ce1b06250fef26653dbd2bffeb14d0db315b0263c1",
-    "/about/team": "1bd3b894bcd805465067df7ce18e2e28e51ecd917b0fc3ec5d3b61a78d74324d",
-    "/404": "c9a8eb7b8aca0f2eac587b70277f9d3d724fb688e64c8a44f8120342b42ef208",
+    "/": "43e76de54a773674af69301f356a5c35e75fc34d63298c758eae55bf542869e7",
+    "/about": "83620a96612ab87ded8d3310926a34b063502fd009f2db89bd39cb4085659bd3",
+    "/about/team": "c1ac5dd978889b5346a0c734cb25afb74ec6fb2e48f01879f708963e53f92947",
+    "/404": "ac1fc1d5862f8ea3e8853406a261b481c1fe517a8762b8ac0a9c3d0b38e25b85",
     "/sitemap.xml": "36d2744401a0d47b830a65eb92957abfbde79b22801c9c40c79bf09d82f5efb8",
     "/robots.txt": "316d29a60270c66b7555f0e80fcb9a039458be20c576cfe3c6cd73b5d68a67a2",
-    "/assets/site.237c53cca9f7.css": "237c53cca9f78b57d2cade1a15a9c85e76f077e3e11d2e8240e04e6cbf617883"
+    "/assets/site.0abc09d710ae.css": "0abc09d710aefbe0a66ddf7b7fe12ac74eaeeb6862dcbad2dad9bf39dac890e7"
   }
 }

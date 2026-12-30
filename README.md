@@ -519,6 +519,41 @@ old widths were 640 to 959 and 959 and up.)
 No inline style and no per-page stylesheet: the site stylesheet gets the rules of the classes the site uses (only those),
 and a background image is a rule with the media address.
 
+## Parts: headers, footers and shared blocks
+
+`SiteBundle.parts` is a list of `{ id, kind: 'header' | 'footer' | 'shared', name?, document }`. The document of a part is a
+page document (same blocks, styles and limits). A part is rendered where it is used:
+
+- `site.header` / `site.footer`: the id of the header / footer part every page uses; `null` or absent: the **built-in** one.
+- `BundlePage.header` / `.footer`: `default` (the site's, or the built-in one; also when absent), `none`, or the id of a part of that kind.
+  A page with `layout: 'landing'` never has a header or a footer.
+- The **built-in header** is the document `container(row, between) [ logo, menu(site.headerMenuId, bar) ]` (no menu block when
+  `headerMenuId` is null); the **built-in footer** is `container(column) [ menu(site.footerMenuId, inline), richText(site.footerText) ]`,
+  each only when there is something to show, and nothing at all when there is neither a footer menu nor a footer text. The
+  footer text is escaped, so it keeps being plain text (line breaks stay line breaks). Both have the content of the fixed header
+  and footer the engine wrote before, with the markup of blocks.
+- The element is `<header class="qs-header">` / `<footer class="qs-footer">` and holds the part's blocks as top-level blocks.
+- A part that is not in the bundle, or is of another kind, is replaced by the built-in one with a warning.
+- Prepared bundles drop parts with an unknown kind or without an id (and a repeated id) with a warning.
+
+**Blocks.** `shared` (field `part`, type `part`: a part of kind `shared`) renders that part's blocks where it stands, as a
+`div.qs-shared` that keeps the block's `data-block-id` in the preview. `menu` (field `menu`, type `menu`: a menu id; `layout`
+`bar` = the desktop list that collapses to a button below 960 px, `vertical`, `inline`; `align`) and `logo` (`image`, default the
+site logo; `text`, default the site title; `size`) are blocks too, so a header is built from them. A block used in a part keeps
+its `data-block-id` in the preview; element ids a block writes (`tabs`) are prefixed per part (`h-`, `f-`, `s1-`, `s2-`...), so a shared
+part used twice on a page never repeats an id. A form inside a shared part should be used once per page: its message anchors
+are the block's id, which the server redirects to.
+
+**Validation.** `validateDocument(doc, catalog, refs, page)` takes `refs.menuIds` (`unknown_menu` at a `menu` field, only when
+given), `refs.parts` (`{ id: { kind } }`: `unknown_part` and `wrong_part_kind` at a `part` field, only when given) and
+`page.part` (`'header' | 'footer' | 'shared'`: the document is the document of a part, so a `shared` block is `shared_in_part`
+at `<block>.type`, which comes before the other errors of the block). `validateChrome({ header, footer }, parts?, { site? })` checks the
+`header` and `footer` of a page (`default` and `none` allowed) or, with `site: true`, of the site: not text → `invalid_type`,
+longer than 64 → `too_long`, not a part → `unknown_part`, a part of another kind → `wrong_part_kind`, at `header` or `footer`;
+`null` and `''` are absent. `validateParts(parts)` checks the list (`invalid_type`, `required`, `invalid_id` for an id outside
+`[A-Za-z0-9_-]{1,64}`, `duplicate_id`, `invalid_option` for a kind). `vectors/parts.json` pins `validateChrome` and `validateParts`
+(`fn`: `page`, `site` or `parts`).
+
 ## Vectors
 
 `vectors/` is committed and shipped in the package.

@@ -66,6 +66,13 @@ const list = (name: string, label: string, itemFields: Field[], itemLabel: strin
     ...extra,
 });
 
+const menuField = (name: string, label: string, extra: Partial<Field> = {}): Field => ({
+    name,
+    label,
+    type: 'menu',
+    ...extra,
+});
+
 const datafield = (name: string, label: string, extra: Partial<Field> = {}): Field => ({
     name,
     label,
@@ -538,6 +545,32 @@ const blocks: BlockDefinition[] = [
         ],
     },
     {
+        type: 'menu',
+        title: 'Menu',
+        category: 'content',
+        fields: [
+            menuField('menu', 'Menu', { required: true }),
+            select('layout', 'Layout', [['bar', 'Bar (collapses to a button on a phone)'], ['vertical', 'Vertical list'], ['inline', 'Inline links']], 'bar'),
+            select('align', 'Alignment', ['left', 'center', 'right'], 'left'),
+        ],
+    },
+    {
+        type: 'logo',
+        title: 'Logo',
+        category: 'media',
+        fields: [
+            media('image', 'Logo (default: the site logo)'),
+            str('text', 'Text (default: the site title)', { maxLength: 100 }),
+            select('size', 'Size', ['small', 'medium', 'large'], 'medium'),
+        ],
+    },
+    {
+        type: 'shared',
+        title: 'Shared block',
+        category: 'layout',
+        fields: [{ name: 'part', label: 'Shared part', type: 'part', required: true }],
+    },
+    {
         type: 'data-list',
         title: 'Data list',
         category: 'content',
@@ -613,6 +646,9 @@ const blocks: BlockDefinition[] = [
 /** The style keys of a block: all of them for containers, all but `gap` for content blocks, a few for the small ones. */
 const STYLES_BY_TYPE: Record<string, string[]> = {
     spacer: ['marginTop', 'marginBottom', 'hidden'],
+    menu: ['marginTop', 'marginBottom', 'align', 'textSize', 'textColor', 'hidden'],
+    logo: ['marginTop', 'marginBottom', 'paddingTop', 'paddingBottom', 'hidden'],
+    shared: ['marginTop', 'marginBottom', 'hidden'],
 };
 for (const b of blocks) {
     b.styles = STYLES_BY_TYPE[b.type] ?? (b.container ? CONTAINER_STYLES : DEFAULT_STYLES);

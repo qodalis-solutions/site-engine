@@ -13,7 +13,7 @@ describe('catalog', () => {
         expect(catalog.blocks.map((b) => b.type)).toEqual([
             'section', 'columns', 'spacer', 'hero', 'richText', 'image', 'gallery', 'video', 'cards', 'features',
             'cta', 'pricing', 'faq', 'testimonials', 'logos', 'stats', 'heading',
-            'container', 'grid', 'buttons', 'divider', 'iconList', 'quote', 'table', 'tabs', 'carousel', 'steps', 'team', 'banner', 'breadcrumbs', 'social',
+            'container', 'grid', 'buttons', 'divider', 'iconList', 'quote', 'table', 'tabs', 'carousel', 'steps', 'team', 'banner', 'breadcrumbs', 'social', 'menu', 'logo', 'shared',
             'data-list', 'data-text', 'data-image', 'form',
         ]);
         expect(catalog.blocks.filter((b) => b.container).map((b) => b.type)).toEqual(['section', 'columns', 'container', 'grid']);
@@ -68,6 +68,8 @@ describe('templates and newBlock', () => {
                 }
                 if (f.required && f.type === 'markdown') block.settings[f.name] = 'x';
                 if (f.required && f.type === 'media') block.settings[f.name] = 'M1';
+                if (f.required && f.type === 'menu') block.settings[f.name] = 'MENU1';
+                if (f.required && f.type === 'part') block.settings[f.name] = 'SH1';
                 if (f.required && f.type === 'form') block.settings[f.name] = 'F1';
                 if (f.required && f.type === 'collection') block.settings[f.name] = 'content/articles';
                 if ((f.required || f.requiredWhen) && f.type === 'datafield') block.settings[f.name] = 'title';

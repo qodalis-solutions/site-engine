@@ -1,13 +1,13 @@
 export { ENGINE, ENGINE_VERSION } from './version';
 export { catalog } from './catalog';
-export { validateDocument } from './validate';
+export { validateDocument, validateChrome, validateParts } from './validate';
 export { normalizeDocument } from './normalize';
 export { queryRows, formatNumber } from './data';
 export type { DataFilter, DataSort, QueryOptions } from './data';
 export { renderMarkdownLite } from './mdlite';
 export { fillTemplate, formatDate, encodeSegment, pagerUrl } from './template';
 export type { FillContext, RowSource } from './template';
-export { validateTheme, compileTheme, contrastRatio, defaultTheme } from './theme';
+export { validateTheme, resolveTheme, compileTheme, contrastRatio, defaultTheme } from './theme';
 export { buildSite, renderPreview } from './site';
 export type { PreviewOptions } from './site';
 export { templates, newBlock } from './templates';

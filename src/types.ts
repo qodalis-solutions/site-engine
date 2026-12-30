@@ -59,6 +59,10 @@ export type FieldType =
     | 'form'
     | 'collection'
     | 'datafield'
+    /** The id of a menu of the site. */
+    | 'menu'
+    /** The id of a shared part of the site. */
+    | 'part'
     | 'list';
 
 export interface Field {
@@ -136,6 +140,10 @@ export interface Refs {
     mediaIds: Iterable<string>;
     formIds: Iterable<string>;
     pageIds: Iterable<string>;
+    /** Ids of the site's menus (`menu` fields); absent: not checked. */
+    menuIds?: Iterable<string>;
+    /** Part id → `{ kind }`: the parts of the site (`part` fields and the `header`/`footer` of a page); absent: not checked. */
+    parts?: Record<string, { kind: PartKind }>;
     /** Ids of the theme's palette colours (`palette:<id>` in a style); absent: not checked. */
     paletteIds?: Iterable<string>;
     /** Collection id (`<source>/<collection>`) → what the site may use. A missing object means no collection is known. */
@@ -146,6 +154,8 @@ export interface Refs {
 
 /** What the validator needs to know about the page that holds the document. */
 export interface PageContext {
+    /** The document is the document of a part of this kind, not of a page: a `shared` block is then `shared_in_part`. */
+    part?: PartKind;
     /** `page` (default) or `item`. */
     kind?: 'page' | 'item';
     itemCollection?: string | null;
@@ -264,6 +274,17 @@ export interface BundleMedia {
     contentType: string;
 }
 
+export type PartKind = 'header' | 'footer' | 'shared';
+
+/** A header, a footer or a shared piece of page: a document the site renders on its pages. */
+export interface BundlePart {
+    /** `[A-Za-z0-9_-]{1,64}`. */
+    id: string;
+    kind: PartKind;
+    name?: string;
+    document: PageDocument;
+}
+
 export interface BundlePage {
     id: string;
     /** '/', '/about', '/about/team'. */
@@ -283,6 +304,10 @@ export interface BundlePage {
     /** `page` (default) or `item`: an item page is served once per row of `itemCollection`, at `<path>/<key>`. */
     kind?: 'page' | 'item';
     itemCollection?: string | null;
+    /** `default` (the site's header, or the built-in one), `none` or the id of a part of kind `header`. */
+    header?: string;
+    /** `default`, `none` or the id of a part of kind `footer`. */
+    footer?: string;
 }
 
 export interface SiteBundle {
@@ -306,12 +331,18 @@ export interface SiteBundle {
         indexable: boolean;
         theme: ThemeTokens;
         homePageId: string;
+        /** The id of the header part pages use by default; null or absent: the built-in header (the logo and the header menu). */
+        header?: string | null;
+        /** The id of the footer part pages use by default; null or absent: the built-in footer (the footer menu and text). */
+        footer?: string | null;
     };
     /** The pages to render. */
     pages: BundlePage[];
     menus: Array<{ id: string; items: MenuItem[] }>;
     forms: BundleForm[];
     media: Record<string, BundleMedia>;
+    /** Headers, footers and shared pieces; absent: none. */
+    parts?: BundlePart[];
     /** The collections the site may use, by id (`<source>/<collection>`), with their public fields. */
     collections?: Record<string, CollectionInfo>;
 }
