@@ -331,7 +331,7 @@ describe('the catalogue and validation of data blocks', () => {
     it('has the three data blocks, two of them for item pages only', () => {
         expect(catalog.blocks.filter((b) => b.itemPageOnly).map((b) => b.type)).toEqual(['data-text', 'data-image']);
         expect(catalog.blocks.find((b) => b.type === 'data-list')!.fields.map((f) => f.name)).toEqual([
-            'collection', 'layout', 'titleField', 'textField', 'imageField', 'dateField', 'columns', 'linkTo', 'itemPage', 'linkField', 'filters', 'sortField', 'sortDir', 'size', 'paged', 'heading', 'emptyText',
+            'collection', 'layout', 'titleField', 'textField', 'imageField', 'dateField', 'columns', 'linkTo', 'itemPage', 'linkField', 'filters', 'sortField', 'sortDir', 'size', 'paged', 'heading', 'emptyText', 'rowActionLabel', 'rowAction',
         ]);
     });
 
@@ -417,7 +417,7 @@ describe('tokens never reach an address', () => {
                 for (const g of f.itemFields ?? []) if (g.tokens === false) off.push(`${def.type}.${f.name}.${g.name}`);
             }
         }
-        expect(off.sort()).toEqual(['data-list.columns.label', 'data-list.emptyText', 'data-list.filters.value', 'data-list.heading', 'video.url']);
+        expect(off.sort()).toEqual(['data-list.columns.label', 'data-list.emptyText', 'data-list.filters.value', 'data-list.heading', 'data-list.rowActionLabel', 'video.url']);
     });
 
     it('data-list settings are literal text on an item page: no placeholder in the marker, the empty text is not a token', () => {

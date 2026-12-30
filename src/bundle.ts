@@ -1,6 +1,7 @@
 import { resolveTheme } from './theme';
 import { pathProblem } from './theme-package';
 import type { BlockPack, BundleForm, BundleMedia, BundlePage, BundlePart, BundleTheme, CollectionInfo, MenuItem, SiteBundle, ThemeFont } from './types';
+import { usableSiteTexts } from './site-texts';
 import { usableSiteActions } from './site-actions';
 import { usableSiteScripts } from './site-scripts';
 import { isObject, sortedKeys } from './util';
@@ -267,6 +268,8 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
 
     const siteScripts = usableSiteScripts(own(site, 'scripts'));
     warnings.push(...siteScripts.problems);
+    const siteTexts = usableSiteTexts(own(site, 'texts'));
+    warnings.push(...siteTexts.problems);
     const siteActions = usableSiteActions(own(site, 'actions'));
     warnings.push(...siteActions.problems);
     const theme = prepareTheme(own(input, 'theme'), warnings);
@@ -294,6 +297,7 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
                 header: idOrNull(site, 'header'),
                 footer: idOrNull(site, 'footer'),
                 ...(siteScripts.scripts.length > 0 ? { scripts: siteScripts.scripts } : {}),
+                ...(Object.keys(siteTexts.texts).length > 0 ? { texts: siteTexts.texts } : {}),
                 ...(siteActions.actions.length > 0 ? { actions: siteActions.actions } : {}),
                 ...(own(site, 'flows') === false ? { flows: false } : {}),
                 ...(typeof own(site, 'actionsPath') === 'string' ? { actionsPath: own(site, 'actionsPath') as string } : {}),

@@ -27,6 +27,8 @@ function applyChanges(base: VFile[], changes: ReturnType<typeof packageCases>[nu
 import { blockMarkupCases, buildCase, packCases, svgCases, zipCases } from '../scripts/site-theme-security-cases';
 import { checkBlockMarkup } from '../src/script-forms';
 import { sha256Hex } from '../src/sha256';
+import { textBindingCases, textBindingResult, textsBuildCases, textsValidationCases } from '../scripts/site-texts-cases';
+import { validateSiteTexts } from '../src/site-texts';
 import { actionLinkCases, actionLinkResult, actionsBuildCases, actionsValidationCases } from '../scripts/site-actions-cases';
 import { validateSiteActions } from '../src/site-actions';
 import { siteScriptFiles, validateSiteScripts } from '../src/site-scripts';
@@ -185,6 +187,23 @@ describe('vectors/site-theme (review of 2026-12-30)', () => {
         for (const c of actionsBuildCases()) {
             const out = buildSite(c.bundle);
             expect(out.files.find((f) => f.path === '/')?.content, c.name).toBe(c.html);
+            expect(out.warnings, c.name).toEqual(c.warnings);
+        }
+    });
+
+    it('site texts: validation, bindings, builds', () => {
+        for (const c of textsValidationCases()) {
+            expect(validateSiteTexts(c.texts).map((e) => ({ path: e.path, code: e.code })), c.name).toEqual(c.errors);
+        }
+        for (const c of textBindingCases()) {
+            expect(textBindingResult(c), c.name).toEqual(c.errors);
+        }
+        for (const c of textsBuildCases()) {
+            const out = buildSite(c.bundle);
+            for (const [path, html] of Object.entries(c.html)) {
+                expect(out.files.find((f) => f.path === path)?.content, `${c.name} ${path}`).toBe(html);
+            }
+            expect(out.textsUsed, c.name).toEqual(c.textsUsed);
             expect(out.warnings, c.name).toEqual(c.warnings);
         }
     });

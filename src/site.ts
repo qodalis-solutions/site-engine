@@ -15,6 +15,7 @@ import { sha256Hex } from './sha256';
 import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
 import { HASH_LENGTH, ThemeView } from './theme-view';
+import { usableSiteTexts } from './site-texts';
 import { usableSiteActions } from './site-actions';
 import { FORMS_SCRIPT_ADDRESS, FORMS_SCRIPT_BODY, planSiteScripts } from './site-scripts';
 import type { AssetResolver } from './theme-view';
@@ -41,6 +42,8 @@ interface Rendered {
     /** Preview only: the HTML of the block asked for with `capture`, null when the page has no such block. */
     captured?: string | null;
     used: Set<string>;
+    /** The names of the site's texts this page uses. */
+    texts: Set<string>;
     styles: StyleBag;
 }
 
@@ -252,6 +255,8 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         captured: null,
         partId: null,
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
+        texts: usableSiteTexts(bundle.site.texts).texts,
+        textsUsed: new Set(),
         actionsById: new Map(usableSiteActions(bundle.site.actions).actions.map((a) => [a.id, a])),
         defs: new Map(view.catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
@@ -317,6 +322,7 @@ function renderPage(
                 ? null
                 : finalizeHtml((ctx.item ? raw(ctx, `<!--qs:item ${markerJson({ collection: ctx.item.id, months: siteTexts(bundle.site.language).months })}-->`) : '') + ctx.captured, ctx),
         used: ctx.usedTypes,
+        texts: ctx.textsUsed,
         styles: { used: ctx.styleUsed, media: ctx.styleMedia },
         html: (stylesheet) =>
             finalizeHtml(
@@ -354,6 +360,7 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
     return {
         page,
         used: ctx.usedTypes,
+        texts: ctx.textsUsed,
         styles: { used: ctx.styleUsed, media: ctx.styleMedia },
         html: (stylesheet) =>
             finalizeHtml(headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, raw(ctx, stylesheet)) + bodyHtml('qs-page-default', header, main, footer), ctx),
@@ -470,6 +477,13 @@ export function buildSite(input: SiteBundle): BuildResult {
     });
     files.push({ path: '/404', contentType: 'text/html', content: pageFile(notFound, '/404'), status: 404 });
 
+    const textsUsed: Record<string, string[]> = {};
+    for (const r of [...rendered, notFound]) {
+        if (r.texts.size > 0) {
+            Object.defineProperty(textsUsed, r.page.id, { value: [...r.texts].sort(), enumerable: true, writable: true, configurable: true });
+        }
+    }
+
     const baseUrl = bundle.site.baseUrl;
     if (baseUrl) {
         const entries = pages.filter((p) => p.inSitemap === true && !(isObject(p.seo) && p.seo.noindex === true));
@@ -511,7 +525,7 @@ export function buildSite(input: SiteBundle): BuildResult {
     files.push(...view.files());
     warnings.push(...view.warnings);
 
-    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)], scriptHosts: plan.hosts };
+    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)], scriptHosts: plan.hosts, textsUsed };
 }
 
 export interface PreviewOptions {

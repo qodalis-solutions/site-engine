@@ -28,6 +28,7 @@ export type { SiteScriptFile } from './site-scripts';
 export type { SiteScriptPreset, SiteScriptPresetValue } from './site-script-presets';
 export { siteScriptFiles, engineScripts, validateSiteScripts, MAX_SITE_SCRIPTS, MAX_SITE_SCRIPT_CODE } from './site-scripts';
 export { validateSiteActions, placeholderActionLinks, MAX_SITE_ACTIONS } from './site-actions';
+export { validateSiteTexts, MAX_SITE_TEXTS, MAX_SITE_TEXT_LENGTH } from './site-texts';
 export { templates, newBlock } from './templates';
 export { sha256Hex } from './sha256';
 export type * from './types';

@@ -879,6 +879,16 @@ script there is no banner and no file.
 Presets are the vendors' documented loaders as of December 2026; **Meta Pixel, Hotjar and Clarity** use the vendors' standard minified loader and track only the page view, **Matomo** the
 standard async loader (`trackPageView`, `enableLinkTracking`), and GTM omits the `<noscript>` iframe (not allowed in a built page). Vectors: `vectors/site-scripts/{validation,presets,build}.json`.
 
+### Site texts
+
+`bundle.site.texts` is an object of named texts (at most 100; name `[a-z][a-z0-9_]{0,39}`; text up to 2,000 characters, new lines allowed, no other control character): a phone number, opening hours, a
+slogan that appears on many pages. **Any field of type `string`, `text` or `markdown`** (also in the rows of a list, and in own blocks of themes and plugins, which get it through their fields) may hold
+`{ "bind": { "text": "<name>" } }` instead of text: the build writes the site's text there, as it would write the field's own (a `markdown` field renders it as markdown, a `string` field escapes it).
+A name the site does not have gives an empty text and the warning `site_text_missing`. `validateSiteTexts(texts)` returns `{ path, code, message }[]` (codes `invalid_type`, `too_many_texts`,
+`invalid_text_name`, `invalid_text_value`); the build skips an invalid text with `site_text_invalid`; `validateDocument` with `refs.textNames` answers `unknown_text` for a binding to a text that is not in the list
+(a field value that is an object with anything but `bind.text` is `invalid_type` as before). `BuildResult.textsUsed` is `{ <page id>: [names] }` (sorted; only pages that use any, the 404 page has the id `''`;
+the header, footer and shared parts of a page count for that page): when a text changes a host rebuilds only those pages, because the other files do not change byte for byte. Vectors: `vectors/site-texts/{validation,bindings,build}.json`.
+
 ### Buttons that start a flow
 
 `bundle.site.actions` is a list of at most 50 **actions** (`{ id, name, enabled, flowId?, input?, fields?, confirm?, success?, failure?, limit? }`, see `SiteAction`). A visitor never names a flow:
@@ -978,6 +988,7 @@ belongs to the Console.
   the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`; and, from Phase 4, `designs`: every variant, styles with tablet/mobile overrides, `hideOn` in normalized form, palette colours and a dark-preset theme with custom tokens; `parts`: a header part, a footer part, a shared part used twice, a page with `header: 'none'`, a landing page and a theme with `buttons: 'outline'`).
 - `warnings.json`: see "Parts". `theme.json` (46 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
 
+- `site-texts/validation.json` `[{ name, texts, errors }]`; `bindings.json` `[{ name, value, textNames, errors }]` (the value as the `title` of a `hero`, `refs.textNames`); `build.json` `[{ name, bundle, html: { '/', '/about' }, textsUsed, warnings }]`.
 - `site-actions/validation.json` `[{ name, actions, pageIds?, errors: [{ path, code }] }]` (`validateSiteActions`); `links.json` `[{ name, link, actionIds, errors }]` (the link in the `primaryLink` of a `hero`, `validateDocument` with `refs.actionIds`);
   `build.json` `[{ name, bundle, html, formsScript, warnings }]` (one case has the buttons with row values: list, table, item page) (the page `/` byte for byte, whether the forms script file is written, and the warnings).
 - `site-theme/*.json` (from `scripts/site-theme-cases.ts`): `packages.json` `{ base: [{ path, text | base64 }], cases: [{ name, changes, errors, warnings? }] }`

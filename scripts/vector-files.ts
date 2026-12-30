@@ -9,6 +9,7 @@ import { warningsCases } from './warnings-cases';
 import { partsCases } from './parts-cases';
 import { themeCases } from './theme-cases';
 import { validationCases } from './validation-cases';
+import { textBindingCases, textsBuildCases, textsValidationCases } from './site-texts-cases';
 import { actionLinkCases, actionsBuildCases, actionsValidationCases } from './site-actions-cases';
 import { presetCases, scriptsBuildCases, scriptsValidationCases } from './site-scripts-cases';
 import { blockMarkupCases, buildCase, packCases, svgCases, zipCases } from './site-theme-security-cases';
@@ -76,6 +77,9 @@ export function siteThemeVectorFiles(): Record<string, string> {
         'site-theme/packs.json': json(packCases()),
         'site-theme/zip.json': json(zipCases()),
         'site-theme/block-markup.json': json(blockMarkupCases()),
+        'site-texts/validation.json': json(textsValidationCases()),
+        'site-texts/bindings.json': json(textBindingCases()),
+        'site-texts/build.json': json(textsBuildCases()),
         'site-actions/validation.json': json(actionsValidationCases()),
         'site-actions/links.json': json(actionLinkCases().map((c) => ({ ...c, errors: c.errors }))),
         'site-actions/build.json': json(actionsBuildCases()),

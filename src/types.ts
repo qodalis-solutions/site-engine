@@ -211,6 +211,8 @@ export interface Refs {
     pageIds: Iterable<string>;
     /** Ids of the site's actions (`action` link targets); absent: not checked. */
     actionIds?: Iterable<string>;
+    /** Names of the site's texts (`{ bind: { text } }` values); absent: not checked. */
+    textNames?: Iterable<string>;
     /** Ids of the site's menus (`menu` fields); absent: not checked. */
     menuIds?: Iterable<string>;
     /** Part id → `{ kind }`: the parts of the site (`part` fields and the `header`/`footer` of a page); absent: not checked. */
@@ -445,6 +447,8 @@ export interface SiteBundle {
         scripts?: SiteScript[];
         /** The banner texts for the scripts that need consent. */
         consent?: SiteConsentTexts;
+        /** Named texts of the site (at most 100) that any text field can show: `{ bind: { text: '<name>' } }`. */
+        texts?: Record<string, string>;
         /** The actions buttons start (at most 50). */
         actions?: SiteAction[];
         /** `false`: the host has no flows plugin, and buttons that start a flow are left out of the page. Absent: available. */
@@ -483,6 +487,8 @@ export interface BuildResult {
     warnings: string[];
     /** The outside hosts the site's scripts use (their `src`, and what each preset talks to), sorted: a server that sends a Content-Security-Policy adds them to `script-src`, `connect-src` and `img-src`. */
     scriptHosts: string[];
+    /** Page id → the names of the site's texts (`site.texts`) the page uses, sorted; only pages that use any. The 404 page has the id `''`. A host that changes a text rebuilds just these pages. */
+    textsUsed: Record<string, string[]>;
 }
 
 export interface PageTemplate {

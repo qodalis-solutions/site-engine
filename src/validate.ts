@@ -1,3 +1,4 @@
+import { textBinding } from './site-texts';
 import { actionLink, actionValueOk } from './site-actions';
 import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableTooBig } from './table';
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES, MAX_SHARED_BLOCKS } from './catalog';
@@ -23,6 +24,7 @@ interface Ctx {
     forms?: Set<string>;
     pages?: Set<string>;
     actions?: Set<string>;
+    textNames?: Set<string>;
     collections?: Record<string, CollectionInfo>;
     itemPages?: Record<string, string>;
     page: PageContext;
@@ -73,6 +75,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs, pa
         ctx.palette = refs.paletteIds === undefined || refs.paletteIds === null ? undefined : toSet(refs.paletteIds);
         ctx.forms = toSet(refs.formIds);
         ctx.pages = toSet(refs.pageIds);
+        ctx.textNames = refs.textNames === undefined || refs.textNames === null ? undefined : toSet(refs.textNames);
         ctx.actions = refs.actionIds === undefined || refs.actionIds === null ? undefined : toSet(refs.actionIds);
     }
     if (page) {
@@ -380,6 +383,13 @@ function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blo
         case 'string':
         case 'text':
         case 'markdown': {
+            const bound = textBinding(value);
+            if (bound !== null) {
+                if (ctx.textNames && !ctx.textNames.has(bound)) {
+                    add(ctx, path, 'unknown_text', 'The site has no text with this name.', blockId);
+                }
+                return;
+            }
             if (typeof value !== 'string') {
                 add(ctx, path, 'invalid_type', `${field.label} must be text.`, blockId);
                 return;

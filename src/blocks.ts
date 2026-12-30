@@ -1,4 +1,5 @@
 import { catalog, MAX_DEPTH, MAX_PAGE_BYTES, MAX_RENDERED_BLOCKS } from './catalog';
+import { resolveTextBindings } from './site-texts';
 import { actionButton } from './action-button';
 import { actionLink } from './site-actions';
 import { Reader, firstCheckOfPart, hasBlockType, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
@@ -1131,7 +1132,9 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
     }
     ctx.usedTypes.add(def.type);
     const block = node as unknown as BlockNode;
-    const reader = new Reader(isObject(block.settings) ? block.settings : {}, def.fields, '', ctx.preview && !ctx.builtin);
+    const rawSettings = isObject(block.settings) ? block.settings : {};
+    const settings = resolveTextBindings(rawSettings, def.fields, ctx.texts, ctx.textsUsed, (name) => warn(ctx, block.id, `site_text_missing: the site has no text "${name}"`));
+    const reader = new Reader(settings, def.fields, '', ctx.preview && !ctx.builtin);
     const before = ctx.warnings.length;
     const startBytes = ctx.bytes;
     const html = render(block, reader, ctx, nested, depth);

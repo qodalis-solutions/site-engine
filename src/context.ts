@@ -62,6 +62,9 @@ export interface RenderCtx {
     item: { id: string; info: CollectionInfo } | null;
     /** The collection whose row a button being written belongs to (a row of a `data-list`); an item page uses `item`. */
     rowInfo?: CollectionInfo | null;
+    /** The site's named texts, and the names this page used (header, footer and shared parts included). */
+    texts: Record<string, string>;
+    textsUsed: Set<string>;
 }
 
 /** A marker for a trusted fragment: the text is not escaped and is put in after the page is complete. */
