@@ -2,7 +2,7 @@
 'use strict';
 var d = document;
 var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-var art = d.querySelector('.qk-article');
+var art = d.querySelector('.qk-cols-sticky') || d.querySelector('.qk-article');
 var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
 
 function go(el) {
