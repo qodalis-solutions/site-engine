@@ -1,0 +1,44 @@
+{
+  "name": "Numbers: tiles",
+  "category": "Numbers",
+  "blocks": [
+    {
+      "id": "section-40",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "stats-39",
+          "type": "stats",
+          "settings": {
+            "variant": "cards",
+            "columns": "4",
+            "items": [
+              {
+                "value": "9",
+                "label": "Countries on stage"
+              },
+              {
+                "value": "58%",
+                "label": "Of speakers are first-timers"
+              },
+              {
+                "value": "3",
+                "label": "Hours of workshops"
+              },
+              {
+                "value": "0",
+                "label": "Sales pitches"
+              }
+            ]
+          },
+          "variant": "tiles"
+        }
+      ]
+    }
+  ]
+}

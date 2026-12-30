@@ -1,0 +1,68 @@
+{
+  "name": "Tickets: three tiers",
+  "category": "Pricing",
+  "blocks": [
+    {
+      "id": "section-22",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "pricing-21",
+          "type": "pricing",
+          "settings": {
+            "variant": "cards",
+            "title": "Tickets",
+            "text": "Prices include VAT, lunch, coffee and the recordings. Early-bird prices end on 31 July.",
+            "plans": [
+              {
+                "name": "Day pass",
+                "price": "€189",
+                "period": "one day",
+                "description": "Pick Thursday or Friday and change your mind until the week before.",
+                "features": "Every talk on your day\nLunch and coffee\nRecordings and slides\nEntry to the closing party on Friday",
+                "buttonLabel": "Buy a day pass",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "Full pass",
+                "price": "€329",
+                "period": "two days",
+                "description": "Both days, both workshops and the closing party.",
+                "features": "Every talk, both days\nTwo workshop seats\nLunch, coffee and the party\nRecordings and slides",
+                "buttonLabel": "Buy a full pass",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Team pack",
+                "price": "€1,390",
+                "period": "five passes",
+                "description": "Five full passes for one team, with a reserved table at lunch.",
+                "features": "Five full passes\nA reserved lunch table\nOne invoice, one contact\nNames can change until the day before",
+                "buttonLabel": "Ask for a team pack",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          },
+          "variant": "ticket"
+        }
+      ]
+    }
+  ]
+}

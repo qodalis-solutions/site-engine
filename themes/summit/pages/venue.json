@@ -1,0 +1,231 @@
+{
+  "name": "Venue and travel",
+  "description": "Cover hero, the hall, how to get there, where to stay and the venue pictures.",
+  "slug": "venue",
+  "seo": {
+    "title": "Venue and travel: Summit North 2027",
+    "description": "Halvorsen Hall, Nordkai 12, Aldermark: step-free entrances, three rooms, and how to reach it by train, bus, car and air."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-3",
+        "type": "hero",
+        "settings": {
+          "variant": "image-behind",
+          "eyebrow": "Venue and travel",
+          "title": "A hall by the water, seven minutes from the train",
+          "text": "Halvorsen Hall has step-free entrances, three rooms and a quiet room, and a quay for the closing party.",
+          "image": "assets/venue-hall.svg",
+          "primaryLabel": "Get directions",
+          "primaryLink": {
+            "type": "url",
+            "url": "#getting-there"
+          },
+          "secondaryLabel": "Get tickets",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "tickets"
+          }
+        },
+        "variant": "cover"
+      },
+      {
+        "id": "section-64",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large",
+          "anchor": "getting-there"
+        },
+        "children": [
+          {
+            "id": "columns-63",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "richText-61",
+                "type": "richText",
+                "settings": {
+                  "body": "## Halvorsen Hall\n\nA 1920s harbour warehouse turned into a concert and conference hall. Hall A seats 1,200, Room Birch and Room Cedar seat 240 each, and the foyer has a coffee bar that never closes.\n\nAll entrances are step-free, there are hearing loops in every room, and a staffed quiet room is open from the first session to the last.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "iconList-62",
+                "type": "iconList",
+                "settings": {
+                  "title": "Find us",
+                  "columns": "1",
+                  "items": [
+                    {
+                      "icon": "pin",
+                      "text": "Halvorsen Hall, Nordkai 12",
+                      "description": "9021 Aldermark"
+                    },
+                    {
+                      "icon": "clock",
+                      "text": "Doors 08:30 (Thu), 09:00 (Fri)",
+                      "description": "Closing party ends at 20:00 on Friday"
+                    },
+                    {
+                      "icon": "mail",
+                      "text": "venue@summitnorth.example",
+                      "description": "Accessibility and access questions"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-67",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "heading-65",
+            "type": "heading",
+            "settings": {
+              "text": "Getting there",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "features-66",
+            "type": "features",
+            "settings": {
+              "variant": "list",
+              "columns": "2",
+              "title": "",
+              "items": [
+                {
+                  "icon": "rocket",
+                  "title": "By air",
+                  "text": "Aldermark Airport is 25 minutes away on Line 2, which stops at Aldermark Central. Taxis to the hall cost about €38."
+                },
+                {
+                  "icon": "home",
+                  "title": "By train",
+                  "text": "Walk seven minutes from Aldermark Central along the canal to Nordkai. Trains from the south run every twenty minutes."
+                },
+                {
+                  "icon": "globe",
+                  "title": "By bus",
+                  "text": "Bus 14 (Harbour) stops outside the main entrance. Day tickets are free for attendees: show your badge to the driver."
+                },
+                {
+                  "icon": "key",
+                  "title": "By car",
+                  "text": "Car park P3 has 480 places at €12 a day. Charging points and 200 bike racks are at the east door."
+                }
+              ]
+            },
+            "variant": "rows"
+          }
+        ]
+      },
+      {
+        "id": "section-70",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "heading-68",
+            "type": "heading",
+            "settings": {
+              "text": "Where to stay",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "table-69",
+            "type": "table",
+            "settings": {
+              "caption": "Partner hotels, rates for 6 to 8 October, code SUMMIT27",
+              "body": "| Hotel | Walk | From |\n|---|---|---|\n| Quay House | 3 minutes | €118 |\n| Hotel Nordlys | 8 minutes | €96 |\n| Canal Hostel & Rooms | 12 minutes | €64 |",
+              "striped": false,
+              "stickyHeader": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-36",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "gallery-35",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "3",
+              "images": [
+                {
+                  "image": "assets/venue-hall.svg",
+                  "caption": "Hall A, the Main stage"
+                },
+                {
+                  "image": "assets/venue-map.svg",
+                  "caption": "Nordkai and the route from the station"
+                },
+                {
+                  "image": "assets/hero-stage.svg",
+                  "caption": "Last year, from the third row"
+                }
+              ]
+            },
+            "variant": "chamfer"
+          }
+        ]
+      },
+      {
+        "id": "cta-34",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Still not sure?",
+          "text": "Send a note to the team. We answer every message within two working days, including on weekends in September.",
+          "primaryLabel": "Write to us",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Read the FAQ",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "tickets"
+          },
+          "style": "band"
+        },
+        "variant": "dark"
+      }
+    ]
+  }
+}

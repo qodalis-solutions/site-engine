@@ -1,0 +1,28 @@
+{
+  "name": "Hero: cover picture",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-3",
+      "type": "hero",
+      "settings": {
+        "variant": "image-behind",
+        "eyebrow": "Venue and travel",
+        "title": "A hall by the water, seven minutes from the train",
+        "text": "Halvorsen Hall has step-free entrances, three rooms and a quiet room, and a quay for the closing party.",
+        "image": "assets/venue-hall.svg",
+        "primaryLabel": "Get directions",
+        "primaryLink": {
+          "type": "url",
+          "url": "#getting-there"
+        },
+        "secondaryLabel": "Get tickets",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "tickets"
+        }
+      },
+      "variant": "cover"
+    }
+  ]
+}

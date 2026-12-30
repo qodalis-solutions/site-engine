@@ -1,0 +1,295 @@
+{
+  "name": "Speakers",
+  "description": "Eight of the twenty-four speakers with their talks.",
+  "slug": "speakers",
+  "seo": {
+    "title": "Speakers: Summit North 2027",
+    "description": "Meet the people on stage at Summit North 2027, and the talks they give."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-42",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "24 speakers, nine countries",
+          "title": "Speakers",
+          "text": "Engineers, designers and product people who shipped something last year and will say exactly how. Here are the first eight."
+        },
+        "variant": "header"
+      },
+      {
+        "id": "section-53",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "grid-47",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "summitspeaker-43",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Ida Marrow",
+                  "role": "Principal engineer",
+                  "company": "Kestrel & Vane",
+                  "talk": "Opening: what we shipped, what we broke",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-1.svg",
+                  "initials": "IM",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-44",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Tavish Okoro",
+                  "role": "VP of product",
+                  "company": "Oddfellow Systems",
+                  "talk": "Small teams, big releases",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-2.svg",
+                  "initials": "TO",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-45",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Noor Haldane",
+                  "role": "Design lead",
+                  "company": "Plainsight Co-op",
+                  "talk": "Design systems that survive a rewrite",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-3.svg",
+                  "initials": "NH",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-46",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Piotr Sandvik",
+                  "role": "Staff engineer",
+                  "company": "Tern Robotics",
+                  "talk": "Release trains without the whistles",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-4.svg",
+                  "initials": "PS",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              }
+            ]
+          },
+          {
+            "id": "grid-52",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "summitspeaker-48",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Mei-Lin Vasquez",
+                  "role": "Performance engineer",
+                  "company": "Brightmoor Labs",
+                  "talk": "Workshop: profiling real traffic",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-5.svg",
+                  "initials": "MV",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-49",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Ravi Aldous",
+                  "role": "Chief technology officer",
+                  "company": "Fenwick & Dray",
+                  "talk": "Keynote: boring technology, brilliant products",
+                  "talkLabel": "On stage",
+                  "initials": "RA",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-50",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Hedda Torvald",
+                  "role": "Reliability lead",
+                  "company": "Skerry Cloud",
+                  "talk": "Incidents are a team sport",
+                  "talkLabel": "On stage",
+                  "initials": "HT",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-51",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Cormac Bellweather",
+                  "role": "Developer educator",
+                  "company": "Marlowe Press",
+                  "talk": "Writing docs people actually read",
+                  "talkLabel": "On stage",
+                  "initials": "CB",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-56",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "richText-54",
+            "type": "richText",
+            "settings": {
+              "body": "### Want to speak next year?\n\nThe call for talks for 2028 opens in January. Send a short outline of something you built, broke or fixed. First-time speakers get a coach and a rehearsal on stage.",
+              "align": "left",
+              "width": "narrow"
+            }
+          },
+          {
+            "id": "buttons-55",
+            "type": "buttons",
+            "settings": {
+              "align": "left",
+              "items": [
+                {
+                  "label": "Tell us your idea",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "style": "secondary"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-40",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-39",
+            "type": "stats",
+            "settings": {
+              "variant": "cards",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "9",
+                  "label": "Countries on stage"
+                },
+                {
+                  "value": "58%",
+                  "label": "Of speakers are first-timers"
+                },
+                {
+                  "value": "3",
+                  "label": "Hours of workshops"
+                },
+                {
+                  "value": "0",
+                  "label": "Sales pitches"
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "cta-33",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Be in the hall on 7 October",
+          "text": "Early-bird prices end on 31 July. After that the full pass is €389.",
+          "primaryLabel": "Get tickets",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "tickets"
+          },
+          "secondaryLabel": "See the schedule",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "schedule"
+          },
+          "style": "band"
+        },
+        "variant": "stub"
+      }
+    ]
+  }
+}

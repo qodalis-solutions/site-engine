@@ -1,0 +1,82 @@
+{
+  "name": "Schedule: day one at a glance",
+  "category": "Schedule",
+  "blocks": [
+    {
+      "id": "section-18",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "summitschedule-16",
+          "type": "summit:schedule",
+          "settings": {
+            "title": "Day one at a glance",
+            "note": "The first five sessions of Thursday. The full programme for both days is on the schedule page.",
+            "day1Label": "Day one",
+            "day1Num": "07",
+            "day1Date": "Thursday 7 October",
+            "day1Sessions": [
+              {
+                "time": "08:30",
+                "title": "Doors, coffee and badges",
+                "speaker": "",
+                "track": "Everyone",
+                "room": "Foyer"
+              },
+              {
+                "time": "09:30",
+                "title": "Opening: what we shipped, what we broke",
+                "speaker": "Ida Marrow",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "10:30",
+                "title": "Small teams, big releases",
+                "speaker": "Tavish Okoro",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "10:30",
+                "title": "Design systems that survive a rewrite",
+                "speaker": "Noor Haldane",
+                "track": "Build",
+                "room": "Room Birch"
+              },
+              {
+                "time": "11:30",
+                "title": "Release trains without the whistles",
+                "speaker": "Piotr Sandvik",
+                "track": "Ship",
+                "room": "Room Cedar"
+              }
+            ]
+          }
+        },
+        {
+          "id": "buttons-17",
+          "type": "buttons",
+          "settings": {
+            "align": "left",
+            "items": [
+              {
+                "label": "Full schedule",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                },
+                "style": "secondary"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

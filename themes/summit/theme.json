@@ -1,0 +1,722 @@
+{
+  "api": 1,
+  "id": "summit",
+  "name": "Summit",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A loud, energetic theme for conferences, launches, courses and meetups: saturated colour on near-black and paper white, huge dates and numerals, ticket notches, perforation lines and diagonal cuts, a schedule block and a speaker card. Fonts: Big Shoulders Display (headings) and Public Sans (text), SIL Open Font License 1.1 (texts in licenses/), self-hosted from @fontsource-variable.",
+  "license": "MIT",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#f5f5ee",
+      "surface": "#e8e9d6",
+      "text": "#0c0e08",
+      "muted": "#474c3a",
+      "primary": "#c8f000",
+      "primaryText": "#0c0e08",
+      "border": "#cdd0b8"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#0b0d08",
+      "surface": "#161a0f",
+      "text": "#f2f4e8",
+      "muted": "#a9af98",
+      "primary": "#d2fa1e",
+      "primaryText": "#0b0d08",
+      "border": "#2b3120"
+    },
+    "palette": [
+      {
+        "id": "volt",
+        "name": "Voltage",
+        "light": "#c8f000",
+        "dark": "#d2fa1e"
+      },
+      {
+        "id": "night",
+        "name": "Night",
+        "light": "#0c0e08",
+        "dark": "#040503"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "light": "#f5f5ee",
+        "dark": "#f2f4e8"
+      },
+      {
+        "id": "accent",
+        "name": "Spark",
+        "light": "#ff2e93",
+        "dark": "#ff5aa9"
+      },
+      {
+        "id": "steel",
+        "name": "Steel",
+        "light": "#6b7158",
+        "dark": "#8c9378"
+      }
+    ],
+    "fontBody": "geometric",
+    "fontHeading": "geometric",
+    "scale": "regular",
+    "radius": 0,
+    "containerWidth": 1240,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "none",
+    "density": "normal",
+    "headingWeight": 800
+  },
+  "schemes": [
+    {
+      "id": "voltage",
+      "name": "Voltage",
+      "tokens": {}
+    },
+    {
+      "id": "magenta",
+      "name": "Magenta",
+      "tokens": {
+        "colors": {
+          "background": "#fbf4f7",
+          "surface": "#f2e2ea",
+          "text": "#14060d",
+          "muted": "#5a3b4b",
+          "primary": "#ff2e93",
+          "primaryText": "#14060d",
+          "border": "#e2c8d4"
+        },
+        "darkMode": "auto",
+        "darkColors": {
+          "background": "#0f070b",
+          "surface": "#1c0f16",
+          "text": "#f8eaf1",
+          "muted": "#c4a6b5",
+          "primary": "#ff5aa9",
+          "primaryText": "#14060d",
+          "border": "#34202b"
+        },
+        "palette": [
+          {
+            "id": "volt",
+            "name": "Voltage",
+            "light": "#ff2e93",
+            "dark": "#ff5aa9"
+          },
+          {
+            "id": "night",
+            "name": "Night",
+            "light": "#14060d",
+            "dark": "#060204"
+          },
+          {
+            "id": "paper",
+            "name": "Paper",
+            "light": "#fbf4f7",
+            "dark": "#f8eaf1"
+          },
+          {
+            "id": "accent",
+            "name": "Spark",
+            "light": "#ffd400",
+            "dark": "#ffdc33"
+          },
+          {
+            "id": "steel",
+            "name": "Steel",
+            "light": "#7a5a6b",
+            "dark": "#a3808f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "tokens": {
+        "colors": {
+          "background": "#f2f8fa",
+          "surface": "#dfedf2",
+          "text": "#06161e",
+          "muted": "#3d5460",
+          "primary": "#00c2ff",
+          "primaryText": "#04141c",
+          "border": "#c3d9e2"
+        },
+        "darkMode": "auto",
+        "darkColors": {
+          "background": "#06131a",
+          "surface": "#0d222d",
+          "text": "#e8f4f8",
+          "muted": "#9db9c5",
+          "primary": "#2fd3ff",
+          "primaryText": "#04141c",
+          "border": "#1b3744"
+        },
+        "palette": [
+          {
+            "id": "volt",
+            "name": "Voltage",
+            "light": "#00c2ff",
+            "dark": "#2fd3ff"
+          },
+          {
+            "id": "night",
+            "name": "Night",
+            "light": "#06161e",
+            "dark": "#02090d"
+          },
+          {
+            "id": "paper",
+            "name": "Paper",
+            "light": "#f2f8fa",
+            "dark": "#e8f4f8"
+          },
+          {
+            "id": "accent",
+            "name": "Spark",
+            "light": "#ff7a1a",
+            "dark": "#ff9440"
+          },
+          {
+            "id": "steel",
+            "name": "Steel",
+            "light": "#4f6b78",
+            "dark": "#7f9caa"
+          }
+        ]
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Big Shoulders Display",
+      "file": "fonts/big-shoulders-display.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "family": "Public Sans",
+      "file": "fonts/public-sans.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/summit.css"
+  ],
+  "js": [
+    "js/summit.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "poster",
+        "name": "Poster, dark with slanted picture",
+        "className": "su-hero-poster"
+      },
+      {
+        "id": "ticket",
+        "name": "Big ticket",
+        "className": "su-hero-ticket"
+      },
+      {
+        "id": "cover",
+        "name": "Cover picture, diagonal cut",
+        "className": "su-hero-cover"
+      },
+      {
+        "id": "header",
+        "name": "Page header with slanted bar",
+        "className": "su-hero-header"
+      }
+    ],
+    "features": [
+      {
+        "id": "slabs",
+        "name": "Ruled slabs",
+        "className": "su-features-slabs"
+      },
+      {
+        "id": "ticket",
+        "name": "Ticket tiles",
+        "className": "su-features-ticket"
+      },
+      {
+        "id": "rows",
+        "name": "Ruled rows",
+        "className": "su-features-rows"
+      }
+    ],
+    "cards": [
+      {
+        "id": "ticket",
+        "name": "Tickets with perforation",
+        "className": "su-cards-ticket"
+      },
+      {
+        "id": "poster",
+        "name": "Posters",
+        "className": "su-cards-poster"
+      },
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "su-cards-plain"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "ticket",
+        "name": "Tickets",
+        "className": "su-pricing-ticket"
+      },
+      {
+        "id": "day",
+        "name": "Night tickets",
+        "className": "su-pricing-day"
+      }
+    ],
+    "stats": [
+      {
+        "id": "facts",
+        "name": "Huge numerals with slashes",
+        "className": "su-stats-facts"
+      },
+      {
+        "id": "tiles",
+        "name": "Colour tiles",
+        "className": "su-stats-tiles"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "slab",
+        "name": "Big quote with bar",
+        "className": "su-quote-slab"
+      },
+      {
+        "id": "cards",
+        "name": "Ticket cards",
+        "className": "su-quote-cards"
+      }
+    ],
+    "quote": [
+      {
+        "id": "slab",
+        "name": "Big quote with bar",
+        "className": "su-quote-slab"
+      }
+    ],
+    "cta": [
+      {
+        "id": "stub",
+        "name": "Ticket stub",
+        "className": "su-cta-stub"
+      },
+      {
+        "id": "dark",
+        "name": "Night band",
+        "className": "su-cta-dark"
+      }
+    ],
+    "logos": [
+      {
+        "id": "tape",
+        "name": "Slanted tape",
+        "className": "su-logos-tape"
+      },
+      {
+        "id": "plates",
+        "name": "Ruled plates",
+        "className": "su-logos-plates"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "chamfer",
+        "name": "Chamfered corners",
+        "className": "su-gallery-chamfer"
+      },
+      {
+        "id": "stagger",
+        "name": "Staggered",
+        "className": "su-gallery-stagger"
+      }
+    ],
+    "faq": [
+      {
+        "id": "boxed",
+        "name": "Notched boxes",
+        "className": "su-faq-boxed"
+      },
+      {
+        "id": "rows",
+        "name": "Ruled rows",
+        "className": "su-faq-rows"
+      }
+    ],
+    "table": [
+      {
+        "id": "ink",
+        "name": "Ink header",
+        "className": "su-table-ink"
+      },
+      {
+        "id": "volt",
+        "name": "Colour header",
+        "className": "su-table-volt"
+      }
+    ],
+    "form": [
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "su-form-plain"
+      },
+      {
+        "id": "ticket",
+        "name": "On a ticket",
+        "className": "su-form-ticket"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "nav",
+        "name": "Header ticket button",
+        "className": "su-nav-cta"
+      }
+    ],
+    "container": [
+      {
+        "id": "paper",
+        "name": "Paper header",
+        "className": "su-header-paper"
+      }
+    ],
+    "richText": [
+      {
+        "id": "chip",
+        "name": "Date chip",
+        "className": "su-chip"
+      },
+      {
+        "id": "fine",
+        "name": "Fine print",
+        "className": "su-fine"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "summit:schedule",
+      "name": "Schedule",
+      "category": "Summit",
+      "icon": "calendar",
+      "description": "A programme by day: time, title, speaker, track and room. A plain list without scripts; with scripts it gets day tabs and track filters.",
+      "template": "blocks/schedule.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 120,
+          "default": "Schedule"
+        },
+        {
+          "name": "note",
+          "label": "Note under the title",
+          "type": "markdown"
+        },
+        {
+          "name": "day1Label",
+          "label": "Day 1: name (tab and heading)",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Day one"
+        },
+        {
+          "name": "day1Num",
+          "label": "Day 1: big number (the date)",
+          "type": "string",
+          "maxLength": 6
+        },
+        {
+          "name": "day1Date",
+          "label": "Day 1: date in words",
+          "type": "string",
+          "maxLength": 60
+        },
+        {
+          "name": "day1Sessions",
+          "label": "Day 1: sessions (leave empty to hide the day)",
+          "type": "list",
+          "maxItems": 40,
+          "itemLabel": "title",
+          "itemFields": [
+            {
+              "name": "time",
+              "label": "Time",
+              "type": "string",
+              "required": true,
+              "maxLength": 20
+            },
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string",
+              "required": true,
+              "maxLength": 160
+            },
+            {
+              "name": "speaker",
+              "label": "Speaker",
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "name": "track",
+              "label": "Track (Main stage, Build, Ship or Everyone get colours)",
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "name": "room",
+              "label": "Room",
+              "type": "string",
+              "maxLength": 60
+            }
+          ]
+        },
+        {
+          "name": "day2Label",
+          "label": "Day 2: name (tab and heading)",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Day two"
+        },
+        {
+          "name": "day2Num",
+          "label": "Day 2: big number (the date)",
+          "type": "string",
+          "maxLength": 6
+        },
+        {
+          "name": "day2Date",
+          "label": "Day 2: date in words",
+          "type": "string",
+          "maxLength": 60
+        },
+        {
+          "name": "day2Sessions",
+          "label": "Day 2: sessions (leave empty to hide the day)",
+          "type": "list",
+          "maxItems": 40,
+          "itemLabel": "title",
+          "itemFields": [
+            {
+              "name": "time",
+              "label": "Time",
+              "type": "string",
+              "required": true,
+              "maxLength": 20
+            },
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string",
+              "required": true,
+              "maxLength": 160
+            },
+            {
+              "name": "speaker",
+              "label": "Speaker",
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "name": "track",
+              "label": "Track (Main stage, Build, Ship or Everyone get colours)",
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "name": "room",
+              "label": "Room",
+              "type": "string",
+              "maxLength": 60
+            }
+          ]
+        },
+        {
+          "name": "day3Label",
+          "label": "Day 3: name (tab and heading)",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Day three"
+        },
+        {
+          "name": "day3Num",
+          "label": "Day 3: big number (the date)",
+          "type": "string",
+          "maxLength": 6
+        },
+        {
+          "name": "day3Date",
+          "label": "Day 3: date in words",
+          "type": "string",
+          "maxLength": 60
+        },
+        {
+          "name": "day3Sessions",
+          "label": "Day 3: sessions (leave empty to hide the day)",
+          "type": "list",
+          "maxItems": 40,
+          "itemLabel": "title",
+          "itemFields": [
+            {
+              "name": "time",
+              "label": "Time",
+              "type": "string",
+              "required": true,
+              "maxLength": 20
+            },
+            {
+              "name": "title",
+              "label": "Title",
+              "type": "string",
+              "required": true,
+              "maxLength": 160
+            },
+            {
+              "name": "speaker",
+              "label": "Speaker",
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "name": "track",
+              "label": "Track (Main stage, Build, Ship or Everyone get colours)",
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "name": "room",
+              "label": "Room",
+              "type": "string",
+              "maxLength": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "summit:speaker",
+      "name": "Speaker card",
+      "category": "Summit",
+      "icon": "user",
+      "description": "A speaker: geometric portrait tile (or initials), name, role, company, talk and a link.",
+      "template": "blocks/speaker.html",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "name": "company",
+          "label": "Company",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "name": "image",
+          "label": "Portrait tile (empty: initials on a colour tile)",
+          "type": "media"
+        },
+        {
+          "name": "initials",
+          "label": "Initials (when there is no picture)",
+          "type": "string",
+          "maxLength": 3
+        },
+        {
+          "name": "talkLabel",
+          "label": "Label above the talk",
+          "type": "string",
+          "maxLength": 30,
+          "default": "On stage"
+        },
+        {
+          "name": "talk",
+          "label": "Talk title",
+          "type": "string",
+          "maxLength": 160
+        },
+        {
+          "name": "link",
+          "label": "Link",
+          "type": "link"
+        },
+        {
+          "name": "linkLabel",
+          "label": "Link label",
+          "type": "string",
+          "maxLength": 50,
+          "default": "See the session"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-night",
+    "header-paper",
+    "footer-big",
+    "footer-slim"
+  ],
+  "pages": [
+    "home",
+    "schedule",
+    "speakers",
+    "tickets",
+    "venue",
+    "contact"
+  ],
+  "sections": [
+    "hero-poster",
+    "hero-ticket",
+    "hero-cover",
+    "facts",
+    "highlights",
+    "speakers-teaser",
+    "schedule-day-one",
+    "full-schedule",
+    "tickets",
+    "tickets-night",
+    "sponsors",
+    "quotes",
+    "quote-cards",
+    "faq",
+    "cta-stub",
+    "cta-dark",
+    "gallery-venue",
+    "cards-tracks",
+    "stats-tiles"
+  ],
+  "defaults": {
+    "header": "header-night",
+    "footer": "footer-big",
+    "home": "home"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "footer",
+  "name": "Slim ticket footer",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-104",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "children": [
+          {
+            "id": "logo-101",
+            "type": "logo",
+            "settings": {
+              "text": "Summit North",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "menu-102",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "center"
+            }
+          },
+          {
+            "id": "richText-103",
+            "type": "richText",
+            "settings": {
+              "body": "© 2027 Summit North",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "fine"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<div class="su-sched" data-su-sched>
+    <div class="su-sched-head">
+        {{#if title}}<h2 class="su-sched-title">{{title}}</h2>{{/if}}
+        {{#if note}}<div class="su-sched-note">{{md note}}</div>{{/if}}
+    </div>
+    {{#if day1Sessions}}
+    <section class="su-day" data-su-day data-su-num="{{day1Num}}" data-su-label="{{day1Label}}">
+        <header class="su-day-head">
+            <span class="su-day-num" aria-hidden="true">{{day1Num}}</span>
+            <div class="su-day-meta"><h3 class="su-day-label">{{day1Label}}</h3><p class="su-day-date">{{day1Date}}</p></div>
+        </header>
+        <ol class="su-sessions">
+            {{#each day1Sessions}}<li class="su-session" data-track="{{track}}"><span class="su-time">{{time}}</span><div class="su-session-body"><h4 class="su-session-title">{{title}}</h4>{{#if speaker}}<p class="su-session-by">{{speaker}}</p>{{/if}}<ul class="su-session-meta">{{#if track}}<li class="su-m-track">{{track}}</li>{{/if}}{{#if room}}<li class="su-m-room">{{room}}</li>{{/if}}</ul></div></li>
+            {{/each}}
+        </ol>
+    </section>
+    {{/if}}
+    {{#if day2Sessions}}
+    <section class="su-day" data-su-day data-su-num="{{day2Num}}" data-su-label="{{day2Label}}">
+        <header class="su-day-head">
+            <span class="su-day-num" aria-hidden="true">{{day2Num}}</span>
+            <div class="su-day-meta"><h3 class="su-day-label">{{day2Label}}</h3><p class="su-day-date">{{day2Date}}</p></div>
+        </header>
+        <ol class="su-sessions">
+            {{#each day2Sessions}}<li class="su-session" data-track="{{track}}"><span class="su-time">{{time}}</span><div class="su-session-body"><h4 class="su-session-title">{{title}}</h4>{{#if speaker}}<p class="su-session-by">{{speaker}}</p>{{/if}}<ul class="su-session-meta">{{#if track}}<li class="su-m-track">{{track}}</li>{{/if}}{{#if room}}<li class="su-m-room">{{room}}</li>{{/if}}</ul></div></li>
+            {{/each}}
+        </ol>
+    </section>
+    {{/if}}
+    {{#if day3Sessions}}
+    <section class="su-day" data-su-day data-su-num="{{day3Num}}" data-su-label="{{day3Label}}">
+        <header class="su-day-head">
+            <span class="su-day-num" aria-hidden="true">{{day3Num}}</span>
+            <div class="su-day-meta"><h3 class="su-day-label">{{day3Label}}</h3><p class="su-day-date">{{day3Date}}</p></div>
+        </header>
+        <ol class="su-sessions">
+            {{#each day3Sessions}}<li class="su-session" data-track="{{track}}"><span class="su-time">{{time}}</span><div class="su-session-body"><h4 class="su-session-title">{{title}}</h4>{{#if speaker}}<p class="su-session-by">{{speaker}}</p>{{/if}}<ul class="su-session-meta">{{#if track}}<li class="su-m-track">{{track}}</li>{{/if}}{{#if room}}<li class="su-m-room">{{room}}</li>{{/if}}</ul></div></li>
+            {{/each}}
+        </ol>
+    </section>
+    {{/if}}
+</div>

@@ -1,0 +1,40 @@
+{
+  "name": "Gallery: the venue",
+  "category": "Gallery",
+  "blocks": [
+    {
+      "id": "section-36",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "gallery-35",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "3",
+            "images": [
+              {
+                "image": "assets/venue-hall.svg",
+                "caption": "Hall A, the Main stage"
+              },
+              {
+                "image": "assets/venue-map.svg",
+                "caption": "Nordkai and the route from the station"
+              },
+              {
+                "image": "assets/hero-stage.svg",
+                "caption": "Last year, from the third row"
+              }
+            ]
+          },
+          "variant": "chamfer"
+        }
+      ]
+    }
+  ]
+}

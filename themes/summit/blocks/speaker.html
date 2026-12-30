@@ -1,0 +1,11 @@
+<article class="su-speaker">
+    <div class="su-speaker-tile">
+        {{#if image}}<img src="{{media image}}" alt="{{media image "alt"}}" width="600" height="600" loading="lazy" decoding="async">{{else}}<span class="su-speaker-mono" aria-hidden="true">{{initials}}</span>{{/if}}
+    </div>
+    <div class="su-speaker-body">
+        <h3 class="su-speaker-name">{{name}}</h3>
+        <p class="su-speaker-role">{{#if company}}<b>{{company}}</b>{{/if}}<span>{{role}}</span></p>
+        {{#if talk}}<p class="su-speaker-talk"><span>{{talkLabel}}</span>{{talk}}</p>{{/if}}
+        {{#if link}}<p class="su-speaker-link"><a href="{{link link}}">{{linkLabel}}</a></p>{{/if}}
+    </div>
+</article>

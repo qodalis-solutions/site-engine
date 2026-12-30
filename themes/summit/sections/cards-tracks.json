@@ -1,0 +1,60 @@
+{
+  "name": "Cards: three tracks",
+  "category": "Content",
+  "blocks": [
+    {
+      "id": "section-38",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "cards-37",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "Three stages, one hall",
+            "columns": "3",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Main stage",
+                "text": "Keynotes, the panel and the closing talk in Hall A, with live captions and a signed interpreter on request.",
+                "image": "assets/venue-hall.svg",
+                "linkLabel": "See the sessions",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                }
+              },
+              {
+                "title": "Build",
+                "text": "Design systems, documentation and workshops in Room Birch. Bring a laptop and a question.",
+                "image": "assets/hero-stage.svg",
+                "linkLabel": "See the sessions",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                }
+              },
+              {
+                "title": "Ship",
+                "text": "Releases, incidents and pilots in Room Cedar. Practical talks from people who carry the pager.",
+                "image": "assets/venue-map.svg",
+                "linkLabel": "See the sessions",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                }
+              }
+            ]
+          },
+          "variant": "ticket"
+        }
+      ]
+    }
+  ]
+}

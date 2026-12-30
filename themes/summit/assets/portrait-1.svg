@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a dark head and shoulders on a lime field cut by a magenta diagonal">
+<rect width="800" height="800" fill="#c8f000"/>
+<polygon points="560,0 800,0 800,420" fill="#ff2e93"/><polygon points="0,560 0,800 240,800" fill="#0c0e08" fill-opacity=".14"/>
+<circle cx="400" cy="330" r="132" fill="#0c0e08"/>
+<path d="M110 800 Q120 560 400 540 Q680 560 690 800 Z" fill="#f5f5ee"/>
+<polygon points="380,540 420,540 400,640" fill="#0c0e08"/>
+</svg>

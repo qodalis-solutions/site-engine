@@ -1,0 +1,28 @@
+{
+  "name": "Hero: poster",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Thu 7 to Fri 8 October 2027, Aldermark",
+        "title": "Summit North 2027",
+        "text": "Two days of talks, workshops and hallway arguments about building and shipping software people rely on. Thirty-six sessions, three stages, one hall by the water.",
+        "image": "assets/hero-stage.svg",
+        "primaryLabel": "Get tickets",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "tickets"
+        },
+        "secondaryLabel": "See the schedule",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "schedule"
+        }
+      },
+      "variant": "poster"
+    }
+  ]
+}

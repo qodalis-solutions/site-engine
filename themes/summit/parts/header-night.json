@@ -1,0 +1,56 @@
+{
+  "kind": "header",
+  "name": "Night header with ticket button",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-84",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "logo-81",
+            "type": "logo",
+            "settings": {
+              "text": "Summit North",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "menu-82",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          },
+          {
+            "id": "buttons-83",
+            "type": "buttons",
+            "settings": {
+              "align": "right",
+              "items": [
+                {
+                  "label": "Get tickets",
+                  "link": {
+                    "type": "page",
+                    "pageId": "tickets"
+                  },
+                  "style": "primary"
+                }
+              ]
+            },
+            "variant": "nav"
+          }
+        ]
+      }
+    ]
+  }
+}

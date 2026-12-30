@@ -1,0 +1,67 @@
+{
+  "kind": "header",
+  "name": "Paper header with date chip",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-89",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "paper",
+        "children": [
+          {
+            "id": "logo-85",
+            "type": "logo",
+            "settings": {
+              "text": "Summit North",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "richText-86",
+            "type": "richText",
+            "settings": {
+              "body": "7–8 Oct 2027 · Aldermark",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "chip"
+          },
+          {
+            "id": "menu-87",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          },
+          {
+            "id": "buttons-88",
+            "type": "buttons",
+            "settings": {
+              "align": "right",
+              "items": [
+                {
+                  "label": "Get tickets",
+                  "link": {
+                    "type": "page",
+                    "pageId": "tickets"
+                  },
+                  "style": "primary"
+                }
+              ]
+            },
+            "variant": "nav"
+          }
+        ]
+      }
+    ]
+  }
+}

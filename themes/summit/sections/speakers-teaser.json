@@ -1,0 +1,126 @@
+{
+  "name": "Speakers: four on stage",
+  "category": "People",
+  "blocks": [
+    {
+      "id": "section-15",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "heading-8",
+          "type": "heading",
+          "settings": {
+            "text": "Who is on stage",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "grid-13",
+          "type": "grid",
+          "settings": {
+            "columns": "4",
+            "columnsTablet": "2",
+            "columnsMobile": "1"
+          },
+          "children": [
+            {
+              "id": "summitspeaker-9",
+              "type": "summit:speaker",
+              "settings": {
+                "name": "Ida Marrow",
+                "role": "Principal engineer",
+                "company": "Kestrel & Vane",
+                "talk": "Opening: what we shipped, what we broke",
+                "talkLabel": "On stage",
+                "image": "assets/portrait-1.svg",
+                "initials": "IM",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                },
+                "linkLabel": "See the session"
+              }
+            },
+            {
+              "id": "summitspeaker-10",
+              "type": "summit:speaker",
+              "settings": {
+                "name": "Tavish Okoro",
+                "role": "VP of product",
+                "company": "Oddfellow Systems",
+                "talk": "Small teams, big releases",
+                "talkLabel": "On stage",
+                "image": "assets/portrait-2.svg",
+                "initials": "TO",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                },
+                "linkLabel": "See the session"
+              }
+            },
+            {
+              "id": "summitspeaker-11",
+              "type": "summit:speaker",
+              "settings": {
+                "name": "Noor Haldane",
+                "role": "Design lead",
+                "company": "Plainsight Co-op",
+                "talk": "Design systems that survive a rewrite",
+                "talkLabel": "On stage",
+                "image": "assets/portrait-3.svg",
+                "initials": "NH",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                },
+                "linkLabel": "See the session"
+              }
+            },
+            {
+              "id": "summitspeaker-12",
+              "type": "summit:speaker",
+              "settings": {
+                "name": "Piotr Sandvik",
+                "role": "Staff engineer",
+                "company": "Tern Robotics",
+                "talk": "Release trains without the whistles",
+                "talkLabel": "On stage",
+                "image": "assets/portrait-4.svg",
+                "initials": "PS",
+                "link": {
+                  "type": "page",
+                  "pageId": "schedule"
+                },
+                "linkLabel": "See the session"
+              }
+            }
+          ]
+        },
+        {
+          "id": "buttons-14",
+          "type": "buttons",
+          "settings": {
+            "align": "left",
+            "items": [
+              {
+                "label": "All 24 speakers",
+                "link": {
+                  "type": "page",
+                  "pageId": "speakers"
+                },
+                "style": "primary"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

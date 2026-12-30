@@ -1,0 +1,60 @@
+{
+  "name": "Highlights",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "section-7",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "features-6",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "What you get for two days",
+            "text": "No filler keynotes, no sales pitches on stage. Every session is a person who built something and will tell you how.",
+            "columns": "3",
+            "items": [
+              {
+                "icon": "calendar",
+                "title": "Thirty-six sessions",
+                "text": "Talks of thirty minutes and workshops of ninety, in three rooms that never run late."
+              },
+              {
+                "icon": "code",
+                "title": "Workshops on real systems",
+                "text": "Bring a laptop. You profile live traffic, trace an outage and ship a small pilot in one afternoon."
+              },
+              {
+                "icon": "users",
+                "title": "Speakers who stay",
+                "text": "Every speaker is at the hall for both days and runs a table at lunch."
+              },
+              {
+                "icon": "camera",
+                "title": "Recordings for all",
+                "text": "Every ticket includes the recordings and slides, edited within a week."
+              },
+              {
+                "icon": "heart",
+                "title": "A quiet room and childcare",
+                "text": "A staffed quiet room all day, and free childcare for children from two to ten."
+              },
+              {
+                "icon": "sparkle",
+                "title": "Closing party on the quay",
+                "text": "Food, music and the ticket draw, on Halvorsen Quay from half past four on Friday."
+              }
+            ]
+          },
+          "variant": "slabs"
+        }
+      ]
+    }
+  ]
+}

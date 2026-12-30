@@ -1,0 +1,12 @@
+{
+  "name": "@qodalis/site-theme-summit",
+  "version": "3.1.1",
+  "description": "Summit: a loud theme for conferences, launches, courses and meetups. Part of the Qodalis site builder.",
+  "keywords": [
+    "qodalis-site-theme"
+  ],
+  "qodalis": {
+    "kind": "site-theme"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Hero: ticket",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-2",
+      "type": "hero",
+      "settings": {
+        "variant": "centered",
+        "eyebrow": "Admit one · Thu 7 and Fri 8 October",
+        "title": "Summit North 2027",
+        "text": "Halvorsen Hall, Nordkai 12, Aldermark. Doors open at 08:30 on both days.",
+        "primaryLabel": "Get tickets",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "tickets"
+        },
+        "secondaryLabel": "Plan your trip",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "venue"
+        }
+      },
+      "variant": "ticket"
+    }
+  ]
+}

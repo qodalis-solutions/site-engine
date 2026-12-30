@@ -1,0 +1,27 @@
+{
+  "name": "CTA: night band",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "cta-34",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Still not sure?",
+        "text": "Send a note to the team. We answer every message within two working days, including on weekends in September.",
+        "primaryLabel": "Write to us",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "Read the FAQ",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "tickets"
+        },
+        "style": "band"
+      },
+      "variant": "dark"
+    }
+  ]
+}

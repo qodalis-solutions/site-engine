@@ -1,0 +1,27 @@
+{
+  "name": "CTA: ticket stub",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "cta-33",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Be in the hall on 7 October",
+        "text": "Early-bird prices end on 31 July. After that the full pass is €389.",
+        "primaryLabel": "Get tickets",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "tickets"
+        },
+        "secondaryLabel": "See the schedule",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "schedule"
+        },
+        "style": "band"
+      },
+      "variant": "stub"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Testimonials: slab",
+  "category": "Testimonials",
+  "blocks": [
+    {
+      "id": "section-28",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "testimonials-27",
+          "type": "testimonials",
+          "settings": {
+            "variant": "quote",
+            "title": "Said after last year",
+            "columns": "1",
+            "items": [
+              {
+                "quote": "I came for one talk and left with a plan for our next quarter. The hallway was better than the slides.",
+                "name": "Lotte Eriksen",
+                "role": "Engineering manager, Corvid Works"
+              }
+            ]
+          },
+          "variant": "slab"
+        }
+      ]
+    }
+  ]
+}

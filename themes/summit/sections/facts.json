@@ -1,0 +1,44 @@
+{
+  "name": "Key facts",
+  "category": "Numbers",
+  "blocks": [
+    {
+      "id": "section-5",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "stats-4",
+          "type": "stats",
+          "settings": {
+            "variant": "row",
+            "columns": "4",
+            "items": [
+              {
+                "value": "7–8 Oct",
+                "label": "Two days in Aldermark, doors at 08:30"
+              },
+              {
+                "value": "36",
+                "label": "Talks and workshops on three stages"
+              },
+              {
+                "value": "24",
+                "label": "Speakers from nine countries"
+              },
+              {
+                "value": "1,200",
+                "label": "People in Halvorsen Hall"
+              }
+            ]
+          },
+          "variant": "facts"
+        }
+      ]
+    }
+  ]
+}

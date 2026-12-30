@@ -1,0 +1,198 @@
+{
+  "name": "Contact and code of conduct",
+  "description": "How to reach the team, the code of conduct and a contact form.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact and code of conduct: Summit North 2027",
+    "description": "Write to the Summit North team, or read the code of conduct that applies to everyone in the hall."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-71",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "We answer within two working days",
+          "title": "Contact",
+          "text": "Questions about tickets, speaking, sponsoring or access. Write to us, or call during office hours."
+        },
+        "variant": "header"
+      },
+      {
+        "id": "section-78",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-77",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "form-72",
+                "type": "form",
+                "settings": {
+                  "title": "Write to the team",
+                  "text": "Tell us what you need and which pass you are looking at. We will reply by email."
+                }
+              },
+              {
+                "id": "container-76",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-73",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Or reach us directly",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-74",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "mail",
+                          "text": "hello@summitnorth.example",
+                          "description": "Tickets, invoices and general questions"
+                        },
+                        {
+                          "icon": "phone",
+                          "text": "+44 20 7946 0412",
+                          "description": "Weekdays, 09:00 to 16:00"
+                        },
+                        {
+                          "icon": "shield",
+                          "text": "conduct@summitnorth.example",
+                          "description": "Reports go to two people and are never shared further"
+                        },
+                        {
+                          "icon": "pin",
+                          "text": "Summit North, Nordkai 12, 9021 Aldermark"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "social-75",
+                    "type": "social",
+                    "settings": {
+                      "align": "left",
+                      "items": [
+                        {
+                          "network": "mastodon",
+                          "link": {
+                            "type": "url",
+                            "url": "https://example.com/summitnorth/mastodon"
+                          }
+                        },
+                        {
+                          "network": "linkedin",
+                          "link": {
+                            "type": "url",
+                            "url": "https://example.com/summitnorth/linkedin"
+                          }
+                        },
+                        {
+                          "network": "youtube",
+                          "link": {
+                            "type": "url",
+                            "url": "https://example.com/summitnorth/youtube"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-80",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "richText-79",
+            "type": "richText",
+            "settings": {
+              "body": "## Code of conduct\n\nSummit North is for everyone who builds software, and everyone who helps them do it. We want two days where people ask questions, disagree kindly and leave with new friends.\n\n**What we expect.** Treat people with respect. Listen first. Ask before you photograph someone. Keep talks and slides free of harassment, slurs and sexual imagery. Use the pronouns people give you.\n\n**What we do not accept.** Harassment, intimidation, unwelcome contact, and sustained disruption of a talk. Sponsors and speakers are held to the same rules as everyone else.\n\n**If something happens.** Find anyone in a lime shirt, or write to conduct@summitnorth.example. Two trained people read every report within the hour on both days. They can ask someone to leave, and the organisers will back them.\n\n**Our promise.** We never ask you to confront the person involved, and we never share a report beyond the two people who handle it.",
+              "align": "left",
+              "width": "narrow"
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-32",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-31",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Before you buy",
+              "items": [
+                {
+                  "question": "Can I get a refund?",
+                  "answer": "Yes, in full until 1 September. After that you can hand your ticket to a colleague for free; we only need the new name by the day before."
+                },
+                {
+                  "question": "Is there a student price?",
+                  "answer": "Students and people between jobs pay €59 for a full pass. Write to us with your student number or a line about your situation. We never ask for proof of the second."
+                },
+                {
+                  "question": "Are the talks recorded?",
+                  "answer": "Every session in all three rooms. Ticket holders get the recordings and slides within a week; everyone else gets them free after three months."
+                },
+                {
+                  "question": "How accessible is the hall?",
+                  "answer": "All entrances are step-free, the three rooms have hearing loops, and a quiet room is staffed from opening to closing. Live captions run on the Main stage."
+                },
+                {
+                  "question": "Do you offer childcare?",
+                  "answer": "Free childcare for children from two to ten, run by a local nursery. Add it when you register; places are limited to forty."
+                }
+              ]
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

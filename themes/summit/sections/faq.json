@@ -1,0 +1,48 @@
+{
+  "name": "FAQ: boxed",
+  "category": "FAQ",
+  "blocks": [
+    {
+      "id": "section-32",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "faq-31",
+          "type": "faq",
+          "settings": {
+            "variant": "accordion",
+            "title": "Before you buy",
+            "items": [
+              {
+                "question": "Can I get a refund?",
+                "answer": "Yes, in full until 1 September. After that you can hand your ticket to a colleague for free; we only need the new name by the day before."
+              },
+              {
+                "question": "Is there a student price?",
+                "answer": "Students and people between jobs pay €59 for a full pass. Write to us with your student number or a line about your situation. We never ask for proof of the second."
+              },
+              {
+                "question": "Are the talks recorded?",
+                "answer": "Every session in all three rooms. Ticket holders get the recordings and slides within a week; everyone else gets them free after three months."
+              },
+              {
+                "question": "How accessible is the hall?",
+                "answer": "All entrances are step-free, the three rooms have hearing loops, and a quiet room is staffed from opening to closing. Live captions run on the Main stage."
+              },
+              {
+                "question": "Do you offer childcare?",
+                "answer": "Free childcare for children from two to ten, run by a local nursery. Add it when you register; places are limited to forty."
+              }
+            ]
+          },
+          "variant": "boxed"
+        }
+      ]
+    }
+  ]
+}

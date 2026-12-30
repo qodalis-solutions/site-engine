@@ -1,0 +1,141 @@
+{
+  "kind": "footer",
+  "name": "Big footer with the closing line",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-100",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "heading-90",
+            "type": "heading",
+            "settings": {
+              "text": "See you in Aldermark",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "container-98",
+            "type": "container",
+            "settings": {
+              "direction": "row",
+              "align": "start",
+              "justify": "between",
+              "wrap": true
+            },
+            "children": [
+              {
+                "id": "container-93",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "logo-91",
+                    "type": "logo",
+                    "settings": {
+                      "text": "Summit North",
+                      "size": "medium"
+                    }
+                  },
+                  {
+                    "id": "richText-92",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Halvorsen Hall**  \nNordkai 12, 9021 Aldermark  \nThu 7 and Fri 8 October 2027",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "menu-94",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "vertical",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "container-97",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "richText-95",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Write to us**  \nhello@summitnorth.example  \n+44 20 7946 0412",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "social-96",
+                    "type": "social",
+                    "settings": {
+                      "align": "left",
+                      "items": [
+                        {
+                          "network": "mastodon",
+                          "link": {
+                            "type": "url",
+                            "url": "https://example.com/summitnorth/mastodon"
+                          }
+                        },
+                        {
+                          "network": "linkedin",
+                          "link": {
+                            "type": "url",
+                            "url": "https://example.com/summitnorth/linkedin"
+                          }
+                        },
+                        {
+                          "network": "youtube",
+                          "link": {
+                            "type": "url",
+                            "url": "https://example.com/summitnorth/youtube"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "richText-99",
+            "type": "richText",
+            "settings": {
+              "body": "© 2027 Summit North. Made-up event, real-feeling code of conduct.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "fine"
+          }
+        ]
+      }
+    ]
+  }
+}

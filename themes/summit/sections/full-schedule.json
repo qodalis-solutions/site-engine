@@ -1,0 +1,154 @@
+{
+  "name": "Schedule: both days",
+  "category": "Schedule",
+  "blocks": [
+    {
+      "id": "section-20",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "summitschedule-19",
+          "type": "summit:schedule",
+          "settings": {
+            "title": "Two days, three stages",
+            "note": "Talks run on the Main stage, in Room Birch (Build) and in Room Cedar (Ship). Lunch and coffee are on the house, every day.",
+            "day1Label": "Day one",
+            "day1Num": "07",
+            "day1Date": "Thursday 7 October",
+            "day1Sessions": [
+              {
+                "time": "08:30",
+                "title": "Doors, coffee and badges",
+                "speaker": "",
+                "track": "Everyone",
+                "room": "Foyer"
+              },
+              {
+                "time": "09:30",
+                "title": "Opening: what we shipped, what we broke",
+                "speaker": "Ida Marrow",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "10:30",
+                "title": "Small teams, big releases",
+                "speaker": "Tavish Okoro",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "10:30",
+                "title": "Design systems that survive a rewrite",
+                "speaker": "Noor Haldane",
+                "track": "Build",
+                "room": "Room Birch"
+              },
+              {
+                "time": "11:30",
+                "title": "Release trains without the whistles",
+                "speaker": "Piotr Sandvik",
+                "track": "Ship",
+                "room": "Room Cedar"
+              },
+              {
+                "time": "12:30",
+                "title": "Lunch on the quay",
+                "speaker": "",
+                "track": "Everyone",
+                "room": "Foyer"
+              },
+              {
+                "time": "14:00",
+                "title": "Workshop: profiling real traffic",
+                "speaker": "Mei-Lin Vasquez",
+                "track": "Build",
+                "room": "Room Birch"
+              },
+              {
+                "time": "15:30",
+                "title": "Panel: on call, and still sleeping",
+                "speaker": "Four engineers, one moderator",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "17:30",
+                "title": "Lightning talks and the ticket draw",
+                "speaker": "Hosted by Noor Haldane",
+                "track": "Everyone",
+                "room": "Hall A"
+              }
+            ],
+            "day2Label": "Day two",
+            "day2Num": "08",
+            "day2Date": "Friday 8 October",
+            "day2Sessions": [
+              {
+                "time": "09:00",
+                "title": "Doors, coffee and a quiet room",
+                "speaker": "",
+                "track": "Everyone",
+                "room": "Foyer"
+              },
+              {
+                "time": "09:30",
+                "title": "Keynote: boring technology, brilliant products",
+                "speaker": "Ravi Aldous",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "10:45",
+                "title": "Incidents are a team sport",
+                "speaker": "Hedda Torvald",
+                "track": "Ship",
+                "room": "Room Cedar"
+              },
+              {
+                "time": "10:45",
+                "title": "Writing docs people actually read",
+                "speaker": "Cormac Bellweather",
+                "track": "Build",
+                "room": "Room Birch"
+              },
+              {
+                "time": "12:00",
+                "title": "Lunch on the quay",
+                "speaker": "",
+                "track": "Everyone",
+                "room": "Foyer"
+              },
+              {
+                "time": "13:30",
+                "title": "Workshop: from prototype to pilot in a week",
+                "speaker": "Noor Haldane and Piotr Sandvik",
+                "track": "Ship",
+                "room": "Room Cedar"
+              },
+              {
+                "time": "15:00",
+                "title": "Closing: the next ten years of small software",
+                "speaker": "Ida Marrow",
+                "track": "Main stage",
+                "room": "Hall A"
+              },
+              {
+                "time": "16:30",
+                "title": "Closing party on Halvorsen Quay",
+                "speaker": "",
+                "track": "Everyone",
+                "room": "Quayside"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

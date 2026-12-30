@@ -1,0 +1,470 @@
+{
+  "name": "Home",
+  "description": "Poster hero with the dates, key facts, highlights, speakers, a first look at the schedule, tickets and sponsors.",
+  "slug": "/",
+  "seo": {
+    "title": "Summit North 2027: two days of building and shipping, in Aldermark",
+    "description": "A two-day product and engineering conference on 7 and 8 October 2027 in Aldermark: 36 sessions, three stages and workshops on real systems."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-1",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Thu 7 to Fri 8 October 2027, Aldermark",
+          "title": "Summit North 2027",
+          "text": "Two days of talks, workshops and hallway arguments about building and shipping software people rely on. Thirty-six sessions, three stages, one hall by the water.",
+          "image": "assets/hero-stage.svg",
+          "primaryLabel": "Get tickets",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "tickets"
+          },
+          "secondaryLabel": "See the schedule",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "schedule"
+          }
+        },
+        "variant": "poster"
+      },
+      {
+        "id": "section-5",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-4",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "7–8 Oct",
+                  "label": "Two days in Aldermark, doors at 08:30"
+                },
+                {
+                  "value": "36",
+                  "label": "Talks and workshops on three stages"
+                },
+                {
+                  "value": "24",
+                  "label": "Speakers from nine countries"
+                },
+                {
+                  "value": "1,200",
+                  "label": "People in Halvorsen Hall"
+                }
+              ]
+            },
+            "variant": "facts"
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "features-6",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "What you get for two days",
+              "text": "No filler keynotes, no sales pitches on stage. Every session is a person who built something and will tell you how.",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "calendar",
+                  "title": "Thirty-six sessions",
+                  "text": "Talks of thirty minutes and workshops of ninety, in three rooms that never run late."
+                },
+                {
+                  "icon": "code",
+                  "title": "Workshops on real systems",
+                  "text": "Bring a laptop. You profile live traffic, trace an outage and ship a small pilot in one afternoon."
+                },
+                {
+                  "icon": "users",
+                  "title": "Speakers who stay",
+                  "text": "Every speaker is at the hall for both days and runs a table at lunch."
+                },
+                {
+                  "icon": "camera",
+                  "title": "Recordings for all",
+                  "text": "Every ticket includes the recordings and slides, edited within a week."
+                },
+                {
+                  "icon": "heart",
+                  "title": "A quiet room and childcare",
+                  "text": "A staffed quiet room all day, and free childcare for children from two to ten."
+                },
+                {
+                  "icon": "sparkle",
+                  "title": "Closing party on the quay",
+                  "text": "Food, music and the ticket draw, on Halvorsen Quay from half past four on Friday."
+                }
+              ]
+            },
+            "variant": "slabs"
+          }
+        ]
+      },
+      {
+        "id": "section-15",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "heading-8",
+            "type": "heading",
+            "settings": {
+              "text": "Who is on stage",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "grid-13",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "summitspeaker-9",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Ida Marrow",
+                  "role": "Principal engineer",
+                  "company": "Kestrel & Vane",
+                  "talk": "Opening: what we shipped, what we broke",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-1.svg",
+                  "initials": "IM",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-10",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Tavish Okoro",
+                  "role": "VP of product",
+                  "company": "Oddfellow Systems",
+                  "talk": "Small teams, big releases",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-2.svg",
+                  "initials": "TO",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-11",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Noor Haldane",
+                  "role": "Design lead",
+                  "company": "Plainsight Co-op",
+                  "talk": "Design systems that survive a rewrite",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-3.svg",
+                  "initials": "NH",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              },
+              {
+                "id": "summitspeaker-12",
+                "type": "summit:speaker",
+                "settings": {
+                  "name": "Piotr Sandvik",
+                  "role": "Staff engineer",
+                  "company": "Tern Robotics",
+                  "talk": "Release trains without the whistles",
+                  "talkLabel": "On stage",
+                  "image": "assets/portrait-4.svg",
+                  "initials": "PS",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "linkLabel": "See the session"
+                }
+              }
+            ]
+          },
+          {
+            "id": "buttons-14",
+            "type": "buttons",
+            "settings": {
+              "align": "left",
+              "items": [
+                {
+                  "label": "All 24 speakers",
+                  "link": {
+                    "type": "page",
+                    "pageId": "speakers"
+                  },
+                  "style": "primary"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-18",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "summitschedule-16",
+            "type": "summit:schedule",
+            "settings": {
+              "title": "Day one at a glance",
+              "note": "The first five sessions of Thursday. The full programme for both days is on the schedule page.",
+              "day1Label": "Day one",
+              "day1Num": "07",
+              "day1Date": "Thursday 7 October",
+              "day1Sessions": [
+                {
+                  "time": "08:30",
+                  "title": "Doors, coffee and badges",
+                  "speaker": "",
+                  "track": "Everyone",
+                  "room": "Foyer"
+                },
+                {
+                  "time": "09:30",
+                  "title": "Opening: what we shipped, what we broke",
+                  "speaker": "Ida Marrow",
+                  "track": "Main stage",
+                  "room": "Hall A"
+                },
+                {
+                  "time": "10:30",
+                  "title": "Small teams, big releases",
+                  "speaker": "Tavish Okoro",
+                  "track": "Main stage",
+                  "room": "Hall A"
+                },
+                {
+                  "time": "10:30",
+                  "title": "Design systems that survive a rewrite",
+                  "speaker": "Noor Haldane",
+                  "track": "Build",
+                  "room": "Room Birch"
+                },
+                {
+                  "time": "11:30",
+                  "title": "Release trains without the whistles",
+                  "speaker": "Piotr Sandvik",
+                  "track": "Ship",
+                  "room": "Room Cedar"
+                }
+              ]
+            }
+          },
+          {
+            "id": "buttons-17",
+            "type": "buttons",
+            "settings": {
+              "align": "left",
+              "items": [
+                {
+                  "label": "Full schedule",
+                  "link": {
+                    "type": "page",
+                    "pageId": "schedule"
+                  },
+                  "style": "secondary"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-22",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "pricing-21",
+            "type": "pricing",
+            "settings": {
+              "variant": "cards",
+              "title": "Tickets",
+              "text": "Prices include VAT, lunch, coffee and the recordings. Early-bird prices end on 31 July.",
+              "plans": [
+                {
+                  "name": "Day pass",
+                  "price": "€189",
+                  "period": "one day",
+                  "description": "Pick Thursday or Friday and change your mind until the week before.",
+                  "features": "Every talk on your day\nLunch and coffee\nRecordings and slides\nEntry to the closing party on Friday",
+                  "buttonLabel": "Buy a day pass",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                },
+                {
+                  "name": "Full pass",
+                  "price": "€329",
+                  "period": "two days",
+                  "description": "Both days, both workshops and the closing party.",
+                  "features": "Every talk, both days\nTwo workshop seats\nLunch, coffee and the party\nRecordings and slides",
+                  "buttonLabel": "Buy a full pass",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": true
+                },
+                {
+                  "name": "Team pack",
+                  "price": "€1,390",
+                  "period": "five passes",
+                  "description": "Five full passes for one team, with a reserved table at lunch.",
+                  "features": "Five full passes\nA reserved lunch table\nOne invoice, one contact\nNames can change until the day before",
+                  "buttonLabel": "Ask for a team pack",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                }
+              ]
+            },
+            "variant": "ticket"
+          }
+        ]
+      },
+      {
+        "id": "section-26",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "logos-25",
+            "type": "logos",
+            "settings": {
+              "variant": "row",
+              "title": "Made possible by",
+              "items": [
+                {
+                  "image": "assets/mark-1.svg"
+                },
+                {
+                  "image": "assets/mark-2.svg"
+                },
+                {
+                  "image": "assets/mark-3.svg"
+                },
+                {
+                  "image": "assets/mark-4.svg"
+                }
+              ],
+              "grayscale": false
+            },
+            "variant": "tape"
+          }
+        ]
+      },
+      {
+        "id": "section-28",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "testimonials-27",
+            "type": "testimonials",
+            "settings": {
+              "variant": "quote",
+              "title": "Said after last year",
+              "columns": "1",
+              "items": [
+                {
+                  "quote": "I came for one talk and left with a plan for our next quarter. The hallway was better than the slides.",
+                  "name": "Lotte Eriksen",
+                  "role": "Engineering manager, Corvid Works"
+                }
+              ]
+            },
+            "variant": "slab"
+          }
+        ]
+      },
+      {
+        "id": "cta-33",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Be in the hall on 7 October",
+          "text": "Early-bird prices end on 31 July. After that the full pass is €389.",
+          "primaryLabel": "Get tickets",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "tickets"
+          },
+          "secondaryLabel": "See the schedule",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "schedule"
+          },
+          "style": "band"
+        },
+        "variant": "stub"
+      }
+    ]
+  }
+}

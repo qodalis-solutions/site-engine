@@ -1,0 +1,43 @@
+{
+  "name": "Testimonials: ticket cards",
+  "category": "Testimonials",
+  "blocks": [
+    {
+      "id": "section-30",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "testimonials-29",
+          "type": "testimonials",
+          "settings": {
+            "variant": "cards",
+            "title": "What people said",
+            "columns": "3",
+            "items": [
+              {
+                "quote": "Every room was full and nobody was selling anything.",
+                "name": "Lotte Eriksen",
+                "role": "Engineering manager, Corvid Works"
+              },
+              {
+                "quote": "The workshop on real traffic paid for the ticket by Monday.",
+                "name": "Anders Falk",
+                "role": "Platform engineer, Hollin & Pike"
+              },
+              {
+                "quote": "Finally a conference where the quiet room is a proper room.",
+                "name": "Yusra Demir",
+                "role": "Product designer, Lantern Mill"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
