@@ -1,0 +1,430 @@
+{
+  "name": "Home",
+  "description": "Landing page: hero with product shot, logos, bento features, terminal, stats, testimonials, changelog and call to action.",
+  "slug": "/",
+  "seo": {
+    "title": "Lumen: deploy, watch, roll back",
+    "description": "Lumen deploys your code, watches what happens next and rolls back a bad release before your users notice."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l37",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "layout": "split",
+          "eyebrow": "Deploy · Observe · Roll back",
+          "title": "Production, without the pager anxiety",
+          "text": "Push a branch and get a preview. Merge and get a rollout with a safety net. Lumen watches the numbers that matter and undoes a bad release by itself.",
+          "image": "assets/dashboard.svg",
+          "primaryLabel": "Start free",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "pricing"
+          },
+          "secondaryLabel": "Book a demo",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "split"
+      },
+      {
+        "id": "l39",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "l38",
+            "type": "logos",
+            "settings": {
+              "variant": "row",
+              "title": "Deployed daily by teams at",
+              "grayscale": false,
+              "items": [
+                {
+                  "image": "assets/logo-northwind-labs.svg"
+                },
+                {
+                  "image": "assets/logo-halcyon.svg"
+                },
+                {
+                  "image": "assets/logo-brightbyte.svg"
+                },
+                {
+                  "image": "assets/logo-orbital-works.svg"
+                },
+                {
+                  "image": "assets/logo-pinecone-io.svg"
+                },
+                {
+                  "image": "assets/logo-kestrel.svg"
+                }
+              ]
+            },
+            "variant": "muted"
+          }
+        ]
+      },
+      {
+        "id": "l41",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l40",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "Everything between git push and “it’s live”",
+              "text": "One tool for the path your code takes to production, and for the minutes after it gets there.",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "rocket",
+                  "title": "Deploys in seconds",
+                  "text": "Push to a branch and Lumen builds, tests and ships it. Median deploy: 4.2 seconds on a warm cache. Preview environments for every pull request."
+                },
+                {
+                  "icon": "shield",
+                  "title": "Rollbacks that don’t need you",
+                  "text": "Set an error budget in lumen.yml. If a release burns it, traffic moves back to the last good build before anyone is paged."
+                },
+                {
+                  "icon": "chart",
+                  "title": "Metrics without a stack to run",
+                  "text": "Latency, errors and saturation per route, kept for 30 days."
+                },
+                {
+                  "icon": "bell",
+                  "title": "Alerts with an owner",
+                  "text": "Every alert has a person, a runbook link and an escalation. No more orphaned pages."
+                },
+                {
+                  "icon": "code",
+                  "title": "Config in the repo",
+                  "text": "One lumen.yml describes build, deploy and alerts. Review it like code."
+                },
+                {
+                  "icon": "search",
+                  "title": "Logs you can actually search",
+                  "text": "Structured, live-tailed and linked to the deploy that produced them. Filter by level, service or release in a keystroke."
+                },
+                {
+                  "icon": "users",
+                  "title": "Built for teams of 3 to 30",
+                  "text": "Roles, audit log and SSO without an enterprise contract. Flat pricing, not per-seat surprises."
+                }
+              ]
+            },
+            "variant": "bento"
+          }
+        ],
+        "variant": "grid"
+      },
+      {
+        "id": "l48",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l47",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l45",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "children": [
+                  {
+                    "id": "l42",
+                    "type": "heading",
+                    "settings": {
+                      "text": "One file. The whole delivery path.",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l43",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Describe the build, the rollout and the alerts in `lumen.yml`. It lives next to your code, so a change to how you ship is reviewed like any other change.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "l44",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Rolling, blue-green or canary rollouts",
+                          "description": "Pick a strategy per environment."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Rollback rules in one line",
+                          "description": "error_rate > 1% for 2 minutes."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Alerts with owners",
+                          "description": "Routes to Slack, PagerDuty or email."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "l46",
+                "type": "lumen:terminal",
+                "settings": {
+                  "title": "~/acme-api",
+                  "lines": [
+                    {
+                      "kind": "comment",
+                      "text": "ship a change"
+                    },
+                    {
+                      "kind": "prompt",
+                      "text": "git push origin fix/retry-budget"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "→ lumen: building a41f9c2"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "✓ 212 tests passed in 38s"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "✓ rolling out to 3 of 3 instances"
+                    },
+                    {
+                      "kind": "prompt",
+                      "text": "lumen status"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "acme-api  live  a41f9c2  p95 84ms  errors 0.02%"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l50",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "l49",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "4.2s",
+                  "label": "median deploy time"
+                },
+                {
+                  "value": "99.99%",
+                  "label": "control-plane uptime, 12 months"
+                },
+                {
+                  "value": "38k",
+                  "label": "deploys shipped every day"
+                },
+                {
+                  "value": "9s",
+                  "label": "median automatic rollback"
+                }
+              ]
+            },
+            "variant": "inline"
+          }
+        ],
+        "variant": "panel"
+      },
+      {
+        "id": "l52",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l51",
+            "type": "testimonials",
+            "settings": {
+              "variant": "cards",
+              "title": "Small teams, calmer releases",
+              "columns": "3",
+              "items": [
+                {
+                  "quote": "We went from a Friday freeze to shipping at 4 pm on a Friday. The automatic rollback paid for the plan in the first month.",
+                  "name": "Mira Okafor",
+                  "role": "Staff Engineer, Brightbyte"
+                },
+                {
+                  "quote": "Lumen replaced three dashboards and a shell script nobody dared to touch. On-call is boring now, which is the whole point.",
+                  "name": "Tomas Reiter",
+                  "role": "CTO, Halcyon"
+                },
+                {
+                  "quote": "Previews for every pull request changed how design and engineering talk to each other. Reviews happen on a real URL.",
+                  "name": "Priya Nandakumar",
+                  "role": "Platform Lead, Northwind Labs"
+                },
+                {
+                  "quote": "The config file is the product for me. Everything is in the repo, reviewed like code, and it just works.",
+                  "name": "Jonas Lindqvist",
+                  "role": "Founder, Orbital Works"
+                },
+                {
+                  "quote": "Alerts finally have owners. Mean time to acknowledge went from 14 minutes to under 2.",
+                  "name": "Ayla Demir",
+                  "role": "SRE, Kestrel"
+                },
+                {
+                  "quote": "Flat pricing mattered more than I expected. We added six contractors for a launch and the bill did not move.",
+                  "name": "Callum Park",
+                  "role": "Engineering Manager, Pinecone IO"
+                }
+              ]
+            },
+            "variant": "wall"
+          }
+        ]
+      },
+      {
+        "id": "l56",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l53",
+            "type": "heading",
+            "settings": {
+              "text": "What shipped lately",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "l54",
+            "type": "lumen:changelog",
+            "settings": {
+              "title": "",
+              "releases": [
+                {
+                  "version": "v4.12",
+                  "date": "Dec 16, 2026",
+                  "tag": "feature",
+                  "body": "**Preview environments for every pull request.** Each PR gets its own URL, seeded data and a comment with the deploy report. Previews sleep after 30 minutes without traffic.\n\n- `lumen preview open` opens the current branch preview\n- Preview URLs are protected by your SSO by default"
+                },
+                {
+                  "version": "v4.11",
+                  "date": "Nov 24, 2026",
+                  "tag": "improved",
+                  "body": "Logs search is 6× faster on projects with more than 10 million lines a day. Added `service:` and `release:` filters, and a keyboard shortcut (`/`) to focus the search box."
+                },
+                {
+                  "version": "v4.10.2",
+                  "date": "Nov 9, 2026",
+                  "tag": "fix",
+                  "body": "Fixed a case where a rollback report showed the wrong release as the target when two deploys finished within the same second."
+                }
+              ]
+            }
+          },
+          {
+            "id": "l55",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "Full changelog",
+                  "link": {
+                    "type": "page",
+                    "pageId": "changelog"
+                  },
+                  "style": "secondary"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "l57",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "style": "band",
+          "title": "Ship your next release with a safety net",
+          "text": "Free for side projects. No credit card, no sales call, and your first deploy takes about five minutes.",
+          "primaryLabel": "Start free",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "pricing"
+          },
+          "secondaryLabel": "Talk to us",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "glow"
+      }
+    ]
+  }
+}

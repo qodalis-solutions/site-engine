@@ -1,0 +1,62 @@
+{
+  "name": "Integration grid",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "l16",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "wide",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l15",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "Plays well with the tools you already pay for",
+            "columns": "4",
+            "style": "outlined",
+            "items": [
+              {
+                "title": "GitHub & GitLab",
+                "text": "Deploy on push, comment on pull requests, check status."
+              },
+              {
+                "title": "Slack",
+                "text": "Deploys, alerts and rollbacks in the channel you choose."
+              },
+              {
+                "title": "PagerDuty",
+                "text": "Page the right person with the right context."
+              },
+              {
+                "title": "Linear & Jira",
+                "text": "Link a release to the issues it closes."
+              },
+              {
+                "title": "Terraform",
+                "text": "Manage projects and policies as code."
+              },
+              {
+                "title": "Postgres",
+                "text": "Run migrations as a deploy step with a safe rollback."
+              },
+              {
+                "title": "OpenTelemetry",
+                "text": "Export traces and metrics to any backend."
+              },
+              {
+                "title": "Docker & OCI",
+                "text": "Bring any image from any registry."
+              }
+            ]
+          },
+          "variant": "tiles"
+        }
+      ]
+    }
+  ]
+}

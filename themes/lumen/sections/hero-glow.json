@@ -1,0 +1,28 @@
+{
+  "name": "Hero: centred glow",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "l1",
+      "type": "hero",
+      "settings": {
+        "variant": "centered",
+        "layout": "centered",
+        "eyebrow": "Lumen 4.12 · Preview environments are here",
+        "title": "Ship on Friday. Sleep on Friday.",
+        "text": "Lumen deploys your code, watches what happens next and rolls it back before your users notice. Built for teams of three to thirty.",
+        "primaryLabel": "Start free",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "pricing"
+        },
+        "secondaryLabel": "See how it works",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "features"
+        }
+      },
+      "variant": "glow"
+    }
+  ]
+}

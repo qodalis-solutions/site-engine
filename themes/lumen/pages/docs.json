@@ -1,0 +1,393 @@
+{
+  "name": "Docs landing",
+  "description": "Documentation landing: quick start, code example, guide cards and FAQ.",
+  "slug": "docs",
+  "seo": {
+    "title": "Documentation · Lumen",
+    "description": "Quick start, lumen.yml reference and guides."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l110",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "layout": "centered",
+          "eyebrow": "Documentation",
+          "title": "From zero to deployed in five minutes",
+          "text": "Install the CLI, connect a repository and run your first deploy. Guides, the lumen.yml reference and the API live here.",
+          "primaryLabel": "Quick start",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "docs"
+          },
+          "secondaryLabel": "Ask a question",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "terminal"
+      },
+      {
+        "id": "l112",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "l111",
+            "type": "lumen:terminal",
+            "settings": {
+              "title": "~/acme-api",
+              "lines": [
+                {
+                  "kind": "comment",
+                  "text": "1. install"
+                },
+                {
+                  "kind": "prompt",
+                  "text": "npm i -g @lumen/cli"
+                },
+                {
+                  "kind": "comment",
+                  "text": "2. connect this repository"
+                },
+                {
+                  "kind": "prompt",
+                  "text": "lumen init"
+                },
+                {
+                  "kind": "output",
+                  "text": "✓ created lumen.yml"
+                },
+                {
+                  "kind": "comment",
+                  "text": "3. ship"
+                },
+                {
+                  "kind": "prompt",
+                  "text": "lumen deploy"
+                },
+                {
+                  "kind": "output",
+                  "text": "✓ live at https://acme-api.lumen.app in 4.1s"
+                }
+              ]
+            }
+          }
+        ],
+        "variant": "glow"
+      },
+      {
+        "id": "l114",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l113",
+            "type": "steps",
+            "settings": {
+              "variant": "horizontal",
+              "title": "Quick start",
+              "numbered": true,
+              "items": [
+                {
+                  "title": "Install the CLI",
+                  "text": "One npm package. Works on macOS, Linux and Windows."
+                },
+                {
+                  "title": "Run lumen init",
+                  "text": "Detects your framework and writes a first lumen.yml."
+                },
+                {
+                  "title": "Deploy",
+                  "text": "Your project is live with a URL, metrics and a default alert policy."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "l121",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l120",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l118",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "children": [
+                  {
+                    "id": "l115",
+                    "type": "heading",
+                    "settings": {
+                      "text": "One file. The whole delivery path.",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l116",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Describe the build, the rollout and the alerts in `lumen.yml`. It lives next to your code, so a change to how you ship is reviewed like any other change.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "l117",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Rolling, blue-green or canary rollouts",
+                          "description": "Pick a strategy per environment."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Rollback rules in one line",
+                          "description": "error_rate > 1% for 2 minutes."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Alerts with owners",
+                          "description": "Routes to Slack, PagerDuty or email."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "l119",
+                "type": "lumen:terminal",
+                "settings": {
+                  "title": "~/acme-api",
+                  "lines": [
+                    {
+                      "kind": "comment",
+                      "text": "ship a change"
+                    },
+                    {
+                      "kind": "prompt",
+                      "text": "git push origin fix/retry-budget"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "→ lumen: building a41f9c2"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "✓ 212 tests passed in 38s"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "✓ rolling out to 3 of 3 instances"
+                    },
+                    {
+                      "kind": "prompt",
+                      "text": "lumen status"
+                    },
+                    {
+                      "kind": "output",
+                      "text": "acme-api  live  a41f9c2  p95 84ms  errors 0.02%"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l123",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l122",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "Guides",
+              "columns": "3",
+              "style": "outlined",
+              "items": [
+                {
+                  "title": "Deploy strategies",
+                  "text": "Rolling, blue-green and canary, and when to use each.",
+                  "linkLabel": "Read the guide",
+                  "link": {
+                    "type": "page",
+                    "pageId": "docs"
+                  }
+                },
+                {
+                  "title": "Automatic rollback",
+                  "text": "Choose a threshold, test it in a preview and read the report.",
+                  "linkLabel": "Read the guide",
+                  "link": {
+                    "type": "page",
+                    "pageId": "docs"
+                  }
+                },
+                {
+                  "title": "Alert policies",
+                  "text": "Owners, runbooks, escalations and quiet hours.",
+                  "linkLabel": "Read the guide",
+                  "link": {
+                    "type": "page",
+                    "pageId": "docs"
+                  }
+                },
+                {
+                  "title": "lumen.yml reference",
+                  "text": "Every key, its default and an example.",
+                  "linkLabel": "Open the reference",
+                  "link": {
+                    "type": "page",
+                    "pageId": "docs"
+                  }
+                },
+                {
+                  "title": "CLI reference",
+                  "text": "Every command and flag, with the exit codes.",
+                  "linkLabel": "Open the reference",
+                  "link": {
+                    "type": "page",
+                    "pageId": "docs"
+                  }
+                },
+                {
+                  "title": "API and webhooks",
+                  "text": "Trigger deploys and read results from your own tools.",
+                  "linkLabel": "Open the reference",
+                  "link": {
+                    "type": "page",
+                    "pageId": "docs"
+                  }
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "l125",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l124",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Common questions",
+              "items": [
+                {
+                  "question": "Do I need Kubernetes?",
+                  "answer": "No. Lumen runs your containers on managed infrastructure, or deploys to your own cluster, VMs or serverless functions through the same lumen.yml."
+                },
+                {
+                  "question": "How does automatic rollback decide?",
+                  "answer": "You set a threshold such as `error_rate > 1%` for two minutes. Lumen watches the new release and moves traffic back to the last healthy build when the threshold is crossed. Every rollback comes with a report."
+                },
+                {
+                  "question": "Can I keep my existing monitoring?",
+                  "answer": "Yes. Lumen exports metrics and traces over OpenTelemetry and has first-class integrations for Slack, PagerDuty, Linear and Terraform."
+                },
+                {
+                  "question": "Where is my data stored?",
+                  "answer": "You choose a region per project: eu-west, us-east or ap-southeast. Logs and metrics never leave it."
+                },
+                {
+                  "question": "What happens when I outgrow a plan?",
+                  "answer": "Nothing breaks. Limits are soft for a billing cycle, and you get a notice a week before one would apply."
+                },
+                {
+                  "question": "Is there an on-premises version?",
+                  "answer": "The Scale plan includes a self-hosted control plane that runs on your own cloud account, with the same dashboard and CLI."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "l127",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l126",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "style": "card",
+              "title": "Stuck on something?",
+              "text": "Ask in the contact form. Someone who builds Lumen reads every message.",
+              "primaryLabel": "Start free",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "pricing"
+              },
+              "secondaryLabel": "Read the docs",
+              "secondaryLink": {
+                "type": "page",
+                "pageId": "docs"
+              }
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

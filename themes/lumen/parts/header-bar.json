@@ -1,0 +1,65 @@
+{
+  "kind": "header",
+  "name": "Header: bar with two buttons",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l140",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "header-bar",
+        "children": [
+          {
+            "id": "l137",
+            "type": "logo",
+            "settings": {
+              "image": "assets/lumen-mark.svg",
+              "text": "Lumen",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "l138",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "center"
+            }
+          },
+          {
+            "id": "l139",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "Sign in",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "style": "link"
+                },
+                {
+                  "label": "Start free",
+                  "link": {
+                    "type": "page",
+                    "pageId": "pricing"
+                  },
+                  "style": "primary"
+                }
+              ],
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

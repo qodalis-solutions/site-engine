@@ -1,0 +1,49 @@
+{
+  "kind": "footer",
+  "name": "Footer: minimal",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l158",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "variant": "footer-minimal",
+        "children": [
+          {
+            "id": "l155",
+            "type": "logo",
+            "settings": {
+              "image": "assets/lumen-mark.svg",
+              "text": "Lumen",
+              "size": "small"
+            }
+          },
+          {
+            "id": "l156",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "center"
+            }
+          },
+          {
+            "id": "l157",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Lumen",
+              "align": "left",
+              "width": "normal"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "Code and explanation",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "l14",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "wide",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l13",
+          "type": "columns",
+          "settings": {
+            "count": "2",
+            "gap": "large",
+            "align": "center",
+            "stackOn": "tablet"
+          },
+          "children": [
+            {
+              "id": "l11",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": true
+              },
+              "children": [
+                {
+                  "id": "l8",
+                  "type": "heading",
+                  "settings": {
+                    "text": "One file. The whole delivery path.",
+                    "level": "2",
+                    "align": "left"
+                  }
+                },
+                {
+                  "id": "l9",
+                  "type": "richText",
+                  "settings": {
+                    "body": "Describe the build, the rollout and the alerts in `lumen.yml`. It lives next to your code, so a change to how you ship is reviewed like any other change.",
+                    "align": "left",
+                    "width": "normal"
+                  }
+                },
+                {
+                  "id": "l10",
+                  "type": "iconList",
+                  "settings": {
+                    "title": "",
+                    "columns": "1",
+                    "items": [
+                      {
+                        "icon": "check",
+                        "text": "Rolling, blue-green or canary rollouts",
+                        "description": "Pick a strategy per environment."
+                      },
+                      {
+                        "icon": "check",
+                        "text": "Rollback rules in one line",
+                        "description": "error_rate > 1% for 2 minutes."
+                      },
+                      {
+                        "icon": "check",
+                        "text": "Alerts with owners",
+                        "description": "Routes to Slack, PagerDuty or email."
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "l12",
+              "type": "lumen:terminal",
+              "settings": {
+                "title": "~/acme-api",
+                "lines": [
+                  {
+                    "kind": "comment",
+                    "text": "ship a change"
+                  },
+                  {
+                    "kind": "prompt",
+                    "text": "git push origin fix/retry-budget"
+                  },
+                  {
+                    "kind": "output",
+                    "text": "→ lumen: building a41f9c2"
+                  },
+                  {
+                    "kind": "output",
+                    "text": "✓ 212 tests passed in 38s"
+                  },
+                  {
+                    "kind": "output",
+                    "text": "✓ rolling out to 3 of 3 instances"
+                  },
+                  {
+                    "kind": "prompt",
+                    "text": "lumen status"
+                  },
+                  {
+                    "kind": "output",
+                    "text": "acme-api  live  a41f9c2  p95 84ms  errors 0.02%"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

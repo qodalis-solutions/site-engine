@@ -1,0 +1,70 @@
+{
+  "name": "Changelog teaser",
+  "category": "Content",
+  "blocks": [
+    {
+      "id": "l31",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l28",
+          "type": "heading",
+          "settings": {
+            "text": "What shipped lately",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "l29",
+          "type": "lumen:changelog",
+          "settings": {
+            "title": "",
+            "releases": [
+              {
+                "version": "v4.12",
+                "date": "Dec 16, 2026",
+                "tag": "feature",
+                "body": "**Preview environments for every pull request.** Each PR gets its own URL, seeded data and a comment with the deploy report. Previews sleep after 30 minutes without traffic.\n\n- `lumen preview open` opens the current branch preview\n- Preview URLs are protected by your SSO by default"
+              },
+              {
+                "version": "v4.11",
+                "date": "Nov 24, 2026",
+                "tag": "improved",
+                "body": "Logs search is 6× faster on projects with more than 10 million lines a day. Added `service:` and `release:` filters, and a keyboard shortcut (`/`) to focus the search box."
+              },
+              {
+                "version": "v4.10.2",
+                "date": "Nov 9, 2026",
+                "tag": "fix",
+                "body": "Fixed a case where a rollback report showed the wrong release as the target when two deploys finished within the same second."
+              }
+            ]
+          }
+        },
+        {
+          "id": "l30",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "Full changelog",
+                "link": {
+                  "type": "page",
+                  "pageId": "changelog"
+                },
+                "style": "secondary"
+              }
+            ],
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

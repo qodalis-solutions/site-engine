@@ -1,0 +1,44 @@
+{
+  "name": "Stats: inline numbers",
+  "category": "Social proof",
+  "blocks": [
+    {
+      "id": "l18",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "l17",
+          "type": "stats",
+          "settings": {
+            "variant": "row",
+            "columns": "4",
+            "items": [
+              {
+                "value": "4.2s",
+                "label": "median deploy time"
+              },
+              {
+                "value": "99.99%",
+                "label": "control-plane uptime, 12 months"
+              },
+              {
+                "value": "38k",
+                "label": "deploys shipped every day"
+              },
+              {
+                "value": "9s",
+                "label": "median automatic rollback"
+              }
+            ]
+          },
+          "variant": "inline"
+        }
+      ]
+    }
+  ]
+}

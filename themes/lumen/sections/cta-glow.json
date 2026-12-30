@@ -1,0 +1,27 @@
+{
+  "name": "Call to action: glow band",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "l32",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "style": "band",
+        "title": "Ship your next release with a safety net",
+        "text": "Free for side projects. No credit card, no sales call, and your first deploy takes about five minutes.",
+        "primaryLabel": "Start free",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "pricing"
+        },
+        "secondaryLabel": "Talk to us",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "glow"
+    }
+  ]
+}

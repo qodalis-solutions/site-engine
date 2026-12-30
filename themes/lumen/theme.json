@@ -1,0 +1,502 @@
+{
+  "api": 1,
+  "id": "lumen",
+  "name": "Lumen",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A dark-first theme for software and product sites: precise type, one luminous accent, bento feature grids, window-framed product shots and a terminal block.",
+  "license": "MIT",
+  "homepage": "https://qodalis.com",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#f5f8fc",
+      "surface": "#ffffff",
+      "text": "#0a1120",
+      "muted": "#47546c",
+      "primary": "#0b6f87",
+      "primaryText": "#ffffff",
+      "border": "#d9e1ee"
+    },
+    "darkColors": {
+      "background": "#070b14",
+      "surface": "#0d1424",
+      "text": "#e8edf7",
+      "muted": "#97a5bd",
+      "primary": "#22d3ee",
+      "primaryText": "#031820",
+      "border": "#1d2942"
+    },
+    "darkMode": "auto",
+    "fontBody": "geometric",
+    "fontHeading": "geometric",
+    "scale": "regular",
+    "radius": 10,
+    "containerWidth": 1160,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "md",
+    "density": "normal",
+    "headingWeight": 600,
+    "palette": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#0a1120",
+        "dark": "#070b14"
+      },
+      {
+        "id": "panel",
+        "name": "Panel",
+        "light": "#e9eef7",
+        "dark": "#121b30"
+      },
+      {
+        "id": "accent",
+        "name": "Accent",
+        "light": "#0b6f87",
+        "dark": "#22d3ee"
+      },
+      {
+        "id": "volt",
+        "name": "Volt",
+        "light": "#3f6b0c",
+        "dark": "#a3e635"
+      },
+      {
+        "id": "ember",
+        "name": "Ember",
+        "light": "#b4400a",
+        "dark": "#fb923c"
+      },
+      {
+        "id": "alert",
+        "name": "Alert",
+        "light": "#b42318",
+        "dark": "#f87171"
+      },
+      {
+        "id": "mist",
+        "name": "Mist",
+        "light": "#47546c",
+        "dark": "#97a5bd"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "signal",
+      "name": "Signal",
+      "tokens": {
+        "colors": {
+          "background": "#f5f8fc",
+          "surface": "#ffffff",
+          "text": "#0a1120",
+          "muted": "#47546c",
+          "primary": "#0b6f87",
+          "primaryText": "#ffffff",
+          "border": "#d9e1ee"
+        },
+        "darkColors": {
+          "background": "#070b14",
+          "surface": "#0d1424",
+          "text": "#e8edf7",
+          "muted": "#97a5bd",
+          "primary": "#22d3ee",
+          "primaryText": "#031820",
+          "border": "#1d2942"
+        }
+      }
+    },
+    {
+      "id": "volt",
+      "name": "Volt",
+      "tokens": {
+        "colors": {
+          "background": "#f6f9f3",
+          "surface": "#ffffff",
+          "text": "#0d140a",
+          "muted": "#4a5744",
+          "primary": "#3f6b0c",
+          "primaryText": "#ffffff",
+          "border": "#dbe4d2"
+        },
+        "darkColors": {
+          "background": "#080c10",
+          "surface": "#0e1519",
+          "text": "#ebf1ea",
+          "muted": "#9aa9a0",
+          "primary": "#a3e635",
+          "primaryText": "#0d1704",
+          "border": "#1e2a26"
+        }
+      }
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "tokens": {
+        "colors": {
+          "background": "#fbf7f4",
+          "surface": "#ffffff",
+          "text": "#1a0f0a",
+          "muted": "#5c4a40",
+          "primary": "#b4400a",
+          "primaryText": "#ffffff",
+          "border": "#eadfd7"
+        },
+        "darkColors": {
+          "background": "#0c0a0d",
+          "surface": "#151116",
+          "text": "#f3ece8",
+          "muted": "#ac9f98",
+          "primary": "#fb923c",
+          "primaryText": "#1c0a02",
+          "border": "#2b2227"
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Geist",
+      "file": "fonts/geist.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "family": "Geist Mono",
+      "file": "fonts/geist-mono.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/lumen.css"
+  ],
+  "js": [
+    "js/lumen.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "glow",
+        "name": "Centred glow",
+        "className": "lm-hero lm-hero-glow lm-reveal"
+      },
+      {
+        "id": "split",
+        "name": "Split with product shot",
+        "className": "lm-hero lm-hero-split"
+      },
+      {
+        "id": "terminal",
+        "name": "Terminal",
+        "className": "lm-hero lm-hero-terminal"
+      }
+    ],
+    "features": [
+      {
+        "id": "bento",
+        "name": "Bento",
+        "className": "lm-bento lm-glow lm-reveal"
+      },
+      {
+        "id": "list",
+        "name": "Icon list",
+        "className": "lm-flist"
+      },
+      {
+        "id": "outlined",
+        "name": "Outlined cards",
+        "className": "lm-fcards lm-glow"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "glow",
+        "name": "Glow on the best plan",
+        "className": "lm-pricing lm-glow"
+      },
+      {
+        "id": "flat",
+        "name": "Flat columns",
+        "className": "lm-pricing lm-pricing-flat"
+      }
+    ],
+    "stats": [
+      {
+        "id": "inline",
+        "name": "Inline numbers",
+        "className": "lm-stats-inline"
+      },
+      {
+        "id": "tiles",
+        "name": "Tiles",
+        "className": "lm-stats-tiles lm-glow"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "card",
+        "name": "Cards",
+        "className": "lm-quotes lm-glow"
+      },
+      {
+        "id": "wall",
+        "name": "Wall",
+        "className": "lm-quotes lm-quotes-wall lm-glow"
+      }
+    ],
+    "cta": [
+      {
+        "id": "glow",
+        "name": "Glow band",
+        "className": "lm-cta lm-cta-glow"
+      },
+      {
+        "id": "boxed",
+        "name": "Boxed",
+        "className": "lm-cta lm-cta-boxed"
+      }
+    ],
+    "logos": [
+      {
+        "id": "muted",
+        "name": "Muted row",
+        "className": "lm-logos"
+      }
+    ],
+    "cards": [
+      {
+        "id": "tiles",
+        "name": "Compact tiles",
+        "className": "lm-tiles lm-glow"
+      }
+    ],
+    "image": [
+      {
+        "id": "window",
+        "name": "Window frame",
+        "className": "lm-frame"
+      }
+    ],
+    "section": [
+      {
+        "id": "grid",
+        "name": "Grid pattern",
+        "className": "lm-sec lm-sec-grid"
+      },
+      {
+        "id": "glow",
+        "name": "Top glow",
+        "className": "lm-sec lm-sec-glow"
+      },
+      {
+        "id": "panel",
+        "name": "Raised panel",
+        "className": "lm-sec lm-sec-panel"
+      }
+    ],
+    "container": [
+      {
+        "id": "header-bar",
+        "name": "Header: bar",
+        "className": "lm-hdr"
+      },
+      {
+        "id": "header-minimal",
+        "name": "Header: centred menu",
+        "className": "lm-hdr lm-hdr-center"
+      },
+      {
+        "id": "footer-columns",
+        "name": "Footer: columns",
+        "className": "lm-ftr"
+      },
+      {
+        "id": "footer-minimal",
+        "name": "Footer: minimal",
+        "className": "lm-ftr lm-ftr-min"
+      },
+      {
+        "id": "status",
+        "name": "Status line",
+        "className": "lm-status"
+      },
+      {
+        "id": "panel",
+        "name": "Panel",
+        "className": "lm-panel"
+      }
+    ],
+    "table": [
+      {
+        "id": "compare",
+        "name": "Comparison",
+        "className": "lm-compare"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "lumen:terminal",
+      "name": "Terminal",
+      "category": "Lumen",
+      "icon": "code",
+      "description": "A terminal window; the lines are typed out when it scrolls into view.",
+      "template": "blocks/terminal.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Window title",
+          "type": "string",
+          "maxLength": 60,
+          "default": "~/acme-api"
+        },
+        {
+          "name": "lines",
+          "label": "Lines",
+          "type": "list",
+          "maxItems": 24,
+          "itemLabel": "text",
+          "itemFields": [
+            {
+              "name": "kind",
+              "label": "Kind",
+              "type": "select",
+              "options": [
+                {
+                  "value": "prompt",
+                  "label": "Prompt (typed)"
+                },
+                {
+                  "value": "output",
+                  "label": "Output"
+                },
+                {
+                  "value": "comment",
+                  "label": "Comment"
+                }
+              ],
+              "default": "prompt"
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "type": "string",
+              "maxLength": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "lumen:changelog",
+      "name": "Changelog",
+      "category": "Lumen",
+      "icon": "clock",
+      "description": "A timeline of releases with version, date, tag and notes.",
+      "template": "blocks/changelog.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "name": "releases",
+          "label": "Releases",
+          "type": "list",
+          "maxItems": 40,
+          "itemLabel": "version",
+          "itemFields": [
+            {
+              "name": "version",
+              "label": "Version",
+              "type": "string",
+              "required": true,
+              "maxLength": 30
+            },
+            {
+              "name": "date",
+              "label": "Date",
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "name": "tag",
+              "label": "Tag",
+              "type": "select",
+              "options": [
+                {
+                  "value": "feature",
+                  "label": "Feature"
+                },
+                {
+                  "value": "improved",
+                  "label": "Improved"
+                },
+                {
+                  "value": "fix",
+                  "label": "Fix"
+                },
+                {
+                  "value": "security",
+                  "label": "Security"
+                },
+                {
+                  "value": "breaking",
+                  "label": "Breaking"
+                }
+              ],
+              "default": "feature"
+            },
+            {
+              "name": "body",
+              "label": "Notes",
+              "type": "markdown"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-bar",
+    "header-minimal",
+    "footer-columns",
+    "footer-minimal"
+  ],
+  "pages": [
+    "home",
+    "features",
+    "pricing",
+    "changelog",
+    "docs",
+    "contact"
+  ],
+  "sections": [
+    "hero-glow",
+    "hero-split",
+    "hero-terminal",
+    "features-bento",
+    "code-explained",
+    "integrations",
+    "stats-inline",
+    "pricing-plans",
+    "comparison-table",
+    "testimonial-wall",
+    "faq",
+    "changelog-teaser",
+    "cta-glow",
+    "cta-boxed",
+    "logo-row"
+  ],
+  "defaults": {
+    "header": "header-bar",
+    "footer": "footer-columns",
+    "home": "home"
+  }
+}

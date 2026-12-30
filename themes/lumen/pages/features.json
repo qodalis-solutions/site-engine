@@ -1,0 +1,491 @@
+{
+  "name": "Features",
+  "description": "Feature tour: deploys, observability, alerts, integrations and a comparison.",
+  "slug": "features",
+  "seo": {
+    "title": "Features · Lumen",
+    "description": "Preview environments, automatic rollbacks, metrics, logs and alerts with owners."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l58",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "layout": "centered",
+          "eyebrow": "Features",
+          "title": "The whole path to production, in one place",
+          "text": "Deploys, previews, rollbacks, metrics, logs and alerts. Each part works alone and gets better with the others.",
+          "primaryLabel": "Start free",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "pricing"
+          },
+          "secondaryLabel": "See how it works",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "features"
+          }
+        },
+        "variant": "glow"
+      },
+      {
+        "id": "l65",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l64",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l62",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "children": [
+                  {
+                    "id": "l59",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Deploys that explain themselves",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l60",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Every release has a page: what changed, how long each stage took and what the numbers did afterwards. Share the link instead of a screenshot.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "l61",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Preview environment per pull request",
+                          "description": "A real URL for design and product review."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Pipeline you can read",
+                          "description": "Build, test, preview, approve, ship."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "l63",
+                "type": "image",
+                "settings": {
+                  "image": "assets/pipeline.svg",
+                  "caption": "",
+                  "width": "wide",
+                  "rounded": false
+                },
+                "variant": "window"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l72",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l71",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l66",
+                "type": "image",
+                "settings": {
+                  "image": "assets/rollback.svg",
+                  "caption": "",
+                  "width": "wide",
+                  "rounded": false
+                },
+                "variant": "window"
+              },
+              {
+                "id": "l70",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "children": [
+                  {
+                    "id": "l67",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Rollbacks without a war room",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l68",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Lumen compares the new release with the one before it. When the error rate or latency crosses the line you set, traffic moves back. You get a report, not a page at 3 am.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "l69",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Rules in one line",
+                          "description": "error_rate > 1% for 2 minutes."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Rolls back in about nine seconds",
+                          "description": "Median across all projects."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l79",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l78",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l76",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "children": [
+                  {
+                    "id": "l73",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Metrics and logs, linked to the deploy",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l74",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Latency and errors per route, kept for 30 days, and logs that know which release produced them. Click a spike, see the deploy.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "l75",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Per-route p50, p95 and p99",
+                          "description": "No sampling surprises."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Live tail with saved filters",
+                          "description": "Search structured fields, not just text."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "l77",
+                "type": "image",
+                "settings": {
+                  "image": "assets/metrics.svg",
+                  "caption": "",
+                  "width": "wide",
+                  "rounded": false
+                },
+                "variant": "window"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l86",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l85",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l80",
+                "type": "image",
+                "settings": {
+                  "image": "assets/alerts.svg",
+                  "caption": "",
+                  "width": "wide",
+                  "rounded": false
+                },
+                "variant": "window"
+              },
+              {
+                "id": "l84",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "children": [
+                  {
+                    "id": "l81",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Alerts that have an owner",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l82",
+                    "type": "richText",
+                    "settings": {
+                      "body": "An alert without a person is noise. Every policy names an owner, links a runbook and escalates after the time you choose.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "l83",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Slack, PagerDuty and email",
+                          "description": "Route by severity and service."
+                        },
+                        {
+                          "icon": "check",
+                          "text": "Quiet hours and maintenance windows",
+                          "description": "Planned work does not page anyone."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l88",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l87",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "Plays well with the tools you already pay for",
+              "columns": "4",
+              "style": "outlined",
+              "items": [
+                {
+                  "title": "GitHub & GitLab",
+                  "text": "Deploy on push, comment on pull requests, check status."
+                },
+                {
+                  "title": "Slack",
+                  "text": "Deploys, alerts and rollbacks in the channel you choose."
+                },
+                {
+                  "title": "PagerDuty",
+                  "text": "Page the right person with the right context."
+                },
+                {
+                  "title": "Linear & Jira",
+                  "text": "Link a release to the issues it closes."
+                },
+                {
+                  "title": "Terraform",
+                  "text": "Manage projects and policies as code."
+                },
+                {
+                  "title": "Postgres",
+                  "text": "Run migrations as a deploy step with a safe rollback."
+                },
+                {
+                  "title": "OpenTelemetry",
+                  "text": "Export traces and metrics to any backend."
+                },
+                {
+                  "title": "Docker & OCI",
+                  "text": "Bring any image from any registry."
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "l91",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l89",
+            "type": "heading",
+            "settings": {
+              "text": "Compare plans",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "l90",
+            "type": "table",
+            "settings": {
+              "caption": "Compare plans",
+              "striped": false,
+              "stickyHeader": false,
+              "body": "| | Hobby | Team | Scale |\n|---|---|---|---|\n| Projects | 1 | 10 | Unlimited |\n| Team members | 3 | 15 | Unlimited |\n| Preview environments | ✓ | ✓ | ✓ |\n| Automatic rollback | – | ✓ | ✓ |\n| Log and metric retention | 7 days | 30 days | 1 year |\n| Alert escalations | – | ✓ | ✓ |\n| SSO and audit log | – | – | ✓ |\n| Self-hosted control plane | – | – | ✓ |\n| Support | Community | Email, 1 day | Priority, 2 hours |"
+            },
+            "variant": "compare"
+          }
+        ]
+      },
+      {
+        "id": "l93",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l92",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "style": "card",
+              "title": "See Lumen on your own repo",
+              "text": "Connect a repository and get a preview deploy, metrics and an alert policy in one sitting.",
+              "primaryLabel": "Start free",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "pricing"
+              },
+              "secondaryLabel": "Read the docs",
+              "secondaryLink": {
+                "type": "page",
+                "pageId": "docs"
+              }
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

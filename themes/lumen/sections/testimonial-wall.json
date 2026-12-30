@@ -1,0 +1,59 @@
+{
+  "name": "Testimonial wall",
+  "category": "Social proof",
+  "blocks": [
+    {
+      "id": "l25",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "wide",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l24",
+          "type": "testimonials",
+          "settings": {
+            "variant": "cards",
+            "title": "Small teams, calmer releases",
+            "columns": "3",
+            "items": [
+              {
+                "quote": "We went from a Friday freeze to shipping at 4 pm on a Friday. The automatic rollback paid for the plan in the first month.",
+                "name": "Mira Okafor",
+                "role": "Staff Engineer, Brightbyte"
+              },
+              {
+                "quote": "Lumen replaced three dashboards and a shell script nobody dared to touch. On-call is boring now, which is the whole point.",
+                "name": "Tomas Reiter",
+                "role": "CTO, Halcyon"
+              },
+              {
+                "quote": "Previews for every pull request changed how design and engineering talk to each other. Reviews happen on a real URL.",
+                "name": "Priya Nandakumar",
+                "role": "Platform Lead, Northwind Labs"
+              },
+              {
+                "quote": "The config file is the product for me. Everything is in the repo, reviewed like code, and it just works.",
+                "name": "Jonas Lindqvist",
+                "role": "Founder, Orbital Works"
+              },
+              {
+                "quote": "Alerts finally have owners. Mean time to acknowledge went from 14 minutes to under 2.",
+                "name": "Ayla Demir",
+                "role": "SRE, Kestrel"
+              },
+              {
+                "quote": "Flat pricing mattered more than I expected. We added six contractors for a launch and the bill did not move.",
+                "name": "Callum Park",
+                "role": "Engineering Manager, Pinecone IO"
+              }
+            ]
+          },
+          "variant": "wall"
+        }
+      ]
+    }
+  ]
+}

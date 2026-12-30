@@ -1,0 +1,38 @@
+{
+  "name": "Call to action: boxed",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "l34",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l33",
+          "type": "cta",
+          "settings": {
+            "variant": "centered",
+            "style": "card",
+            "title": "See Lumen on your own repo",
+            "text": "Connect a repository and get a preview deploy, metrics and an alert policy in one sitting.",
+            "primaryLabel": "Start free",
+            "primaryLink": {
+              "type": "page",
+              "pageId": "pricing"
+            },
+            "secondaryLabel": "Read the docs",
+            "secondaryLink": {
+              "type": "page",
+              "pageId": "docs"
+            }
+          },
+          "variant": "boxed"
+        }
+      ]
+    }
+  ]
+}

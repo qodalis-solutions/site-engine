@@ -1,0 +1,47 @@
+{
+  "name": "Logo row",
+  "category": "Social proof",
+  "blocks": [
+    {
+      "id": "l36",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "l35",
+          "type": "logos",
+          "settings": {
+            "variant": "row",
+            "title": "Deployed daily by teams at",
+            "grayscale": false,
+            "items": [
+              {
+                "image": "assets/logo-northwind-labs.svg"
+              },
+              {
+                "image": "assets/logo-halcyon.svg"
+              },
+              {
+                "image": "assets/logo-brightbyte.svg"
+              },
+              {
+                "image": "assets/logo-orbital-works.svg"
+              },
+              {
+                "image": "assets/logo-pinecone-io.svg"
+              },
+              {
+                "image": "assets/logo-kestrel.svg"
+              }
+            ]
+          },
+          "variant": "muted"
+        }
+      ]
+    }
+  ]
+}

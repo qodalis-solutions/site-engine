@@ -1,0 +1,73 @@
+{
+  "name": "Hero: terminal",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "l3",
+      "type": "hero",
+      "settings": {
+        "variant": "minimal",
+        "layout": "centered",
+        "eyebrow": "Documentation",
+        "title": "From zero to deployed in five minutes",
+        "text": "Install the CLI, connect a repository and run your first deploy. Guides, the lumen.yml reference and the API live here.",
+        "primaryLabel": "Quick start",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "docs"
+        },
+        "secondaryLabel": "Ask a question",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "terminal"
+    },
+    {
+      "id": "l5",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "l4",
+          "type": "lumen:terminal",
+          "settings": {
+            "title": "~/acme-api",
+            "lines": [
+              {
+                "kind": "comment",
+                "text": "install the CLI"
+              },
+              {
+                "kind": "prompt",
+                "text": "npm i -g @lumen/cli"
+              },
+              {
+                "kind": "prompt",
+                "text": "lumen login"
+              },
+              {
+                "kind": "output",
+                "text": "✓ signed in as dana@acme.dev"
+              },
+              {
+                "kind": "prompt",
+                "text": "lumen deploy"
+              },
+              {
+                "kind": "output",
+                "text": "✓ live at https://acme-api.lumen.app in 4.1s"
+              }
+            ]
+          }
+        }
+      ],
+      "variant": "glow"
+    }
+  ]
+}

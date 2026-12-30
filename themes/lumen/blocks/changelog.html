@@ -1,0 +1,9 @@
+<section class="lm-log">
+    {{#if title}}<h2 class="lm-log-title">{{title}}</h2>{{/if}}
+    <ol class="lm-log-list">
+        {{#each releases}}<li class="lm-rel" data-lm-reveal data-tag="{{tag}}">
+            <div class="lm-rel-meta"><span class="lm-rel-ver">{{version}}</span>{{#if tag}}<span class="lm-rel-tag">{{tag}}</span>{{/if}}<time class="lm-rel-date">{{date}}</time></div>
+            <div class="lm-rel-body">{{md body}}</div>
+        </li>{{/each}}
+    </ol>
+</section>

@@ -1,0 +1,29 @@
+{
+  "name": "Hero: split with product shot",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "l2",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "layout": "split",
+        "eyebrow": "Deploy · Observe · Roll back",
+        "title": "Production, without the pager anxiety",
+        "text": "Push a branch and get a preview. Merge and get a rollout with a safety net. Lumen watches the numbers that matter and undoes a bad release by itself.",
+        "image": "assets/dashboard.svg",
+        "primaryLabel": "Start free",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "pricing"
+        },
+        "secondaryLabel": "Book a demo",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "split"
+    }
+  ]
+}

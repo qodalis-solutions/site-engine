@@ -1,0 +1,119 @@
+{
+  "name": "Changelog",
+  "description": "A timeline of releases built with the Lumen changelog block.",
+  "slug": "changelog",
+  "seo": {
+    "title": "Changelog · Lumen",
+    "description": "Every release of Lumen, newest first."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l105",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "layout": "centered",
+          "eyebrow": "Changelog",
+          "title": "What’s new in Lumen",
+          "text": "Every release, newest first. Breaking changes are always labelled and always come with a migration note.",
+          "primaryLabel": "Subscribe by email",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "terminal"
+      },
+      {
+        "id": "l107",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l106",
+            "type": "lumen:changelog",
+            "settings": {
+              "title": "",
+              "releases": [
+                {
+                  "version": "v4.12",
+                  "date": "Dec 16, 2026",
+                  "tag": "feature",
+                  "body": "**Preview environments for every pull request.** Each PR gets its own URL, seeded data and a comment with the deploy report. Previews sleep after 30 minutes without traffic.\n\n- `lumen preview open` opens the current branch preview\n- Preview URLs are protected by your SSO by default"
+                },
+                {
+                  "version": "v4.11",
+                  "date": "Nov 24, 2026",
+                  "tag": "improved",
+                  "body": "Logs search is 6× faster on projects with more than 10 million lines a day. Added `service:` and `release:` filters, and a keyboard shortcut (`/`) to focus the search box."
+                },
+                {
+                  "version": "v4.10.2",
+                  "date": "Nov 9, 2026",
+                  "tag": "fix",
+                  "body": "Fixed a case where a rollback report showed the wrong release as the target when two deploys finished within the same second."
+                },
+                {
+                  "version": "v4.10",
+                  "date": "Oct 28, 2026",
+                  "tag": "feature",
+                  "body": "**Alert ownership.** Every alert policy now requires an owner and can link a runbook. Unowned policies from older versions are flagged in the dashboard."
+                },
+                {
+                  "version": "v4.9.1",
+                  "date": "Oct 3, 2026",
+                  "tag": "security",
+                  "body": "Deploy tokens now expire after 90 days by default and can be rotated from the CLI with `lumen token rotate`. Older tokens keep working until you rotate them."
+                },
+                {
+                  "version": "v4.9",
+                  "date": "Sep 15, 2026",
+                  "tag": "breaking",
+                  "body": "The `deploy.strategy` key in `lumen.yml` now defaults to `rolling` instead of `replace`. Add `strategy: replace` to keep the old behaviour."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "l109",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l108",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "style": "card",
+              "title": "Get release notes in your inbox",
+              "text": "One short email per release. No marketing.",
+              "primaryLabel": "Start free",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "pricing"
+              },
+              "secondaryLabel": "Read the docs",
+              "secondaryLink": {
+                "type": "page",
+                "pageId": "docs"
+              }
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

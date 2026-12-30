@@ -1,0 +1,152 @@
+{
+  "name": "Contact",
+  "description": "Contact page: ways to reach the team next to a form.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact · Lumen",
+    "description": "Talk to the Lumen team: sales, support or a demo."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l128",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "layout": "centered",
+          "eyebrow": "Contact",
+          "title": "Talk to the people who build it",
+          "text": "Questions about plans, a demo for your team or help with a deploy. We answer within one business day."
+        },
+        "variant": "glow"
+      },
+      {
+        "id": "l134",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l133",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "l131",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": true
+                },
+                "variant": "panel",
+                "children": [
+                  {
+                    "id": "l129",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Other ways to reach us",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "l130",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "mail",
+                          "text": "hello@lumen.example",
+                          "description": "Sales, partnerships and everything else."
+                        },
+                        {
+                          "icon": "chat",
+                          "text": "Support in the dashboard",
+                          "description": "Team and Scale plans, answered in one business day."
+                        },
+                        {
+                          "icon": "book",
+                          "text": "Documentation",
+                          "description": "Most answers are in the guides."
+                        },
+                        {
+                          "icon": "clock",
+                          "text": "Monday to Friday, 08:00–18:00 CET",
+                          "description": "Incidents are handled around the clock."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "l132",
+                "type": "form",
+                "settings": {
+                  "form": "contact",
+                  "title": "Send us a message",
+                  "text": "Tell us a little about your team and what you want to ship."
+                }
+              }
+            ]
+          }
+        ],
+        "variant": "grid"
+      },
+      {
+        "id": "l136",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "l135",
+            "type": "logos",
+            "settings": {
+              "variant": "row",
+              "title": "Teams that wrote to us first",
+              "grayscale": false,
+              "items": [
+                {
+                  "image": "assets/logo-northwind-labs.svg"
+                },
+                {
+                  "image": "assets/logo-halcyon.svg"
+                },
+                {
+                  "image": "assets/logo-brightbyte.svg"
+                },
+                {
+                  "image": "assets/logo-orbital-works.svg"
+                },
+                {
+                  "image": "assets/logo-pinecone-io.svg"
+                },
+                {
+                  "image": "assets/logo-kestrel.svg"
+                }
+              ]
+            },
+            "variant": "muted"
+          }
+        ]
+      }
+    ]
+  }
+}

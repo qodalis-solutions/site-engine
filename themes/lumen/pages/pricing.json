@@ -1,0 +1,237 @@
+{
+  "name": "Pricing",
+  "description": "Three plans with the middle one highlighted, a comparison table and a FAQ.",
+  "slug": "pricing",
+  "seo": {
+    "title": "Pricing · Lumen",
+    "description": "Flat prices for small teams: Hobby $0, Team $29, Scale $99 a month."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l94",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "layout": "centered",
+          "eyebrow": "Pricing",
+          "title": "Flat prices. No per-seat maths.",
+          "text": "Start free. Move to Team when your product has real users, and to Scale when several teams share it.",
+          "primaryLabel": "Start free",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "pricing"
+          },
+          "secondaryLabel": "See how it works",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "features"
+          }
+        },
+        "variant": "glow"
+      },
+      {
+        "id": "l96",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "wide",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l95",
+            "type": "pricing",
+            "settings": {
+              "variant": "cards",
+              "title": "Flat prices. No per-seat maths.",
+              "text": "Every plan includes deploys, previews, metrics, logs and alerts. Pay for projects and retention, not for headcount.",
+              "plans": [
+                {
+                  "name": "Hobby",
+                  "price": "$0",
+                  "period": "/ month",
+                  "description": "For side projects and learning.",
+                  "features": "1 project\n3 team members\n7 days of logs and metrics\nCommunity support",
+                  "buttonLabel": "Start free",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                },
+                {
+                  "name": "Team",
+                  "price": "$29",
+                  "period": "/ month",
+                  "description": "For a product with real users.",
+                  "features": "10 projects\nUp to 15 team members\n30 days of logs and metrics\nAutomatic rollbacks\nSlack and PagerDuty\nEmail support in 1 business day",
+                  "buttonLabel": "Start 14-day trial",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": true
+                },
+                {
+                  "name": "Scale",
+                  "price": "$99",
+                  "period": "/ month",
+                  "description": "For several teams and stricter needs.",
+                  "features": "Unlimited projects\nUnlimited team members\n1 year of logs and metrics\nSSO and audit log\nSelf-hosted control plane\n99.9% uptime SLA",
+                  "buttonLabel": "Talk to us",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                }
+              ]
+            },
+            "variant": "glow"
+          }
+        ],
+        "variant": "glow"
+      },
+      {
+        "id": "l99",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l97",
+            "type": "heading",
+            "settings": {
+              "text": "Compare plans",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "l98",
+            "type": "table",
+            "settings": {
+              "caption": "Compare plans",
+              "striped": false,
+              "stickyHeader": false,
+              "body": "| | Hobby | Team | Scale |\n|---|---|---|---|\n| Projects | 1 | 10 | Unlimited |\n| Team members | 3 | 15 | Unlimited |\n| Preview environments | ✓ | ✓ | ✓ |\n| Automatic rollback | – | ✓ | ✓ |\n| Log and metric retention | 7 days | 30 days | 1 year |\n| Alert escalations | – | ✓ | ✓ |\n| SSO and audit log | – | – | ✓ |\n| Self-hosted control plane | – | – | ✓ |\n| Support | Community | Email, 1 day | Priority, 2 hours |"
+            },
+            "variant": "compare"
+          }
+        ]
+      },
+      {
+        "id": "l101",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "l100",
+            "type": "logos",
+            "settings": {
+              "variant": "row",
+              "title": "Teams on Team and Scale",
+              "grayscale": false,
+              "items": [
+                {
+                  "image": "assets/logo-northwind-labs.svg"
+                },
+                {
+                  "image": "assets/logo-halcyon.svg"
+                },
+                {
+                  "image": "assets/logo-brightbyte.svg"
+                },
+                {
+                  "image": "assets/logo-orbital-works.svg"
+                },
+                {
+                  "image": "assets/logo-pinecone-io.svg"
+                },
+                {
+                  "image": "assets/logo-kestrel.svg"
+                }
+              ]
+            },
+            "variant": "muted"
+          }
+        ]
+      },
+      {
+        "id": "l103",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "l102",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Questions, answered",
+              "items": [
+                {
+                  "question": "Do I need Kubernetes?",
+                  "answer": "No. Lumen runs your containers on managed infrastructure, or deploys to your own cluster, VMs or serverless functions through the same lumen.yml."
+                },
+                {
+                  "question": "How does automatic rollback decide?",
+                  "answer": "You set a threshold such as `error_rate > 1%` for two minutes. Lumen watches the new release and moves traffic back to the last healthy build when the threshold is crossed. Every rollback comes with a report."
+                },
+                {
+                  "question": "Can I keep my existing monitoring?",
+                  "answer": "Yes. Lumen exports metrics and traces over OpenTelemetry and has first-class integrations for Slack, PagerDuty, Linear and Terraform."
+                },
+                {
+                  "question": "Where is my data stored?",
+                  "answer": "You choose a region per project: eu-west, us-east or ap-southeast. Logs and metrics never leave it."
+                },
+                {
+                  "question": "What happens when I outgrow a plan?",
+                  "answer": "Nothing breaks. Limits are soft for a billing cycle, and you get a notice a week before one would apply."
+                },
+                {
+                  "question": "Is there an on-premises version?",
+                  "answer": "The Scale plan includes a self-hosted control plane that runs on your own cloud account, with the same dashboard and CLI."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "l104",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "style": "band",
+          "title": "Not sure which plan fits?",
+          "text": "Tell us how many projects and people you have. We will point you to the plan that costs the least.",
+          "primaryLabel": "Start free",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "pricing"
+          },
+          "secondaryLabel": "Talk to us",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "glow"
+      }
+    ]
+  }
+}

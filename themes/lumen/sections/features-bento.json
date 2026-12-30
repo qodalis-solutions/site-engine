@@ -1,0 +1,66 @@
+{
+  "name": "Features: bento",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "l7",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "wide",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l6",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "Everything between git push and “it’s live”",
+            "text": "One tool for the path your code takes to production, and for the minutes after it gets there.",
+            "columns": "3",
+            "items": [
+              {
+                "icon": "rocket",
+                "title": "Deploys in seconds",
+                "text": "Push to a branch and Lumen builds, tests and ships it. Median deploy: 4.2 seconds on a warm cache. Preview environments for every pull request."
+              },
+              {
+                "icon": "shield",
+                "title": "Rollbacks that don’t need you",
+                "text": "Set an error budget in lumen.yml. If a release burns it, traffic moves back to the last good build before anyone is paged."
+              },
+              {
+                "icon": "chart",
+                "title": "Metrics without a stack to run",
+                "text": "Latency, errors and saturation per route, kept for 30 days."
+              },
+              {
+                "icon": "bell",
+                "title": "Alerts with an owner",
+                "text": "Every alert has a person, a runbook link and an escalation. No more orphaned pages."
+              },
+              {
+                "icon": "code",
+                "title": "Config in the repo",
+                "text": "One lumen.yml describes build, deploy and alerts. Review it like code."
+              },
+              {
+                "icon": "search",
+                "title": "Logs you can actually search",
+                "text": "Structured, live-tailed and linked to the deploy that produced them. Filter by level, service or release in a keystroke."
+              },
+              {
+                "icon": "users",
+                "title": "Built for teams of 3 to 30",
+                "text": "Roles, audit log and SSO without an enterprise contract. Flat pricing, not per-seat surprises."
+              }
+            ]
+          },
+          "variant": "bento"
+        }
+      ],
+      "variant": "grid"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@qodalis/site-theme-lumen",
+  "version": "3.1.1",
+  "description": "Lumen: a dark-first site theme for software and product companies.",
+  "keywords": [
+    "qodalis-site-theme",
+    "qodalis",
+    "site-theme"
+  ],
+  "qodalis": {
+    "kind": "site-theme"
+  },
+  "license": "MIT",
+  "files": [
+    "theme.json",
+    "css",
+    "js",
+    "fonts",
+    "assets",
+    "blocks",
+    "parts",
+    "pages",
+    "sections",
+    "screenshots"
+  ]
+}

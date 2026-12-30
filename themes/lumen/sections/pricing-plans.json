@@ -1,0 +1,69 @@
+{
+  "name": "Pricing: three plans",
+  "category": "Pricing",
+  "blocks": [
+    {
+      "id": "l20",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "wide",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "l19",
+          "type": "pricing",
+          "settings": {
+            "variant": "cards",
+            "title": "Flat prices. No per-seat maths.",
+            "text": "Every plan includes deploys, previews, metrics, logs and alerts. Pay for projects and retention, not for headcount.",
+            "plans": [
+              {
+                "name": "Hobby",
+                "price": "$0",
+                "period": "/ month",
+                "description": "For side projects and learning.",
+                "features": "1 project\n3 team members\n7 days of logs and metrics\nCommunity support",
+                "buttonLabel": "Start free",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "Team",
+                "price": "$29",
+                "period": "/ month",
+                "description": "For a product with real users.",
+                "features": "10 projects\nUp to 15 team members\n30 days of logs and metrics\nAutomatic rollbacks\nSlack and PagerDuty\nEmail support in 1 business day",
+                "buttonLabel": "Start 14-day trial",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Scale",
+                "price": "$99",
+                "period": "/ month",
+                "description": "For several teams and stricter needs.",
+                "features": "Unlimited projects\nUnlimited team members\n1 year of logs and metrics\nSSO and audit log\nSelf-hosted control plane\n99.9% uptime SLA",
+                "buttonLabel": "Talk to us",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          },
+          "variant": "glow"
+        }
+      ],
+      "variant": "glow"
+    }
+  ]
+}

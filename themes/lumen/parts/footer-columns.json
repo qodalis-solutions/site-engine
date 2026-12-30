@@ -1,0 +1,109 @@
+{
+  "kind": "footer",
+  "name": "Footer: four columns and status line",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "l154",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "variant": "footer-columns",
+        "children": [
+          {
+            "id": "l149",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "l145",
+                "type": "richText",
+                "settings": {
+                  "body": "**Lumen**\n\nDeploy, watch and roll back, for teams of three to thirty.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "l146",
+                "type": "richText",
+                "settings": {
+                  "body": "**Product**\n\n- [Features](/features)\n- [Pricing](/pricing)\n- [Changelog](/changelog)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "l147",
+                "type": "richText",
+                "settings": {
+                  "body": "**Developers**\n\n- [Documentation](/docs)\n- [lumen.yml reference](/docs)\n- [CLI reference](/docs)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "l148",
+                "type": "richText",
+                "settings": {
+                  "body": "**Company**\n\n- [Contact](/contact)\n- [Security](/contact)\n- [Careers](/contact)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "l152",
+            "type": "container",
+            "settings": {
+              "direction": "row",
+              "align": "center",
+              "justify": "between",
+              "wrap": true
+            },
+            "variant": "status",
+            "children": [
+              {
+                "id": "l150",
+                "type": "richText",
+                "settings": {
+                  "body": "All systems operational · eu-west · v4.12.0",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "l151",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "inline",
+                  "align": "right"
+                }
+              }
+            ]
+          },
+          {
+            "id": "l153",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Lumen. All rights reserved.",
+              "align": "left",
+              "width": "normal"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
