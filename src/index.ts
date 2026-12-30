@@ -9,6 +9,7 @@ export { fillTemplate, formatDate, encodeSegment, pagerUrl } from './template';
 export type { FillContext, RowSource } from './template';
 export { validateTheme, compileTheme, contrastRatio, defaultTheme } from './theme';
 export { buildSite, renderPreview } from './site';
+export type { PreviewOptions } from './site';
 export { templates, newBlock } from './templates';
 export { sha256Hex } from './sha256';
 export type * from './types';

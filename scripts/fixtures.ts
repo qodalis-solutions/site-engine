@@ -1,6 +1,6 @@
 // Documents and bundles shared by the vector generator and the tests.
 import { defaultTheme } from '../src/theme';
-import type { BlockNode, BundleForm, BundlePage, MenuItem, PageDocument, SiteBundle } from '../src/types';
+import type { BlockNode, BundleForm, BundlePage, CollectionInfo, DataRow, MenuItem, PageDocument, SiteBundle } from '../src/types';
 
 export const url = (u: string) => ({ type: 'url' as const, url: u });
 export const page = (pageId: string) => ({ type: 'page' as const, pageId });
@@ -226,6 +226,47 @@ const footerMenu: MenuItem[] = [
     { label: 'Mail us', link: url('mailto:hello@example.com') },
 ];
 
+export const COLLECTIONS: Record<string, CollectionInfo> = {
+    'content/articles': {
+        label: 'Articles',
+        keyField: 'slug',
+        fields: [
+            { name: 'title', label: 'Title', type: 'text' },
+            { name: 'slug', label: 'Slug', type: 'text' },
+            { name: 'excerpt', label: 'Excerpt', type: 'longtext' },
+            { name: 'body', label: 'Body', type: 'markdown' },
+            { name: 'cover', label: 'Cover', type: 'image' },
+            { name: 'publishedAt', label: 'Published', type: 'date' },
+            { name: 'tags', label: 'Tags', type: 'list' },
+            { name: 'views', label: 'Views', type: 'number' },
+            { name: 'link', label: 'Source', type: 'url' },
+        ],
+    },
+    'datasets/people': {
+        label: 'People',
+        keyField: null,
+        fields: [
+            { name: 'name', label: 'Name', type: 'text' },
+            { name: 'role', label: 'Role', type: 'text' },
+            { name: 'since', label: 'Since', type: 'date' },
+            { name: 'site', label: 'Site', type: 'url' },
+            { name: 'active', label: 'Active', type: 'boolean' },
+        ],
+    },
+};
+
+/** Sample rows for the preview and the tests. */
+export const SAMPLE_ROWS: Record<string, DataRow[]> = {
+    'content/articles': [
+        { title: 'Hello <World>', slug: 'hello-world', excerpt: 'A first post.\n\nWith two paragraphs.', body: '# Hi\n\nSome **bold** text and a [link](https://example.org).', cover: '/api/qd/site/public/media/M1/hero.jpg', publishedAt: '2026-12-30T10:00:00Z', tags: ['news', 'intro'], views: 120, link: 'https://example.org/post' },
+        { title: 'Second post', slug: 'second post', excerpt: 'Another one.', body: 'Plain body.', cover: null, publishedAt: '2026-11-02', tags: [], views: 0, link: null },
+    ],
+    'datasets/people': [
+        { name: 'Ana Pop', role: 'Founder', since: '2020-05-01', site: 'https://ana.example', active: true },
+        { name: 'Ion Rus', role: 'Engineer', since: '2022-01-15', site: null, active: false },
+    ],
+};
+
 export function renderBundles(): Record<string, SiteBundle> {
     const minimal = makeBundle({}, [
         makePage('P1', '/', 'Home', doc(block('h', 'heading', { text: 'Hello', level: '2' }), block('t', 'richText', { body: 'A minimal site.' }))),
@@ -280,5 +321,35 @@ export function renderBundles(): Record<string, SiteBundle> {
         { menus: [{ id: 'MENU1', items: [{ label: 'Info', link: page('P2') }] }] },
     );
 
-    return { minimal, 'all-blocks': allBlocks, prefixed, 'non-indexable': hidden };
+    const dynamic = makeBundle(
+        { language: 'ro', headerMenuId: 'MENU1', basePath: '/site', baseUrl: 'https://example.com/site' },
+        [
+            makePage('P1', '/', 'Acasă', doc(
+                block('h', 'hero', { title: 'Noutăți' }),
+                block('news', 'data-list', {
+                    collection: 'content/articles', layout: 'cards', heading: 'Latest', titleField: 'title', textField: 'excerpt', imageField: 'cover', dateField: 'publishedAt',
+                    linkTo: 'item', itemPage: page('P2'), filters: [{ field: 'views', op: 'gt', value: '-1' }], sortField: 'publishedAt', sortDir: 'desc', size: 6, paged: true, emptyText: 'No articles yet.',
+                }),
+            )),
+            makePage('P2', '/blog', 'Article', doc(
+                block('t', 'heading', { text: '{{title}}', level: '2', anchor: 'article-title' }),
+                block('meta', 'richText', { body: 'Published {{publishedAt}} · tags: {{tags}} · {{views}} views · literal {{nope}} and {{' }),
+                block('img', 'data-image', { field: 'cover', altField: 'title' }),
+                block('txt', 'data-text', { field: 'body' }),
+                block('rel', 'data-list', { collection: 'content/articles', layout: 'list', heading: 'More', titleField: 'title', dateField: 'publishedAt', linkTo: 'item', itemPage: page('P2'), size: 3 }),
+            ), { kind: 'item', itemCollection: 'content/articles', seo: { title: '{{title}} · Blog', description: '{{excerpt}}', ogImageMediaId: null, canonicalUrl: '', noindex: false } }),
+            makePage('P3', '/people', 'People', doc(
+                block('who', 'data-list', {
+                    collection: 'datasets/people', layout: 'table', columns: [{ field: 'name', label: 'Name' }, { field: 'role', label: 'Role' }, { field: 'since', label: 'Since' }, { field: 'site', label: 'Site' }, { field: 'active', label: 'Active' }],
+                    sortField: 'name', sortDir: 'asc', size: 20, emptyText: 'Nobody here.',
+                }),
+                block('who2', 'data-list', {
+                    collection: 'datasets/people', layout: 'list', titleField: 'name', textField: 'role', filters: [{ field: 'active', op: 'eq', value: 'true' }], linkTo: 'field', linkField: 'site', size: 5,
+                }),
+            )),
+        ],
+        { menus: [{ id: 'MENU1', items: [{ label: 'Home', link: page('P1') }, { label: 'People', link: page('P3') }] }], media: MEDIA, collections: COLLECTIONS },
+    );
+
+    return { minimal, 'all-blocks': allBlocks, prefixed, 'non-indexable': hidden, dynamic };
 }

@@ -1,12 +1,16 @@
 import { catalog } from './catalog';
 import { findH1Block, renderBlock } from './blocks';
-import { pageHref, linkAttrs, resolveLink, toLink, imageHtml } from './context';
+import { pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
 import type { RenderCtx } from './context';
 import { prepareBundle } from './bundle';
 import { buildCss } from './css';
+import { collectionInfo, markerJson, tokenizeDocument, tokenizeString } from './dynamic';
 import { esc, safeAssetUrl } from './html';
+import { siteTexts } from './i18n';
+import { ENGLISH_MONTHS, fillTemplate } from './template';
+import type { RowSource } from './template';
 import { sha256Hex } from './sha256';
-import type { BuildResult, BundlePage, MenuItem, SiteBundle, SiteFile } from './types';
+import type { BuildResult, BundlePage, DataRow, MenuItem, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
 import { isObject } from './util';
 
@@ -117,12 +121,13 @@ function footerHtml(ctx: RenderCtx): string {
     );
 }
 
-function headHtml(ctx: RenderCtx, page: BundlePage, title: string, opts: { notFound?: boolean }, stylesheet: string): string {
+function headHtml(ctx: RenderCtx, page: BundlePage, title: string, opts: { notFound?: boolean; itemKey?: string }, stylesheet: string): string {
     const { site } = ctx.bundle;
     const seo = isObject(page.seo) ? page.seo : ({} as BundlePage['seo']);
     const lang = /^[A-Za-z0-9-]{2,35}$/.test(site.language) ? site.language : 'en';
     const description = (typeof seo.description === 'string' && seo.description) || site.description || '';
-    const abs = opts.notFound ? '' : absolute(ctx.bundle, ctx.basePath, page.path);
+    const base = opts.notFound ? '' : absolute(ctx.bundle, ctx.basePath, page.path);
+    const abs = base && opts.itemKey ? `${base}/${opts.itemKey}` : base;
     let canonical = '';
     if (!opts.notFound) {
         canonical = typeof seo.canonicalUrl === 'string' && /^https?:\/\//i.test(seo.canonicalUrl) ? seo.canonicalUrl : abs;
@@ -188,6 +193,9 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         basePath: bundle.site.basePath,
         firstImage: true,
         h1Block: null,
+        raws: [],
+        rawIndex: new Map(),
+        item: null,
     };
 }
 
@@ -199,29 +207,47 @@ function renderPage(
     pagesById: Map<string, BundlePage>,
 ): Rendered {
     const ctx = makeCtx(bundle, page, preview, warnings, pagesById);
-    const doc = isObject(page.document) ? page.document : { version: 1 as const, blocks: [] };
-    for (const e of validateDocument(page.document, catalog)) {
+    const itemId = page.kind === 'item' && page.itemCollection ? page.itemCollection : null;
+    const itemInfo = itemId ? collectionInfo(bundle.collections, itemId) : null;
+    ctx.item = itemId && itemInfo ? { id: itemId, info: itemInfo } : null;
+    for (const e of validateDocument(page.document, catalog, undefined, { kind: page.kind, itemCollection: page.itemCollection })) {
         warnings.push(`Page ${page.path}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
     }
+    const source = isObject(page.document) ? page.document : { version: 1 as const, blocks: [] };
+    const doc = ctx.item ? tokenizeDocument(source, ctx.defs, ctx) : source;
     const blocks = Array.isArray(doc.blocks) ? doc.blocks : [];
     ctx.h1Block = findH1Block(blocks);
     const isHome = page.id === bundle.site.homePageId;
     const siteTitle = bundle.site.title || bundle.site.name;
-    const seoTitle = isObject(page.seo) && typeof page.seo.title === 'string' ? page.seo.title : '';
+    const rawSeo = isObject(page.seo) ? page.seo : ({} as BundlePage['seo']);
+    const seoTitle = typeof rawSeo.title === 'string' ? (ctx.item ? tokenizeString(rawSeo.title, ctx) : rawSeo.title) : '';
+    if (ctx.item) {
+        page = {
+            ...page,
+            seo: { ...rawSeo, description: typeof rawSeo.description === 'string' ? tokenizeString(rawSeo.description, ctx) : '' },
+        };
+    }
     const title = seoTitle || (isHome || !page.title ? siteTitle : `${page.title} · ${siteTitle}`);
 
     const layout = page.layout === 'narrow' || page.layout === 'landing' ? page.layout : 'default';
     const header = layout === 'landing' ? '' : headerHtml(ctx);
     const main =
         `<main id="main" class="qs-main${layout === 'narrow' ? ' qs-main-narrow' : ''}">` +
-        (ctx.h1Block ? '' : `<h1 class="qs-sr">${esc(page.title || siteTitle)}</h1>`) +
+        (ctx.h1Block ? '' : `<h1 class="qs-sr">${esc((ctx.item && seoTitle) || page.title || siteTitle)}</h1>`) +
         blocks.map((b) => renderBlock(b, ctx, false, 1)).join('') +
         '</main>';
     const footer = layout === 'landing' ? '' : footerHtml(ctx);
+    const itemKey = ctx.item && ctx.item.info.keyField ? token(ctx, ctx.item.info.keyField, 'seg') : undefined;
     return {
         page,
         used: ctx.usedTypes,
-        html: (stylesheet) => headHtml(ctx, page, title, {}, stylesheet) + bodyHtml(`qs-page-${layout}`, header, main, footer),
+        html: (stylesheet) =>
+            finalizeHtml(
+                (ctx.item ? raw(ctx, `<!--qs:item ${markerJson({ collection: ctx.item.id, months: siteTexts(bundle.site.language).months })}-->`) : '') +
+                    headHtml(ctx, page, title, { itemKey }, raw(ctx, stylesheet)) +
+                    bodyHtml(`qs-page-${layout}`, header, main, footer),
+                ctx,
+            ),
     };
 }
 
@@ -248,8 +274,11 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
         page,
         used: new Set(),
         html: (stylesheet) =>
-            headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, stylesheet) +
-            bodyHtml('qs-page-default', headerHtml(ctx), main, footerHtml(ctx)),
+            finalizeHtml(
+                headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, raw(ctx, stylesheet)) +
+                    bodyHtml('qs-page-default', headerHtml(ctx), main, footerHtml(ctx)),
+                ctx,
+            ),
     };
 }
 
@@ -263,6 +292,10 @@ function collectPages(bundle: SiteBundle, warnings: string[]): BundlePage[] {
             warnings.push(`Page ${p.path} has a path the site cannot serve and is skipped`);
         } else if (seen.has(p.path)) {
             warnings.push(`Page ${p.path} appears twice; the later one is skipped`);
+        } else if (p.kind === 'item' && (p.path === '/' || p.id === bundle.site.homePageId)) {
+            warnings.push(`Page ${p.path} is an item page and cannot be the home page: it is skipped`);
+        } else if (p.kind === 'item' && !collectionInfo(bundle.collections, p.itemCollection)?.keyField) {
+            warnings.push(`Page ${p.path} is an item page of a collection that is not in the site or has no key field: it is skipped`);
         } else {
             seen.add(p.path);
             pages.push(p);
@@ -271,8 +304,9 @@ function collectPages(bundle: SiteBundle, warnings: string[]): BundlePage[] {
     return pages.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }
 
+/** XML text; `{` is a character reference too, so the text can never hold a template token. */
 function xml(s: string): string {
-    return esc(s);
+    return esc(s).replace(/\{/g, '&#123;');
 }
 
 /** Renders the whole site to files (see the README for the list). Deterministic: same bundle, same bytes. */
@@ -291,7 +325,8 @@ export function buildSite(input: SiteBundle): BuildResult {
     const link = `<link rel="stylesheet" href="${esc(basePath + cssPath)}">`;
 
     const files: SiteFile[] = rendered.map((r) => ({
-        path: r.page.path,
+        // An item page has no file of its own: its file is `<path>/[key]`, filled for every row.
+        path: r.page.kind === 'item' ? `${r.page.path}/[key]` : r.page.path,
         contentType: 'text/html',
         content: r.html(link),
     }));
@@ -301,12 +336,21 @@ export function buildSite(input: SiteBundle): BuildResult {
     if (baseUrl) {
         const entries = pages.filter((p) => p.inSitemap === true && !(isObject(p.seo) && p.seo.noindex === true));
         const urls = entries
-            .map(
-                (p) =>
+            .map((p) => {
+                if (p.kind === 'item') {
+                    const info = collectionInfo(bundle.collections, p.itemCollection);
+                    const region = markerJson({ collection: p.itemCollection, filters: [], sort: null, size: 1000, paged: false, months: ENGLISH_MONTHS, unavailable: '' });
+                    return (
+                        `<!--qs:list ${region}--><!--qs:each--><url><loc>${xml(absolute(bundle, basePath, p.path))}/{{${info?.keyField}|seg}}</loc></url>` +
+                        '<!--/qs:each--><!--/qs:list-->'
+                    );
+                }
+                return (
                     `<url><loc>${xml(absolute(bundle, basePath, p.path))}</loc>` +
                     (p.updatedAt ? `<lastmod>${xml(p.updatedAt)}</lastmod>` : '') +
-                    '</url>',
-            )
+                    '</url>'
+                );
+            })
             .join('\n');
         files.push({
             path: '/sitemap.xml',
@@ -323,11 +367,16 @@ export function buildSite(input: SiteBundle): BuildResult {
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
 
-    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.path })), warnings: [...new Set(warnings)] };
+    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? `${p.path}/[key]` : p.path })), warnings: [...new Set(warnings)] };
 }
 
-/** One HTML document for the page: stylesheet inline, `data-block-id` on every block's root element. */
-export function renderPreview(input: SiteBundle, pageId: string): string {
+export interface PreviewOptions {
+    /** Sample rows by collection id (`<source>/<collection>`): the regions of the page are filled with them, an item page shows the first row. Without rows for a collection its regions show the "not available" text. */
+    data?: Record<string, DataRow[]>;
+}
+
+/** One HTML document for the page: stylesheet inline, `data-block-id` on every block's root element, regions filled with `options.data`. */
+export function renderPreview(input: SiteBundle, pageId: string, options: PreviewOptions = {}): string {
     const { bundle } = prepareBundle(input);
     const page = bundle.pages.find((p) => p.id === pageId);
     if (!page) {
@@ -336,5 +385,13 @@ export function renderPreview(input: SiteBundle, pageId: string): string {
     const pagesById = new Map(bundle.pages.map((p) => [p.id, p]));
     const r = renderPage(bundle, page, true, [], pagesById);
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER);
-    return r.html(`<style>\n${css}</style>`);
+    const html = r.html(`<style>\n${css}</style>`);
+    const data = isObject(options.data) ? options.data : {};
+    const known = (id: string): boolean => Object.prototype.hasOwnProperty.call(data, id);
+    const rows: RowSource = (id) => {
+        const info = collectionInfo(bundle.collections, id);
+        return info && known(id) && Array.isArray(data[id]) ? { rows: data[id], fields: info.fields.map((f) => f.name) } : null;
+    };
+    const itemRows = page.kind === 'item' && page.itemCollection && known(page.itemCollection) ? data[page.itemCollection] : [];
+    return fillTemplate(html, { rows, row: Array.isArray(itemRows) && itemRows.length > 0 ? itemRows[0] : null, page: 1, url: pageHref(bundle.site.basePath, page.path) });
 }

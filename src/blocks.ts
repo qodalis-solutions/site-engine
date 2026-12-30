@@ -1,10 +1,12 @@
 import { MAX_DEPTH } from './catalog';
-import { Reader, imageHtml, linkAttrs, resolveLink, toLink, warn } from './context';
+import { Reader, imageHtml, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
+import { collectionInfo, markerJson } from './dynamic';
 import { iconSvg } from './icons';
+import { siteTexts } from './i18n';
 import { renderMarkdown } from './markdown';
-import type { BlockDefinition, BlockNode, FormField, LinkValue } from './types';
+import type { BlockDefinition, BlockNode, CollectionFieldType, CollectionInfo, FormField, LinkValue } from './types';
 import { isValidAnchor } from './links';
 import { isObject } from './util';
 
@@ -487,7 +489,176 @@ const formBlock: Renderer = (node, r, ctx, nested) => {
     );
 };
 
+type DataField = CollectionInfo['fields'][number];
+
+/** A field setting that names a field of the collection (of one of the types), or null with a warning. */
+function dataField(ctx: RenderCtx, blockId: string, info: CollectionInfo, name: string, types?: CollectionFieldType[]): DataField | null {
+    if (!name) {
+        return null;
+    }
+    const f = info.fields.find((x) => x.name === name);
+    if (!f || (types && !types.includes(f.type))) {
+        warn(ctx, blockId, `the field "${name}" is not a usable field of the collection`);
+        return null;
+    }
+    return f;
+}
+
+/** The token that writes a field's value the way its type needs. */
+function dataValue(ctx: RenderCtx, f: DataField): string {
+    switch (f.type) {
+        case 'date':
+            return token(ctx, f.name, 'date');
+        case 'markdown':
+            return token(ctx, f.name, 'md');
+        case 'longtext':
+            return token(ctx, f.name, 'text');
+        default:
+            return token(ctx, f.name);
+    }
+}
+
+const ifField = (name: string, html: string): string => `<!--qs:if ${name}-->${html}<!--/qs:if-->`;
+
+const dataList: Renderer = (node, r, ctx, nested) => {
+    const collectionId = r.str('collection');
+    const info = collectionInfo(ctx.bundle.collections, collectionId);
+    if (!info) {
+        warn(ctx, node.id, `the collection ${collectionId || '(none)'} is not one of the site's data`);
+        return '';
+    }
+    const layout = r.sel('layout');
+    const title = dataField(ctx, node.id, info, r.str('titleField'), ['text', 'number', 'date']);
+    const text = dataField(ctx, node.id, info, r.str('textField'), ['text', 'longtext', 'markdown']);
+    const image = dataField(ctx, node.id, info, r.str('imageField'), ['image']);
+    const date = dataField(ctx, node.id, info, r.str('dateField'), ['date']);
+    const columns = r
+        .list('columns')
+        .slice(0, 8)
+        .map((c) => ({ field: dataField(ctx, node.id, info, c.str('field')), label: c.str('label') }))
+        .filter((c): c is { field: DataField; label: string } => c.field !== null && c.label !== '');
+    if (layout === 'table' ? columns.length === 0 : !title) {
+        warn(ctx, node.id, layout === 'table' ? 'a table needs at least one column' : 'a list needs a title field');
+        return '';
+    }
+
+    // Where a row links to.
+    let href = '';
+    const linkTo = r.sel('linkTo');
+    if (linkTo === 'item') {
+        const link = r.link('itemPage');
+        const page = link && link.type === 'page' ? ctx.pagesById.get(link.pageId) : undefined;
+        if (page && page.kind === 'item' && page.itemCollection === collectionId && info.keyField) {
+            href = esc(pageHref(ctx.basePath, page.path)) + '/' + token(ctx, info.keyField, 'seg');
+        } else {
+            warn(ctx, node.id, 'the item page is missing or is not an item page of this collection: rows are not linked');
+        }
+    } else if (linkTo === 'field') {
+        const f = dataField(ctx, node.id, info, r.str('linkField'), ['url']);
+        if (f) {
+            href = token(ctx, f.name, 'url');
+        }
+    }
+    const aOpen = href ? `<a class="qs-dl-link" href="${href}">` : '';
+    const aClose = href ? '</a>' : '';
+
+    const texts = siteTexts(ctx.bundle.site.language);
+    const heading = r.str('heading');
+    const itemTag = heading ? 'h3' : 'h2';
+    let body: string;
+    if (layout === 'table') {
+        const head = columns.map((c) => `<th scope="col">${esc(c.label)}</th>`).join('');
+        const cells = columns
+            .map((c, i) => {
+                const f = c.field;
+                let inner: string;
+                let linkable = true;
+                if (f.type === 'url') {
+                    inner = ifField(f.name, `<a href="${token(ctx, f.name, 'url')}">${token(ctx, f.name)}</a>`);
+                    linkable = false;
+                } else if (f.type === 'image') {
+                    inner = ifField(f.name, `<img class="qs-dl-thumb" src="${token(ctx, f.name, 'url')}" alt="" loading="lazy" decoding="async">`);
+                } else {
+                    inner = dataValue(ctx, f);
+                }
+                return `<td>${i === 0 && linkable ? aOpen + inner + aClose : inner}</td>`;
+            })
+            .join('');
+        body =
+            `<div class="qs-dl-scroll"><table class="qs-dl qs-dl-table"><thead><tr>${head}</tr></thead>` +
+            `<tbody><!--qs:each--><tr>${cells}</tr><!--/qs:each--></tbody></table></div>`;
+    } else {
+        const media = image
+            ? ifField(image.name, `<div class="qs-dl-media"><img src="${token(ctx, image.name, 'url')}" alt="" loading="lazy" decoding="async"></div>`)
+            : '';
+        const when = date ? ifField(date.name, `<p class="qs-dl-date">${token(ctx, date.name, 'date')}</p>`) : '';
+        const summary = text ? ifField(text.name, `<div class="qs-dl-text">${dataValue(ctx, text)}</div>`) : '';
+        const head = `<${itemTag} class="qs-dl-title">${aOpen}${dataValue(ctx, title as DataField)}${aClose}</${itemTag}>`;
+        body = `<ul class="qs-dl qs-dl-${layout}"><!--qs:each--><li class="qs-dl-item">${media}<div class="qs-dl-body">${when}${head}${summary}</div></li><!--/qs:each--></ul>`;
+    }
+
+    const filters = r.list('filters').map((f) => ({ field: f.str('field'), op: f.sel('op'), value: f.str('value') }));
+    const sortField = r.str('sortField');
+    const sort = sortField && dataField(ctx, node.id, info, sortField) ? { field: sortField, dir: r.sel('sortDir') } : null;
+    const paged = r.bool('paged');
+    const marker = `<!--qs:list ${markerJson({
+        collection: collectionId,
+        filters,
+        sort,
+        size: r.int('size', 10, 1, 50),
+        paged,
+        months: texts.months,
+        unavailable: texts.unavailable,
+    })}-->`;
+    const emptyText = r.str('emptyText');
+    const pager = paged
+        ? '<!--qs:pager--><nav class="qs-pager" aria-label="Pages">' +
+          ifField('prevUrl', `<a class="qs-pager-link" href="${token(ctx, 'prevUrl')}" rel="prev">&larr; ${esc(texts.previous)}</a>`) +
+          `<span class="qs-pager-info">${token(ctx, 'page')} / ${token(ctx, 'pages')}</span>` +
+          ifField('nextUrl', `<a class="qs-pager-link" href="${token(ctx, 'nextUrl')}" rel="next">${esc(texts.next)} &rarr;</a>`) +
+          '</nav><!--/qs:pager-->'
+        : '';
+    return (
+        open('div', node, ctx, nested, []) +
+        (heading ? `<h2 class="qs-dl-heading">${esc(heading)}</h2>` : '') +
+        raw(ctx, marker) +
+        body +
+        (emptyText ? `<!--qs:empty--><p class="qs-dl-empty">${esc(emptyText)}</p><!--/qs:empty-->` : '') +
+        pager +
+        '<!--/qs:list--></div>'
+    );
+};
+
+function itemField(ctx: RenderCtx, blockId: string, name: string, types: CollectionFieldType[]): DataField | null {
+    if (!ctx.item) {
+        warn(ctx, blockId, 'this block only works on an item page');
+        return null;
+    }
+    return dataField(ctx, blockId, ctx.item.info, name, types);
+}
+
+const dataText: Renderer = (node, r, ctx, nested) => {
+    const f = itemField(ctx, node.id, r.str('field'), ['longtext', 'markdown']);
+    return f ? open('div', node, ctx, nested, ['qs-prose']) + dataValue(ctx, f) + '</div>' : '';
+};
+
+const dataImage: Renderer = (node, r, ctx, nested) => {
+    const f = itemField(ctx, node.id, r.str('field'), ['image']);
+    if (!f) {
+        return '';
+    }
+    const alt = r.str('altField') ? itemField(ctx, node.id, r.str('altField'), ['text', 'longtext']) : null;
+    return (
+        open('figure', node, ctx, nested, []) +
+        ifField(f.name, `<img class="qs-di-img" src="${token(ctx, f.name, 'url')}" alt="${alt ? token(ctx, alt.name) : ''}" loading="lazy" decoding="async">`) +
+        '</figure>'
+    );
+};
+
 const RENDERERS: Record<string, Renderer> = {
+    'data-list': dataList,
+    'data-text': dataText,
+    'data-image': dataImage,
     section,
     columns,
     spacer,
@@ -510,8 +681,8 @@ const RENDERERS: Record<string, Renderer> = {
 
 function missingText(def: BlockDefinition, r: Reader, added: string[]): string {
     for (const f of def.fields) {
-        if (f.required && (f.type === 'media' || f.type === 'form') && r.str(f.name) === '') {
-            return `${def.title}: choose ${f.type === 'media' ? 'an image' : 'a form'}`;
+        if (f.required && (f.type === 'media' || f.type === 'form' || f.type === 'collection') && r.str(f.name) === '') {
+            return `${def.title}: choose ${f.type === 'media' ? 'an image' : f.type === 'form' ? 'a form' : 'a collection'}`;
         }
     }
     const last = added[added.length - 1];

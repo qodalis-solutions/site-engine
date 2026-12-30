@@ -1,7 +1,7 @@
 import { DEFAULT_MAX_ITEMS } from './catalog';
 import { esc, safeAssetUrl } from './html';
 import { isExternalUrl, isValidUrl } from './links';
-import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, Field, LinkValue, SiteBundle } from './types';
+import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, CollectionInfo, Field, LinkValue, SiteBundle } from './types';
 import { isObject } from './util';
 
 export interface RenderCtx {
@@ -18,6 +18,32 @@ export interface RenderCtx {
     firstImage: boolean;
     /** The block that carries the page's h1 (the first hero with a title), if any. */
     h1Block: string | null;
+    /** Trusted fragments (template tokens, region markers) written as a private marker and put in at the end. */
+    raws: string[];
+    rawIndex: Map<string, number>;
+    /** The collection of the item page being rendered. */
+    item: { id: string; info: CollectionInfo } | null;
+}
+
+/** A marker for a trusted fragment: the text is not escaped and is put in after the page is complete. */
+export function raw(ctx: RenderCtx, fragment: string): string {
+    let i = ctx.rawIndex.get(fragment);
+    if (i === undefined) {
+        i = ctx.raws.length;
+        ctx.raws.push(fragment);
+        ctx.rawIndex.set(fragment, i);
+    }
+    return `\uE000${i}\uE001`;
+}
+
+/** A template token (`{{name}}` or `{{name|mod}}`) for the region fill. */
+export function token(ctx: RenderCtx, name: string, mod?: string): string {
+    return raw(ctx, `{{${name}${mod ? '|' + mod : ''}}}`);
+}
+
+/** Puts the trusted fragments in and writes every other `{{` as `&#123;&#123;`. */
+export function finalizeHtml(html: string, ctx: RenderCtx): string {
+    return html.replace(/\{\{/g, '&#123;&#123;').replace(/\uE000(\d+)\uE001/g, (_m, i: string) => ctx.raws[+i] ?? '');
 }
 
 export function warn(ctx: RenderCtx, blockId: string | null, message: string): void {
@@ -48,6 +74,12 @@ export class Reader {
             return v;
         }
         return typeof f?.default === 'string' ? f.default : (values[0] ?? '');
+    }
+
+    /** A number setting: the value when it is a finite number, clamped to the range and rounded down, else `fallback`. */
+    int(name: string, fallback: number, min: number, max: number): number {
+        const v = this.raw[name];
+        return typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.floor(v))) : fallback;
     }
 
     num(name: string): number {

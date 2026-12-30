@@ -17,7 +17,10 @@ export function assertSafeHtml(html: string, opts: { allowStyleElement?: boolean
     let m: RegExpExecArray | null;
     let tags = 0;
     // The style element holds CSS (which may contain '>'): look at the markup around it only.
-    const markup = (opts.allowStyleElement ? html.replace(/<style>[\s\S]*?<\/style>/, '<style></style>') : html).replace(/^<!doctype html>/i, '');
+    // The region markers of dynamic pages are the only comments a page may hold.
+    const withoutMarkers = html.replace(/<!--\/?qs:(?:list|each|empty|pager|if|item)[^<>]*-->/g, '');
+    expect(withoutMarkers).not.toContain('<!--');
+    const markup = (opts.allowStyleElement ? withoutMarkers.replace(/<style>[\s\S]*?<\/style>/, '<style></style>') : withoutMarkers).replace(/^<!doctype html>/i, '');
     if (!opts.allowStyleElement) {
         expect(markup).not.toMatch(/<style/i);
     }
