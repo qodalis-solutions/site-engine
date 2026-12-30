@@ -1,0 +1,27 @@
+{
+  "name": "Long text with side notes",
+  "category": "Text",
+  "blocks": [
+    {
+      "id": "b36",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b35",
+          "type": "richText",
+          "settings": {
+            "body": "Good long-form writing needs a narrow column and room beside it. The text stays at about sixty-eight characters a line, which is where the eye travels without effort.\n\n> A note written after a paragraph hangs in the margin, level with it, the way a pencilled comment would.\n\nOn a phone the note drops under the paragraph and keeps its rule, so nothing is lost and nothing is cramped.\n\n> Set the second note in the same way: a quote block after the text it belongs to.",
+            "align": "left",
+            "width": "normal"
+          },
+          "variant": "notes"
+        }
+      ]
+    }
+  ]
+}

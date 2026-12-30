@@ -1,0 +1,521 @@
+{
+  "api": 1,
+  "id": "quill",
+  "name": "Quill",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "An editorial theme for writing and showing work: a warm paper page, a serif made for long reading, a vermilion accent, numbered sections, pull quotes and a night-reading dark mode. For blogs, magazines, newsletters and portfolios.",
+  "license": "MIT (fonts: SIL OFL 1.1)",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#FBF8F2",
+      "surface": "#F3EEE3",
+      "text": "#1B1814",
+      "muted": "#574F43",
+      "primary": "#A82A12",
+      "primaryText": "#FFFFFF",
+      "border": "#D9D0BE"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#1A1713",
+      "surface": "#231F1A",
+      "text": "#ECE5D8",
+      "muted": "#B3AA9A",
+      "primary": "#F2907A",
+      "primaryText": "#1A1713",
+      "border": "#3A342B"
+    },
+    "fontBody": "system-serif",
+    "fontHeading": "system-serif",
+    "scale": "regular",
+    "radius": 2,
+    "containerWidth": 1200,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "none",
+    "density": "normal",
+    "headingWeight": 500,
+    "palette": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#1B1814",
+        "dark": "#ECE5D8"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "light": "#FBF8F2",
+        "dark": "#1A1713"
+      },
+      {
+        "id": "newsprint",
+        "name": "Newsprint",
+        "light": "#F3EEE3",
+        "dark": "#231F1A"
+      },
+      {
+        "id": "vermilion",
+        "name": "Vermilion",
+        "light": "#A82A12",
+        "dark": "#F2907A"
+      },
+      {
+        "id": "ochre",
+        "name": "Ochre",
+        "light": "#C58B1F",
+        "dark": "#E0B04F"
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "light": "#6F8A69",
+        "dark": "#9FB89A"
+      },
+      {
+        "id": "slate",
+        "name": "Slate",
+        "light": "#4E6275",
+        "dark": "#8FA6BA"
+      },
+      {
+        "id": "blush",
+        "name": "Blush",
+        "light": "#E8C8B4",
+        "dark": "#5A3A2E"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "vermilion",
+      "name": "Vermilion",
+      "tokens": {
+        "colors": {
+          "background": "#FBF8F2",
+          "surface": "#F3EEE3",
+          "text": "#1B1814",
+          "muted": "#574F43",
+          "primary": "#A82A12",
+          "primaryText": "#FFFFFF",
+          "border": "#D9D0BE"
+        },
+        "darkColors": {
+          "background": "#1A1713",
+          "surface": "#231F1A",
+          "text": "#ECE5D8",
+          "muted": "#B3AA9A",
+          "primary": "#F2907A",
+          "primaryText": "#1A1713",
+          "border": "#3A342B"
+        }
+      }
+    },
+    {
+      "id": "ink-blue",
+      "name": "Ink blue",
+      "tokens": {
+        "colors": {
+          "background": "#FAF8F3",
+          "surface": "#F0EEE8",
+          "text": "#1B1814",
+          "muted": "#4F483D",
+          "primary": "#1F3C88",
+          "primaryText": "#FFFFFF",
+          "border": "#D8D5CB"
+        },
+        "darkColors": {
+          "background": "#14171F",
+          "surface": "#1B1F29",
+          "text": "#E9E6DF",
+          "muted": "#AEB1BD",
+          "primary": "#9DB8F7",
+          "primaryText": "#14171F",
+          "border": "#2F3544"
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "tokens": {
+        "colors": {
+          "background": "#F8F8F1",
+          "surface": "#EEEEE3",
+          "text": "#18201A",
+          "muted": "#475248",
+          "primary": "#2A6444",
+          "primaryText": "#FFFFFF",
+          "border": "#D3D6C6"
+        },
+        "darkColors": {
+          "background": "#141A16",
+          "surface": "#1B221D",
+          "text": "#E6EADF",
+          "muted": "#A9B5A6",
+          "primary": "#86CDA3",
+          "primaryText": "#141A16",
+          "border": "#2F3A32"
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Newsreader",
+      "file": "fonts/newsreader.woff2",
+      "weight": "200 800",
+      "style": "normal"
+    },
+    {
+      "family": "Newsreader",
+      "file": "fonts/newsreader-italic.woff2",
+      "weight": "200 800",
+      "style": "italic"
+    },
+    {
+      "family": "Instrument Sans",
+      "file": "fonts/instrument-sans.woff2",
+      "weight": "400 700",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/quill.css"
+  ],
+  "js": [
+    "js/quill.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "masthead",
+        "name": "Masthead",
+        "className": "qk-hero-masthead"
+      },
+      {
+        "id": "headline",
+        "name": "Headline with standfirst",
+        "className": "qk-hero-headline"
+      },
+      {
+        "id": "bleed",
+        "name": "Full-bleed image",
+        "className": "qk-hero-bleed"
+      }
+    ],
+    "cards": [
+      {
+        "id": "lead",
+        "name": "Lead story and list",
+        "className": "qk-cards-lead"
+      },
+      {
+        "id": "grid",
+        "name": "Grid with images",
+        "className": "qk-cards-grid"
+      },
+      {
+        "id": "index",
+        "name": "Plain index",
+        "className": "qk-cards-index"
+      }
+    ],
+    "data-list": [
+      {
+        "id": "index",
+        "name": "Index with dates",
+        "className": "qk-dl-index"
+      }
+    ],
+    "richText": [
+      {
+        "id": "dropcap",
+        "name": "Drop cap",
+        "className": "qk-text-dropcap"
+      },
+      {
+        "id": "columns",
+        "name": "Two columns",
+        "className": "qk-text-columns"
+      },
+      {
+        "id": "notes",
+        "name": "With side notes",
+        "className": "qk-text-notes"
+      },
+      {
+        "id": "lede",
+        "name": "Lede",
+        "className": "qk-text-lede"
+      },
+      {
+        "id": "article",
+        "name": "Article body",
+        "className": "qk-article"
+      },
+      {
+        "id": "footnotes",
+        "name": "Footnotes",
+        "className": "qk-footnotes"
+      },
+      {
+        "id": "byline",
+        "name": "Byline",
+        "className": "qk-byline"
+      },
+      {
+        "id": "issue",
+        "name": "Issue line",
+        "className": "qk-issue"
+      },
+      {
+        "id": "fineprint",
+        "name": "Fine print",
+        "className": "qk-fineprint"
+      }
+    ],
+    "quote": [
+      {
+        "id": "pull",
+        "name": "Pull quote",
+        "className": "qk-quote-pull"
+      },
+      {
+        "id": "portrait",
+        "name": "With portrait",
+        "className": "qk-quote-portrait"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "sheet",
+        "name": "Contact sheet",
+        "className": "qk-gallery-sheet"
+      },
+      {
+        "id": "sequence",
+        "name": "Full-width sequence",
+        "className": "qk-gallery-sequence"
+      }
+    ],
+    "cta": [
+      {
+        "id": "newsletter",
+        "name": "Newsletter band",
+        "className": "qk-cta-newsletter"
+      },
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "qk-cta-plain"
+      }
+    ],
+    "section": [
+      {
+        "id": "ruled",
+        "name": "Ruled above",
+        "className": "qk-sec-ruled"
+      },
+      {
+        "id": "double",
+        "name": "Double rule above",
+        "className": "qk-sec-double"
+      },
+      {
+        "id": "paper",
+        "name": "Newsprint band",
+        "className": "qk-sec-paper"
+      },
+      {
+        "id": "narrow",
+        "name": "Narrow column",
+        "className": "qk-sec-narrow"
+      }
+    ],
+    "heading": [
+      {
+        "id": "label",
+        "name": "Section label",
+        "className": "qk-h-label"
+      },
+      {
+        "id": "numbered",
+        "name": "Numbered",
+        "className": "qk-h-numbered"
+      },
+      {
+        "id": "display",
+        "name": "Display",
+        "className": "qk-h-display"
+      }
+    ],
+    "image": [
+      {
+        "id": "figure",
+        "name": "Figure with number",
+        "className": "qk-fig"
+      },
+      {
+        "id": "bleed",
+        "name": "Full-bleed",
+        "className": "qk-fig-bleed"
+      },
+      {
+        "id": "offset",
+        "name": "Offset into the margin",
+        "className": "qk-fig-offset"
+      }
+    ],
+    "columns": [
+      {
+        "id": "note",
+        "name": "Wide column and margin",
+        "className": "qk-cols-note"
+      },
+      {
+        "id": "article",
+        "name": "Article with sticky margin",
+        "className": "qk-cols-note qk-cols-sticky"
+      },
+      {
+        "id": "asym",
+        "name": "Narrow and wide",
+        "className": "qk-cols-asym"
+      },
+      {
+        "id": "colophon",
+        "name": "Colophon",
+        "className": "qk-cols-colophon"
+      }
+    ],
+    "container": [
+      {
+        "id": "masthead",
+        "name": "Masthead",
+        "className": "qk-masthead"
+      },
+      {
+        "id": "compact",
+        "name": "Compact bar",
+        "className": "qk-compact"
+      },
+      {
+        "id": "footline",
+        "name": "Foot line",
+        "className": "qk-footline"
+      },
+      {
+        "id": "author",
+        "name": "Author box",
+        "className": "qk-author"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "quill:toc",
+      "name": "Table of contents",
+      "category": "Quill",
+      "icon": "list",
+      "description": "A numbered list of links to the sections of a page; the one in view is marked.",
+      "template": "blocks/toc.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "maxLength": 60,
+          "default": "Contents"
+        },
+        {
+          "name": "items",
+          "label": "Sections",
+          "type": "list",
+          "maxItems": 20,
+          "itemLabel": "label",
+          "itemFields": [
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string",
+              "required": true,
+              "maxLength": 80
+            },
+            {
+              "name": "target",
+              "label": "Heading anchor (the id of the heading, without #)",
+              "type": "string",
+              "required": true,
+              "maxLength": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quill:aside",
+      "name": "Margin note",
+      "category": "Quill",
+      "icon": "note",
+      "description": "A note beside the text: a label, a few lines and an optional picture. In the side column on a wide screen, inline on a phone.",
+      "template": "blocks/aside.html",
+      "fields": [
+        {
+          "name": "label",
+          "label": "Label",
+          "type": "string",
+          "required": true,
+          "maxLength": 40,
+          "default": "Note"
+        },
+        {
+          "name": "body",
+          "label": "Text",
+          "type": "markdown"
+        },
+        {
+          "name": "image",
+          "label": "Picture",
+          "type": "media"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-masthead",
+    "header-compact",
+    "footer-colophon",
+    "footer-line"
+  ],
+  "pages": [
+    "home",
+    "journal",
+    "article",
+    "work",
+    "about",
+    "contact"
+  ],
+  "sections": [
+    "masthead-hero",
+    "lead-story",
+    "article-grid",
+    "index-list",
+    "text-side-notes",
+    "pull-quote",
+    "figure-sequence",
+    "author-box",
+    "newsletter-band",
+    "portfolio-grid",
+    "about-strip",
+    "contact"
+  ],
+  "defaults": {
+    "header": "header-masthead",
+    "footer": "footer-colophon",
+    "home": "home"
+  }
+}

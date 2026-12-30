@@ -1,0 +1,22 @@
+{
+  "name": "Newsletter band",
+  "category": "Calls to action",
+  "blocks": [
+    {
+      "id": "b45",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "One good letter, every Sunday.",
+        "text": "An essay worth keeping, a tool worth owning and one thing we got wrong. Free, with no tracking and no ads.",
+        "primaryLabel": "Subscribe",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "style": "card"
+      },
+      "variant": "newsletter"
+    }
+  ]
+}

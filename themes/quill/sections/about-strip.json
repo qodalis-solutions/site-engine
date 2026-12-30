@@ -1,0 +1,102 @@
+{
+  "name": "About strip",
+  "category": "About",
+  "blocks": [
+    {
+      "id": "b56",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b55",
+          "type": "columns",
+          "settings": {
+            "count": "2",
+            "gap": "large",
+            "align": "top",
+            "stackOn": "tablet"
+          },
+          "variant": "asym",
+          "children": [
+            {
+              "id": "b50",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "b49",
+                  "type": "image",
+                  "settings": {
+                    "image": "assets/portrait-ines.svg",
+                    "caption": "Ines Calloway, founder and editor.",
+                    "width": "normal",
+                    "rounded": false
+                  },
+                  "variant": "figure"
+                }
+              ]
+            },
+            {
+              "id": "b54",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "b51",
+                  "type": "heading",
+                  "settings": {
+                    "text": "A small journal, kept by hand",
+                    "level": "2",
+                    "align": "left"
+                  },
+                  "variant": "display"
+                },
+                {
+                  "id": "b52",
+                  "type": "richText",
+                  "settings": {
+                    "body": "Quill began as a shelf of notebooks and became a journal when the notebooks got in the way. We publish one long piece a week, edited line by line, and a short letter on Sundays.",
+                    "align": "left",
+                    "width": "normal"
+                  },
+                  "variant": "dropcap"
+                },
+                {
+                  "id": "b53",
+                  "type": "buttons",
+                  "settings": {
+                    "align": "left",
+                    "items": [
+                      {
+                        "label": "About Quill",
+                        "link": {
+                          "type": "page",
+                          "pageId": "about"
+                        },
+                        "style": "primary"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

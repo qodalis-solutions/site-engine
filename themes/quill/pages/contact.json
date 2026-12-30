@@ -1,0 +1,115 @@
+{
+  "name": "Contact",
+  "description": "A letter form beside a narrow column of details.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact: Quill",
+    "description": "Pitches, corrections and letters for the Sunday edition."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b142",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Contact",
+          "title": "Write to us.",
+          "text": "Pitches, corrections, letters for the Sunday edition. We read everything and reply within a week."
+        },
+        "variant": "headline"
+      },
+      {
+        "id": "b151",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b150",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "note",
+            "children": [
+              {
+                "id": "b145",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b143",
+                    "type": "heading",
+                    "settings": {
+                      "text": "A short letter",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  },
+                  {
+                    "id": "b144",
+                    "type": "form",
+                    "settings": {
+                      "title": "",
+                      "text": "Tell us who you are and what you would like to say."
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b149",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b146",
+                    "type": "quill:aside",
+                    "settings": {
+                      "label": "Where to find us",
+                      "body": "**Quill**  \n14 Wharf Lane, Aldermouth  \n[hello@quill.example](mailto:hello@quill.example)\n\nOffice hours are Tuesday and Thursday, ten to four."
+                    }
+                  },
+                  {
+                    "id": "b147",
+                    "type": "quill:aside",
+                    "settings": {
+                      "label": "Pitching",
+                      "body": "Send three lines about the piece and one link to something you have already made. We pay on acceptance."
+                    }
+                  },
+                  {
+                    "id": "b148",
+                    "type": "quill:aside",
+                    "settings": {
+                      "label": "Corrections",
+                      "body": "If we got something wrong, tell us. We print the correction where the mistake was."
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "footer",
+  "name": "One line",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b24",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "variant": "footline",
+        "children": [
+          {
+            "id": "b22",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Quill, an independent journal.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "fineprint"
+          },
+          {
+            "id": "b23",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

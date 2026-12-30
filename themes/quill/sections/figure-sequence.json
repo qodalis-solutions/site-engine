@@ -1,0 +1,40 @@
+{
+  "name": "Figure sequence",
+  "category": "Media",
+  "blocks": [
+    {
+      "id": "b40",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b39",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "2",
+            "images": [
+              {
+                "image": "assets/lake-morning.svg",
+                "caption": "First light over the lake, taken before the village woke."
+              },
+              {
+                "image": "assets/dunes-three-tones.svg",
+                "caption": "The same ridge in December, three tones and a low sun."
+              },
+              {
+                "image": "assets/horizon-red-sun.svg",
+                "caption": "Where the day ends: a red disc and four bands of grey."
+              }
+            ]
+          },
+          "variant": "sequence"
+        }
+      ]
+    }
+  ]
+}

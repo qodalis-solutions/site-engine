@@ -1,0 +1,70 @@
+{
+  "name": "Portfolio contact sheet",
+  "category": "Portfolio",
+  "blocks": [
+    {
+      "id": "b48",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b46",
+          "type": "heading",
+          "settings": {
+            "text": "Selected work",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b47",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "4",
+            "images": [
+              {
+                "image": "assets/still-life-bowl.svg",
+                "caption": "Pears, a bowl, window light. Oil study, 2025."
+              },
+              {
+                "image": "assets/bench-tools.svg",
+                "caption": "The bench, in use. Photograph, 2026."
+              },
+              {
+                "image": "assets/window-light.svg",
+                "caption": "Morning in the studio. Photograph, 2025."
+              },
+              {
+                "image": "assets/arches-shadow.svg",
+                "caption": "Arches at four o’clock. Photograph, 2024."
+              },
+              {
+                "image": "assets/lake-morning.svg",
+                "caption": "Lake, first light. Photograph, 2026."
+              },
+              {
+                "image": "assets/paper-folds.svg",
+                "caption": "Folds. Paper study, 2025."
+              },
+              {
+                "image": "assets/pressed-leaves.svg",
+                "caption": "Pressed leaves. Collage, 2024."
+              },
+              {
+                "image": "assets/horizon-red-sun.svg",
+                "caption": "Red sun. Screenprint, 2026."
+              }
+            ]
+          },
+          "variant": "sheet"
+        }
+      ]
+    }
+  ]
+}

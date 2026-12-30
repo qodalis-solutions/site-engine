@@ -1,0 +1,70 @@
+{
+  "name": "Article grid",
+  "category": "Articles",
+  "blocks": [
+    {
+      "id": "b31",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b29",
+          "type": "heading",
+          "settings": {
+            "text": "From the archive",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b30",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "columns": "3",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Dunes, in three tones",
+                "text": "A photographer walks the same ridge for a year and learns to see less.",
+                "image": "assets/dunes-three-tones.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "The lake before anyone is awake",
+                "text": "Notes on early light, cold hands and the discipline of arriving first.",
+                "image": "assets/lake-morning.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Pressing leaves",
+                "text": "A botanist’s habit, and why a flat thing can hold a whole afternoon.",
+                "image": "assets/pressed-leaves.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              }
+            ]
+          },
+          "variant": "grid"
+        }
+      ]
+    }
+  ]
+}

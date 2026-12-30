@@ -1,0 +1,221 @@
+{
+  "name": "Work",
+  "description": "A portfolio: a contact sheet of recent work and a full-width sequence of three projects.",
+  "slug": "work",
+  "seo": {
+    "title": "Work: Quill",
+    "description": "Studies, photographs and prints from the Quill studio."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b114",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Work",
+          "title": "Studies, photographs and prints.",
+          "text": "A small selection from the studio, 2024 to 2026. Prints are available; ask for the price list."
+        },
+        "variant": "headline"
+      },
+      {
+        "id": "b117",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b115",
+            "type": "heading",
+            "settings": {
+              "text": "Contact sheet",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b116",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "4",
+              "images": [
+                {
+                  "image": "assets/still-life-bowl.svg",
+                  "caption": "Pears, a bowl, window light. Oil study, 2025."
+                },
+                {
+                  "image": "assets/bench-tools.svg",
+                  "caption": "The bench, in use. Photograph, 2026."
+                },
+                {
+                  "image": "assets/window-light.svg",
+                  "caption": "Morning in the studio. Photograph, 2025."
+                },
+                {
+                  "image": "assets/arches-shadow.svg",
+                  "caption": "Arches at four o’clock. Photograph, 2024."
+                },
+                {
+                  "image": "assets/lake-morning.svg",
+                  "caption": "Lake, first light. Photograph, 2026."
+                },
+                {
+                  "image": "assets/paper-folds.svg",
+                  "caption": "Folds. Paper study, 2025."
+                },
+                {
+                  "image": "assets/pressed-leaves.svg",
+                  "caption": "Pressed leaves. Collage, 2024."
+                },
+                {
+                  "image": "assets/horizon-red-sun.svg",
+                  "caption": "Red sun. Screenprint, 2026."
+                }
+              ]
+            },
+            "variant": "sheet"
+          }
+        ]
+      },
+      {
+        "id": "b120",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "b118",
+            "type": "heading",
+            "settings": {
+              "text": "Three projects, in full",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b119",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "2",
+              "images": [
+                {
+                  "image": "assets/lake-morning.svg",
+                  "caption": "Lake series, 2026. Twelve photographs made over one October, all before seven in the morning."
+                },
+                {
+                  "image": "assets/dunes-three-tones.svg",
+                  "caption": "Dunes, 2025. A single ridge, visited monthly; the sixth print of twelve."
+                },
+                {
+                  "image": "assets/horizon-red-sun.svg",
+                  "caption": "Red sun, 2026. A four-colour screenprint in an edition of forty."
+                }
+              ]
+            },
+            "variant": "sequence"
+          }
+        ]
+      },
+      {
+        "id": "b127",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "paper",
+        "children": [
+          {
+            "id": "b126",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "asym",
+            "children": [
+              {
+                "id": "b122",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b121",
+                    "type": "quote",
+                    "settings": {
+                      "variant": "plain",
+                      "text": "She looks for a long time and then makes very little, and every mark is where it should be.",
+                      "author": "Tobias Renfrew",
+                      "role": "Curator, Aldermouth Print Room",
+                      "image": "assets/portrait-ines.svg"
+                    },
+                    "variant": "portrait"
+                  }
+                ]
+              },
+              {
+                "id": "b125",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b123",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Commissions for books, journals and rooms are taken twice a year. Send a note about the space or the text and a rough date; we will answer within the week.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b124",
+                    "type": "buttons",
+                    "settings": {
+                      "align": "left",
+                      "items": [
+                        {
+                          "label": "Commission a piece",
+                          "link": {
+                            "type": "page",
+                            "pageId": "contact"
+                          },
+                          "style": "primary"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

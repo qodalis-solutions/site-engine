@@ -1,0 +1,49 @@
+{
+  "kind": "header",
+  "name": "Masthead",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b4",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "center",
+          "wrap": false
+        },
+        "variant": "masthead",
+        "children": [
+          {
+            "id": "b1",
+            "type": "richText",
+            "settings": {
+              "body": "Issue 14 · Winter 2026 · An independent journal of craft, tools and slow work",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "issue"
+          },
+          {
+            "id": "b2",
+            "type": "logo",
+            "settings": {
+              "text": "Quill",
+              "size": "large"
+            }
+          },
+          {
+            "id": "b3",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

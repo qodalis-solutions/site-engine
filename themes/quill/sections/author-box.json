@@ -1,0 +1,49 @@
+{
+  "name": "Author box",
+  "category": "Articles",
+  "blocks": [
+    {
+      "id": "b44",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b43",
+          "type": "container",
+          "settings": {
+            "direction": "row",
+            "align": "start",
+            "justify": "start",
+            "wrap": false
+          },
+          "variant": "author",
+          "children": [
+            {
+              "id": "b41",
+              "type": "image",
+              "settings": {
+                "image": "assets/portrait-ines.svg",
+                "caption": "",
+                "width": "normal",
+                "rounded": false
+              }
+            },
+            {
+              "id": "b42",
+              "type": "richText",
+              "settings": {
+                "body": "**Ines Calloway** builds chairs and writes about the hours it takes. She teaches one evening class a week and answers every letter.\n\n[More from Ines](/journal)",
+                "align": "left",
+                "width": "normal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

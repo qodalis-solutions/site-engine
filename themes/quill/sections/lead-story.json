@@ -1,0 +1,86 @@
+{
+  "name": "Lead story and list",
+  "category": "Articles",
+  "blocks": [
+    {
+      "id": "b28",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b26",
+          "type": "heading",
+          "settings": {
+            "text": "In this issue",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b27",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "columns": "3",
+            "style": "plain",
+            "items": [
+              {
+                "title": "The patient plane",
+                "text": "A hand plane cannot be hurried. Three winters at a borrowed bench taught me what that costs, and what it pays back.",
+                "image": "assets/bench-tools.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "article"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "What a good notebook refuses to do",
+                "text": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Ten years of one bench",
+                "text": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Repairing a lamp, slowly",
+                "text": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "A short defence of the second draft",
+                "text": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              }
+            ]
+          },
+          "variant": "lead"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Contact",
+  "category": "Contact",
+  "blocks": [
+    {
+      "id": "b64",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b63",
+          "type": "columns",
+          "settings": {
+            "count": "2",
+            "gap": "large",
+            "align": "top",
+            "stackOn": "tablet"
+          },
+          "variant": "note",
+          "children": [
+            {
+              "id": "b59",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "b57",
+                  "type": "heading",
+                  "settings": {
+                    "text": "Write to us",
+                    "level": "2",
+                    "align": "left"
+                  },
+                  "variant": "label"
+                },
+                {
+                  "id": "b58",
+                  "type": "form",
+                  "settings": {
+                    "title": "",
+                    "text": "Pitches, corrections, letters for the Sunday edition: we read everything and reply within a week."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b62",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "b60",
+                  "type": "quill:aside",
+                  "settings": {
+                    "label": "Where to find us",
+                    "body": "**Quill**  \n14 Wharf Lane, Aldermouth  \n[hello@quill.example](mailto:hello@quill.example)\n\nOffice hours are Tuesday and Thursday, ten to four."
+                  }
+                },
+                {
+                  "id": "b61",
+                  "type": "quill:aside",
+                  "settings": {
+                    "label": "Pitching",
+                    "body": "Send three lines about the piece and one link to something you have already made. We pay on acceptance."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

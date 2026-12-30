@@ -1,0 +1,348 @@
+{
+  "name": "Article",
+  "description": "One complete long-form article: standfirst, byline, contents, drop cap, margin note, pull quote, numbered sections, figure, table and footnotes.",
+  "slug": "article",
+  "seo": {
+    "title": "The patient plane: Quill",
+    "description": "A hand plane cannot be hurried. Three winters at a borrowed bench taught me what that costs, and what it pays back."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b87",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Craft · 12 min read",
+          "title": "The patient plane",
+          "text": "A hand plane cannot be hurried. Three winters at a borrowed bench taught me what that costs, and what it pays back."
+        },
+        "variant": "headline"
+      },
+      {
+        "id": "b105",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b104",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "article",
+            "children": [
+              {
+                "id": "b100",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b88",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**By Ines Calloway**  ·  14 December 2026  ·  Photographs by the author",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "byline"
+                  },
+                  {
+                    "id": "b89",
+                    "type": "richText",
+                    "settings": {
+                      "body": "The first thing the plane taught me was that I was in a hurry. I had borrowed a bench from a neighbour, a woman who made chairs, and on the first morning I set a length of ash in the vice and pushed. The blade skipped, tore the grain and left a surface like a shaved cat. She watched for a minute, said nothing, and went to make tea.\n\nThat silence was the lesson. A hand plane does not respond to force; it responds to attention. Everything I had learned about tools told me to lean in and finish. This one told me to stop, look at the grain and begin again[1].",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "article"
+                  },
+                  {
+                    "id": "b90",
+                    "type": "heading",
+                    "settings": {
+                      "text": "A tool that answers back",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "s-answers"
+                    },
+                    "variant": "numbered"
+                  },
+                  {
+                    "id": "b91",
+                    "type": "richText",
+                    "settings": {
+                      "body": "A good tool tells you the truth about your work at once. A router hides your mistakes behind noise and dust. A plane shows them in the shaving, in the sound and in the surface, and it does so before you have time to lie to yourself.\n\nWhat I mean is simple. When the blade chatters, the wood is not wrong and the plane is not broken: the angle is, or the edge, or the hands. You can always find out which. That is rarer than it sounds, and I have missed it in every craft that came after.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "article"
+                  },
+                  {
+                    "id": "b92",
+                    "type": "quote",
+                    "settings": {
+                      "variant": "plain",
+                      "text": "The plane did not make me patient. It made patience the only sensible option.",
+                      "author": "Ines Calloway",
+                      "role": ""
+                    },
+                    "variant": "pull"
+                  },
+                  {
+                    "id": "b93",
+                    "type": "heading",
+                    "settings": {
+                      "text": "The edge is the argument",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "s-edge"
+                    },
+                    "variant": "numbered"
+                  },
+                  {
+                    "id": "b94",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Sharpening is not preparation for the work. It is the work, and the plane is only the proof. A blade that has been honed properly takes a shaving so thin you can read through it, and it makes a sound, a long dry whisper, that tells you the edge and the wood have agreed.\n\nI spent most of that first winter sharpening. I kept a log, because I did not trust my memory with so much repetition, and it shows what slow improvement looks like when you write it down[2].",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "article"
+                  },
+                  {
+                    "id": "b95",
+                    "type": "image",
+                    "settings": {
+                      "image": "assets/bench-tools.svg",
+                      "caption": "The bench in March: the plane, two chisels and the shavings that were kept. Photograph by the author.",
+                      "width": "wide",
+                      "rounded": false
+                    },
+                    "variant": "figure"
+                  },
+                  {
+                    "id": "b96",
+                    "type": "table",
+                    "settings": {
+                      "caption": "Table 1. Minutes to flatten one face of ash, from my log.",
+                      "striped": false,
+                      "stickyHeader": false,
+                      "body": "| Month | Honing | Planing | Result |\n| --- | --- | --- | --- |\n| December | 4 | 41 | Torn grain |\n| January | 9 | 28 | Flat, rough |\n| February | 14 | 19 | Flat, clean |\n| March | 11 | 12 | Ribbons |"
+                    }
+                  },
+                  {
+                    "id": "b97",
+                    "type": "heading",
+                    "settings": {
+                      "text": "What the shavings keep",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "s-keep"
+                    },
+                    "variant": "numbered"
+                  },
+                  {
+                    "id": "b98",
+                    "type": "richText",
+                    "settings": {
+                      "body": "By March the shavings had changed. They came off in single ribbons, curling over the throat of the plane and falling in the lap of the bench. I swept them into a paper bag and, for no reason I can defend, kept the bag.\n\nA shaving is a very honest record. It shows how steady your hands were and how well the wood was read. Nothing else I have made has told me the truth so quickly, or so gently, and I have come to believe that a craft is mostly the building of a relationship with feedback that you cannot argue with[3].\n\nThe plane did not make me patient. It made patience the only sensible option, which is a different and more durable thing.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "article"
+                  },
+                  {
+                    "id": "b99",
+                    "type": "richText",
+                    "settings": {
+                      "body": "#### Notes\n\n1. Grain direction matters more than force. Plane with it, and the surface closes; plane against it, and it opens.\n2. The log is a plain notebook, one line a day, kept from December to March. Honing time is the minutes before the first stroke.\n3. I have since tried the same with a chisel and a card scraper. The lesson transfers; the whisper does not.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "footnotes"
+                  }
+                ]
+              },
+              {
+                "id": "b103",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b101",
+                    "type": "quill:aside",
+                    "settings": {
+                      "label": "Margin note",
+                      "body": "A **jack plane** is the first plane you reach for: set coarse, it removes wood quickly. A **smoothing plane** comes last and leaves the surface you can see."
+                    }
+                  },
+                  {
+                    "id": "b102",
+                    "type": "quill:toc",
+                    "settings": {
+                      "title": "Contents",
+                      "items": [
+                        {
+                          "label": "A tool that answers back",
+                          "target": "s-answers"
+                        },
+                        {
+                          "label": "The edge is the argument",
+                          "target": "s-edge"
+                        },
+                        {
+                          "label": "What the shavings keep",
+                          "target": "s-keep"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b109",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "narrow",
+        "children": [
+          {
+            "id": "b108",
+            "type": "container",
+            "settings": {
+              "direction": "row",
+              "align": "start",
+              "justify": "start",
+              "wrap": false
+            },
+            "variant": "author",
+            "children": [
+              {
+                "id": "b106",
+                "type": "image",
+                "settings": {
+                  "image": "assets/portrait-ines.svg",
+                  "caption": "",
+                  "width": "normal",
+                  "rounded": false
+                }
+              },
+              {
+                "id": "b107",
+                "type": "richText",
+                "settings": {
+                  "body": "**Ines Calloway** builds chairs and writes about the hours it takes. She teaches one evening class a week and answers every letter.\n\n[More from Ines](/journal)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b112",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b110",
+            "type": "heading",
+            "settings": {
+              "text": "Keep reading",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b111",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "columns": "2",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Ten years of one bench",
+                  "text": "Craft · 15 min · 30 November 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "journal"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Repairing a lamp, slowly",
+                  "text": "Making · 9 min · 23 November 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "journal"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "A short defence of the second draft",
+                  "text": "Writing · 6 min · 16 November 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "journal"
+                  },
+                  "linkLabel": ""
+                }
+              ]
+            },
+            "variant": "index"
+          }
+        ]
+      },
+      {
+        "id": "b113",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "One good letter, every Sunday.",
+          "text": "An essay worth keeping, a tool worth owning and one thing we got wrong.",
+          "primaryLabel": "Subscribe",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "newsletter"
+      }
+    ]
+  }
+}

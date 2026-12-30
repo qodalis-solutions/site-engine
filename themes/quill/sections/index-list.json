@@ -1,0 +1,76 @@
+{
+  "name": "Index of articles",
+  "category": "Articles",
+  "blocks": [
+    {
+      "id": "b34",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b32",
+          "type": "heading",
+          "settings": {
+            "text": "Every piece, newest first",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b33",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "columns": "2",
+            "style": "plain",
+            "items": [
+              {
+                "title": "The patient plane",
+                "text": "Craft · 12 min · 14 December 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "article"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "What a good notebook refuses to do",
+                "text": "Tools · 8 min · 7 December 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Ten years of one bench",
+                "text": "Craft · 15 min · 30 November 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Repairing a lamp, slowly",
+                "text": "Making · 9 min · 23 November 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "journal"
+                },
+                "linkLabel": ""
+              }
+            ]
+          },
+          "variant": "index"
+        }
+      ]
+    }
+  ]
+}

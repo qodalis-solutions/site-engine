@@ -1,0 +1,39 @@
+{
+  "kind": "header",
+  "name": "Compact bar",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b7",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "compact",
+        "children": [
+          {
+            "id": "b5",
+            "type": "logo",
+            "settings": {
+              "text": "Quill",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "b6",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

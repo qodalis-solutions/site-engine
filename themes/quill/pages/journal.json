@@ -1,0 +1,137 @@
+{
+  "name": "Journal",
+  "description": "The index: every piece, newest first, with dates and a one-line summary.",
+  "slug": "journal",
+  "seo": {
+    "title": "The Journal: Quill",
+    "description": "Every piece Quill has published, newest first."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b83",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "The Journal",
+          "title": "Every piece, newest first.",
+          "text": "Long reads on craft, tools and slow work. One a week, edited line by line."
+        },
+        "variant": "headline"
+      },
+      {
+        "id": "b85",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b84",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "columns": "2",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "The patient plane",
+                  "text": "Craft · 12 min read · 14 December 2026. What a hand plane teaches about hurry.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "What a good notebook refuses to do",
+                  "text": "Tools · 8 min read · 7 December 2026. On paper that will not autocomplete.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Ten years of one bench",
+                  "text": "Craft · 15 min read · 30 November 2026. A decade of marks, repairs and one wrong decision.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Repairing a lamp, slowly",
+                  "text": "Making · 9 min read · 23 November 2026. A cracked shade and a weekend with no deadline.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "A short defence of the second draft",
+                  "text": "Writing · 6 min read · 16 November 2026. The first draft is for you; the second is for them.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Dunes, in three tones",
+                  "text": "Photography · 11 min read · 9 November 2026. One ridge, one year, less every month.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "The lake before anyone is awake",
+                  "text": "Photography · 7 min read · 2 November 2026. Early light and the discipline of arriving first.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Pressing leaves",
+                  "text": "Making · 5 min read · 26 October 2026. A flat thing that can hold a whole afternoon.",
+                  "link": {
+                    "type": "page",
+                    "pageId": "article"
+                  },
+                  "linkLabel": "Read"
+                }
+              ]
+            },
+            "variant": "index"
+          }
+        ]
+      },
+      {
+        "id": "b86",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Read it on Sunday, in your own time.",
+          "text": "The best of the week, in one letter.",
+          "primaryLabel": "Subscribe",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "plain"
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "name": "About",
+  "description": "The story of the journal, how it works, and the people behind it.",
+  "slug": "about",
+  "seo": {
+    "title": "About: Quill",
+    "description": "Quill is an independent journal about craft, tools and slow work."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b128",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "About",
+          "title": "A small journal, kept by hand.",
+          "text": "Quill is an independent journal about craft, tools and slow work. It has no investors and no advertisers, and it prefers it that way."
+        },
+        "variant": "headline"
+      },
+      {
+        "id": "b134",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b133",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "asym",
+            "children": [
+              {
+                "id": "b130",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b129",
+                    "type": "image",
+                    "settings": {
+                      "image": "assets/portrait-ines.svg",
+                      "caption": "Ines Calloway, founder and editor.",
+                      "width": "normal",
+                      "rounded": false
+                    },
+                    "variant": "figure"
+                  }
+                ]
+              },
+              {
+                "id": "b132",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b131",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Quill began as a shelf of notebooks and became a journal when the notebooks got in the way. Ines Calloway, who makes chairs, wanted somewhere to put the things that did not fit a bench or a feed: the hours, the failures, the small wins.\n\nThe first issue went to forty friends. The fortieth went to forty thousand readers, and nothing about how we work has changed. One long piece a week, edited line by line, and a short letter on Sundays.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "dropcap"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b137",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "b135",
+            "type": "heading",
+            "settings": {
+              "text": "How we work",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b136",
+            "type": "richText",
+            "settings": {
+              "body": "We commission slowly. A piece begins as three lines and a link, and most of them stay there. The ones that grow are written over weeks, read aloud, cut by a third and read aloud again.\n\nWe pay on acceptance and print corrections where the error was. We do not track readers, and we do not publish anything we would not want to find in a drawer in ten years.\n\nEvery photograph is made by the author or drawn for the piece. Our pictures are studies, not stock, and each one is credited.\n\nWe are four people and a part-time proofreader. We work from a room above a print shop, which is where the smell of ink in our newsletters comes from.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "columns"
+          }
+        ]
+      },
+      {
+        "id": "b140",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b138",
+            "type": "heading",
+            "settings": {
+              "text": "The people",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b139",
+            "type": "team",
+            "settings": {
+              "variant": "minimal",
+              "title": "",
+              "columns": "3",
+              "items": [
+                {
+                  "name": "Ines Calloway",
+                  "role": "Founder and editor",
+                  "image": "assets/portrait-ines.svg",
+                  "text": "Builds chairs, edits everything."
+                },
+                {
+                  "name": "Tobias Renfrew",
+                  "role": "Photographs and prints",
+                  "image": "assets/arches-shadow.svg",
+                  "text": "Makes the studies you see here."
+                },
+                {
+                  "name": "Odile Marchetti",
+                  "role": "Copy and corrections",
+                  "image": "assets/paper-folds.svg",
+                  "text": "Reads every word aloud."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "b141",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Write to us.",
+          "text": "Pitches, corrections and letters for the Sunday edition.",
+          "primaryLabel": "Get in touch",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "plain"
+      }
+    ]
+  }
+}

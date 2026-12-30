@@ -1,0 +1,28 @@
+{
+  "name": "Pull quote",
+  "category": "Text",
+  "blocks": [
+    {
+      "id": "b38",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b37",
+          "type": "quote",
+          "settings": {
+            "variant": "plain",
+            "text": "A tool you can’t hurry is a tool that teaches you how to wait.",
+            "author": "Ines Calloway",
+            "role": "Furniture maker, from “The patient plane”"
+          },
+          "variant": "pull"
+        }
+      ]
+    }
+  ]
+}

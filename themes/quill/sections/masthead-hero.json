@@ -1,0 +1,27 @@
+{
+  "name": "Masthead hero",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "b25",
+      "type": "hero",
+      "settings": {
+        "variant": "minimal",
+        "eyebrow": "Issue 14 · Winter 2026",
+        "title": "Craft takes the time it takes.",
+        "text": "Essays, field notes and portraits of people who make things slowly and well. Published weekly, kept for years.",
+        "primaryLabel": "Read this week",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "journal"
+        },
+        "secondaryLabel": "Subscribe",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "masthead"
+    }
+  ]
+}

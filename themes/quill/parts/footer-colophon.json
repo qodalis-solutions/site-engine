@@ -1,0 +1,158 @@
+{
+  "kind": "footer",
+  "name": "Colophon with columns",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b21",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "b18",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "colophon",
+            "children": [
+              {
+                "id": "b10",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b8",
+                    "type": "logo",
+                    "settings": {
+                      "text": "Quill",
+                      "size": "medium"
+                    }
+                  },
+                  {
+                    "id": "b9",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Quill is an independent journal about craft, tools and slow work. We publish one long piece a week and a short letter on Sundays, and we answer every message ourselves.\n\nSet in Newsreader and Instrument Sans. Printed pages are welcome.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b13",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b11",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Read",
+                      "level": "4",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "b12",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b17",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b14",
+                    "type": "heading",
+                    "settings": {
+                      "text": "The Dispatch",
+                      "level": "4",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "b15",
+                    "type": "richText",
+                    "settings": {
+                      "body": "A letter on Sunday mornings: one essay worth keeping, one tool worth owning, one thing we got wrong. No tracking, no ads, leave whenever you like.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b16",
+                    "type": "buttons",
+                    "settings": {
+                      "align": "left",
+                      "items": [
+                        {
+                          "label": "Subscribe",
+                          "link": {
+                            "type": "page",
+                            "pageId": "contact"
+                          },
+                          "style": "primary"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b19",
+            "type": "divider",
+            "settings": {
+              "style": "line",
+              "label": ""
+            }
+          },
+          {
+            "id": "b20",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Quill. Words belong to their authors; pictures are drawn for the journal. Corrections are printed, not hidden.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "fineprint"
+          }
+        ]
+      }
+    ]
+  }
+}
