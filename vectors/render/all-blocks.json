@@ -412,6 +412,227 @@
               }
             },
             {
+              "id": "container1",
+              "type": "container",
+              "settings": {
+                "direction": "row",
+                "align": "center",
+                "justify": "between",
+                "wrap": true,
+                "anchor": "tools"
+              },
+              "children": [
+                {
+                  "id": "container1-b",
+                  "type": "buttons",
+                  "settings": {
+                    "align": "left",
+                    "items": [
+                      {
+                        "label": "Start",
+                        "link": {
+                          "type": "url",
+                          "url": "/start"
+                        },
+                        "style": "primary"
+                      },
+                      {
+                        "label": "Docs",
+                        "link": {
+                          "type": "page",
+                          "pageId": "P2"
+                        },
+                        "style": "link"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "container1-s",
+                  "type": "social",
+                  "settings": {
+                    "align": "right",
+                    "items": [
+                      {
+                        "network": "github",
+                        "link": {
+                          "type": "url",
+                          "url": "https://github.com/acme"
+                        }
+                      },
+                      {
+                        "network": "email",
+                        "link": {
+                          "type": "url",
+                          "url": "mailto:hello@example.org"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "grid1",
+              "type": "grid",
+              "settings": {
+                "columns": "3",
+                "columnsTablet": "2",
+                "columnsMobile": "1"
+              },
+              "children": [
+                {
+                  "id": "grid1-q",
+                  "type": "quote",
+                  "settings": {
+                    "text": "Simple and fast.",
+                    "author": "Ana",
+                    "role": "CEO",
+                    "image": "M4",
+                    "variant": "bar"
+                  }
+                },
+                {
+                  "id": "grid1-i",
+                  "type": "iconList",
+                  "settings": {
+                    "title": "Included",
+                    "columns": "1",
+                    "items": [
+                      {
+                        "icon": "check",
+                        "text": "Hosting",
+                        "description": "On our servers"
+                      },
+                      {
+                        "icon": "bolt",
+                        "text": "Speed"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": "grid1-d",
+                  "type": "divider",
+                  "settings": {
+                    "style": "dashed",
+                    "label": "or"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "table1",
+              "type": "table",
+              "settings": {
+                "caption": "Plans",
+                "body": "| Plan | Price |\n|---|---|\n| Free | $0 |\n| Pro | $20 |",
+                "striped": true
+              }
+            },
+            {
+              "id": "tabs1",
+              "type": "tabs",
+              "settings": {
+                "variant": "underline",
+                "items": [
+                  {
+                    "label": "One",
+                    "body": "First **tab**"
+                  },
+                  {
+                    "label": "Two",
+                    "body": "Second tab"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "carousel1",
+              "type": "carousel",
+              "settings": {
+                "perView": "2",
+                "aspect": "wide",
+                "items": [
+                  {
+                    "image": "M1",
+                    "title": "Slide one",
+                    "text": "Hello",
+                    "link": {
+                      "type": "url",
+                      "url": "/one"
+                    }
+                  },
+                  {
+                    "image": "M2"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "steps1",
+              "type": "steps",
+              "settings": {
+                "variant": "vertical",
+                "title": "How it works",
+                "numbered": true,
+                "items": [
+                  {
+                    "title": "Sign up",
+                    "text": "Free."
+                  },
+                  {
+                    "title": "Publish"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "team1",
+              "type": "team",
+              "settings": {
+                "variant": "cards",
+                "title": "Team",
+                "columns": "3",
+                "items": [
+                  {
+                    "name": "Ana Pop",
+                    "role": "Founder",
+                    "image": "M4",
+                    "text": "Builds things.",
+                    "link": {
+                      "type": "url",
+                      "url": "/ana"
+                    }
+                  },
+                  {
+                    "name": "Ion Rus"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "banner1",
+              "type": "banner",
+              "settings": {
+                "tone": "warning",
+                "text": "Maintenance on Friday.",
+                "linkLabel": "Details",
+                "link": {
+                  "type": "url",
+                  "url": "/status"
+                }
+              }
+            },
+            {
+              "id": "crumbs1",
+              "type": "breadcrumbs",
+              "settings": {
+                "separator": "chevron",
+                "showHome": true
+              }
+            },
+            {
               "id": "form1",
               "type": "form",
               "settings": {
@@ -670,12 +891,12 @@
     }
   },
   "files": {
-    "/": "c2b64123558b04043cee55997a14dde2a0a32c2af0f6fcce29c0e6581e7bdc3e",
-    "/about": "1eeed04ddec7008814aec75e615b918ff57119ae8d1de5b32fa897c192b36e1b",
-    "/about/team": "f07e1405be0eb705e3732bbc8fd9f518278faf52022c1d8ba252144e1ce1da37",
-    "/404": "3340b586ac910460a22c538c274ee44e5271cfe42f98f47a2d7be78e70f4c311",
+    "/": "565a9d8f753be17de0469b1cb105de3553bd26e1b4fcba53d76531345a62e3ec",
+    "/about": "ceb5de46a9ebef3aae0eb0ce1b06250fef26653dbd2bffeb14d0db315b0263c1",
+    "/about/team": "1bd3b894bcd805465067df7ce18e2e28e51ecd917b0fc3ec5d3b61a78d74324d",
+    "/404": "c9a8eb7b8aca0f2eac587b70277f9d3d724fb688e64c8a44f8120342b42ef208",
     "/sitemap.xml": "36d2744401a0d47b830a65eb92957abfbde79b22801c9c40c79bf09d82f5efb8",
     "/robots.txt": "316d29a60270c66b7555f0e80fcb9a039458be20c576cfe3c6cd73b5d68a67a2",
-    "/assets/site.1cadecea69b5.css": "1cadecea69b58cf71c263b51abb5d52d29e13725205b93bde388c12d7b2e0bc3"
+    "/assets/site.237c53cca9f7.css": "237c53cca9f78b57d2cade1a15a9c85e76f077e3e11d2e8240e04e6cbf617883"
   }
 }

@@ -85,6 +85,8 @@ export interface Field {
     fieldTypes?: CollectionFieldType[];
     /** The field is required when the select `field` of the same block has one of `values` (its default counts when it is absent). */
     requiredWhen?: { field: string; values: string[] };
+    /** The field is kept for old documents and still works, but the Console should not offer it (a newer field replaces it). */
+    deprecated?: boolean;
 }
 
 export type CollectionFieldType = 'text' | 'longtext' | 'markdown' | 'number' | 'boolean' | 'date' | 'url' | 'image' | 'list';

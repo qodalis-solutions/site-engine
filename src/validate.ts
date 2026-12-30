@@ -204,7 +204,7 @@ function validateBlock(
             if (!def.container) {
                 add(ctx, `${path}.children`, 'not_container', `A ${def.type} cannot have children.`, blockId);
             } else if (depth + 1 > MAX_DEPTH) {
-                add(ctx, `${path}.children`, 'too_deep', 'Blocks can be nested three levels deep.', blockId);
+                add(ctx, `${path}.children`, 'too_deep', 'Blocks can be nested six levels deep.', blockId);
             } else {
                 node.children.forEach((c, k) =>
                     validateBlock(ctx, c, `${path}.children[${k}]`, depth + 1, def),

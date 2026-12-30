@@ -112,7 +112,7 @@ export function validationCases(): ValidationCase[] {
         ),
         errors: [],
     });
-    add({ name: 'valid: 300 blocks', document: doc(...Array.from({ length: 300 }, (_, i) => block(`s${i}`, 'spacer'))), errors: [] });
+    add({ name: 'valid: 300 blocks (still valid)', document: doc(...Array.from({ length: 300 }, (_, i) => block(`s${i}`, 'spacer'))), errors: [] });
     add({
         name: 'valid: section, columns, leaf (depth 3)',
         document: doc(block('s', 'section', {}, [block('c', 'columns', {}, [block('l', 'spacer')])])),
@@ -186,19 +186,34 @@ export function validationCases(): ValidationCase[] {
         document: doc(block('a', 'columns', {}, [block('b', 'section', { padding: 'huge' })])),
         errors: [e('blocks[0].children[0].type', 'child_not_allowed'), e('blocks[0].children[0].settings.padding', 'invalid_option')],
     });
+    // depth 6: a section and five containers hold a leaf at the sixth level; one more level is too deep
+    const chain = (levels: number): BlockNode => {
+        let node = block('leaf', 'spacer');
+        for (let i = levels - 1; i >= 1; i--) {
+            node = block(`c${i}`, i === 1 ? 'section' : 'container', {}, [node]);
+        }
+        return node;
+    };
+    add({ name: 'valid: six levels (a section, four containers and a leaf)', document: doc(chain(6)), errors: [] });
     add({
-        name: 'too_deep: columns in columns in a section',
-        document: doc(block('a', 'section', {}, [block('b', 'columns', {}, [block('c', 'columns', {}, [block('d', 'spacer')])])])),
-        errors: [e('blocks[0].children[0].children[0].children', 'too_deep')],
+        name: 'too_deep: seven levels',
+        document: doc(chain(7)),
+        errors: [e('blocks[0].children[0].children[0].children[0].children[0].children[0].children', 'too_deep')],
     });
     add({
-        name: 'too_many_blocks: 301 blocks',
-        document: doc(...Array.from({ length: 301 }, (_, i) => block(`s${i}`, 'spacer'))),
+        name: 'too_deep: three levels used to be the limit and columns in columns in a section is valid now',
+        document: doc(block('a', 'section', {}, [block('b', 'columns', {}, [block('c', 'columns', {}, [block('d', 'spacer')])])])),
+        errors: [],
+    });
+    add({ name: 'valid: 500 blocks', document: doc(...Array.from({ length: 500 }, (_, i) => block(`s${i}`, 'spacer'))), errors: [] });
+    add({
+        name: 'too_many_blocks: 501 blocks',
+        document: doc(...Array.from({ length: 501 }, (_, i) => block(`s${i}`, 'spacer'))),
         errors: [e('blocks', 'too_many_blocks')],
     });
     add({
         name: 'too_many_blocks: nested blocks count',
-        document: doc(block('s', 'section', {}, Array.from({ length: 300 }, (_, i) => block(`s${i}`, 'spacer')))),
+        document: doc(block('s', 'section', {}, Array.from({ length: 500 }, (_, i) => block(`s${i}`, 'spacer')))),
         errors: [e('blocks', 'too_many_blocks')],
     });
 
@@ -428,19 +443,19 @@ export function validationCases(): ValidationCase[] {
         errors: [e('blocks[0].children', 'not_container')],
     });
     add({
-        name: 'entry: an entry that is not a block counts toward the 300 blocks (300 blocks and a null)',
-        document: { version: 1, blocks: [...Array.from({ length: 300 }, (_, i) => block(`s${i}`, 'spacer')), null] },
+        name: 'entry: an entry that is not a block counts toward the 500 blocks (500 blocks and a null)',
+        document: { version: 1, blocks: [...Array.from({ length: 500 }, (_, i) => block(`s${i}`, 'spacer')), null] },
         errors: [e('blocks', 'too_many_blocks')],
     });
     add({
-        name: 'entry: nulls in children count too (a section and 300 nulls)',
-        document: doc(block('a', 'section', {}, Array.from({ length: 300 }, () => null) as unknown as BlockNode[])),
+        name: 'entry: nulls in children count too (a section and 500 nulls)',
+        document: doc(block('a', 'section', {}, Array.from({ length: 500 }, () => null) as unknown as BlockNode[])),
         errors: [e('blocks', 'too_many_blocks')],
     });
     add({
-        name: 'entry: 299 blocks and one null is exactly 300 and is checked',
-        document: { version: 1, blocks: [...Array.from({ length: 299 }, (_, i) => block(`s${i}`, 'spacer')), null] },
-        errors: [e('blocks[299]', 'invalid_document')],
+        name: 'entry: 499 blocks and one null is exactly 500 and is checked',
+        document: { version: 1, blocks: [...Array.from({ length: 499 }, (_, i) => block(`s${i}`, 'spacer')), null] },
+        errors: [e('blocks[499]', 'invalid_document')],
     });
 
 

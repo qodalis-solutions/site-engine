@@ -36,11 +36,33 @@ export const ICONS: Record<string, string> = {
     leaf: 'M20 4C9 4 4 9 4 15a5 5 0 0 0 5 5c6 0 11-5 11-16zM4 20c2-5 6-9 11-11',
 };
 
+/** Simple marks of the networks the `social` block offers (outlines, not logos). */
+const SOCIAL: Record<string, string> = {
+    github: 'M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.7 11.7 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
+    linkedin: 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+    facebook: 'M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
+    instagram: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2zM17.5 6.5h.01',
+    youtube: 'M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1 8.1 1 12 1 12s0 3.9.5 5.6a2.8 2.8 0 0 0 2 2C5.2 20 12 20 12 20s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.5-1.7.5-5.6.5-5.6s0-3.9-.5-5.6zM9.8 15.5v-7l6 3.5z',
+    x: 'M4 4l16 16M20 4 4 20',
+    mastodon: 'M4 8c0-3 2-4 5-4h6c3 0 5 1 5 4v5c0 3-2 4-5 4h-1c-3 0-6 1-8 3zM9 9v4M15 9v4M12 9v4',
+    email: ICONS.mail,
+    rss: 'M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 19a1 1 0 1 0 0 .01',
+    website: ICONS.globe,
+};
+
+/** The values of the `social.network` select. */
+export const SOCIAL_NAMES: string[] = Object.keys(SOCIAL);
+
+export function socialSvg(name: string): string {
+    const d = SOCIAL[name];
+    return d ? iconSvg('', d) : '';
+}
+
 /** The values of the `features.icon` select, in catalogue order (`none` first). */
 export const ICON_NAMES: string[] = Object.keys(ICONS);
 
-export function iconSvg(name: string): string {
-    const d = ICONS[name];
+export function iconSvg(name: string, path?: string): string {
+    const d = path ?? ICONS[name];
     if (!d) {
         return '';
     }

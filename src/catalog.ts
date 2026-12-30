@@ -1,4 +1,4 @@
-import { ICON_NAMES } from './icons';
+import { ICON_NAMES, SOCIAL_NAMES } from './icons';
 import { CONTAINER_STYLES, DEFAULT_STYLES } from './styles';
 import type { BlockDefinition, Catalog, Field } from './types';
 
@@ -73,6 +73,9 @@ const datafield = (name: string, label: string, extra: Partial<Field> = {}): Fie
     ...extra,
 });
 
+/** The design of a block: only markup and classes change, never the fields. The first value is the default. */
+const variant = (values: Opt[]): Field => select('variant', 'Design', values, Array.isArray(values[0]) ? values[0][0] : values[0]);
+
 const columnCount = (name: string, def: string, values: string[]): Field =>
     select(name, 'Columns', values, def);
 
@@ -122,11 +125,12 @@ const blocks: BlockDefinition[] = [
         title: 'Hero',
         category: 'marketing',
         fields: [
+            variant(['centered', 'image-left', 'image-right', 'image-behind', 'minimal']),
             str('eyebrow', 'Eyebrow', { maxLength: 100 }),
             str('title', 'Title', { required: true, maxLength: 200 }),
             md('text', 'Text', { maxLength: 2000 }),
             media('image', 'Image'),
-            select('layout', 'Layout', ['centered', 'split', 'image-background'], 'centered'),
+            select('layout', 'Layout (replaced by Design)', ['centered', 'split', 'image-background'], 'centered', { deprecated: true }),
             ...ctaFields(),
         ],
     },
@@ -157,6 +161,7 @@ const blocks: BlockDefinition[] = [
         title: 'Gallery',
         category: 'media',
         fields: [
+            variant(['grid', 'masonry', 'rows']),
             list(
                 'images',
                 'Images',
@@ -181,6 +186,7 @@ const blocks: BlockDefinition[] = [
         title: 'Cards',
         category: 'content',
         fields: [
+            variant(['grid', 'horizontal', 'overlay']),
             str('title', 'Title'),
             list(
                 'items',
@@ -203,6 +209,7 @@ const blocks: BlockDefinition[] = [
         title: 'Features',
         category: 'marketing',
         fields: [
+            variant(['grid', 'list', 'boxed']),
             str('title', 'Title'),
             text('text', 'Text'),
             list(
@@ -223,6 +230,7 @@ const blocks: BlockDefinition[] = [
         title: 'Call to action',
         category: 'marketing',
         fields: [
+            variant(['centered', 'split', 'minimal']),
             str('title', 'Title', { required: true }),
             text('text', 'Text'),
             ...ctaFields(),
@@ -234,6 +242,7 @@ const blocks: BlockDefinition[] = [
         title: 'Pricing',
         category: 'marketing',
         fields: [
+            variant(['cards', 'minimal', 'compact']),
             str('title', 'Title'),
             text('text', 'Text'),
             list(
@@ -258,6 +267,7 @@ const blocks: BlockDefinition[] = [
         title: 'FAQ',
         category: 'content',
         fields: [
+            variant(['accordion', 'plain', 'columns']),
             str('title', 'Title'),
             list(
                 'items',
@@ -272,6 +282,7 @@ const blocks: BlockDefinition[] = [
         title: 'Testimonials',
         category: 'marketing',
         fields: [
+            variant(['cards', 'quote', 'minimal']),
             str('title', 'Title'),
             list(
                 'items',
@@ -292,6 +303,7 @@ const blocks: BlockDefinition[] = [
         title: 'Logos',
         category: 'marketing',
         fields: [
+            variant(['row', 'grid', 'boxed']),
             str('title', 'Title'),
             list('items', 'Logos', [media('image', 'Logo', { required: true }), link('link', 'Link')], 'image'),
             bool('grayscale', 'Grayscale'),
@@ -302,6 +314,7 @@ const blocks: BlockDefinition[] = [
         title: 'Stats',
         category: 'marketing',
         fields: [
+            variant(['row', 'cards', 'divided']),
             list(
                 'items',
                 'Stats',
@@ -323,6 +336,205 @@ const blocks: BlockDefinition[] = [
             select('level', 'Level', [['2', 'Heading 2'], ['3', 'Heading 3'], ['4', 'Heading 4']], '2'),
             select('align', 'Alignment', ['left', 'center'], 'left'),
             anchor('anchor', 'Anchor'),
+        ],
+    },
+    {
+        type: 'container',
+        title: 'Container',
+        category: 'layout',
+        container: true,
+        fields: [
+            select('direction', 'Direction', ['column', 'row'], 'column'),
+            select('align', 'Align items', [['start', 'Start'], ['center', 'Center'], ['end', 'End'], ['stretch', 'Stretch']], 'stretch'),
+            select('justify', 'Distribute', [['start', 'Start'], ['center', 'Center'], ['between', 'Space between'], ['end', 'End']], 'start'),
+            bool('wrap', 'Wrap onto new lines', true),
+            anchor('anchor', 'Anchor'),
+        ],
+    },
+    {
+        type: 'grid',
+        title: 'Grid',
+        category: 'layout',
+        container: true,
+        fields: [
+            columnCount('columns', '3', ['1', '2', '3', '4', '5', '6']),
+            columnCount('columnsTablet', '2', ['1', '2', '3', '4']),
+            columnCount('columnsMobile', '1', ['1', '2']),
+            anchor('anchor', 'Anchor'),
+        ],
+    },
+    {
+        type: 'buttons',
+        title: 'Buttons',
+        category: 'content',
+        fields: [
+            list(
+                'items',
+                'Buttons',
+                [
+                    str('label', 'Label', { required: true, maxLength: 60 }),
+                    link('link', 'Link', { required: true }),
+                    select('style', 'Style', ['primary', 'secondary', 'link'], 'primary'),
+                ],
+                'label',
+                { maxItems: 6 },
+            ),
+            select('align', 'Alignment', ['left', 'center', 'right'], 'left'),
+        ],
+    },
+    {
+        type: 'divider',
+        title: 'Divider',
+        category: 'layout',
+        fields: [
+            select('style', 'Style', ['line', 'dashed', 'dots'], 'line'),
+            str('label', 'Label', { maxLength: 100 }),
+        ],
+    },
+    {
+        type: 'iconList',
+        title: 'Icon list',
+        category: 'content',
+        fields: [
+            str('title', 'Title'),
+            list(
+                'items',
+                'Items',
+                [
+                    select('icon', 'Icon', ['check', ...ICON_NAMES.filter((n) => n !== 'check')], 'check'),
+                    str('text', 'Text', { required: true }),
+                    str('description', 'Description'),
+                ],
+                'text',
+            ),
+            columnCount('columns', '1', ['1', '2', '3']),
+        ],
+    },
+    {
+        type: 'quote',
+        title: 'Quote',
+        category: 'content',
+        fields: [
+            variant(['plain', 'bar', 'large']),
+            text('text', 'Quote', { required: true }),
+            str('author', 'Author', { maxLength: 100 }),
+            str('role', 'Role', { maxLength: 100 }),
+            media('image', 'Photo'),
+        ],
+    },
+    {
+        type: 'table',
+        title: 'Table',
+        category: 'content',
+        fields: [
+            str('caption', 'Caption'),
+            md('body', 'Table (a Markdown table)', { required: true }),
+            bool('striped', 'Striped rows'),
+            bool('stickyHeader', 'Keep the header row visible'),
+        ],
+    },
+    {
+        type: 'tabs',
+        title: 'Tabs',
+        category: 'content',
+        fields: [
+            list(
+                'items',
+                'Tabs',
+                [str('label', 'Label', { required: true, maxLength: 60 }), md('body', 'Content', { required: true })],
+                'label',
+                { maxItems: 8, required: true },
+            ),
+            variant(['underline', 'pills']),
+        ],
+    },
+    {
+        type: 'carousel',
+        title: 'Carousel',
+        category: 'media',
+        fields: [
+            list(
+                'items',
+                'Slides',
+                [
+                    media('image', 'Image', { required: true }),
+                    str('title', 'Title'),
+                    text('text', 'Text'),
+                    link('link', 'Link'),
+                ],
+                'title',
+                { required: true },
+            ),
+            columnCount('perView', '1', ['1', '2', '3']),
+            select('aspect', 'Image shape', ['wide', 'square', 'tall'], 'wide'),
+        ],
+    },
+    {
+        type: 'steps',
+        title: 'Steps',
+        category: 'content',
+        fields: [
+            variant(['vertical', 'horizontal']),
+            str('title', 'Title'),
+            list('items', 'Steps', [str('title', 'Title', { required: true }), text('text', 'Text')], 'title', { required: true }),
+            bool('numbered', 'Show step numbers', true),
+        ],
+    },
+    {
+        type: 'team',
+        title: 'Team',
+        category: 'marketing',
+        fields: [
+            variant(['cards', 'minimal']),
+            str('title', 'Title'),
+            list(
+                'items',
+                'People',
+                [
+                    str('name', 'Name', { required: true, maxLength: 100 }),
+                    str('role', 'Role', { maxLength: 100 }),
+                    media('image', 'Photo'),
+                    text('text', 'About'),
+                    link('link', 'Link'),
+                ],
+                'name',
+            ),
+            columnCount('columns', '3', ['2', '3', '4']),
+        ],
+    },
+    {
+        type: 'banner',
+        title: 'Banner',
+        category: 'marketing',
+        fields: [
+            select('tone', 'Tone', ['info', 'success', 'warning', 'primary'], 'info'),
+            str('text', 'Text', { required: true, maxLength: 300 }),
+            str('linkLabel', 'Link label', { maxLength: 60 }),
+            link('link', 'Link'),
+        ],
+    },
+    {
+        type: 'breadcrumbs',
+        title: 'Breadcrumbs',
+        category: 'content',
+        fields: [
+            select('separator', 'Separator', ['slash', 'chevron', 'dot'], 'chevron'),
+            bool('showHome', 'Start with the home page', true),
+        ],
+    },
+    {
+        type: 'social',
+        title: 'Social links',
+        category: 'content',
+        fields: [
+            list(
+                'items',
+                'Links',
+                [select('network', 'Network', SOCIAL_NAMES, 'website'), link('link', 'Link', { required: true })],
+                'network',
+                { maxItems: 12, required: true },
+            ),
+            select('align', 'Alignment', ['left', 'center', 'right'], 'left'),
         ],
     },
     {
@@ -411,6 +623,6 @@ export const catalog: Catalog = { version: 1, blocks };
 /** Default `maxLength` per text field type, `maxItems` for lists. */
 export const DEFAULT_MAX_LENGTH = { string: 300, text: 2000, markdown: 20000 } as const;
 export const DEFAULT_MAX_ITEMS = 24;
-export const MAX_BLOCKS = 300;
-export const MAX_DEPTH = 3;
+export const MAX_BLOCKS = 500;
+export const MAX_DEPTH = 6;
 export const MAX_DOCUMENT_BYTES = 512 * 1024;

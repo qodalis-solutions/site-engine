@@ -71,6 +71,12 @@ export class Reader {
         return this.fields.find((f) => f.name === name);
     }
 
+    /** Whether the setting is a non-empty string. */
+    has(name: string): boolean {
+        const v = this.raw[name];
+        return typeof v === 'string' && v !== '';
+    }
+
     str(name: string): string {
         const v = this.raw[name];
         return typeof v === 'string' ? v : '';

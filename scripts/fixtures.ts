@@ -154,6 +154,22 @@ export function allBlocksDocument(): PageDocument {
             ],
         }),
         block('heading1', 'heading', { text: 'Contact', level: '3', align: 'left' }),
+        block('container1', 'container', { direction: 'row', align: 'center', justify: 'between', wrap: true, anchor: 'tools' }, [
+            block('container1-b', 'buttons', { align: 'left', items: [{ label: 'Start', link: url('/start'), style: 'primary' }, { label: 'Docs', link: page('P2'), style: 'link' }] }),
+            block('container1-s', 'social', { align: 'right', items: [{ network: 'github', link: url('https://github.com/acme') }, { network: 'email', link: url('mailto:hello@example.org') }] }),
+        ]),
+        block('grid1', 'grid', { columns: '3', columnsTablet: '2', columnsMobile: '1' }, [
+            block('grid1-q', 'quote', { text: 'Simple and fast.', author: 'Ana', role: 'CEO', image: 'M4', variant: 'bar' }),
+            block('grid1-i', 'iconList', { title: 'Included', columns: '1', items: [{ icon: 'check', text: 'Hosting', description: 'On our servers' }, { icon: 'bolt', text: 'Speed' }] }),
+            block('grid1-d', 'divider', { style: 'dashed', label: 'or' }),
+        ]),
+        block('table1', 'table', { caption: 'Plans', body: '| Plan | Price |\n|---|---|\n| Free | $0 |\n| Pro | $20 |', striped: true }),
+        block('tabs1', 'tabs', { variant: 'underline', items: [{ label: 'One', body: 'First **tab**' }, { label: 'Two', body: 'Second tab' }] }),
+        block('carousel1', 'carousel', { perView: '2', aspect: 'wide', items: [{ image: 'M1', title: 'Slide one', text: 'Hello', link: url('/one') }, { image: 'M2' }] }),
+        block('steps1', 'steps', { variant: 'vertical', title: 'How it works', numbered: true, items: [{ title: 'Sign up', text: 'Free.' }, { title: 'Publish' }] }),
+        block('team1', 'team', { variant: 'cards', title: 'Team', columns: '3', items: [{ name: 'Ana Pop', role: 'Founder', image: 'M4', text: 'Builds things.', link: url('/ana') }, { name: 'Ion Rus' }] }),
+        block('banner1', 'banner', { tone: 'warning', text: 'Maintenance on Friday.', linkLabel: 'Details', link: url('/status') }),
+        block('crumbs1', 'breadcrumbs', { separator: 'chevron', showHome: true }),
         block('form1', 'form', { form: 'F1', title: 'Write to us', text: 'We answer in a day.' }),
     );
 }
@@ -368,5 +384,52 @@ export function renderBundles(): Record<string, SiteBundle> {
         { collections: COLLECTIONS },
     );
 
-    return { minimal, 'all-blocks': allBlocks, prefixed, 'non-indexable': hidden, dynamic, 'dynamic-root': dynamicRoot };
+    // Variants, styles and hideOn (in its normalized form) on one page, with a dark preset theme.
+    const hero = (id: string, variant: string, extra: Record<string, unknown> = {}) =>
+        block(id, 'hero', { variant, eyebrow: variant, title: `Hero ${variant}`, text: 'Some text.', image: 'M1', primaryLabel: 'Go', primaryLink: url('/go'), ...extra });
+    const designs = makeBundle(
+        { theme: { ...defaultTheme, shadow: 'lg', density: 'airy', headingWeight: 800, buttons: 'pill', palette: [{ id: 'brand', name: 'Brand', light: '#fde8d8', dark: '#3a1a08' }] } },
+        [
+            makePage('P1', '/', 'Home', doc(
+                hero('h1', 'centered'),
+                hero('h2', 'image-left'),
+                hero('h3', 'image-right'),
+                hero('h4', 'image-behind'),
+                hero('h5', 'minimal'),
+                ...(['grid', 'horizontal', 'overlay'] as const).map((v) => block(`cards-${v}`, 'cards', { variant: v, title: v, columns: '3', items: [{ title: 'A', text: 'Text', image: 'M2', link: url('/a'), linkLabel: 'Open' }, { title: 'B' }] })),
+                ...(['grid', 'list', 'boxed'] as const).map((v) => block(`feat-${v}`, 'features', { variant: v, title: v, items: [{ icon: 'bolt', title: 'Fast', text: 'Very.' }, { icon: 'star', title: 'Great' }] })),
+                ...(['centered', 'split', 'minimal'] as const).map((v) => block(`cta-${v}`, 'cta', { variant: v, title: v, text: 'Join.', primaryLabel: 'Go', primaryLink: url('/go'), style: v === 'split' ? 'card' : 'band' })),
+                ...(['cards', 'minimal', 'compact'] as const).map((v) => block(`pr-${v}`, 'pricing', { variant: v, plans: [{ name: 'Free', price: '$0', features: 'One\nTwo', buttonLabel: 'Go', buttonLink: url('/go') }, { name: 'Pro', price: '$9', highlighted: true }] })),
+                ...(['cards', 'quote', 'minimal'] as const).map((v) => block(`tm-${v}`, 'testimonials', { variant: v, columns: '2', items: [{ quote: 'Great.', name: 'Ana', role: 'CEO' }] })),
+                ...(['row', 'grid', 'boxed'] as const).map((v) => block(`lg-${v}`, 'logos', { variant: v, items: [{ image: 'M3' }, { image: 'M3' }] })),
+                ...(['row', 'cards', 'divided'] as const).map((v) => block(`st-${v}`, 'stats', { variant: v, columns: '3', items: [{ value: '1', label: 'One' }, { value: '2', label: 'Two' }, { value: '3', label: 'Three' }] })),
+                ...(['accordion', 'plain', 'columns'] as const).map((v) => block(`fq-${v}`, 'faq', { variant: v, items: [{ question: 'Q?', answer: 'A.' }, { question: 'R?', answer: 'B.' }] })),
+                ...(['grid', 'masonry', 'rows'] as const).map((v) => block(`gl-${v}`, 'gallery', { variant: v, columns: '3', images: [{ image: 'M1' }, { image: 'M2' }, { image: 'M6' }] })),
+                ...(['plain', 'bar', 'large'] as const).map((v) => block(`qt-${v}`, 'quote', { variant: v, text: 'Quote', author: 'Ana' })),
+                ...(['underline', 'pills'] as const).map((v) => block(`tb-${v}`, 'tabs', { variant: v, items: [{ label: 'A', body: 'a' }, { label: 'B', body: 'b' }] })),
+                ...(['vertical', 'horizontal'] as const).map((v) => block(`sp-${v}`, 'steps', { variant: v, numbered: true, items: [{ title: 'One' }, { title: 'Two' }] })),
+                ...(['cards', 'minimal'] as const).map((v) => block(`tt-${v}`, 'team', { variant: v, items: [{ name: 'Ana', role: 'Founder', image: 'M4' }] })),
+                block('styled1', 'richText', { body: 'Styled **text**.' }),
+                block('styled2', 'section', {}, [block('styled2-t', 'richText', { body: 'In a section.' })]),
+                block('styled3', 'richText', { body: 'Hidden on mobile.' }),
+                block('styled4', 'container', { direction: 'column' }, [block('styled4-t', 'richText', { body: 'Gap and palette.' })]),
+            ), {}),
+            makePage('P2', '/docs/guide', 'Guide', doc(block('c', 'breadcrumbs', { separator: 'slash', showHome: true }), block('t', 'richText', { body: 'Guide.' }))),
+            makePage('P3', '/docs', 'Docs', doc(block('t', 'richText', { body: 'Docs.' }))),
+        ],
+        { media: MEDIA },
+    );
+    designs.pages[0].document.blocks.forEach((b) => {
+        if (b.id === 'styled1') {
+            b.style = { base: { paddingTop: 'xl', paddingBottom: 'lg', background: 'surface', align: 'center', radius: 'lg', shadow: 'md', width: 'narrow' }, tablet: { paddingTop: 'lg' }, mobile: { paddingTop: 'sm', textSize: 'sm', hidden: false } };
+        } else if (b.id === 'styled2') {
+            b.style = { base: { background: 'primary', paddingX: 'lg', minHeight: 'md' }, mobile: { paddingX: 'none' } };
+        } else if (b.id === 'styled3') {
+            b.style = { mobile: { hidden: true } };
+        } else if (b.id === 'styled4') {
+            b.style = { base: { gap: 'xl', background: 'palette:brand', textColor: 'default', border: 'thin', borderColor: 'primary', backgroundImage: 'M1', overlay: 'dark' } };
+        }
+    });
+
+    return { minimal, 'all-blocks': allBlocks, designs, prefixed, 'non-indexable': hidden, dynamic, 'dynamic-root': dynamicRoot };
 }

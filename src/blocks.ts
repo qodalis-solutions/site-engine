@@ -3,7 +3,7 @@ import { Reader, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resol
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
 import { collectionInfo, markerJson } from './dynamic';
-import { iconSvg } from './icons';
+import { iconSvg, socialSvg } from './icons';
 import { siteTexts } from './i18n';
 import { renderMarkdown } from './markdown';
 import type { BlockDefinition, BlockNode, CollectionFieldType, CollectionInfo, FormField, LinkValue } from './types';
@@ -12,6 +12,12 @@ import { DEFAULT_STYLES, styleClasses } from './styles';
 import { isObject } from './util';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
+
+/** Block types whose class is not `qs-<type>` (a clash with another class, or camel case). */
+const TYPE_CLASS: Record<string, string> = { richText: 'rich-text', iconList: 'icon-list', grid: 'grid-block', quote: 'quote-block' };
+
+/** The class of the design (variant) of a block. */
+const vcls = (r: Reader): string => `qs-v-${r.sel('variant')}`;
 
 function open(
     tag: string,
@@ -25,7 +31,7 @@ function open(
     use.classes.forEach((c) => ctx.styleUsed.add(c));
     use.media.forEach((m) => ctx.styleMedia.add(m));
     use.palette.forEach((p) => ctx.stylePalette.add(p));
-    const c = cls('qs-b', `qs-${node.type === 'richText' ? 'rich-text' : node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...use.classes);
+    const c = cls('qs-b', `qs-${TYPE_CLASS[node.type] ?? node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...use.classes);
     let h = `<${tag} class="${c}"`;
     if (anchor && isValidAnchor(anchor)) {
         h += ` id="${anchor}"`;
@@ -36,7 +42,7 @@ function open(
     return h + '>';
 }
 
-function button(ctx: RenderCtx, blockId: string, label: string, link: LinkValue | null, kind: 'primary' | 'secondary'): string {
+function button(ctx: RenderCtx, blockId: string, label: string, link: LinkValue | null, kind: 'primary' | 'secondary' | 'link'): string {
     if (!label || !link) {
         return '';
     }
@@ -125,8 +131,19 @@ const spacer: Renderer = (node, r, ctx, nested) =>
     (r.bool('divider') ? '<hr class="qs-hr">' : '') +
     '</div>';
 
+const HERO_LAYOUT: Record<string, string> = {
+    centered: 'centered',
+    'image-left': 'split',
+    'image-right': 'split',
+    'image-behind': 'image-background',
+    minimal: 'minimal',
+};
+
 const hero: Renderer = (node, r, ctx, nested) => {
-    let layout = r.sel('layout');
+    // Documents without a design keep the look of their old `layout` setting.
+    const legacy = r.sel('layout');
+    const variant = r.has('variant') ? r.sel('variant') : legacy === 'split' ? 'image-right' : legacy === 'image-background' ? 'image-behind' : 'centered';
+    let layout = HERO_LAYOUT[variant];
     const mediaId = r.str('image');
     let img: string | null = null;
     if (mediaId && layout === 'image-background') {
@@ -134,9 +151,9 @@ const hero: Renderer = (node, r, ctx, nested) => {
     } else if (mediaId && layout === 'split') {
         img = imageHtml(ctx, node.id, mediaId);
     } else if (mediaId) {
-        warn(ctx, node.id, 'the hero image is only shown in the split and image-background layouts');
+        warn(ctx, node.id, 'the hero image is only shown in the image left, image right and image behind designs');
     }
-    if (!img) {
+    if (!img && layout !== 'minimal') {
         layout = 'centered';
     }
     const tag = ctx.h1Block === node.id ? 'h1' : 'h2';
@@ -144,7 +161,7 @@ const hero: Renderer = (node, r, ctx, nested) => {
     const text = r.str('text');
     const eyebrow = r.str('eyebrow');
     return (
-        open('section', node, ctx, nested, [`qs-hero-${layout}`, layout === 'image-background' && 'qs-on-dark']) +
+        open('section', node, ctx, nested, [`qs-hero-${layout}`, layout === 'split' && variant === 'image-left' && 'qs-hero-flip', `qs-v-${variant}`, layout === 'image-background' && 'qs-on-dark']) +
         (layout === 'image-background' ? `${img}<div class="qs-hero-scrim"></div>` : '') +
         '<div class="qs-hero-inner"><div class="qs-hero-copy">' +
         (eyebrow ? `<p class="qs-eyebrow">${esc(eyebrow)}</p>` : '') +
@@ -190,7 +207,7 @@ const gallery: Renderer = (node, r, ctx, nested) => {
             items += `<li><figure>${img}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure></li>`;
         }
     }
-    return open('div', node, ctx, nested, []) + `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></div>`;
+    return open('div', node, ctx, nested, [vcls(r)]) + `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></div>`;
 };
 
 function parseVideo(url: string): string | null {
@@ -255,7 +272,7 @@ const cards: Renderer = (node, r, ctx, nested) => {
             '</div></li>';
     }
     return (
-        open('section', node, ctx, nested, [`qs-cards-${r.sel('style')}`]) +
+        open('section', node, ctx, nested, [`qs-cards-${r.sel('style')}`, vcls(r)]) +
         sectionHead(r.str('title'), '') +
         `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`
     );
@@ -275,7 +292,7 @@ const features: Renderer = (node, r, ctx, nested) => {
             '</li>';
     }
     return (
-        open('section', node, ctx, nested, []) +
+        open('section', node, ctx, nested, [vcls(r)]) +
         sectionHead(r.str('title'), r.str('text')) +
         `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`
     );
@@ -285,7 +302,7 @@ const cta: Renderer = (node, r, ctx, nested) => {
     const style = r.sel('style');
     const text = r.str('text');
     return (
-        open('section', node, ctx, nested, [`qs-cta-${style}`, style === 'band' && 'qs-on-primary']) +
+        open('section', node, ctx, nested, [`qs-cta-${style}`, vcls(r), style === 'band' && 'qs-on-primary']) +
         '<div class="qs-cta-inner">' +
         `<h2 class="qs-cta-title">${esc(r.str('title'))}</h2>` +
         (text ? `<div class="qs-cta-text">${textHtml(text)}</div>` : '') +
@@ -319,23 +336,24 @@ const pricing: Renderer = (node, r, ctx, nested) => {
             '</li>';
     }
     return (
-        open('section', node, ctx, nested, []) +
+        open('section', node, ctx, nested, [vcls(r)]) +
         sectionHead(r.str('title'), r.str('text')) +
         `<ul class="qs-grid qs-g${Math.min(Math.max(plans.length, 1), 3)} qs-plans">${items}</ul></section>`
     );
 };
 
 const faq: Renderer = (node, r, ctx, nested) => {
+    const plain = r.sel('variant') === 'plain';
     let items = '';
     for (const it of r.list('items')) {
         items +=
-            '<details class="qs-faq-item">' +
+            `<details class="qs-faq-item"${plain ? ' open' : ''}>` +
             `<summary>${esc(it.str('question'))}</summary>` +
             prose(ctx, it.str('answer')) +
             '</details>';
     }
     return (
-        open('section', node, ctx, nested, []) +
+        open('section', node, ctx, nested, [vcls(r)]) +
         sectionHead(r.str('title'), '') +
         `<div class="qs-faq-list">${items}</div></section>`
     );
@@ -356,7 +374,7 @@ const testimonials: Renderer = (node, r, ctx, nested) => {
             '</span></figcaption></figure></li>';
     }
     return (
-        open('section', node, ctx, nested, []) +
+        open('section', node, ctx, nested, [vcls(r)]) +
         sectionHead(r.str('title'), '') +
         `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`
     );
@@ -377,7 +395,7 @@ const logos: Renderer = (node, r, ctx, nested) => {
         items += `<li>${resolved ? `<a${linkAttrs(resolved)}>${img}</a>` : img}</li>`;
     }
     return (
-        open('section', node, ctx, nested, [r.bool('grayscale') && 'qs-gray']) +
+        open('section', node, ctx, nested, [vcls(r), r.bool('grayscale') && 'qs-gray']) +
         sectionHead(r.str('title'), '') +
         `<ul class="qs-logo-row">${items}</ul></section>`
     );
@@ -391,7 +409,7 @@ const stats: Renderer = (node, r, ctx, nested) => {
             `<dt class="qs-stat-label">${esc(it.str('label'))}</dt>` +
             `<dd class="qs-stat-value">${esc(it.str('value'))}</dd></div>`;
     }
-    return open('section', node, ctx, nested, []) + `<dl class="qs-grid qs-g${r.num('columns')}">${items}</dl></section>`;
+    return open('section', node, ctx, nested, [vcls(r)]) + `<dl class="qs-grid qs-g${r.num('columns')}">${items}</dl></section>`;
 };
 
 const heading: Renderer = (node, r, ctx, nested) => {
@@ -400,6 +418,235 @@ const heading: Renderer = (node, r, ctx, nested) => {
         open(`h${level}`, node, ctx, nested, [`qs-ta-${r.sel('align')}`], r.str('anchor')) +
         `${esc(r.str('text'))}</h${level}>`
     );
+};
+
+const container: Renderer = (node, r, ctx, nested, depth) =>
+    open('div', node, ctx, nested, [
+        `qs-dir-${r.sel('direction')}`,
+        `qs-ai-${r.sel('align')}`,
+        `qs-jc-${r.sel('justify')}`,
+        r.bool('wrap') && 'qs-wrap',
+    ], r.str('anchor')) +
+    renderChildren(node, ctx, depth, false) +
+    '</div>';
+
+const grid: Renderer = (node, r, ctx, nested, depth) =>
+    open('div', node, ctx, nested, [`qs-gc-${r.num('columns')}`, `qs-gt-${r.num('columnsTablet')}`, `qs-gm-${r.num('columnsMobile')}`], r.str('anchor')) +
+    renderChildren(node, ctx, depth, false) +
+    '</div>';
+
+const buttons: Renderer = (node, r, ctx, nested) => {
+    let items = '';
+    for (const it of r.list('items')) {
+        items += button(ctx, node.id, it.str('label'), it.link('link'), it.sel('style') as 'primary' | 'secondary' | 'link');
+    }
+    return open('div', node, ctx, nested, [`qs-btns-${r.sel('align')}`]) + (items ? `<div class="qs-actions">${items}</div>` : '') + '</div>';
+};
+
+const divider: Renderer = (node, r, ctx, nested) => {
+    const label = r.str('label');
+    return (
+        open('div', node, ctx, nested, [`qs-dv-${r.sel('style')}`, label && 'qs-dv-labeled']) +
+        (label ? `<p class="qs-dv-label" role="separator">${esc(label)}</p>` : '<hr class="qs-dv-hr">') +
+        '</div>'
+    );
+};
+
+const iconList: Renderer = (node, r, ctx, nested) => {
+    let items = '';
+    for (const it of r.list('items')) {
+        const icon = iconSvg(it.sel('icon'));
+        const desc = it.str('description');
+        items +=
+            '<li class="qs-il-item">' +
+            (icon ? `<span class="qs-icon">${icon}</span>` : '') +
+            `<span class="qs-il-body"><span class="qs-il-text">${esc(it.str('text'))}</span>` +
+            (desc ? `<span class="qs-il-desc">${esc(desc)}</span>` : '') +
+            '</span></li>';
+    }
+    return open('section', node, ctx, nested, [`qs-il-c${r.num('columns')}`]) + sectionHead(r.str('title'), '') + `<ul class="qs-il">${items}</ul></section>`;
+};
+
+const quote: Renderer = (node, r, ctx, nested) => {
+    const photo = r.has('image') ? imageHtml(ctx, node.id, r.str('image'), { className: 'qs-avatar' }) : null;
+    const author = r.str('author');
+    const role = r.str('role');
+    const who =
+        author || role || photo
+            ? '<figcaption>' +
+              (photo ?? '') +
+              `<span class="qs-quote-who">${author ? `<strong>${esc(author)}</strong>` : ''}${role ? `<span class="qs-quote-role">${esc(role)}</span>` : ''}</span></figcaption>`
+            : '';
+    return open('figure', node, ctx, nested, [vcls(r)]) + `<blockquote>${textHtml(r.str('text'))}</blockquote>` + who + '</figure>';
+};
+
+const table: Renderer = (node, r, ctx, nested) => {
+    const caption = r.str('caption');
+    return (
+        open('figure', node, ctx, nested, [r.bool('striped') && 'qs-tbl-striped', r.bool('stickyHeader') && 'qs-tbl-sticky']) +
+        (caption ? `<figcaption class="qs-tbl-caption">${esc(caption)}</figcaption>` : '') +
+        prose(ctx, r.str('body'), 'qs-tbl') +
+        '</figure>'
+    );
+};
+
+const tabs: Renderer = (node, r, ctx, nested) => {
+    const items = r.list('items').slice(0, 8);
+    const id = esc(node.id);
+    let radios = '';
+    let labels = '';
+    let panels = '';
+    items.forEach((it, i) => {
+        radios += `<input class="qs-tab-input" type="radio" name="${id}-tabs" id="${id}-t${i}"${i === 0 ? ' checked' : ''}>`;
+        labels += `<label class="qs-tab-label" for="${id}-t${i}">${esc(it.str('label'))}</label>`;
+        panels += `<div class="qs-tab-panel">${prose(ctx, it.str('body'))}</div>`;
+    });
+    return open('div', node, ctx, nested, [vcls(r)]) + radios + `<div class="qs-tab-list">${labels}</div><div class="qs-tab-panels">${panels}</div></div>`;
+};
+
+const carousel: Renderer = (node, r, ctx, nested) => {
+    let slides = '';
+    for (const it of r.list('items')) {
+        const img = imageHtml(ctx, node.id, it.str('image'));
+        if (!img) {
+            continue;
+        }
+        const title = it.str('title');
+        const text = it.str('text');
+        const link = it.link('link');
+        const resolved = link ? resolveLink(ctx, link) : null;
+        if (link && !resolved) {
+            warn(ctx, node.id, 'a slide links to a page that is not in the site');
+        }
+        const t = title ? (resolved ? `<a${linkAttrs(resolved)}>${esc(title)}</a>` : esc(title)) : '';
+        slides +=
+            '<li class="qs-slide"><figure>' +
+            `<div class="qs-slide-img">${img}</div>` +
+            (t || text ? `<figcaption>${t ? `<strong class="qs-slide-title">${t}</strong>` : ''}${text ? `<span class="qs-slide-text">${esc(text)}</span>` : ''}</figcaption>` : '') +
+            '</figure></li>';
+    }
+    const label = esc(siteTexts(ctx.bundle.site.language).carousel);
+    return (
+        open('div', node, ctx, nested, [`qs-cv-${r.sel('perView')}`, `qs-as-${r.sel('aspect')}`]) +
+        `<div class="qs-car" role="region" aria-roledescription="carousel" aria-label="${label}" tabindex="0"><ul class="qs-car-track">${slides}</ul></div></div>`
+    );
+};
+
+const steps: Renderer = (node, r, ctx, nested) => {
+    const numbered = r.bool('numbered');
+    let items = '';
+    for (const it of r.list('items')) {
+        const text = it.str('text');
+        items +=
+            '<li class="qs-step">' +
+            (numbered ? '<span class="qs-step-n" aria-hidden="true"></span>' : '') +
+            `<div class="qs-step-body"><h3 class="qs-step-title">${esc(it.str('title'))}</h3>` +
+            (text ? `<div class="qs-step-text">${textHtml(text)}</div>` : '') +
+            '</div></li>';
+    }
+    return open('section', node, ctx, nested, [vcls(r), numbered && 'qs-steps-n']) + sectionHead(r.str('title'), '') + `<ol class="qs-steps-list">${items}</ol></section>`;
+};
+
+const team: Renderer = (node, r, ctx, nested) => {
+    const h = r.str('title') ? 'h3' : 'h2';
+    let items = '';
+    for (const it of r.list('items')) {
+        const img = it.has('image') ? imageHtml(ctx, node.id, it.str('image'), { className: 'qs-member-img' }) : null;
+        const link = it.link('link');
+        const resolved = link ? resolveLink(ctx, link) : null;
+        if (link && !resolved) {
+            warn(ctx, node.id, 'a team member links to a page that is not in the site');
+        }
+        const name = esc(it.str('name'));
+        const role = it.str('role');
+        const text = it.str('text');
+        items +=
+            '<li class="qs-member">' +
+            (img ? `<div class="qs-member-photo">${img}</div>` : '') +
+            `<${h} class="qs-member-name">${resolved ? `<a${linkAttrs(resolved)}>${name}</a>` : name}</${h}>` +
+            (role ? `<p class="qs-member-role">${esc(role)}</p>` : '') +
+            (text ? `<div class="qs-member-text">${textHtml(text)}</div>` : '') +
+            '</li>';
+    }
+    return open('section', node, ctx, nested, [vcls(r)]) + sectionHead(r.str('title'), '') + `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`;
+};
+
+const banner: Renderer = (node, r, ctx, nested) => {
+    const tone = r.sel('tone');
+    const label = r.str('linkLabel');
+    const link = r.link('link');
+    const resolved = label && link ? resolveLink(ctx, link) : null;
+    if (label && link && !resolved) {
+        warn(ctx, node.id, 'the banner links to a page that is not in the site');
+    }
+    return (
+        open('div', node, ctx, nested, [`qs-bn-${tone}`, tone === 'primary' && 'qs-on-primary']) +
+        `<p class="qs-bn-text">${esc(r.str('text'))}${resolved ? ` <a class="qs-bn-link"${linkAttrs(resolved)}>${esc(label)}</a>` : ''}</p></div>`
+    );
+};
+
+const SEPARATORS: Record<string, string> = { slash: '/', chevron: '&rsaquo;', dot: '&middot;' };
+
+const breadcrumbs: Renderer = (node, r, ctx, nested) => {
+    const texts = siteTexts(ctx.bundle.site.language);
+    const page = ctx.page;
+    const crumbs: Array<{ title: string; href: string | null }> = [];
+    const byPath = new Map(ctx.bundle.pages.map((p) => [p.path, p]));
+    const segs = page.path.split('/').filter((x) => x !== '');
+    if (r.bool('showHome') && page.path !== '/') {
+        const home = byPath.get('/');
+        crumbs.push({ title: home && home.title ? home.title : texts.home, href: pageHref(ctx.basePath, '/') });
+    }
+    for (let i = 1; i < segs.length; i++) {
+        const path = '/' + segs.slice(0, i).join('/');
+        const p = byPath.get(path);
+        if (p) {
+            crumbs.push({ title: p.title, href: pageHref(ctx.basePath, path) });
+        }
+    }
+    crumbs.push({ title: page.title, href: null });
+    if (crumbs.length < 2) {
+        return '';
+    }
+    const sep = SEPARATORS[r.sel('separator')];
+    const items = crumbs
+        .map((c) =>
+            c.href
+                ? `<li class="qs-crumb"><a href="${esc(c.href)}">${esc(c.title)}</a><span class="qs-crumb-sep" aria-hidden="true">${sep}</span></li>`
+                : `<li class="qs-crumb" aria-current="page">${esc(c.title)}</li>`,
+        )
+        .join('');
+    return open('nav', node, ctx, nested, [], '').replace('>', ` aria-label="${esc(texts.breadcrumb)}">`) + `<ol class="qs-crumbs">${items}</ol></nav>`;
+};
+
+const NETWORKS: Record<string, string> = {
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    facebook: 'Facebook',
+    instagram: 'Instagram',
+    youtube: 'YouTube',
+    x: 'X',
+    mastodon: 'Mastodon',
+    email: 'Email',
+    rss: 'RSS',
+    website: 'Website',
+};
+
+const social: Renderer = (node, r, ctx, nested) => {
+    let items = '';
+    for (const it of r.list('items')) {
+        const link = it.link('link');
+        const resolved = link ? resolveLink(ctx, link) : null;
+        const net = it.sel('network');
+        if (link && !resolved) {
+            warn(ctx, node.id, 'a social link goes to a page that is not in the site');
+        }
+        if (resolved) {
+            items += `<li><a class="qs-soc-link"${linkAttrs(resolved)} aria-label="${esc(NETWORKS[net] ?? net)}">${socialSvg(net)}</a></li>`;
+        }
+    }
+    const label = esc(siteTexts(ctx.bundle.site.language).social);
+    return items ? open('nav', node, ctx, nested, [`qs-soc-${r.sel('align')}`]).replace('>', ` aria-label="${label}">`) + `<ul class="qs-soc">${items}</ul></nav>` : '';
 };
 
 const FIELD_NAME = /^[a-z][a-z0-9_]{0,39}$/;
@@ -676,6 +923,20 @@ const RENDERERS: Record<string, Renderer> = {
     logos,
     stats,
     heading,
+    container,
+    grid,
+    buttons,
+    divider,
+    iconList,
+    quote,
+    table,
+    tabs,
+    carousel,
+    steps,
+    team,
+    banner,
+    breadcrumbs,
+    social,
     form: formBlock,
 };
 

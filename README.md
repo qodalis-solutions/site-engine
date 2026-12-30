@@ -115,7 +115,7 @@ interface BlockNode {
 }
 ```
 
-Limits: 300 blocks in all (nested ones count), nesting depth 3 (`section` → `columns` → leaf, or `columns` in `columns`), a stored size of 512 KB.
+Limits: 500 blocks in all (nested ones count), nesting depth 6 (a `section`, then up to four `container`, `grid` or `columns` blocks, then a leaf), a stored size of 512 KB. (Version 3.1.x had 300 and depth 3: documents that were valid stay valid.)
 
 ## The catalogue
 
@@ -123,14 +123,35 @@ Limits: 300 blocks in all (nested ones count), nesting depth 3 (`section` → `c
 
 ```ts
 interface BlockDefinition { type; title; category: 'layout'|'content'|'media'|'marketing'|'form';
-                            container?: boolean; allowedChildren?: string[]; fields: Field[] }
+                            container?: boolean; allowedChildren?: string[]; fields: Field[];
+                            styles?: string[] /* the style keys the block takes, see "Styles" */ }
 interface Field { name; label; type: 'string'|'text'|'markdown'|'number'|'boolean'|'anchor'|'select'|'media'|'link'|'form'|'list';
                   required?; maxLength?; min?; max?; options?: {value,label}[]; default?;
-                  itemFields?: Field[]; maxItems?; itemLabel? }
+                  itemFields?: Field[]; maxItems?; itemLabel?;
+                  deprecated?: boolean /* kept for old documents, the Console should not offer it */ }
 ```
 
-`anchor` (used by `section.anchor` and `heading.anchor`) is the type of an element id a visitor can link to. The 18 blocks: `section`, `columns`, `spacer`, `hero`, `richText`, `image`, `gallery`,
-`video`, `cards`, `features`, `cta`, `pricing`, `faq`, `testimonials`, `logos`, `stats`, `heading`, `form`.
+`anchor` (used by `section.anchor` and `heading.anchor`) is the type of an element id a visitor can link to. The blocks, in catalogue order: `section`, `columns`, `spacer`, `hero`, `richText`, `image`, `gallery`,
+`video`, `cards`, `features`, `cta`, `pricing`, `faq`, `testimonials`, `logos`, `stats`, `heading`, then (version 3.2) `container`,
+`grid`, `buttons`, `divider`, `iconList`, `quote`, `table`, `tabs`, `carousel`, `steps`, `team`, `banner`, `breadcrumbs`,
+`social`, the data blocks and `form`. Containers (`container: true`) are `section`, `columns`, `container` and `grid`.
+
+**Designs (variants).** `hero`, `cards`, `features`, `cta`, `pricing`, `testimonials`, `logos`, `stats`, `faq` and `gallery` have
+a `variant` select as their first field (`quote`, `tabs`, `steps` and `team` have one too). A design changes markup and
+classes (`qs-v-<design>` on the block), never the fields. The first value is the default and a document without
+`variant` renders as it:
+hero `centered`, `image-left`, `image-right`, `image-behind`, `minimal`; cards `grid`, `horizontal`, `overlay`; features `grid`, `list`, `boxed`; cta `centered`, `split`, `minimal` (its `style` band/card stays);
+pricing `cards`, `minimal`, `compact`; testimonials `cards`, `quote`, `minimal`; logos `row`, `grid`, `boxed`; stats `row`, `cards`, `divided`;
+faq `accordion`, `plain` (every question open), `columns`; gallery `grid`, `masonry`, `rows`; quote `plain`, `bar`, `large`; tabs `underline`, `pills`;
+steps `vertical`, `horizontal`; team `cards`, `minimal`. The old `hero.layout` is `deprecated: true`: a hero without a `variant`
+still reads it (`split` is `image-right`, `image-background` is `image-behind`), so old documents look the same.
+
+**New blocks.** `container` (direction, align, justify, wrap) and `grid` (1 to 6 columns, tablet and mobile counts) hold other blocks;
+`buttons` (up to 6, primary/secondary/link), `divider` (line, dashed, dots, optional label), `iconList`, `quote`, `table` (a Markdown table),
+`tabs` (up to 8, written with radio inputs and labels: no script, keyboard-usable, every panel shows when there is no CSS),
+`carousel` (a scroll-snap region you can focus and scroll with the keyboard, no script), `steps`, `team`, `banner`,
+`breadcrumbs` (computed from the page's address and the pages of the site: nothing is shown on the home page) and `social` (simple marks, labelled links).
+`list` fields can be `required` (an empty list is `required`). The texts the engine writes itself (`Breadcrumb`, `Carousel`, `Social links`, `Home`) are translated like the pager's.
 **Select values are always strings**, also for numbers (`columns.count` is `"2"`, `"3"` or `"4"`).
 
 ## Validation rules
@@ -157,14 +178,14 @@ document; inside a link `...settings.link.url`, `...settings.link.pageId`, `...s
 2. `version !== 1` → `invalid_document` at `version` (and go on).
 3. `blocks` not an array → `invalid_document` at `blocks`, stop.
 4. Each implementation refuses a document whose own stored JSON is over 512 KB → `too_long` at `''`, stop. The exact byte count near the limit may differ between implementations (the engine counts the UTF-8 bytes of the compact JSON: 524288). No vector.
-5. More than 300 blocks counting every nested block → `too_many_blocks` at `blocks`, stop (no block is checked).
+5. More than 500 blocks counting every nested block → `too_many_blocks` at `blocks`, stop (no block is checked).
 6. Every top-level block, in order, is validated as below.
 
 ### One block (depth 1 at the top level)
 
 In this order:
 
-1. Not an object (`null`, a string, a number, a boolean, a list) → `invalid_document` at the block's path (`blocks[i]` or `...children[k]`), nothing else for it. Such an entry still counts as one of the 300 blocks. The children of a leaf are never looked at, so `[null]` there is only `not_container`.
+1. Not an object (`null`, a string, a number, a boolean, a list) → `invalid_document` at the block's path (`blocks[i]` or `...children[k]`), nothing else for it. Such an entry still counts as one of the 500 blocks. The children of a leaf are never looked at, so `[null]` there is only `not_container`.
 2. `id` not a string matching `^[A-Za-z0-9_-]{1,32}$` → `invalid_id` at `.id`. A valid id already used by an earlier
    block (document order, parents before children) → `duplicate_id` at `.id`. Invalid ids are not remembered.
 3. `type` not a string of the catalogue → `unknown_block` at `.type`, and **nothing else is checked for the block**
@@ -176,7 +197,7 @@ In this order:
 6. `settings` not an object → `invalid_document` at `.settings`. Else every field of the catalogue, in catalogue
    order, at `.settings.<name>`. Keys the catalogue does not define are ignored.
 7. `children` present (**`null` included**, on a leaf as well as on a container): not an array → `invalid_type` at `.children` (also on a leaf: `not_container` is only for a list); empty → fine; non-empty and the block is not a
-   `container` → `not_container` at `.children` (children not checked); non-empty at depth 3 → `too_deep` at
+   `container` → `not_container` at `.children` (children not checked); non-empty at depth 6 → `too_deep` at
    `.children` (children not checked); otherwise each child is validated as a block at depth + 1, path
    `.children[k]`.
 

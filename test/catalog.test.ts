@@ -9,13 +9,14 @@ describe('catalog', () => {
         expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(JSON.parse(JSON.stringify(catalog)));
     });
 
-    it('has the 18 blocks of the design and the 3 data blocks', () => {
+    it('has the blocks of the design, the new ones of phase 4 and the 3 data blocks', () => {
         expect(catalog.blocks.map((b) => b.type)).toEqual([
             'section', 'columns', 'spacer', 'hero', 'richText', 'image', 'gallery', 'video', 'cards', 'features',
             'cta', 'pricing', 'faq', 'testimonials', 'logos', 'stats', 'heading',
+            'container', 'grid', 'buttons', 'divider', 'iconList', 'quote', 'table', 'tabs', 'carousel', 'steps', 'team', 'banner', 'breadcrumbs', 'social',
             'data-list', 'data-text', 'data-image', 'form',
         ]);
-        expect(catalog.blocks.filter((b) => b.container).map((b) => b.type)).toEqual(['section', 'columns']);
+        expect(catalog.blocks.filter((b) => b.container).map((b) => b.type)).toEqual(['section', 'columns', 'container', 'grid']);
     });
 
     it('has about thirty icons', () => {
@@ -55,7 +56,16 @@ describe('templates and newBlock', () => {
         for (const def of catalog.blocks) {
             const block = newBlock(def.type);
             for (const f of def.fields) {
-                if (f.required && f.type === 'string') block.settings[f.name] = 'x';
+                if (f.required && (f.type === 'string' || f.type === 'text')) block.settings[f.name] = 'x';
+                if (f.required && f.type === 'list') {
+                    const row: Record<string, unknown> = {};
+                    for (const i of f.itemFields ?? []) {
+                        if (i.required && (i.type === 'string' || i.type === 'text' || i.type === 'markdown')) row[i.name] = 'x';
+                        if (i.required && i.type === 'media') row[i.name] = 'M1';
+                        if (i.required && i.type === 'link') row[i.name] = { type: 'url', url: 'https://example.org' };
+                    }
+                    block.settings[f.name] = [row];
+                }
                 if (f.required && f.type === 'markdown') block.settings[f.name] = 'x';
                 if (f.required && f.type === 'media') block.settings[f.name] = 'M1';
                 if (f.required && f.type === 'form') block.settings[f.name] = 'F1';
