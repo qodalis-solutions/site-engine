@@ -20,9 +20,9 @@
  *     `noembed`, `noframes`, `noscript`, `plaintext`, `handler`, and the SVG animation elements `set`, `animate`, `animatemotion`,
  *     `animatetransform`, `discard`; `iframe` unless its `src` is exactly `https://www.youtube-nocookie.com/embed/<11 characters of A-Za-z0-9_->` or `https://player.vimeo.com/video/<1 to 12 digits>` (what the video block writes); `meta` with an `http-equiv` attribute; `link` whose `rel` (split on white space) holds
  *     `import` or `modulepreload`, or holds `preload` while `as` is `script`.
- *  5. Refused attributes, on any element: a name that starts with `on`, and `srcdoc`.
+ *  5. Refused attributes, on any element: a name that starts with `on`, `srcdoc`, `attributionsrc`, `ping`, `imagesrcset`; a `referrerpolicy` that is not one of `no-referrer`, `same-origin`, `strict-origin`, `strict-origin-when-cross-origin` (ASCII case folded); a `crossorigin` that has a value other than empty or `anonymous`.
  *  6. URL attributes (`href src srcset action formaction poster data cite background longdesc ping manifest codebase usemap icon
- *     dynsrc lowsrc xlink:href`): the value is decoded (numeric references; `&amp; &lt; &gt; &quot; &apos;`; any other `&` followed by a
+ *     dynsrc lowsrc xlink:href attributionsrc imagesrcset profile archive classid`): the value is decoded (numeric references; `&amp; &lt; &gt; &quot; &apos;`; any other `&` followed by a
  *     letter is refused), every character up to U+0020 and U+007F is removed, the rest folded to lower case; it is refused when it
  *     starts with `javascript:` or `vbscript:`, or with `data:` that is not followed by `image/`. For `srcset` every part between
  *     commas and white space is checked.
@@ -47,7 +47,10 @@ const REFUSED_ELEMENTS = new Set([
     'base', 'frame', 'frameset', 'object', 'embed', 'applet', 'portal', 'fencedframe', 'xmp', 'noembed', 'noframes', 'noscript', 'plaintext', 'handler',
     'set', 'animate', 'animatemotion', 'animatetransform', 'discard',
 ]);
-const URL_ATTRIBUTES = new Set(['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'longdesc', 'ping', 'manifest', 'codebase', 'usemap', 'icon', 'dynsrc', 'lowsrc', 'xlink:href']);
+const URL_ATTRIBUTES = new Set(['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'longdesc', 'ping', 'manifest', 'codebase', 'usemap', 'icon', 'dynsrc', 'lowsrc', 'xlink:href', 'attributionsrc', 'imagesrcset', 'profile', 'archive', 'classid']);
+/** Attributes that make the browser send a request on their own, to any address: never in a built page. */
+const REQUEST_ATTRIBUTES = new Set(['attributionsrc', 'ping', 'imagesrcset']);
+const REFERRER_POLICIES = new Set(['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']);
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 
 const isLetter = (c: string): boolean => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -247,6 +250,15 @@ function checkTag(tag: StartTag): void {
         }
         if (a.name === 'srcdoc') {
             throw new Refusal('markup_not_allowed', 'The attribute srcdoc is not allowed.');
+        }
+        if (REQUEST_ATTRIBUTES.has(a.name)) {
+            throw new Refusal('markup_not_allowed', `The attribute ${a.name} makes the browser send a request to any address and is not allowed.`);
+        }
+        if (a.name === 'referrerpolicy' && !REFERRER_POLICIES.has(lower(a.value ?? ''))) {
+            throw new Refusal('markup_not_allowed', 'referrerpolicy may only narrow what the browser sends (no-referrer, same-origin, strict-origin, strict-origin-when-cross-origin).');
+        }
+        if (a.name === 'crossorigin' && a.value !== null && a.value !== '' && lower(a.value) !== 'anonymous') {
+            throw new Refusal('markup_not_allowed', 'crossorigin may only be empty or anonymous.');
         }
         if (URL_ATTRIBUTES.has(a.name) && a.value !== null) {
             if (a.name === 'srcset') {

@@ -1,5 +1,61 @@
 [
   {
+    "name": "N3: attributionsrc on an img",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img src=\"/a.png\" alt=\"\" attributionsrc=\"https://evil.example/x\"></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: attributionsrc without a value",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"/x\" attributionsrc>x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: ping",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"/x\" ping=\"https://evil.example/p\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: imagesrcset on a preload link",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"preload\" as=\"image\" imagesrcset=\"https://evil.example/a.png 1x\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: referrerpolicy unsafe-url",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"/x\" referrerpolicy=\"unsafe-url\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: referrerpolicy in capitals is read like the browser does",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"/x\" referrerpolicy=\"UNSAFE-URL\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: crossorigin use-credentials",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img src=\"/a.png\" crossorigin=\"use-credentials\" alt=\"\"></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "N3: referrerpolicy that narrows and crossorigin anonymous",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"/x\" referrerpolicy=\"no-referrer\">x</a><img src=\"/a.png\" crossorigin=\"anonymous\" alt=\"\"><img src=\"/b.png\" crossorigin alt=\"\"></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
     "name": "no script at all",
     "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
     "allowed": [],

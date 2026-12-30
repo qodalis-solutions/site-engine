@@ -308,7 +308,48 @@ const VOID_ELEMENTS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img'
 const OPTIONAL_END = new Set(['p', 'li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'option', 'optgroup', 'colgroup', 'caption', 'rt', 'rp']);
 /** The elements whose content is text up to their end tag (the others, `script`, `style`, `xmp`, ..., are refused). */
 const RCDATA = new Set(['textarea', 'title']);
-const URL_ATTRIBUTES = new Set(['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'longdesc', 'ping', 'manifest', 'codebase', 'usemap', 'icon', 'dynsrc', 'lowsrc', 'xlink:href']);
+const URL_ATTRIBUTES = new Set(['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'longdesc', 'ping', 'manifest', 'codebase', 'usemap', 'icon', 'dynsrc', 'lowsrc', 'xlink:href', 'attributionsrc', 'imagesrcset', 'profile', 'archive', 'classid']);
+/** The attributes every element may carry (`aria-*` and `data-*` are allowed as well; `itemtype`/`itemid` are addresses that are never fetched). */
+const GLOBAL_ATTRIBUTES = new Set(['class', 'id', 'title', 'lang', 'dir', 'role', 'tabindex', 'hidden', 'translate', 'inert', 'itemscope', 'itemprop', 'itemtype', 'itemid', 'itemref']);
+/** The attributes of an element beyond the global ones. An element that is not listed has the global ones only. */
+const ELEMENT_ATTRIBUTES: Record<string, ReadonlySet<string>> = {
+    a: new Set(['href', 'target', 'rel', 'hreflang', 'download', 'type', 'referrerpolicy']),
+    area: new Set(['href', 'alt', 'shape', 'coords', 'target', 'rel', 'download', 'referrerpolicy']),
+    map: new Set(['name']),
+    img: new Set(['src', 'srcset', 'sizes', 'alt', 'width', 'height', 'loading', 'decoding', 'fetchpriority', 'crossorigin', 'referrerpolicy', 'usemap', 'ismap']),
+    source: new Set(['src', 'srcset', 'sizes', 'media', 'type', 'width', 'height']),
+    video: new Set(['src', 'poster', 'controls', 'autoplay', 'loop', 'muted', 'playsinline', 'preload', 'width', 'height', 'crossorigin']),
+    audio: new Set(['src', 'controls', 'autoplay', 'loop', 'muted', 'preload', 'crossorigin']),
+    track: new Set(['src', 'kind', 'srclang', 'label', 'default']),
+    canvas: new Set(['width', 'height']),
+    col: new Set(['span']),
+    colgroup: new Set(['span']),
+    td: new Set(['colspan', 'rowspan', 'headers']),
+    th: new Set(['colspan', 'rowspan', 'headers', 'scope', 'abbr']),
+    ol: new Set(['start', 'reversed', 'type']),
+    li: new Set(['value']),
+    blockquote: new Set(['cite']),
+    q: new Set(['cite']),
+    del: new Set(['cite', 'datetime']),
+    ins: new Set(['cite', 'datetime']),
+    time: new Set(['datetime']),
+    data: new Set(['value']),
+    details: new Set(['open', 'name']),
+    dialog: new Set(['open']),
+    button: new Set(['type', 'disabled', 'name', 'value']),
+    input: new Set(['type', 'name', 'value', 'placeholder', 'required', 'disabled', 'checked', 'min', 'max', 'step', 'maxlength', 'minlength', 'pattern', 'readonly', 'autocomplete', 'size', 'multiple', 'accept', 'list']),
+    label: new Set(['for']),
+    select: new Set(['name', 'multiple', 'disabled', 'required', 'size']),
+    option: new Set(['value', 'selected', 'disabled', 'label']),
+    optgroup: new Set(['label', 'disabled']),
+    textarea: new Set(['name', 'rows', 'cols', 'placeholder', 'required', 'disabled', 'readonly', 'maxlength', 'minlength', 'wrap']),
+    fieldset: new Set(['disabled', 'name']),
+    output: new Set(['for', 'name']),
+    meter: new Set(['value', 'min', 'max', 'low', 'high', 'optimum']),
+    progress: new Set(['value', 'max']),
+};
+/** What a `referrerpolicy` may say: the policies that send no more than the default does. */
+const REFERRER_POLICIES = new Set(['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']);
 const FORBIDDEN_ATTRIBUTES = new Set(['style', 'srcdoc', 'formaction', 'form', 'formtarget', 'formmethod', 'formenctype', 'ping']);
 const DENIED_SCHEMES = new Set(['javascript', 'vbscript', 'livescript', 'mocha', 'data', 'blob', 'file', 'filesystem']);
 /** The schemes an address may carry, and only in the `href` of an `<a>`. */
@@ -543,6 +584,17 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
         }
         if (lname === 'data-block-id' || lname.startsWith('data-qs-')) {
             err('reserved_attribute', `${name} is written by the engine for the editor.`, at);
+            return none;
+        }
+        if (!FORBIDDEN_ELEMENTS.has(local) && !(GLOBAL_ATTRIBUTES.has(lname) || /^(?:data|aria)-[a-z0-9_.:-]+$/.test(lname) || (ELEMENT_ATTRIBUTES[local]?.has(lname) ?? false))) {
+            err('unknown_attribute', `The attribute ${name.slice(0, 30)} is not one the engine allows on <${local}>: a template may use the global attributes (class, id, title, lang, dir, role, tabindex, hidden, aria-*, data-*) and the usual ones of the element.`, at);
+            return none;
+        }
+        if (lname === 'referrerpolicy' || lname === 'crossorigin') {
+            const value = parts.map((p) => ('s' in p ? p.s : '\uE100')).join('').toLowerCase();
+            if (lname === 'referrerpolicy' ? !REFERRER_POLICIES.has(value) : value !== '' && value !== 'anonymous') {
+                err('unsafe_attribute_value', lname === 'referrerpolicy' ? 'referrerpolicy may be no-referrer, same-origin, strict-origin or strict-origin-when-cross-origin, written out: the others send more than the default does.' : 'crossorigin may be empty or "anonymous", written out: "use-credentials" sends cookies to another site.', at);
+            }
             return none;
         }
         const tags = parts.filter((p): p is { ph: number } => 'ph' in p);

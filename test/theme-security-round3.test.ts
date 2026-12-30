@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileTemplate } from '../src/block-template';
-import { checkBlockMarkup } from '../src/script-forms';
+import { checkBlockMarkup, checkBuiltScripts } from '../src/script-forms';
 import type { BlockNode, BlockPack, Field, SiteBundle } from '../src/types';
 import { block, doc, renderBundles } from '../scripts/fixtures';
 import { buildSite } from '../src';
@@ -104,4 +104,56 @@ describe('N2: the engine\'s own markup (inline svg, icons) is accepted inside an
             }
         });
     }
+});
+
+describe('N3: attributes that carry an address are checked, and an attribute the engine does not know is refused', () => {
+    it('the reviewer inputs: attributionsrc on an img and on an a', () => {
+        expect(codes('<div><img src="/a.png" alt="" attributionsrc="https://evil.example/x"></div>', false).length).toBeGreaterThan(0);
+        expect(codes('<div><a href="/x" attributionsrc="https://evil.example/t">x</a></div>', false).length).toBeGreaterThan(0);
+        expect(codes('<div><a href="/x" attributionsrc>x</a></div>', false)).toContain('unknown_attribute');
+        expect(codes('<div><img src="/a.png" alt="" attributionsrc="/local"></div>', false)).toContain('unknown_attribute');
+    });
+    it('every address-carrying name refuses an outside address', () => {
+        const names = ['attributionsrc', 'ping', 'imagesrcset', 'srcset', 'src', 'href', 'xlink:href', 'action', 'formaction', 'poster', 'data', 'background', 'cite', 'longdesc', 'manifest', 'icon', 'profile', 'usemap', 'codebase', 'archive', 'classid'];
+        for (const el of ['a', 'img', 'source', 'video', 'audio', 'track', 'blockquote', 'q', 'div', 'span', 'table', 'td', 'area', 'del', 'ins', 'button', 'input']) {
+            for (const name of names) {
+                const c = codes(`<div><${el} ${name}="https://evil.example/x">x</${el}></div>`, false);
+                // an `a href` to another site is the one allowed form
+                if (el === 'a' && name === 'href') {
+                    expect(c, `${el} ${name}`).toEqual([]);
+                } else {
+                    expect(c.length, `${el} ${name}`).toBeGreaterThan(0);
+                }
+            }
+        }
+    });
+    it('itemtype and itemid are addresses that are not fetched: allowed', () => {
+        expect(codes('<div itemscope itemtype="https://schema.org/Product" itemid="https://example.org/p"><span itemprop="name">x</span></div>', false)).toEqual([]);
+    });
+    it('an attribute the engine does not know is refused, global and per-element ones are kept', () => {
+        expect(codes('<div foo="1">x</div>', false)).toContain('unknown_attribute');
+        expect(codes('<div class="a" id="b" title="t" lang="en" dir="ltr" role="note" tabindex="0" hidden aria-label="x" data-x="1">x</div>', false)).toEqual([]);
+        expect(codes('<div><img src="/a.png" alt="" width="1" height="1" loading="lazy" decoding="async" srcset="/a.png 1x" sizes="1px"></div>', false)).toEqual([]);
+        expect(codes('<div><a href="/x" rel="nofollow" hreflang="en" download>x</a></div>', false)).toEqual([]);
+        expect(codes('<div><img src="/a.png" alt="" colspan="2"></div>', false)).toContain('unknown_attribute');
+        expect(codes('<div><table><tbody><tr><th colspan="2" rowspan="1" headers="a" scope="col">x</th></tr></tbody></table></div>', false)).toEqual([]);
+    });
+    it('referrerpolicy and crossorigin may not widen what the engine sends', () => {
+        for (const v of ['unsafe-url', 'no-referrer-when-downgrade', 'origin', 'origin-when-cross-origin', '{{x}}']) {
+            expect(codes(`<div><a href="/x" referrerpolicy="${v}">x</a></div>`, false), v).toContain('unsafe_attribute_value');
+        }
+        for (const v of ['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']) {
+            expect(codes(`<div><a href="/x" referrerpolicy="${v}">x</a></div>`, false), v).toEqual([]);
+        }
+        expect(codes('<div><img src="/a.png" alt="" crossorigin="use-credentials"></div>', false)).toContain('unsafe_attribute_value');
+        expect(codes('<div><img src="/a.png" alt="" crossorigin="anonymous"></div>', false)).toEqual([]);
+        expect(codes('<div><img src="/a.png" alt="" crossorigin></div>', false)).toEqual([]);
+    });
+    it('the built page is scanned for the same names', () => {
+        const page = (a: string): string => `<!doctype html><html><head><title>x</title></head><body>${a}</body></html>`;
+        for (const a of ['<img src="/a.png" attributionsrc="https://evil.example/x">', '<a href="/x" attributionsrc>x</a>', '<a href="/x" ping="https://evil.example/p">x</a>', '<link rel="preload" as="image" imagesrcset="https://evil.example/a.png 1x">', '<a href="/x" referrerpolicy="unsafe-url">x</a>', '<img src="/a.png" crossorigin="use-credentials">']) {
+            expect(checkBuiltScripts(page(a), []).ok, a).toBe(false);
+        }
+        expect(checkBuiltScripts(page('<a href="/x" referrerpolicy="no-referrer" rel="noopener">x</a><img src="/a.png" crossorigin="anonymous" alt="">'), []).ok).toBe(true);
+    });
 });
