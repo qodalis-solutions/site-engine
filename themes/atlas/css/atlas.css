@@ -534,3 +534,14 @@ hr { border: 0; border-top: 1px solid var(--at-hair); margin: 2.5rem 0; }
     a { text-decoration: underline; color: #000; }
     .qs-section-inner::before { display: none; }
 }
+
+/* ---------- refinements after review ---------- */
+.qs-btn-link { padding-inline: 0; }
+.qs-v-quote .qs-quote { padding-inline: 0; }
+.qs-v-quote .qs-quote figcaption { padding-left: clamp(1rem, 4vw, 2.5rem); }
+.qs-footer .qs-mobile-list a { font-family: var(--at-sans); font-size: 0.9rem; font-weight: 400; padding: 0.3rem 0; border: 0; }
+.qs-header .qs-container-block.qs-dir-row:not(.qs-wrap) { flex-direction: row; align-items: center; }
+@media (max-width: 1024px) { .qs-header .qs-buttons { display: none; } }
+.qs-table { margin-inline: 0; }
+.qs-step, .qs-steps-list, .qs-step-body { text-align: left; }
+.qs-v-horizontal .qs-step { align-items: flex-start; }
