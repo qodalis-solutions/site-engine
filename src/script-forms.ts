@@ -346,35 +346,165 @@ const OPTIONAL_END = new Set(['p', 'li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 
 const TEXT_ELEMENTS = new Set(['textarea', 'title']);
 const MARKER = /^<!--\/?qs:/;
 
+/*
+ * The model of the HTML parser, as far as it changes a tree that is written with every end tag (the engine's blocks write every end
+ * tag but the ones of `OPTIONAL_END`). Any rule below that would make the parser close, move, ignore or insert an element is a refusal:
+ * the block must come out of the parser exactly as it is written.
+ */
+const FORMATTING = new Set(['a', 'b', 'big', 'code', 'em', 'font', 'i', 'nobr', 's', 'small', 'strike', 'strong', 'tt', 'u']);
+/** Start tags that close an open `p` (standards mode). */
+const CLOSES_P = new Set([
+    'address', 'article', 'aside', 'blockquote', 'center', 'details', 'dialog', 'dir', 'div', 'dl', 'fieldset', 'figcaption', 'figure', 'footer', 'header', 'hgroup', 'main', 'menu', 'nav', 'ol',
+    'p', 'search', 'section', 'summary', 'ul', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'listing', 'form', 'plaintext', 'table', 'xmp', 'hr', 'li', 'dd', 'dt',
+]);
+const SCOPE_BOUNDARY = new Set(['applet', 'caption', 'html', 'table', 'td', 'th', 'marquee', 'object', 'template', 'button']);
+/** The "special" elements: the walk of `li`, `dd` and `dt` stops at them (except address, div and p). */
+const SPECIAL = new Set([
+    'address', 'applet', 'area', 'article', 'aside', 'base', 'basefont', 'bgsound', 'blockquote', 'body', 'br', 'button', 'caption', 'center', 'col', 'colgroup', 'dd', 'details', 'dir', 'div', 'dl', 'dt',
+    'embed', 'fieldset', 'figcaption', 'figure', 'footer', 'form', 'frame', 'frameset', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'header', 'hgroup', 'hr', 'html', 'iframe', 'img', 'input', 'keygen',
+    'li', 'link', 'listing', 'main', 'marquee', 'menu', 'meta', 'nav', 'noembed', 'noframes', 'noscript', 'object', 'ol', 'p', 'param', 'plaintext', 'pre', 'script', 'search', 'section', 'select',
+    'source', 'style', 'summary', 'table', 'tbody', 'td', 'template', 'textarea', 'tfoot', 'th', 'thead', 'title', 'tr', 'track', 'ul', 'wbr', 'xmp',
+]);
+const TABLE_CONTEXT: Record<string, ReadonlySet<string>> = {
+    table: new Set(['caption', 'colgroup', 'thead', 'tbody', 'tfoot']),
+    thead: new Set(['tr']),
+    tbody: new Set(['tr']),
+    tfoot: new Set(['tr']),
+    tr: new Set(['td', 'th']),
+    colgroup: new Set(['col']),
+};
+/** Elements that need exactly this parent on top of the stack. */
+const NEEDS_PARENT: Record<string, ReadonlySet<string>> = {
+    caption: new Set(['table']),
+    colgroup: new Set(['table']),
+    thead: new Set(['table']),
+    tbody: new Set(['table']),
+    tfoot: new Set(['table']),
+    tr: new Set(['thead', 'tbody', 'tfoot']),
+    td: new Set(['tr']),
+    th: new Set(['tr']),
+    col: new Set(['colgroup']),
+    optgroup: new Set(['select']),
+    option: new Set(['select', 'optgroup', 'datalist']),
+};
+/** Elements the parser renames, drops or switches modes for. */
+const PARSER_SPECIAL = new Set(['html', 'head', 'body', 'frame', 'frameset', 'image', 'isindex', 'keygen', 'math', 'noscript', 'template', 'plaintext', 'xmp', 'noembed', 'noframes', 'style', 'rb', 'rtc']);
+/** Start tags that leave foreign (SVG) content. */
+const BREAKOUT = new Set([
+    'b', 'big', 'blockquote', 'body', 'br', 'center', 'code', 'dd', 'div', 'dl', 'dt', 'em', 'embed', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'hr', 'i', 'img', 'li', 'listing', 'menu', 'meta', 'nobr',
+    'ol', 'p', 'pre', 'ruby', 's', 'small', 'span', 'strong', 'strike', 'sub', 'sup', 'table', 'tt', 'u', 'ul', 'var', 'font',
+]);
+const INTEGRATION_POINTS = new Set(['foreignobject', 'desc', 'title']);
+
+/** The problem with a start tag at this place of the stack (the HTML parser would close, move, ignore or rename something), or null. */
+function parserProblem(name: string, stack: string[], svgOpen: number): string | null {
+    if (svgOpen > 0) {
+        if (BREAKOUT.has(name) || INTEGRATION_POINTS.has(name)) {
+            return `<${name}> inside <svg> leaves the svg for a browser`;
+        }
+        return null;
+    }
+    const top = stack[stack.length - 1] ?? '';
+    if (PARSER_SPECIAL.has(name)) {
+        return `<${name}> is rewritten or dropped by the HTML parser`;
+    }
+    const allowed = TABLE_CONTEXT[top];
+    if (allowed && !allowed.has(name)) {
+        return `<${name}> inside <${top}> is moved out of the table by the HTML parser`;
+    }
+    const needs = NEEDS_PARENT[name];
+    if (needs && !needs.has(top)) {
+        return `<${name}> needs ${[...needs].map((x) => `<${x}>`).join(' or ')} as its parent, not <${top || 'div'}>: the HTML parser would drop or move it`;
+    }
+    if (top === 'select' || top === 'optgroup') {
+        if (name !== 'option' && !(name === 'optgroup' && top === 'select')) {
+            return `<${name}> inside <${top}> is dropped by the HTML parser`;
+        }
+    } else if (top === 'option' && name !== 'option') {
+        return `<${name}> inside <option> is dropped by the HTML parser`;
+    }
+    if (CLOSES_P.has(name)) {
+        for (let s = stack.length - 1; s >= 0; s--) {
+            if (stack[s] === 'p') {
+                return `<${name}> closes the <p> it is in (the HTML parser ends a paragraph there)`;
+            }
+            if (SCOPE_BOUNDARY.has(stack[s])) {
+                break;
+            }
+        }
+    }
+    if (name === 'li' || name === 'dd' || name === 'dt') {
+        for (let s = stack.length - 1; s >= 0; s--) {
+            const e = stack[s];
+            if (name === 'li' ? e === 'li' : e === 'dd' || e === 'dt') {
+                return `<${name}> closes the open <${e}> the HTML parser finds above it, through any <div>`;
+            }
+            if (SPECIAL.has(e) && e !== 'address' && e !== 'div' && e !== 'p') {
+                break;
+            }
+        }
+    }
+    if ((name === 'button' || name === 'a' || name === 'form' || name === 'nobr') && stack.includes(name)) {
+        return `<${name}> inside <${name}>: the HTML parser closes the first one`;
+    }
+    if (/^h[1-6]$/.test(name) && /^h[1-6]$/.test(top)) {
+        return `<${name}> inside <${top}>: the HTML parser closes the first heading`;
+    }
+    return null;
+}
+
 /**
- * The output of one own block, `<div ...>...</div>`, re-read with the tokenizer of `checkBuiltScripts`: it must be one balanced
- * element (the wrapper the engine wrote, closed once, at the very end), with no comment but the engine's `<!--qs:...-->` markers.
- * One linear pass. Returns the problem, or null.
+ * The output of one own block, `<div ...>...</div>`, re-read with the tokenizer of `checkBuiltScripts` and the tree rules of the HTML
+ * parser (implied end tags, foster parenting, nesting of `a`/`button`/`form`/headings, the table and select modes, foreign content of
+ * `<svg>`): it must be one balanced element (the wrapper the engine wrote, closed once, at the very end) that a browser builds as it
+ * is written, with no comment but the engine's `<!--qs:...-->` markers. One linear pass. Returns the problem, or null.
  */
 export function checkBlockMarkup(html: string): string | null {
     const stack: string[] = [];
+    let svgOpen = 0;
     let i = html.indexOf('<');
     let first = true;
+    let pos = 0;
+    const pop = (at: number): string[] => {
+        const removed = stack.splice(at);
+        svgOpen -= removed.filter((x) => x === 'svg').length;
+        return removed;
+    };
     try {
         while (i !== -1) {
+            if (TABLE_CONTEXT[stack[stack.length - 1] ?? ''] && /[^ \t\n\f\r]/.test(html.slice(pos, i))) {
+                return `text inside <${stack[stack.length - 1]}> is moved out of the table by the HTML parser`;
+            }
             const c = html[i + 1] ?? '';
             if (first && !(c === 'd' && html.startsWith('<div', i) && /[\s>/]/.test(html[i + 4] ?? ''))) {
                 return 'the output does not start with the wrapper <div>';
             }
             if (isLetter(c)) {
                 const tag = readStartTag(html, i);
-                if (!VOID.has(tag.name)) {
+                const problem = parserProblem(tag.name, stack, svgOpen);
+                if (problem !== null) {
+                    return problem;
+                }
+                pos = tag.end;
+                if (!VOID.has(tag.name) || svgOpen > 0) {
                     if (tag.slash) {
-                        return `<${tag.name}/> is not a self-closing element`;
+                        if (svgOpen === 0 && tag.name !== 'svg') {
+                            return `<${tag.name}/> is not a self-closing element`;
+                        }
+                    } else {
+                        stack.push(tag.name);
+                        if (tag.name === 'svg') {
+                            svgOpen++;
+                        }
                     }
-                    stack.push(tag.name);
                     first = false;
-                    if (TEXT_ELEMENTS.has(tag.name)) {
+                    if (TEXT_ELEMENTS.has(tag.name) && svgOpen === 0 && !tag.slash) {
                         const close = new RegExp(`</${tag.name}(?=[\\s/>])`, 'i').exec(html.slice(tag.end));
                         if (!close) {
                             return `<${tag.name}> is never closed`;
                         }
                         i = html.indexOf('<', tag.end + close.index);
+                        pos = i === -1 ? html.length : i;
                         continue;
                     }
                 }
@@ -402,7 +532,10 @@ export function checkBlockMarkup(html: string): string | null {
                 if (at === -1) {
                     return `</${name.slice(0, 30)}> closes nothing the block opened`;
                 }
-                for (const skipped of stack.splice(at).slice(1)) {
+                if (FORMATTING.has(name) && at !== stack.length - 1 && svgOpen === 0) {
+                    return `</${name}> closes <${stack[stack.length - 1]}> first: the HTML parser rebuilds mis-nested formatting elements`;
+                }
+                for (const skipped of pop(at).slice(1)) {
                     if (!OPTIONAL_END.has(skipped)) {
                         return `<${skipped}> is not closed before </${name}>`;
                     }
@@ -410,6 +543,7 @@ export function checkBlockMarkup(html: string): string | null {
                 if (stack.length === 0 && html.slice(j + 1) !== '') {
                     return 'the wrapper <div> is closed before the end of the output';
                 }
+                pos = j + 1;
                 i = html.indexOf('<', j + 1);
             } else if (c === '!') {
                 const m = MARKER.exec(html.slice(i, i + 12));
@@ -417,6 +551,7 @@ export function checkBlockMarkup(html: string): string | null {
                 if (close === -1) {
                     return 'a comment that is not an engine marker (or is never closed)';
                 }
+                pos = close + 3;
                 i = html.indexOf('<', close + 3);
             } else if (c === '?') {
                 return 'a processing instruction';

@@ -279,3 +279,52 @@ export function buildCase(): BuildCase {
     }
     return { bundle, files: built.files.map((f) => ({ path: f.path, contentType: f.contentType, sha256: sha256Hex(f.content) })), heads, scripts, allowed };
 }
+
+export interface BlockMarkupCase {
+    name: string;
+    /** The whole output of an own block: the engine's wrapper `div` and what the template wrote. */
+    html: string;
+    /** True when the output is read by an HTML parser as written (`checkBlockMarkup` returns null). */
+    ok: boolean;
+}
+
+/** `checkBlockMarkup` (the read of an own block's output with the rules of the HTML parser). Written by hand, round 3 (N1, N2). */
+export function blockMarkupCases(): BlockMarkupCase[] {
+    const w = (inner: string): string => `<div class="qs-b qs-x-shop-outer" data-block-id="b1">${inner}</div>`;
+    const ok = (name: string, inner: string): BlockMarkupCase => ({ name, html: w(inner), ok: true });
+    const bad = (name: string, inner: string): BlockMarkupCase => ({ name, html: w(inner), ok: false });
+    return [
+        ok('a list of lists', '<ul class="o"><li>a</li><li>b<ul><li>c</li></ul></li></ul>'),
+        ok('a definition list', '<dl><dt>a</dt><dd>b</dd></dl>'),
+        ok('a table with head and body, a block in a cell', '<table><thead><tr><th>a</th></tr></thead><tbody><tr><td><div>x</div></td></tr></tbody></table>'),
+        ok('paragraphs, formatting and a link', '<p>a <b>b</b> <a href="/x">c</a></p><div><p>d</p></div>'),
+        ok('a select with a group', '<select><option>a</option><optgroup><option>b</option></optgroup></select>'),
+        ok('a button and a link next to each other', '<button>a</button><a href="/x"><span>x</span></a>'),
+        ok('headings one after the other', '<h2>a</h2><h3>b</h3>'),
+        ok('a block of the engine inside a list item', '<ul><li><div class="qs-b"><b>x</b></div></li></ul>'),
+        ok('an engine marker', '<!--qs:region-->x<!--/qs:region-->'),
+        ok('end tags of optional elements left out', '<ul><li>a</ul>'),
+        bad('N1: an li inside a li through the wrapper div', '<ul><li><div class="qs-b"><li>x</li></div></li></ul>'),
+        bad('N1: a dd inside a dd through a div', '<dl><dd><div><dd>x</dd></div></dd></dl>'),
+        bad('N1: a button in a button', '<button><div><button>x</button></div></button>'),
+        bad('N1: a div in a p', '<p>a<div>b</div></p>'),
+        bad('N1: a list in a p', '<p>a<ul><li>b</li></ul></p>'),
+        bad('N1: a link in a link', '<a href="/x"><div><a href="/y">x</a></div></a>'),
+        bad('N1: a div in a select', '<select><div></div></select>'),
+        bad('N1: a div in a table', '<table><div>x</div></table>'),
+        bad('N1: a row straight in the table (a tbody is implied)', '<table><tr><td>x</td></tr></table>'),
+        bad('N1: text in a table', '<table>text<tbody><tr><td>x</td></tr></tbody></table>'),
+        bad('N1: li closes the open li', '<ul><li>a<li>b</ul>'),
+        bad('N1: dd closes the open dt', '<dl><dt>a<dd>b</dl>'),
+        bad('N1: option closes the open option', '<select><option>a<option>b</select>'),
+        bad('N1: a heading in a heading', '<h1>a<h2>b</h2></h1>'),
+        bad('N1: a form in a form', '<form><form></form></form>'),
+        bad('N1: a row outside a table', '<tr><td>x</td></tr>'),
+        bad('N1: a cell outside a row', '<td>x</td>'),
+        bad('N1: image is renamed img', '<image src="/a.png">'),
+        bad('N1: misnested formatting (adoption agency)', '<b><p>x</b></p>'),
+        bad('N1: an element that leaves the svg', '<svg><g><div>x</div></g></svg>'),
+        bad('N1: self-closing outside svg', '<span/>'),
+        bad('N1: a style element', '<style>a{}</style>'),
+    ];
+}

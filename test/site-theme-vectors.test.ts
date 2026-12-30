@@ -24,7 +24,8 @@ function applyChanges(base: VFile[], changes: ReturnType<typeof packageCases>[nu
     }
     return files.map(toFile);
 }
-import { buildCase, packCases, svgCases, zipCases } from '../scripts/site-theme-security-cases';
+import { blockMarkupCases, buildCase, packCases, svgCases, zipCases } from '../scripts/site-theme-security-cases';
+import { checkBlockMarkup } from '../src/script-forms';
 import { readZip, ZipError } from '../src/zip';
 
 describe('vectors/site-theme', () => {
@@ -50,6 +51,12 @@ describe('vectors/site-theme', () => {
         const codes = new Set(packageCases().flatMap((c) => c.errors.map((e) => e.code)));
         for (const code of ['missing_file', 'invalid_json', 'invalid_kind', 'version_mismatch', 'missing_cover', 'cover_size', 'unknown_file', 'invalid_path', 'duplicate_path', 'invalid_encoding', 'unsupported_api', 'invalid_id', 'reserved_id', 'invalid_version', 'invalid_url', 'invalid_font', 'invalid_block_type', 'duplicate_block', 'invalid_field', 'forbidden_element', 'event_handler_attribute', 'style_attribute', 'unsafe_url', 'css_import', 'css_url_external', 'css_expression', 'css_behavior', 'unknown_block', 'unknown_media', 'unknown_page', 'wrong_part_kind', 'unsafe_svg', 'invalid_file']) {
             expect(codes.has(code), code).toBe(true);
+        }
+    });
+
+    it('block output: read with the rules of the HTML parser', () => {
+        for (const c of blockMarkupCases()) {
+            expect(checkBlockMarkup(c.html) === null, c.name).toBe(c.ok);
         }
     });
 

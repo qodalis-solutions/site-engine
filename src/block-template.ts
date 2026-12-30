@@ -314,6 +314,12 @@ const DENIED_SCHEMES = new Set(['javascript', 'vbscript', 'livescript', 'mocha',
 /** The schemes an address may carry, and only in the `href` of an `<a>`. */
 const LINK_SCHEMES = new Set(['http', 'https', 'mailto', 'tel']);
 const MAX_ELEMENT_DEPTH = 64;
+/** Where `{{children}}` may stand: the direct parent must be flow content that accepts any block (the child's own wrapper is a `div`). */
+const CHILDREN_PARENTS = new Set(['div', 'section', 'article', 'li', 'td', 'figure', 'main', 'aside', 'header', 'footer', 'nav', 'form', 'fieldset', 'details', 'blockquote']);
+/** Where `{{md}}` (paragraphs, lists, headings, tables) would be moved, closed or foster-parented by the HTML parser. */
+const MARKDOWN_BAD_PARENTS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'menu', 'dl', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'colgroup', 'select', 'optgroup', 'datalist', 'option', 'button', 'summary', 'caption']);
+/** Elements that are not allowed as a root of a template: they need a parent of their own (a list, a table, a select), and in a `div` the parser would move or drop them. */
+const ROOT_NEEDS_PARENT = new Set(['li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'colgroup', 'col', 'caption', 'option', 'optgroup', 'rt', 'rp']);
 const REL_BLANK = ' rel="noopener noreferrer"';
 /** The named character references the checker reads (the names are case sensitive, as in HTML); any other name is "unknown". */
 const ENTITIES: Record<string, string> = {
@@ -938,12 +944,14 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
 
     const fieldOf = (name: string): Field | undefined => o.fields.find((f) => f.name === name);
     const later: Array<() => void> = [];
-    const checkRun = (nodes: TplNode[], inEach: boolean): void => {
+    const checkRun = (nodes: TplNode[], inEach: boolean, outer: string | null): void => {
+        const offsets = new Map<TplNode, number>();
         // flatten: text as it is, every value tag as one private character, every block as another; the blocks are checked as runs of their own
         let text = '';
         const phs: Ph[] = [];
         const segs: Seg[] = [];
         nodes.forEach((node, idx) => {
+            offsets.set(node, text.length);
             if (node.t === 'text') {
                 segs.push({ start: text.length, idx, node, line: node.line });
                 text += node.text;
@@ -979,6 +987,42 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
         };
         const html = checkHtml(text, phs, lineOf);
         errors.push(...html.errors);
+        const parentOf = new Map<TplNode, string | null>();
+        if (html.errors.length === 0) {
+            // the content model: the element a slot stands in, and the elements this run starts with
+            const probes = nodes.filter((nd) => nd.t === 'children' || nd.t === 'if' || nd.t === 'each' || (nd.t === 'var' && nd.helper === 'md'));
+            const stack: string[] = [];
+            let ti = 0;
+            const sweep = (upTo: number): void => {
+                while (ti < html.tokens.length && html.tokens[ti].start < upTo) {
+                    const t = html.tokens[ti++];
+                    if (t.kind === 'open') {
+                        if (stack.length === 0 && outer === null && ROOT_NEEDS_PARENT.has(t.name)) {
+                            errors.push({ code: 'root_needs_parent', message: `<${t.name}> cannot be the outermost element of a block: it needs a parent of its own (a list, a table, a select). Wrap it in a <ul>, <table> or <div>.`, line: lineOf(t.start) });
+                        }
+                        if (!VOID_ELEMENTS.has(t.name)) {
+                            stack.push(t.name);
+                        }
+                    } else {
+                        const at = stack.lastIndexOf(t.name);
+                        if (at !== -1) {
+                            stack.length = at;
+                        }
+                    }
+                }
+            };
+            for (const nd of probes) {
+                sweep(offsets.get(nd) ?? 0);
+                const parent = stack.length > 0 ? stack[stack.length - 1] : outer;
+                parentOf.set(nd, parent);
+                if (nd.t === 'children' && parent !== null && !CHILDREN_PARENTS.has(parent)) {
+                    errors.push({ code: 'children_in_restricted_element', message: `{{children}} cannot stand directly inside <${parent}>: the HTML parser would move the child blocks out of it. Put it in a <div>, <section>, <article>, <li>, <td>, <figure>, <main>, <aside>, <header>, <footer>, <nav>, <fieldset>, <details> or <blockquote>.`, line: nd.line });
+                } else if (nd.t === 'var' && parent !== null && MARKDOWN_BAD_PARENTS.has(parent)) {
+                    errors.push({ code: 'markdown_in_restricted_element', message: `{{md ${nd.name}}} writes paragraphs, lists and headings, which cannot stand directly inside <${parent}>: put it in a <div> or <section>.`, line: nd.line });
+                }
+            }
+            sweep(Infinity);
+        }
         if (html.errors.length === 0) {
             const ops: Op[] = [];
             const phAt = new Map<number, number>();
@@ -1049,15 +1093,15 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
         }
         for (const node of nodes) {
             if (node.t === 'if') {
-                checkRun(node.then, inEach);
-                checkRun(node.else, inEach);
+                checkRun(node.then, inEach, parentOf.get(node) ?? outer);
+                checkRun(node.else, inEach, parentOf.get(node) ?? outer);
             } else if (node.t === 'each') {
-                checkRun(node.body, true);
+                checkRun(node.body, true, parentOf.get(node) ?? outer);
             }
         }
     };
     if (errors.every((e) => e.code !== 'template_syntax' && e.code !== 'template_unbalanced' && e.code !== 'template_raw_output')) {
-        checkRun(parsed.nodes, false);
+        checkRun(parsed.nodes, false, null);
     }
     if (o.container && out.children === 0 && errors.length === 0) {
         warnings.push({ code: 'children_unused', message: 'The block is a container but the template has no {{children}}: its child blocks are never shown.', line: 1 });

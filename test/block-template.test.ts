@@ -218,14 +218,14 @@ describe('renderer', () => {
         expect(() => renderTemplate(c.template!, new Reader({ a: Array.from({ length: 100 }, () => row) }, nested), env)).toThrow(/limit|more than/);
     });
     it('adds the editor markers only in the preview, to an element whose only content is one field', () => {
-        const src = '<h2>{{title}}</h2><p>{{title}} more</p><p>{{note}}</p><p>{{md body}}</p><p>{{count}}</p><br>{{#each items}}<b>{{label}}</b>{{/each}}<span class="x" >{{title}}</span>';
+        const src = '<h2>{{title}}</h2><p>{{title}} more</p><p>{{note}}</p><div>{{md body}}</div><p>{{count}}</p><br>{{#each items}}<b>{{label}}</b>{{/each}}<span class="x" >{{title}}</span>';
         expect(render(src, { title: 'T', note: 'N' })).not.toContain('data-qs-field');
         const out = render(src, { title: 'T', note: 'N', items: [{ label: 'a' }] }, true);
         expect(out).toContain('<h2 data-qs-field="title">T</h2>');
         expect(out).toContain('<p data-qs-field="note">N</p>');
         expect(out).toContain('<span class="x"  data-qs-field="title">T</span>');
         expect(out).toContain('<p>T more</p>');
-        expect(out).toContain('<p></p><p></p>');
+        expect(out).toContain('<div></div><p></p>');
         expect(out.match(/data-qs-field/g)!.length).toBe(3);
     });
 });
