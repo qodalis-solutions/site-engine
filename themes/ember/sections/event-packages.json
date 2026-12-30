@@ -1,0 +1,78 @@
+{
+  "name": "Event packages",
+  "category": "Events",
+  "blocks": [
+    {
+      "id": "s-ep-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "s-ep-1",
+          "type": "heading",
+          "settings": {
+            "text": "Three ways to gather",
+            "level": "2",
+            "align": "left",
+            "anchor": "packages"
+          }
+        },
+        {
+          "id": "s-ep-2",
+          "type": "pricing",
+          "settings": {
+            "variant": "cards",
+            "title": "",
+            "text": "",
+            "plans": [
+              {
+                "name": "Supper club",
+                "price": "£55",
+                "period": "a head",
+                "description": "Ten to sixteen guests at the long table.",
+                "features": "Four courses from the fire\nBread and butter to start\nWine pairing available\nMonday or Tuesday evenings",
+                "buttonLabel": "Ask about a date",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "The long table",
+                "price": "£78",
+                "period": "a head",
+                "description": "Up to 24 guests, the oven room, your evening.",
+                "features": "Five courses, shared platters\nA bakery breakfast the next morning for two\nFlowers and candles done for you\nAny night except Saturday",
+                "buttonLabel": "Ask about a date",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Whole house",
+                "price": "£4,200",
+                "period": "from",
+                "description": "Both rooms, up to 60 standing or 48 seated.",
+                "features": "Grazing from the oven\nA dedicated host\nBar, staff and clearing included\nSundays and Mondays",
+                "buttonLabel": "Ask about a date",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          },
+          "variant": "card"
+        }
+      ]
+    }
+  ]
+}

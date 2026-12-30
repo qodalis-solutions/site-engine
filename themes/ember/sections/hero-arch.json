@@ -1,0 +1,28 @@
+{
+  "name": "Hero with arch",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "s-ha-1",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Wood-fired since 2016",
+        "title": "Fire, flour and a long table.",
+        "text": "Ember & Rye is a wood-fire kitchen and bakery on Ash Lane. We light the oven at four in the morning and cook what it does best until the last table leaves.",
+        "image": "assets/oven-arch.svg",
+        "primaryLabel": "Book a table",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "See the menu",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "menu"
+        }
+      },
+      "variant": "arch"
+    }
+  ]
+}

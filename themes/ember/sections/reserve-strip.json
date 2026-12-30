@@ -1,0 +1,54 @@
+{
+  "name": "Reservation strip (own block)",
+  "category": "Menu",
+  "blocks": [
+    {
+      "id": "s-rs-2",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "s-rs-1",
+          "type": "ember:reserve",
+          "settings": {
+            "title": "Book a table",
+            "lead": "We keep half the room for walk-ins.",
+            "hours": [
+              {
+                "days": "Bakery, Tue to Sat",
+                "time": "7:30 to 15:00"
+              },
+              {
+                "days": "Dinner, Tue to Sat",
+                "time": "17:30 to 22:30"
+              },
+              {
+                "days": "Sunday lunch",
+                "time": "12:00 to 16:00"
+              },
+              {
+                "days": "Monday",
+                "time": "Closed"
+              }
+            ],
+            "phone": "020 7946 0142",
+            "phoneLink": {
+              "type": "url",
+              "url": "tel:+442079460142"
+            },
+            "address": "14 Ash Lane, Millbrook MB2 4QR",
+            "buttonLabel": "Reserve online",
+            "buttonLink": {
+              "type": "page",
+              "pageId": "contact"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

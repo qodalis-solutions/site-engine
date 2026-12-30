@@ -1,0 +1,39 @@
+{
+  "kind": "header",
+  "name": "Centred logo above the menu",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "center",
+          "wrap": false
+        },
+        "variant": "head-center",
+        "children": [
+          {
+            "id": "b2",
+            "type": "logo",
+            "settings": {
+              "text": "Ember & Rye",
+              "size": "large"
+            }
+          },
+          {
+            "id": "b3",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

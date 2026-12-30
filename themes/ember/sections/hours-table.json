@@ -1,0 +1,47 @@
+{
+  "name": "Opening hours table",
+  "category": "Visit",
+  "blocks": [
+    {
+      "id": "s-ht-4",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "narrow",
+      "children": [
+        {
+          "id": "s-ht-1",
+          "type": "heading",
+          "settings": {
+            "text": "When we are open",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "s-ht-2",
+          "type": "table",
+          "settings": {
+            "caption": "",
+            "striped": false,
+            "stickyHeader": false,
+            "body": "| Day | Bakery | Dinner |\n| --- | --- | --- |\n| Monday | Closed | Closed |\n| Tuesday to Thursday | 7:30 to 15:00 | 17:30 to 22:00 |\n| Friday and Saturday | 7:30 to 15:00 | 17:30 to 22:30 |\n| Sunday | 8:00 to 14:00 | Lunch only, 12:00 to 16:00 |"
+          }
+        },
+        {
+          "id": "s-ht-3",
+          "type": "richText",
+          "settings": {
+            "body": "Bank holidays follow the Sunday hours. We close for two weeks in August; the date goes up here in June.",
+            "align": "left",
+            "width": "normal"
+          },
+          "variant": "fine"
+        }
+      ]
+    }
+  ]
+}

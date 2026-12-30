@@ -1,0 +1,14 @@
+<section class="em-reserve" aria-label="{{title}}">
+    <div class="em-reserve-lead-wrap">
+        <h2>{{title}}</h2>
+        {{#if lead}}<p class="em-reserve-lead">{{lead}}</p>{{/if}}
+    </div>
+    <dl class="em-hours">
+        {{#each hours}}<div class="em-hrow"><dt>{{days}}</dt><dd>{{time}}</dd></div>{{/each}}
+    </dl>
+    <div class="em-reserve-contact">
+        {{#if phone}}<p>Call <a href="{{link phoneLink}}">{{phone}}</a></p>{{/if}}
+        {{#if address}}<p>{{address}}</p>{{/if}}
+    </div>
+    {{#if buttonLink}}<a class="qs-btn qs-btn-primary" href="{{link buttonLink}}">{{buttonLabel}}</a>{{/if}}
+</section>

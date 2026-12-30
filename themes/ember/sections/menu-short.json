@@ -1,0 +1,99 @@
+{
+  "name": "Tonight on the menu (own block)",
+  "category": "Menu",
+  "blocks": [
+    {
+      "id": "s-ms-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "variant": "char",
+      "children": [
+        {
+          "id": "s-ms-1",
+          "type": "ember:menu",
+          "settings": {
+            "title": "Tonight, from the fire",
+            "note": "Short and seasonal. It changes when the farms say so.",
+            "items": [
+              {
+                "name": "Charred flatbread",
+                "price": "£9",
+                "description": "White beans, rosemary and green olive oil.",
+                "vegetarian": false,
+                "vegan": true,
+                "glutenFree": false,
+                "spicy": false
+              },
+              {
+                "name": "Roasted carrots",
+                "price": "£10",
+                "description": "Whipped yoghurt, dill, toasted seeds.",
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": true,
+                "spicy": false
+              },
+              {
+                "name": "Fire-grilled trout",
+                "price": "£22",
+                "description": "Salted herbs, grilled lemon, brown butter.",
+                "vegetarian": false,
+                "vegan": false,
+                "glutenFree": true,
+                "spicy": false
+              },
+              {
+                "name": "Whole cauliflower",
+                "price": "£19",
+                "description": "Tahini, chilli oil, pomegranate, parsley.",
+                "vegetarian": false,
+                "vegan": true,
+                "glutenFree": true,
+                "spicy": true
+              },
+              {
+                "name": "Hay-baked celeriac",
+                "price": "£18",
+                "description": "Brown butter, hazelnut, sorrel.",
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": true,
+                "spicy": false
+              },
+              {
+                "name": "Pear and rye tart",
+                "price": "£8",
+                "description": "Cultured cream, toasted rye crumb.",
+                "vegetarian": true,
+                "vegan": false,
+                "glutenFree": false,
+                "spicy": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "s-ms-2",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "The full menu",
+                "link": {
+                  "type": "page",
+                  "pageId": "menu"
+                },
+                "style": "primary"
+              }
+            ],
+            "align": "center"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "The oven and the bread",
+  "category": "Story",
+  "blocks": [
+    {
+      "id": "s-os-7",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "s-os-6",
+          "type": "columns",
+          "settings": {
+            "count": "2",
+            "gap": "large",
+            "align": "center",
+            "stackOn": "tablet"
+          },
+          "variant": "wide-left",
+          "children": [
+            {
+              "id": "s-os-4",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "s-os-1",
+                  "type": "heading",
+                  "settings": {
+                    "text": "One oven does the lot.",
+                    "level": "2",
+                    "align": "left"
+                  },
+                  "variant": "big"
+                },
+                {
+                  "id": "s-os-2",
+                  "type": "richText",
+                  "settings": {
+                    "body": "We built it from reclaimed brick in the spring of 2016, and it has not been cold since, except for two days in a very bad January.\n\nBread goes in first, on the falling heat. Vegetables follow. Fish and meat get the roaring fire, and the last of the warmth finishes a tray of custards before anyone locks up.",
+                    "align": "left",
+                    "width": "normal"
+                  }
+                },
+                {
+                  "id": "s-os-3",
+                  "type": "buttons",
+                  "settings": {
+                    "items": [
+                      {
+                        "label": "How a day at the oven goes",
+                        "link": {
+                          "type": "page",
+                          "pageId": "story"
+                        },
+                        "style": "primary"
+                      }
+                    ],
+                    "align": "left"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "s-os-5",
+              "type": "image",
+              "settings": {
+                "image": "assets/loaf-rye.svg",
+                "caption": "A rye loaf from the 06:00 bake.",
+                "width": "normal",
+                "rounded": false
+              },
+              "variant": "arch"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

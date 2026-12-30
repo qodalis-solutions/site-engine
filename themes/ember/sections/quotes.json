@@ -1,0 +1,57 @@
+{
+  "name": "Kind words",
+  "category": "Quotes",
+  "blocks": [
+    {
+      "id": "s-q-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "s-q-1",
+          "type": "heading",
+          "settings": {
+            "text": "Heard at the pass",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "hand"
+        },
+        {
+          "id": "s-q-2",
+          "type": "testimonials",
+          "settings": {
+            "variant": "cards",
+            "title": "",
+            "columns": "3",
+            "items": [
+              {
+                "quote": "I came for the bread and stayed for three courses. The carrots should not be allowed to be that good.",
+                "name": "Priya Nandakumar",
+                "role": "Regular since 2019",
+                "photo": ""
+              },
+              {
+                "quote": "They seated our table of eleven without fuss and brought out the trout whole. Everyone was talking about it for a week.",
+                "name": "Jonas and Ilse Brandt",
+                "role": "Birthday supper",
+                "photo": ""
+              },
+              {
+                "quote": "The cardamom bun at eight in the morning is the best reason I know to be early.",
+                "name": "Dolores Whitcombe",
+                "role": "Neighbour on Ash Lane",
+                "photo": ""
+              }
+            ]
+          },
+          "variant": "note"
+        }
+      ]
+    }
+  ]
+}

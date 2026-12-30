@@ -1,0 +1,54 @@
+{
+  "name": "Gallery of the room and the food",
+  "category": "Gallery",
+  "blocks": [
+    {
+      "id": "s-rg-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "s-rg-1",
+          "type": "heading",
+          "settings": {
+            "text": "A look around",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "hand"
+        },
+        {
+          "id": "s-rg-2",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "4",
+            "images": [
+              {
+                "image": "assets/room-dining.svg",
+                "caption": "The dining room"
+              },
+              {
+                "image": "assets/bread-basket.svg",
+                "caption": "Bread for the table"
+              },
+              {
+                "image": "assets/pastry-case.svg",
+                "caption": "The bakery counter"
+              },
+              {
+                "image": "assets/dish-tart.svg",
+                "caption": "Pear and rye tart"
+              }
+            ]
+          },
+          "variant": "arches"
+        }
+      ]
+    }
+  ]
+}

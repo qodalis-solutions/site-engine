@@ -1,0 +1,22 @@
+<section class="em-menu" data-em-menu>
+    <header class="em-menu-head">
+        <h2 class="em-menu-title">{{title}}</h2>
+        {{#if note}}<p class="em-menu-note">{{note}}</p>{{/if}}
+    </header>
+    <ul class="em-dishes">
+        {{#each items}}<li class="em-dish">
+            <div class="em-dish-head">
+                <span class="em-dish-name">{{name}}<span class="em-marks">{{#if vegetarian}}<span class="em-mark em-mark-v"><span aria-hidden="true">V</span><span class="em-sr"> vegetarian</span></span>{{/if}}{{#if vegan}}<span class="em-mark em-mark-vg"><span aria-hidden="true">VG</span><span class="em-sr"> vegan</span></span>{{/if}}{{#if glutenFree}}<span class="em-mark em-mark-gf"><span aria-hidden="true">GF</span><span class="em-sr"> gluten free</span></span>{{/if}}{{#if spicy}}<span class="em-mark em-mark-s"><span aria-hidden="true">S</span><span class="em-sr"> spicy</span></span>{{/if}}</span></span>
+                <span class="em-dish-dots" aria-hidden="true"></span>
+                <span class="em-dish-price">{{price}}</span>
+            </div>
+            {{#if description}}<p class="em-dish-desc">{{description}}</p>{{/if}}
+        </li>{{/each}}
+    </ul>
+    <ul class="em-legend" aria-label="What the marks mean">
+        <li><span class="em-mark em-mark-v" aria-hidden="true">V</span> Vegetarian</li>
+        <li><span class="em-mark em-mark-vg" aria-hidden="true">VG</span> Vegan</li>
+        <li><span class="em-mark em-mark-gf" aria-hidden="true">GF</span> Gluten free</li>
+        <li><span class="em-mark em-mark-s" aria-hidden="true">S</span> Spicy</li>
+    </ul>
+</section>

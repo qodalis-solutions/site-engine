@@ -1,0 +1,500 @@
+{
+  "name": "Home",
+  "description": "The front door: the oven, the dishes, tonight on the menu and how to book.",
+  "slug": "/",
+  "seo": {
+    "title": "Ember & Rye: wood-fire kitchen and bakery",
+    "description": "Bread from dawn, dinner from the fire. Book a table at Ember & Rye on Ash Lane."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Wood-fired since 2016",
+          "title": "Fire, flour and a long table.",
+          "text": "Ember & Rye is a wood-fire kitchen and bakery on Ash Lane. We light the oven at four in the morning and cook what it does best until the last table leaves.",
+          "image": "assets/oven-arch.svg",
+          "primaryLabel": "Book a table",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "See the menu",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "menu"
+          }
+        },
+        "variant": "arch"
+      },
+      {
+        "id": "b2",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "narrow",
+        "children": [
+          {
+            "id": "b3",
+            "type": "richText",
+            "settings": {
+              "body": "Everything we serve passes through one brick oven. It bakes the bread at dawn, roasts the vegetables at noon and cooks the fish at night, so the whole kitchen tastes of the same fire.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "lede"
+          },
+          {
+            "id": "b4",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "Read our story",
+                  "link": {
+                    "type": "page",
+                    "pageId": "story"
+                  },
+                  "style": "secondary"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b6",
+            "type": "heading",
+            "settings": {
+              "text": "What people come back for",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "hand"
+          },
+          {
+            "id": "b7",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "columns": "3",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Charred flatbread",
+                  "text": "White beans, rosemary and green olive oil, straight from the oven floor.",
+                  "image": "assets/dish-flatbread.svg",
+                  "linkLabel": "See the menu",
+                  "link": {
+                    "type": "page",
+                    "pageId": "menu"
+                  }
+                },
+                {
+                  "title": "Fire-grilled trout",
+                  "text": "Whole, salted and finished over embers with lemon and brown butter.",
+                  "image": "assets/dish-trout.svg",
+                  "linkLabel": "See the menu",
+                  "link": {
+                    "type": "page",
+                    "pageId": "menu"
+                  }
+                },
+                {
+                  "title": "Roasted carrots",
+                  "text": "Sweet from the heat, set on whipped yoghurt with dill and seeds.",
+                  "image": "assets/dish-carrots.svg",
+                  "linkLabel": "See the menu",
+                  "link": {
+                    "type": "page",
+                    "pageId": "menu"
+                  }
+                }
+              ]
+            },
+            "variant": "arch"
+          }
+        ]
+      },
+      {
+        "id": "b8",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b9",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "variant": "wide-left",
+            "children": [
+              {
+                "id": "b10",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b11",
+                    "type": "heading",
+                    "settings": {
+                      "text": "One oven does the lot.",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "big"
+                  },
+                  {
+                    "id": "b12",
+                    "type": "richText",
+                    "settings": {
+                      "body": "We built it from reclaimed brick in the spring of 2016, and it has not been cold since, except for two days in a very bad January.\n\nBread goes in first, on the falling heat. Vegetables follow. Fish and meat get the roaring fire, and the last of the warmth finishes a tray of custards before anyone locks up.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b13",
+                    "type": "buttons",
+                    "settings": {
+                      "items": [
+                        {
+                          "label": "How a day at the oven goes",
+                          "link": {
+                            "type": "page",
+                            "pageId": "story"
+                          },
+                          "style": "primary"
+                        }
+                      ],
+                      "align": "left"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b14",
+                "type": "image",
+                "settings": {
+                  "image": "assets/loaf-rye.svg",
+                  "caption": "A rye loaf from the 06:00 bake.",
+                  "width": "normal",
+                  "rounded": false
+                },
+                "variant": "arch"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b15",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "char",
+        "children": [
+          {
+            "id": "b16",
+            "type": "ember:menu",
+            "settings": {
+              "title": "Tonight, from the fire",
+              "note": "Short and seasonal. It changes when the farms say so.",
+              "items": [
+                {
+                  "name": "Charred flatbread",
+                  "price": "£9",
+                  "description": "White beans, rosemary and green olive oil.",
+                  "vegetarian": false,
+                  "vegan": true,
+                  "glutenFree": false,
+                  "spicy": false
+                },
+                {
+                  "name": "Roasted carrots",
+                  "price": "£10",
+                  "description": "Whipped yoghurt, dill, toasted seeds.",
+                  "vegetarian": true,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                },
+                {
+                  "name": "Fire-grilled trout",
+                  "price": "£22",
+                  "description": "Salted herbs, grilled lemon, brown butter.",
+                  "vegetarian": false,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                },
+                {
+                  "name": "Whole cauliflower",
+                  "price": "£19",
+                  "description": "Tahini, chilli oil, pomegranate, parsley.",
+                  "vegetarian": false,
+                  "vegan": true,
+                  "glutenFree": true,
+                  "spicy": true
+                },
+                {
+                  "name": "Hay-baked celeriac",
+                  "price": "£18",
+                  "description": "Brown butter, hazelnut, sorrel.",
+                  "vegetarian": true,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                },
+                {
+                  "name": "Pear and rye tart",
+                  "price": "£8",
+                  "description": "Cultured cream, toasted rye crumb.",
+                  "vegetarian": true,
+                  "vegan": false,
+                  "glutenFree": false,
+                  "spicy": false
+                }
+              ]
+            }
+          },
+          {
+            "id": "b17",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "The full menu",
+                  "link": {
+                    "type": "page",
+                    "pageId": "menu"
+                  },
+                  "style": "primary"
+                }
+              ],
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b18",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b19",
+            "type": "stats",
+            "settings": {
+              "variant": "cards",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "4:00",
+                  "label": "The oven is lit"
+                },
+                {
+                  "value": "38 h",
+                  "label": "Rye dough, slowly fermented"
+                },
+                {
+                  "value": "9",
+                  "label": "Farms we buy from"
+                },
+                {
+                  "value": "2016",
+                  "label": "The first loaf"
+                }
+              ]
+            },
+            "variant": "plain"
+          }
+        ]
+      },
+      {
+        "id": "b20",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b21",
+            "type": "heading",
+            "settings": {
+              "text": "Heard at the pass",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "hand"
+          },
+          {
+            "id": "b22",
+            "type": "testimonials",
+            "settings": {
+              "variant": "cards",
+              "title": "",
+              "columns": "3",
+              "items": [
+                {
+                  "quote": "I came for the bread and stayed for three courses. The carrots should not be allowed to be that good.",
+                  "name": "Priya Nandakumar",
+                  "role": "Regular since 2019",
+                  "photo": ""
+                },
+                {
+                  "quote": "They seated our table of eleven without fuss and brought out the trout whole. Everyone was talking about it for a week.",
+                  "name": "Jonas and Ilse Brandt",
+                  "role": "Birthday supper",
+                  "photo": ""
+                },
+                {
+                  "quote": "The cardamom bun at eight in the morning is the best reason I know to be early.",
+                  "name": "Dolores Whitcombe",
+                  "role": "Neighbour on Ash Lane",
+                  "photo": ""
+                }
+              ]
+            },
+            "variant": "note"
+          }
+        ]
+      },
+      {
+        "id": "b23",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b24",
+            "type": "heading",
+            "settings": {
+              "text": "A look around",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "hand"
+          },
+          {
+            "id": "b25",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "4",
+              "images": [
+                {
+                  "image": "assets/room-dining.svg",
+                  "caption": "The dining room"
+                },
+                {
+                  "image": "assets/bread-basket.svg",
+                  "caption": "Bread for the table"
+                },
+                {
+                  "image": "assets/pastry-case.svg",
+                  "caption": "The bakery counter"
+                },
+                {
+                  "image": "assets/dish-tart.svg",
+                  "caption": "Pear and rye tart"
+                }
+              ]
+            },
+            "variant": "arches"
+          }
+        ]
+      },
+      {
+        "id": "b26",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b27",
+            "type": "ember:reserve",
+            "settings": {
+              "title": "Book a table",
+              "lead": "We keep half the room for walk-ins.",
+              "hours": [
+                {
+                  "days": "Bakery, Tue to Sat",
+                  "time": "7:30 to 15:00"
+                },
+                {
+                  "days": "Dinner, Tue to Sat",
+                  "time": "17:30 to 22:30"
+                },
+                {
+                  "days": "Sunday lunch",
+                  "time": "12:00 to 16:00"
+                },
+                {
+                  "days": "Monday",
+                  "time": "Closed"
+                }
+              ],
+              "phone": "020 7946 0142",
+              "phoneLink": {
+                "type": "url",
+                "url": "tel:+442079460142"
+              },
+              "address": "14 Ash Lane, Millbrook MB2 4QR",
+              "buttonLabel": "Reserve online",
+              "buttonLink": {
+                "type": "page",
+                "pageId": "contact"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

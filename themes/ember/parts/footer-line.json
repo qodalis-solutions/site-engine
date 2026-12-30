@@ -1,0 +1,40 @@
+{
+  "kind": "footer",
+  "name": "One line on charcoal",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "variant": "foot-line",
+        "children": [
+          {
+            "id": "b2",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Ember & Rye · 14 Ash Lane · 020 7946 0142",
+              "align": "left",
+              "width": "normal"
+            }
+          },
+          {
+            "id": "b3",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

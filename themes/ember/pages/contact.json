@@ -1,0 +1,167 @@
+{
+  "name": "Contact",
+  "description": "Write to the kitchen or call to book.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact: Ember & Rye",
+    "description": "Book a table, ask about a private event, or write to the kitchen at Ember & Rye."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Say hello",
+          "title": "Book a table, or just ask.",
+          "text": "Tables for up to eight can be held online. For larger groups, special diets or a question about the oven, write to us here."
+        },
+        "variant": "card"
+      },
+      {
+        "id": "b2",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b3",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "wide-left",
+            "children": [
+              {
+                "id": "b4",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b5",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Write to the kitchen",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "b6",
+                    "type": "form",
+                    "settings": {
+                      "title": "",
+                      "text": "Tell us the date, how many of you there are, and anything we should know about food. We answer within a day."
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b8",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Find us",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "b9",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Ember & Rye**  \n14 Ash Lane, Millbrook MB2 4QR\n\n**Phone** 020 7946 0142  \n**Email** hello@emberandrye.example\n\nBookings for up to eight people can be made online. For larger groups please write or call.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b10",
+                    "type": "image",
+                    "settings": {
+                      "image": "assets/room-dining.svg",
+                      "caption": "",
+                      "width": "normal",
+                      "rounded": false
+                    },
+                    "variant": "wide"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b11",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b12",
+            "type": "ember:reserve",
+            "settings": {
+              "title": "Book a table",
+              "lead": "We keep half the room for walk-ins.",
+              "hours": [
+                {
+                  "days": "Bakery, Tue to Sat",
+                  "time": "7:30 to 15:00"
+                },
+                {
+                  "days": "Dinner, Tue to Sat",
+                  "time": "17:30 to 22:30"
+                },
+                {
+                  "days": "Sunday lunch",
+                  "time": "12:00 to 16:00"
+                },
+                {
+                  "days": "Monday",
+                  "time": "Closed"
+                }
+              ],
+              "phone": "020 7946 0142",
+              "phoneLink": {
+                "type": "url",
+                "url": "tel:+442079460142"
+              },
+              "address": "14 Ash Lane, Millbrook MB2 4QR",
+              "buttonLabel": "Reserve online",
+              "buttonLink": {
+                "type": "page",
+                "pageId": "contact"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

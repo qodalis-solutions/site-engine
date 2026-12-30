@@ -1,0 +1,638 @@
+{
+  "api": 1,
+  "id": "ember",
+  "name": "Ember",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A warm, appetising theme for restaurants, cafés, bakeries and bars: charcoal and cream with ember orange and a herb green, arched picture frames, a printed-menu card with dotted leaders and dietary marks, and a reservation strip. Dark first, with a cream paper version for light mode.",
+  "license": "MIT (fonts: SIL OFL 1.1)",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#F8F0E1",
+      "surface": "#F0E4CC",
+      "text": "#2A1F16",
+      "muted": "#66533F",
+      "primary": "#A53C0A",
+      "primaryText": "#FFFFFF",
+      "border": "#D6C3A0"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#181310",
+      "surface": "#221B16",
+      "text": "#F4EADA",
+      "muted": "#BFB1A0",
+      "primary": "#F28A47",
+      "primaryText": "#1C130C",
+      "border": "#3E3228"
+    },
+    "fontBody": "system-sans",
+    "fontHeading": "system-sans",
+    "scale": "regular",
+    "radius": 16,
+    "containerWidth": 1200,
+    "buttonStyle": "solid",
+    "buttons": "pill",
+    "shadow": "sm",
+    "density": "normal",
+    "headingWeight": 700,
+    "palette": [
+      {
+        "id": "charcoal",
+        "name": "Charcoal",
+        "light": "#2A1F16",
+        "dark": "#F4EADA"
+      },
+      {
+        "id": "cream",
+        "name": "Cream",
+        "light": "#F8F0E1",
+        "dark": "#181310"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "light": "#F0E4CC",
+        "dark": "#221B16"
+      },
+      {
+        "id": "ember",
+        "name": "Ember",
+        "light": "#A53C0A",
+        "dark": "#F28A47"
+      },
+      {
+        "id": "flame",
+        "name": "Flame",
+        "light": "#8A5A00",
+        "dark": "#F0B04F"
+      },
+      {
+        "id": "herb",
+        "name": "Herb",
+        "light": "#3F6B3A",
+        "dark": "#9CC58F"
+      },
+      {
+        "id": "rye",
+        "name": "Rye",
+        "light": "#7A5A36",
+        "dark": "#C9A878"
+      },
+      {
+        "id": "cherry",
+        "name": "Cherry",
+        "light": "#9C2B2B",
+        "dark": "#EE9A9A"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "ember",
+      "name": "Ember",
+      "tokens": {
+        "colors": {
+          "background": "#F8F0E1",
+          "surface": "#F0E4CC",
+          "text": "#2A1F16",
+          "muted": "#66533F",
+          "primary": "#A53C0A",
+          "primaryText": "#FFFFFF",
+          "border": "#D6C3A0"
+        },
+        "darkColors": {
+          "background": "#181310",
+          "surface": "#221B16",
+          "text": "#F4EADA",
+          "muted": "#BFB1A0",
+          "primary": "#F28A47",
+          "primaryText": "#1C130C",
+          "border": "#3E3228"
+        }
+      }
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "tokens": {
+        "colors": {
+          "background": "#F5F2E3",
+          "surface": "#E9E6CD",
+          "text": "#23261A",
+          "muted": "#53583D",
+          "primary": "#55661A",
+          "primaryText": "#FFFFFF",
+          "border": "#D3D0B0"
+        },
+        "darkColors": {
+          "background": "#14170F",
+          "surface": "#1D2116",
+          "text": "#EEF0DA",
+          "muted": "#B7BC9D",
+          "primary": "#B9CB5C",
+          "primaryText": "#14170F",
+          "border": "#363C26"
+        }
+      }
+    },
+    {
+      "id": "plum",
+      "name": "Plum",
+      "tokens": {
+        "colors": {
+          "background": "#F8EFEB",
+          "surface": "#EFE0DB",
+          "text": "#2B1B24",
+          "muted": "#6A4B59",
+          "primary": "#8C2C5C",
+          "primaryText": "#FFFFFF",
+          "border": "#DCC6C2"
+        },
+        "darkColors": {
+          "background": "#1A1118",
+          "surface": "#251923",
+          "text": "#F5E7ED",
+          "muted": "#C6AAB8",
+          "primary": "#EE90B8",
+          "primaryText": "#1A1118",
+          "border": "#41303C"
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Bricolage Grotesque",
+      "file": "fonts/bricolage-grotesque.woff2",
+      "weight": "200 800",
+      "style": "normal"
+    },
+    {
+      "family": "Figtree",
+      "file": "fonts/figtree.woff2",
+      "weight": "300 900",
+      "style": "normal"
+    },
+    {
+      "family": "Caveat",
+      "file": "fonts/caveat.woff2",
+      "weight": "400 700",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/ember.css"
+  ],
+  "js": [
+    "js/ember.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "arch",
+        "name": "Arch picture",
+        "className": "em-hero-arch"
+      },
+      {
+        "id": "fire",
+        "name": "Picture behind",
+        "className": "em-hero-fire"
+      },
+      {
+        "id": "card",
+        "name": "Menu card heading",
+        "className": "em-hero-card"
+      }
+    ],
+    "cards": [
+      {
+        "id": "arch",
+        "name": "Arched pictures",
+        "className": "em-cards-arch"
+      },
+      {
+        "id": "ticket",
+        "name": "Ticket",
+        "className": "em-cards-ticket"
+      },
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "em-cards-plain"
+      }
+    ],
+    "features": [
+      {
+        "id": "hearth",
+        "name": "Dotted rule",
+        "className": "em-features-hearth"
+      },
+      {
+        "id": "rows",
+        "name": "Rows",
+        "className": "em-features-rows"
+      },
+      {
+        "id": "seal",
+        "name": "Printed cards",
+        "className": "em-features-seal"
+      }
+    ],
+    "cta": [
+      {
+        "id": "fire",
+        "name": "Fire band",
+        "className": "em-cta-fire"
+      },
+      {
+        "id": "arch",
+        "name": "Arched card",
+        "className": "em-cta-arch"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "card",
+        "name": "Printed cards",
+        "className": "em-pricing-card"
+      },
+      {
+        "id": "list",
+        "name": "Ruled list",
+        "className": "em-pricing-list"
+      }
+    ],
+    "stats": [
+      {
+        "id": "chalk",
+        "name": "Boxed",
+        "className": "em-stats-chalk"
+      },
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "em-stats-plain"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "note",
+        "name": "Quote cards",
+        "className": "em-quote-note"
+      },
+      {
+        "id": "spread",
+        "name": "One large quote",
+        "className": "em-quote-spread"
+      }
+    ],
+    "logos": [
+      {
+        "id": "even",
+        "name": "Dotted boxes",
+        "className": "em-logos-even"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "arches",
+        "name": "Arches",
+        "className": "em-gallery-arches"
+      },
+      {
+        "id": "strip",
+        "name": "Strip",
+        "className": "em-gallery-strip"
+      }
+    ],
+    "faq": [
+      {
+        "id": "card",
+        "name": "Cards",
+        "className": "em-faq-card"
+      }
+    ],
+    "section": [
+      {
+        "id": "paper",
+        "name": "Paper band",
+        "className": "em-sec-paper"
+      },
+      {
+        "id": "char",
+        "name": "Charcoal",
+        "className": "em-sec-char"
+      },
+      {
+        "id": "rounded",
+        "name": "Rounded panel",
+        "className": "em-sec-rounded"
+      },
+      {
+        "id": "narrow",
+        "name": "Narrow column",
+        "className": "em-sec-narrow"
+      }
+    ],
+    "heading": [
+      {
+        "id": "hand",
+        "name": "Handwritten",
+        "className": "em-h-hand"
+      },
+      {
+        "id": "menu",
+        "name": "Between rules",
+        "className": "em-h-menu"
+      },
+      {
+        "id": "big",
+        "name": "Display",
+        "className": "em-h-big"
+      }
+    ],
+    "richText": [
+      {
+        "id": "lede",
+        "name": "Big opening",
+        "className": "em-text-lede"
+      },
+      {
+        "id": "card",
+        "name": "Printed card",
+        "className": "em-text-card"
+      },
+      {
+        "id": "script",
+        "name": "Handwritten",
+        "className": "em-text-script"
+      },
+      {
+        "id": "columns",
+        "name": "Two columns",
+        "className": "em-text-columns"
+      },
+      {
+        "id": "fine",
+        "name": "Fine print",
+        "className": "em-text-fine"
+      }
+    ],
+    "image": [
+      {
+        "id": "arch",
+        "name": "Arch",
+        "className": "em-img-arch"
+      },
+      {
+        "id": "round",
+        "name": "Rounded",
+        "className": "em-img-round"
+      },
+      {
+        "id": "tilt",
+        "name": "Tilted print",
+        "className": "em-img-tilt"
+      },
+      {
+        "id": "wide",
+        "name": "Wide",
+        "className": "em-img-wide"
+      }
+    ],
+    "columns": [
+      {
+        "id": "offset",
+        "name": "Second column lower",
+        "className": "em-cols-offset"
+      },
+      {
+        "id": "wide-left",
+        "name": "Wide left",
+        "className": "em-cols-wide-left"
+      },
+      {
+        "id": "wide-right",
+        "name": "Wide right",
+        "className": "em-cols-wide-right"
+      },
+      {
+        "id": "foot",
+        "name": "Footer",
+        "className": "em-cols-foot"
+      }
+    ],
+    "container": [
+      {
+        "id": "head-bar",
+        "name": "Header bar",
+        "className": "em-head-bar"
+      },
+      {
+        "id": "head-center",
+        "name": "Header centred",
+        "className": "em-head-center"
+      },
+      {
+        "id": "foot-line",
+        "name": "Footer line",
+        "className": "em-foot-line"
+      }
+    ],
+    "quote": [
+      {
+        "id": "chalk",
+        "name": "Dashed card",
+        "className": "em-qb-chalk"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "ember:menu",
+      "name": "Menu",
+      "category": "Ember",
+      "icon": "list",
+      "description": "A printed menu card: dishes with dotted leaders to their prices and small marks for vegetarian, vegan, gluten free and spicy. Visitors can filter by mark.",
+      "template": "blocks/menu.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "maxLength": 60,
+          "default": "From the fire"
+        },
+        {
+          "name": "note",
+          "label": "Note under the title",
+          "type": "string",
+          "maxLength": 160
+        },
+        {
+          "name": "items",
+          "label": "Dishes",
+          "type": "list",
+          "maxItems": 40,
+          "itemLabel": "name",
+          "itemFields": [
+            {
+              "name": "name",
+              "label": "Dish",
+              "type": "string",
+              "required": true,
+              "maxLength": 80
+            },
+            {
+              "name": "price",
+              "label": "Price",
+              "type": "string",
+              "required": true,
+              "maxLength": 16
+            },
+            {
+              "name": "description",
+              "label": "Description",
+              "type": "string",
+              "maxLength": 200
+            },
+            {
+              "name": "vegetarian",
+              "label": "Vegetarian (V)",
+              "type": "boolean"
+            },
+            {
+              "name": "vegan",
+              "label": "Vegan (VG)",
+              "type": "boolean"
+            },
+            {
+              "name": "glutenFree",
+              "label": "Gluten free (GF)",
+              "type": "boolean"
+            },
+            {
+              "name": "spicy",
+              "label": "Spicy (S)",
+              "type": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ember:reserve",
+      "name": "Reservation strip",
+      "category": "Ember",
+      "icon": "clock",
+      "description": "Opening hours, phone, address and a button to reserve. It only links: there is no booking logic.",
+      "template": "blocks/reserve.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "maxLength": 60,
+          "default": "Book a table"
+        },
+        {
+          "name": "lead",
+          "label": "Handwritten line",
+          "type": "string",
+          "maxLength": 80
+        },
+        {
+          "name": "hours",
+          "label": "Opening hours",
+          "type": "list",
+          "maxItems": 8,
+          "itemLabel": "days",
+          "itemFields": [
+            {
+              "name": "days",
+              "label": "Days or service",
+              "type": "string",
+              "required": true,
+              "maxLength": 40
+            },
+            {
+              "name": "time",
+              "label": "Hours",
+              "type": "string",
+              "required": true,
+              "maxLength": 40
+            }
+          ]
+        },
+        {
+          "name": "phone",
+          "label": "Phone, as shown",
+          "type": "string",
+          "maxLength": 30
+        },
+        {
+          "name": "phoneLink",
+          "label": "Phone link (tel:)",
+          "type": "link"
+        },
+        {
+          "name": "address",
+          "label": "Address",
+          "type": "text",
+          "maxLength": 200
+        },
+        {
+          "name": "buttonLabel",
+          "label": "Button text",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Reserve online"
+        },
+        {
+          "name": "buttonLink",
+          "label": "Button link",
+          "type": "link"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-bar",
+    "header-center",
+    "footer-hearth",
+    "footer-line"
+  ],
+  "pages": [
+    "home",
+    "menu",
+    "story",
+    "events",
+    "visit",
+    "contact"
+  ],
+  "sections": [
+    "hero-arch",
+    "hero-fire",
+    "intro-lede",
+    "signature-dishes",
+    "oven-story",
+    "menu-short",
+    "reserve-strip",
+    "quotes",
+    "room-gallery",
+    "hours-table",
+    "event-packages",
+    "faq",
+    "cta-fire",
+    "contact"
+  ],
+  "defaults": {
+    "header": "header-bar",
+    "footer": "footer-hearth",
+    "home": "home"
+  }
+}

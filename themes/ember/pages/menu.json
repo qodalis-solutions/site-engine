@@ -1,0 +1,440 @@
+{
+  "name": "Menu",
+  "description": "The whole menu, with dietary marks you can read at a glance.",
+  "slug": "menu",
+  "seo": {
+    "title": "Menu: Ember & Rye",
+    "description": "Small plates, dishes from the fire, bakery and sweet things. Vegetarian, vegan and gluten free dishes are marked."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Written on Tuesday",
+          "title": "The menu",
+          "text": "Cooked from what the farms bring that week. Marks show vegetarian, vegan, gluten free and spicy dishes; tell us about any allergy when you book."
+        },
+        "variant": "card"
+      },
+      {
+        "id": "b2",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b3",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "variant": "wide-left",
+            "children": [
+              {
+                "id": "b4",
+                "type": "ember:menu",
+                "settings": {
+                  "title": "Small plates",
+                  "note": "Made to share, in whatever order the oven allows.",
+                  "items": [
+                    {
+                      "name": "Rye and butter",
+                      "price": "£5",
+                      "description": "Warm rye heel, salt-cultured butter, pickled shallot.",
+                      "vegetarian": true,
+                      "vegan": false,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Charred flatbread",
+                      "price": "£9",
+                      "description": "White beans, rosemary and green olive oil.",
+                      "vegetarian": false,
+                      "vegan": true,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Roasted carrots",
+                      "price": "£10",
+                      "description": "Whipped yoghurt, dill, toasted seeds.",
+                      "vegetarian": true,
+                      "vegan": false,
+                      "glutenFree": true,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Smoked mussels on toast",
+                      "price": "£12",
+                      "description": "Fennel, lemon, a little hot sauce.",
+                      "vegetarian": false,
+                      "vegan": false,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Beetroot and hazelnut",
+                      "price": "£11",
+                      "description": "Hung yoghurt, ember-baked beetroot, chives.",
+                      "vegetarian": true,
+                      "vegan": false,
+                      "glutenFree": true,
+                      "spicy": false
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "b5",
+                "type": "image",
+                "settings": {
+                  "image": "assets/dish-flatbread.svg",
+                  "caption": "The flatbread, fresh off the oven floor.",
+                  "width": "normal",
+                  "rounded": false
+                },
+                "variant": "arch"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b6",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b7",
+            "type": "ember:menu",
+            "settings": {
+              "title": "From the fire",
+              "note": "Cooked over oak and beech. Mains come with something green.",
+              "items": [
+                {
+                  "name": "Fire-grilled trout",
+                  "price": "£22",
+                  "description": "Salted herbs, grilled lemon, brown butter.",
+                  "vegetarian": false,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                },
+                {
+                  "name": "Dry-aged pork chop",
+                  "price": "£26",
+                  "description": "Baked apple, mustard leaf, pan juices.",
+                  "vegetarian": false,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                },
+                {
+                  "name": "Whole cauliflower",
+                  "price": "£19",
+                  "description": "Tahini, chilli oil, pomegranate, parsley.",
+                  "vegetarian": false,
+                  "vegan": true,
+                  "glutenFree": true,
+                  "spicy": true
+                },
+                {
+                  "name": "Hay-baked celeriac",
+                  "price": "£18",
+                  "description": "Brown butter, hazelnut, sorrel.",
+                  "vegetarian": true,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                },
+                {
+                  "name": "Chicken thigh",
+                  "price": "£21",
+                  "description": "Black garlic, charred leeks, rye crumb.",
+                  "vegetarian": false,
+                  "vegan": false,
+                  "glutenFree": false,
+                  "spicy": false
+                },
+                {
+                  "name": "Sunday loaf supper",
+                  "price": "£34",
+                  "description": "Slow lamb shoulder for two, flatbreads, greens. Sundays only.",
+                  "vegetarian": false,
+                  "vegan": false,
+                  "glutenFree": true,
+                  "spicy": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "b8",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b9",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "variant": "wide-right",
+            "children": [
+              {
+                "id": "b10",
+                "type": "image",
+                "settings": {
+                  "image": "assets/bread-basket.svg",
+                  "caption": "Loaves leave the oven at 06:00 and 11:00.",
+                  "width": "normal",
+                  "rounded": false
+                },
+                "variant": "arch"
+              },
+              {
+                "id": "b11",
+                "type": "ember:menu",
+                "settings": {
+                  "title": "From the bakery",
+                  "note": "Open from half past seven. The buns go quickly.",
+                  "items": [
+                    {
+                      "name": "Rye sourdough loaf",
+                      "price": "£5.50",
+                      "description": "Thirty-eight hours, caraway, a dark crust.",
+                      "vegetarian": false,
+                      "vegan": true,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Cardamom bun",
+                      "price": "£3.60",
+                      "description": "Brown sugar, pearl sugar, still warm at eight.",
+                      "vegetarian": true,
+                      "vegan": false,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Seeded spelt roll",
+                      "price": "£2.20",
+                      "description": "Pumpkin, sunflower and linseed.",
+                      "vegetarian": false,
+                      "vegan": true,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Morning bun",
+                      "price": "£3.80",
+                      "description": "Orange zest, cinnamon, a crisp edge.",
+                      "vegetarian": true,
+                      "vegan": false,
+                      "glutenFree": false,
+                      "spicy": false
+                    },
+                    {
+                      "name": "Cheese and chive scone",
+                      "price": "£3.40",
+                      "description": "Made with the cheddar from Pell Farm.",
+                      "vegetarian": true,
+                      "vegan": false,
+                      "glutenFree": false,
+                      "spicy": false
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b12",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b13",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "medium",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "b14",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b15",
+                    "type": "ember:menu",
+                    "settings": {
+                      "title": "Sweet",
+                      "note": "Small and not too sweet.",
+                      "items": [
+                        {
+                          "name": "Pear and rye tart",
+                          "price": "£8",
+                          "description": "Cultured cream, toasted rye crumb.",
+                          "vegetarian": true,
+                          "vegan": false,
+                          "glutenFree": false,
+                          "spicy": false
+                        },
+                        {
+                          "name": "Burnt honey custard",
+                          "price": "£8",
+                          "description": "Baked in the oven as it cools.",
+                          "vegetarian": true,
+                          "vegan": false,
+                          "glutenFree": true,
+                          "spicy": false
+                        },
+                        {
+                          "name": "Dark chocolate",
+                          "price": "£8",
+                          "description": "Olive oil, sea salt, grilled bread.",
+                          "vegetarian": false,
+                          "vegan": true,
+                          "glutenFree": false,
+                          "spicy": false
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b17",
+                    "type": "ember:menu",
+                    "settings": {
+                      "title": "Drinks",
+                      "note": "A short list, mostly local.",
+                      "items": [
+                        {
+                          "name": "Smoked old fashioned",
+                          "price": "£12",
+                          "description": "Rye whiskey, oak smoke, orange peel.",
+                          "vegetarian": false,
+                          "vegan": true,
+                          "glutenFree": true,
+                          "spicy": false
+                        },
+                        {
+                          "name": "Orchard spritz",
+                          "price": "£9",
+                          "description": "Dry cider, elderflower, apple.",
+                          "vegetarian": false,
+                          "vegan": true,
+                          "glutenFree": true,
+                          "spicy": false
+                        },
+                        {
+                          "name": "House red, glass",
+                          "price": "£7",
+                          "description": "A light red from the hills, slightly chilled.",
+                          "vegetarian": false,
+                          "vegan": true,
+                          "glutenFree": true,
+                          "spicy": false
+                        },
+                        {
+                          "name": "Flat white",
+                          "price": "£3.40",
+                          "description": "With oat or whole milk.",
+                          "vegetarian": true,
+                          "vegan": false,
+                          "glutenFree": false,
+                          "spicy": false
+                        },
+                        {
+                          "name": "Burnt orange tonic",
+                          "price": "£4.50",
+                          "description": "Alcohol free, bitter and bright.",
+                          "vegetarian": false,
+                          "vegan": true,
+                          "glutenFree": true,
+                          "spicy": false
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b18",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Save a seat by the fire.",
+          "text": "Tables open sixty days ahead. Walk-ins are welcome at the counter every evening.",
+          "primaryLabel": "Book a table",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call us",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460142"
+          },
+          "style": "band"
+        },
+        "variant": "fire"
+      }
+    ]
+  }
+}

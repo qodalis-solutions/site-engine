@@ -1,0 +1,347 @@
+{
+  "name": "Private events",
+  "description": "Book the long table, the oven room or the whole house.",
+  "slug": "events",
+  "seo": {
+    "title": "Private events: Ember & Rye",
+    "description": "Birthdays, wedding suppers and team dinners at the long table beside the oven."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "image-behind",
+          "eyebrow": "Private events",
+          "title": "Dinner by the fire, for your people.",
+          "text": "Take the whole house, or the long table beside the oven, for a birthday, a wedding supper or a team that deserves a proper meal.",
+          "image": "assets/table-long.svg",
+          "primaryLabel": "Ask about a date",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "See the packages",
+          "secondaryLink": {
+            "type": "url",
+            "url": "#packages"
+          }
+        },
+        "variant": "fire"
+      },
+      {
+        "id": "b2",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b3",
+            "type": "heading",
+            "settings": {
+              "text": "Three rooms to choose from",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "b4",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "text": "",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "users",
+                  "title": "The long table",
+                  "text": "Twenty-four seats along one oak table, a few steps from the oven. Warm, loud and generous."
+                },
+                {
+                  "icon": "home",
+                  "title": "The back room",
+                  "text": "Twelve seats and a door that closes. Good for a quiet anniversary or a small board dinner."
+                },
+                {
+                  "icon": "gift",
+                  "title": "The bakery, before opening",
+                  "text": "A breakfast for ten with the first bake, from half past six. Lovely before a wedding."
+                }
+              ]
+            },
+            "variant": "seal"
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b6",
+            "type": "heading",
+            "settings": {
+              "text": "Three ways to gather",
+              "level": "2",
+              "align": "left",
+              "anchor": "packages"
+            }
+          },
+          {
+            "id": "b7",
+            "type": "pricing",
+            "settings": {
+              "variant": "cards",
+              "title": "",
+              "text": "",
+              "plans": [
+                {
+                  "name": "Supper club",
+                  "price": "£55",
+                  "period": "a head",
+                  "description": "Ten to sixteen guests at the long table.",
+                  "features": "Four courses from the fire\nBread and butter to start\nWine pairing available\nMonday or Tuesday evenings",
+                  "buttonLabel": "Ask about a date",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                },
+                {
+                  "name": "The long table",
+                  "price": "£78",
+                  "period": "a head",
+                  "description": "Up to 24 guests, the oven room, your evening.",
+                  "features": "Five courses, shared platters\nA bakery breakfast the next morning for two\nFlowers and candles done for you\nAny night except Saturday",
+                  "buttonLabel": "Ask about a date",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": true
+                },
+                {
+                  "name": "Whole house",
+                  "price": "£4,200",
+                  "period": "from",
+                  "description": "Both rooms, up to 60 standing or 48 seated.",
+                  "features": "Grazing from the oven\nA dedicated host\nBar, staff and clearing included\nSundays and Mondays",
+                  "buttonLabel": "Ask about a date",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                }
+              ]
+            },
+            "variant": "card"
+          }
+        ]
+      },
+      {
+        "id": "b8",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "paper",
+        "children": [
+          {
+            "id": "b9",
+            "type": "heading",
+            "settings": {
+              "text": "The room, set for you",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "hand"
+          },
+          {
+            "id": "b10",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "4",
+              "images": [
+                {
+                  "image": "assets/table-long.svg",
+                  "caption": "The long table, set for twenty"
+                },
+                {
+                  "image": "assets/room-dining.svg",
+                  "caption": "The dining room at dusk"
+                },
+                {
+                  "image": "assets/dish-trout.svg",
+                  "caption": "Trout, to share"
+                },
+                {
+                  "image": "assets/dish-carrots.svg",
+                  "caption": "Carrots, to share"
+                }
+              ]
+            },
+            "variant": "strip"
+          }
+        ]
+      },
+      {
+        "id": "b11",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "narrow",
+        "children": [
+          {
+            "id": "b12",
+            "type": "heading",
+            "settings": {
+              "text": "Before you come",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "b13",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "",
+              "items": [
+                {
+                  "question": "Can I bring a child, or a dog?",
+                  "answer": "Children are very welcome and there is a high chair and a small menu. Dogs can sit on the terrace."
+                },
+                {
+                  "question": "Do you cater for allergies?",
+                  "answer": "Yes. Tell us when you book, and again to your server. Marks on the menu show vegetarian, vegan, gluten free and spicy dishes. The kitchen handles nuts and gluten, so we cannot promise a trace-free plate."
+                },
+                {
+                  "question": "Is there step-free access?",
+                  "answer": "The front door and the dining room are level with the street. The accessible toilet is on the ground floor."
+                },
+                {
+                  "question": "How long do you hold a table?",
+                  "answer": "Fifteen minutes. If you are running late, call us on 020 7946 0142 and we will keep it."
+                }
+              ]
+            },
+            "variant": "card"
+          }
+        ]
+      },
+      {
+        "id": "b14",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b15",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "wide-left",
+            "children": [
+              {
+                "id": "b16",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b17",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Write to the kitchen",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "b18",
+                    "type": "form",
+                    "settings": {
+                      "title": "",
+                      "text": "Tell us the date, how many of you there are, and anything we should know about food. We answer within a day."
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b20",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Find us",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "b21",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Ember & Rye**  \n14 Ash Lane, Millbrook MB2 4QR\n\n**Phone** 020 7946 0142  \n**Email** hello@emberandrye.example\n\nBookings for up to eight people can be made online. For larger groups please write or call.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b22",
+                    "type": "image",
+                    "settings": {
+                      "image": "assets/room-dining.svg",
+                      "caption": "",
+                      "width": "normal",
+                      "rounded": false
+                    },
+                    "variant": "wide"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

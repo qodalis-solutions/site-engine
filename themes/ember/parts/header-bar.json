@@ -1,0 +1,56 @@
+{
+  "kind": "header",
+  "name": "Logo, menu and a button",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "head-bar",
+        "children": [
+          {
+            "id": "b2",
+            "type": "logo",
+            "settings": {
+              "text": "Ember & Rye",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "b3",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          },
+          {
+            "id": "b4",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "Book a table",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "style": "primary"
+                }
+              ],
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

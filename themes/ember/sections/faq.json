@@ -1,0 +1,54 @@
+{
+  "name": "Questions",
+  "category": "FAQ",
+  "blocks": [
+    {
+      "id": "s-f-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "narrow",
+      "children": [
+        {
+          "id": "s-f-1",
+          "type": "heading",
+          "settings": {
+            "text": "Before you come",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "s-f-2",
+          "type": "faq",
+          "settings": {
+            "variant": "accordion",
+            "title": "",
+            "items": [
+              {
+                "question": "Can I bring a child, or a dog?",
+                "answer": "Children are very welcome and there is a high chair and a small menu. Dogs can sit on the terrace."
+              },
+              {
+                "question": "Do you cater for allergies?",
+                "answer": "Yes. Tell us when you book, and again to your server. Marks on the menu show vegetarian, vegan, gluten free and spicy dishes. The kitchen handles nuts and gluten, so we cannot promise a trace-free plate."
+              },
+              {
+                "question": "Is there step-free access?",
+                "answer": "The front door and the dining room are level with the street. The accessible toilet is on the ground floor."
+              },
+              {
+                "question": "How long do you hold a table?",
+                "answer": "Fifteen minutes. If you are running late, call us on 020 7946 0142 and we will keep it."
+              }
+            ]
+          },
+          "variant": "card"
+        }
+      ]
+    }
+  ]
+}

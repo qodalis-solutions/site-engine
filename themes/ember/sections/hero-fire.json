@@ -1,0 +1,28 @@
+{
+  "name": "Hero over a picture",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "s-hf-1",
+      "type": "hero",
+      "settings": {
+        "variant": "image-behind",
+        "eyebrow": "Private events",
+        "title": "Dinner by the fire, for your people.",
+        "text": "Take the whole house, or the long table beside the oven, for a birthday, a wedding supper or a team that deserves a proper meal.",
+        "image": "assets/table-long.svg",
+        "primaryLabel": "Ask about a date",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "See the packages",
+        "secondaryLink": {
+          "type": "url",
+          "url": "#packages"
+        }
+      },
+      "variant": "fire"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "kind": "footer",
+  "name": "Three columns on charcoal",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "columns",
+        "settings": {
+          "count": "3",
+          "gap": "large",
+          "align": "top",
+          "stackOn": "tablet"
+        },
+        "variant": "foot",
+        "children": [
+          {
+            "id": "b2",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "b3",
+                "type": "logo",
+                "settings": {
+                  "text": "Ember & Rye",
+                  "size": "large"
+                }
+              },
+              {
+                "id": "b4",
+                "type": "richText",
+                "settings": {
+                  "body": "A wood-fire kitchen and bakery on Ash Lane. Bread at seven-thirty, dinner at half past five, one oven all day.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "b5",
+                "type": "social",
+                "settings": {
+                  "align": "left",
+                  "items": [
+                    {
+                      "network": "instagram",
+                      "link": {
+                        "type": "url",
+                        "url": "https://example.com/emberandrye"
+                      }
+                    },
+                    {
+                      "network": "email",
+                      "link": {
+                        "type": "url",
+                        "url": "mailto:hello@emberandrye.example"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "b6",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "b7",
+                "type": "heading",
+                "settings": {
+                  "text": "Opening hours",
+                  "level": "3",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "b8",
+                "type": "richText",
+                "settings": {
+                  "body": "**Bakery** Tue to Sat, 7:30 to 15:00  \n**Dinner** Tue to Sat, 17:30 to 22:30  \n**Sunday lunch** 12:00 to 16:00  \n**Monday** closed",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "b9",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "b10",
+                "type": "heading",
+                "settings": {
+                  "text": "Find us",
+                  "level": "3",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "b11",
+                "type": "richText",
+                "settings": {
+                  "body": "14 Ash Lane, Millbrook MB2 4QR  \n020 7946 0142",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "b12",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "vertical",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b13",
+        "type": "richText",
+        "settings": {
+          "body": "© 2026 Ember & Rye. Fictional business, used here as a demonstration of the Ember theme.",
+          "align": "left",
+          "width": "normal"
+        },
+        "variant": "fine"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Big opening sentence",
+  "category": "Text",
+  "blocks": [
+    {
+      "id": "s-il-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "narrow",
+      "children": [
+        {
+          "id": "s-il-1",
+          "type": "richText",
+          "settings": {
+            "body": "Everything we serve passes through one brick oven. It bakes the bread at dawn, roasts the vegetables at noon and cooks the fish at night, so the whole kitchen tastes of the same fire.",
+            "align": "left",
+            "width": "normal"
+          },
+          "variant": "lede"
+        },
+        {
+          "id": "s-il-2",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "Read our story",
+                "link": {
+                  "type": "page",
+                  "pageId": "story"
+                },
+                "style": "secondary"
+              }
+            ],
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

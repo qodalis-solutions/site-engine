@@ -1,0 +1,27 @@
+{
+  "name": "Call to action band",
+  "category": "CTA",
+  "blocks": [
+    {
+      "id": "s-c-1",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Save a seat by the fire.",
+        "text": "Tables open sixty days ahead. Walk-ins are welcome at the counter every evening.",
+        "primaryLabel": "Book a table",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "Call us",
+        "secondaryLink": {
+          "type": "url",
+          "url": "tel:+442079460142"
+        },
+        "style": "band"
+      },
+      "variant": "fire"
+    }
+  ]
+}

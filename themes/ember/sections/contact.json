@@ -1,0 +1,100 @@
+{
+  "name": "Contact form and details",
+  "category": "Contact",
+  "blocks": [
+    {
+      "id": "s-ct-9",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "s-ct-8",
+          "type": "columns",
+          "settings": {
+            "count": "2",
+            "gap": "large",
+            "align": "top",
+            "stackOn": "tablet"
+          },
+          "variant": "wide-left",
+          "children": [
+            {
+              "id": "s-ct-3",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "s-ct-1",
+                  "type": "heading",
+                  "settings": {
+                    "text": "Write to the kitchen",
+                    "level": "2",
+                    "align": "left"
+                  }
+                },
+                {
+                  "id": "s-ct-2",
+                  "type": "form",
+                  "settings": {
+                    "title": "",
+                    "text": "Tell us the date, how many of you there are, and anything we should know about food. We answer within a day."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "s-ct-7",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "s-ct-4",
+                  "type": "heading",
+                  "settings": {
+                    "text": "Find us",
+                    "level": "3",
+                    "align": "left"
+                  }
+                },
+                {
+                  "id": "s-ct-5",
+                  "type": "richText",
+                  "settings": {
+                    "body": "**Ember & Rye**  \n14 Ash Lane, Millbrook MB2 4QR\n\n**Phone** 020 7946 0142  \n**Email** hello@emberandrye.example\n\nBookings for up to eight people can be made online. For larger groups please write or call.",
+                    "align": "left",
+                    "width": "normal"
+                  }
+                },
+                {
+                  "id": "s-ct-6",
+                  "type": "image",
+                  "settings": {
+                    "image": "assets/room-dining.svg",
+                    "caption": "",
+                    "width": "normal",
+                    "rounded": false
+                  },
+                  "variant": "wide"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

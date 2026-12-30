@@ -1,0 +1,70 @@
+{
+  "name": "Signature dishes",
+  "category": "Cards",
+  "blocks": [
+    {
+      "id": "s-sd-3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "s-sd-1",
+          "type": "heading",
+          "settings": {
+            "text": "What people come back for",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "hand"
+        },
+        {
+          "id": "s-sd-2",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "columns": "3",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Charred flatbread",
+                "text": "White beans, rosemary and green olive oil, straight from the oven floor.",
+                "image": "assets/dish-flatbread.svg",
+                "linkLabel": "See the menu",
+                "link": {
+                  "type": "page",
+                  "pageId": "menu"
+                }
+              },
+              {
+                "title": "Fire-grilled trout",
+                "text": "Whole, salted and finished over embers with lemon and brown butter.",
+                "image": "assets/dish-trout.svg",
+                "linkLabel": "See the menu",
+                "link": {
+                  "type": "page",
+                  "pageId": "menu"
+                }
+              },
+              {
+                "title": "Roasted carrots",
+                "text": "Sweet from the heat, set on whipped yoghurt with dill and seeds.",
+                "image": "assets/dish-carrots.svg",
+                "linkLabel": "See the menu",
+                "link": {
+                  "type": "page",
+                  "pageId": "menu"
+                }
+              }
+            ]
+          },
+          "variant": "arch"
+        }
+      ]
+    }
+  ]
+}
