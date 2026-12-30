@@ -29,6 +29,33 @@ export function safeAssetUrl(url: unknown): string | null {
     return url;
 }
 
+const CSS_URL_SAFE = /^[A-Za-z0-9\-._~/?#[\]@!$&*+,;=:%]$/;
+
+/**
+ * An address as it is written inside a CSS `url("...")`: every character outside `A-Za-z0-9-._~/?#[]@!$&*+,;=:%` is
+ * percent-encoded (as UTF-8 bytes), so a quote, a parenthesis, a backslash, a `<`, a `>`, white space or a control
+ * character can never appear and the address cannot leave the string, the rule or the `<style>` element.
+ */
+export function cssUrl(url: string): string {
+    let out = '';
+    for (const ch of url) {
+        if (CSS_URL_SAFE.test(ch)) {
+            out += ch;
+            continue;
+        }
+        const code = ch.codePointAt(0)!;
+        if (code >= 0xd800 && code <= 0xdfff) {
+            out += '%EF%BF%BD';
+            continue;
+        }
+        const bytes = code < 0x80 ? [code] : code < 0x800 ? [0xc0 | (code >> 6), 0x80 | (code & 63)] : code < 0x10000 ? [0xe0 | (code >> 12), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63)] : [0xf0 | (code >> 18), 0x80 | ((code >> 12) & 63), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63)];
+        for (const b of bytes) {
+            out += '%' + b.toString(16).toUpperCase().padStart(2, '0');
+        }
+    }
+    return out;
+}
+
 export function cls(...names: Array<string | false | null | undefined>): string {
     return names.filter((n): n is string => !!n).join(' ');
 }

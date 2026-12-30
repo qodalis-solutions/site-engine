@@ -1,4 +1,4 @@
-import { safeAssetUrl } from './html';
+import { cssUrl, safeAssetUrl } from './html';
 import type { BundleMedia, CustomFont, FontKey, Palette, PaletteColor, ThemeTokens, ValidationError } from './types';
 import { codePointLength, isObject } from './util';
 
@@ -567,7 +567,7 @@ export function compileTheme(tokens: ThemeTokens, mediaUrls: Record<string, stri
     const faces = t.fonts.custom.filter((f) => Object.prototype.hasOwnProperty.call(mediaUrls, f.media));
     let css = '';
     for (const f of faces) {
-        const url = mediaUrls[f.media].replace(/["\\\n\r()]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+        const url = cssUrl(mediaUrls[f.media]);
         css += `@font-face{font-family:"${f.family}";src:url("${url}") format("woff2");font-weight:${f.weight ?? 400};font-style:normal;font-display:swap}\n`;
     }
     const usable = { ...t, fonts: { custom: faces } };

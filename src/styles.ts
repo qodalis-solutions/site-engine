@@ -1,5 +1,6 @@
 // Block styles: the enumerated `StyleSet`, its validation, the move of `hideOn` into it, the classes a block gets and the
 // rules of those classes. Nothing here accepts free CSS: every value is one of a fixed list (or a palette id, a media id).
+import { cssUrl } from './html';
 import { sha256Hex } from './sha256';
 import type { BlockNode, StyleSet } from './types';
 import { isObject } from './util';
@@ -310,7 +311,7 @@ export function styleCss(classes: Iterable<string>, bgImages: Map<string, string
         }
     }
     for (const [name, url] of [...bgImages].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
-        css += `.qs-b.${name}{background-image:url("${url.replace(/["\\\n\r()]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'))}");background-size:cover;background-position:center}\n`;
+        css += `.qs-b.${name}{background-image:url("${cssUrl(url)}");background-size:cover;background-position:center}\n`;
     }
     return css;
 }

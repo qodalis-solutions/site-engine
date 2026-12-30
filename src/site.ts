@@ -463,7 +463,15 @@ function previewPage(input: SiteBundle, pageId: string, capture: { id: string; p
 export function renderPreview(input: SiteBundle, pageId: string, options: PreviewOptions = {}): string {
     const { bundle, page, rendered: r } = previewPage(input, pageId, null);
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media);
-    return fillTemplate(r.html(`<style>\n${css}</style>`), previewSources(bundle, page, options));
+    return fillTemplate(r.html(`<style>\n${inlineCss(css)}</style>`), previewSources(bundle, page, options));
+}
+
+/** The stylesheet for the inline `<style>` of a preview. Never holds `</`: refuses (throws) when it does, instead of letting the element close early. */
+function inlineCss(css: string): string {
+    if (css.includes('</') || css.includes('<!--')) {
+        throw new Error('The stylesheet holds markup characters and cannot be inlined.');
+    }
+    return css;
 }
 
 export interface PreviewBlockOptions extends PreviewOptions {

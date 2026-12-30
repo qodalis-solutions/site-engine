@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { FORM, makeBundle, makePage, MEDIA } from '../scripts/fixtures';
-import { buildSite, catalog, renderPreview } from '../src';
+import { buildSite, catalog, renderPreview, renderPreviewBlock } from '../src';
 import type { BlockNode, Field, SiteBundle } from '../src';
 import { assertSafeHtml } from './helpers';
 
@@ -171,3 +171,65 @@ describe('injected markup never reaches the output', () => {
         }
     });
 });
+
+describe('hostile addresses and tokens never leave the stylesheet or the markup', () => {
+    const URLS = [
+        '/x</style><svg/onload=alert`1`>',
+        '/x"};</style><script>alert(1)</script>',
+        "/x');}</style><img src=x onerror=alert(1)>",
+        '/x\\22 );}body{display:none}',
+        '/a b/<>`"\'\\(){}.png',
+        '/\u202e\u2028\u2029</STYLE ><b>',
+    ];
+    const bundleWith = (url: string, extra: Partial<SiteBundle> = {}): SiteBundle => {
+        const media = { ...MEDIA, M1: { ...MEDIA.M1, url }, F1: { url, alt: '', width: null, height: null, contentType: 'font/woff2' } };
+        const b = makeBundle(
+            { theme: { ...JSON.parse(JSON.stringify(makeBundle({}, []).site.theme)), fonts: { custom: [{ id: 'f1', family: 'Evil', media: 'F1', weight: 400 }] }, fontBody: 'custom:f1' }, headerMenuId: null },
+            [makePage('P1', '/', 'Home', { version: 1, blocks: [{ id: 'a', type: 'richText', settings: { body: 'x' }, style: { base: { backgroundImage: 'M1', background: 'palette:p1' } } }] })],
+            { media, ...extra },
+        );
+        return b;
+    };
+    URLS.forEach((url, i) => {
+        it(`media address ${i} is encoded inside CSS (build, preview, preview block)`, () => {
+            const b = bundleWith(url);
+            const css = buildSite(b).files.find((f) => f.path.endsWith('.css'))!.content;
+            if (!/[\s\u2028\u2029\u202e]/.test(url)) {
+                expect(css).toContain('background-image:url("');
+                expect(css).toContain('@font-face');
+            }
+            for (const m of css.matchAll(/url\("([^"]*)"\)/g)) {
+                expect(m[1]).toMatch(/^[A-Za-z0-9\-._~/?#[\]@!$&*+,;=:%]*$/);
+            }
+            // the address is refused as a whole when it holds white space or control characters; either way no markup character gets out
+            for (const html of [renderPreview(b, 'P1'), renderPreviewBlockHtml(b)]) {
+                assertSafeHtml(html, { allowStyleElement: true });
+                const style = /<style>([\s\S]*?)<\/style>/.exec(html);
+                if (style) {
+                    expect(style[1]).not.toContain('<');
+                }
+                expect(html).not.toMatch(/<svg|<img src=x|<script/);
+            }
+        });
+    });
+    it('hostile palette, font and part ids and names are refused or escaped', () => {
+        const evil = '"></style><script>alert(1)</script>';
+        const theme = {
+            ...makeBundle({}, []).site.theme,
+            palette: [{ id: evil, name: evil, light: '#fff', dark: '#000' }],
+            fonts: { custom: [{ id: evil, family: evil, media: evil }] },
+            fontBody: `custom:${evil}`,
+        };
+        const b = makeBundle({ theme: theme as never, header: evil, footer: evil }, [
+            makePage('P1', '/', evil, { version: 1, blocks: [{ id: evil, type: 'shared', settings: { part: evil }, style: { base: { background: `palette:${evil}` } } }] }, { header: evil, footer: evil }),
+        ], { parts: [{ id: evil, kind: 'shared', name: evil, document: { version: 1, blocks: [{ id: 'x', type: 'richText', settings: { body: evil } }] } }] });
+        for (const html of [...buildSite(b).files.map((f) => f.content), renderPreview(b, 'P1')]) {
+            expect(html).not.toContain('<script>alert');
+            expect(html).not.toContain('</style><script');
+        }
+    });
+});
+
+function renderPreviewBlockHtml(b: SiteBundle): string {
+    return renderPreviewBlock(b, 'P1', 'a');
+}
