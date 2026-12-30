@@ -19,6 +19,15 @@ export default defineConfig([
         outExtension: ({ format }) => ({ js: format === 'esm' ? '.mjs' : '.js' }),
     },
     {
+        entry: { themes: 'src/themes.ts' },
+        format: ['cjs', 'esm'],
+        dts: true,
+        shims: true,
+        target: 'node20',
+        platform: 'node',
+        outExtension: ({ format }) => ({ js: format === 'esm' ? '.mjs' : '.js' }),
+    },
+    {
         entry: { bin: 'src/bin.ts' },
         format: ['cjs'],
         platform: 'node',

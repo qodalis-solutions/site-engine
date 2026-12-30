@@ -812,6 +812,12 @@ dynsrc lowsrc xlink:href` after decoding character references and removing every
 allowed addresses. An allowed address is `<basePath>/assets/theme.<16-64 hex>.js` or `<basePath>/assets/pack.<id>.<16-64 hex>.js` (else `invalid_script_address`).
 Codes: `script_not_allowed`, `markup_not_allowed`, `invalid_script_address`.
 
+### Bundled themes (Node only)
+
+The ten product themes ship inside the package (`themes/<id>/`, `_example` excluded; about 2.1 MB packed). `import { listBundledThemes, bundledThemeDir } from '@qodalis/site-engine/themes'`:
+`listBundledThemes()` gives `[{ id, version, dir }]` sorted by id, `bundledThemeDir(id)` the absolute folder or `null`. Read a folder with `readThemePackage` (or zip it with `writeThemeZip`
+from `/zip`), so a server bundles the themes without a sibling checkout.
+
 ### Zip packages for hosts (Node only)
 
 `import { readThemeZip, writeThemeZip, readZip, writeZip, ZipError } from '@qodalis/site-engine/zip'`. The main entry stays free of `node:zlib` (it also runs in a browser); this

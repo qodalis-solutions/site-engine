@@ -27,6 +27,16 @@
                 "default": "./dist/zip.js"
             }
         },
+        "./themes": {
+            "import": {
+                "types": "./dist/themes.d.mts",
+                "default": "./dist/themes.mjs"
+            },
+            "require": {
+                "types": "./dist/themes.d.ts",
+                "default": "./dist/themes.js"
+            }
+        },
         "./catalog.json": "./dist/catalog.json",
         "./package.json": "./package.json"
     },
@@ -36,6 +46,8 @@
     "files": [
         "dist",
         "vectors",
+        "themes",
+        "!themes/_example",
         "README.md",
         "LICENSE"
     ],
