@@ -19,7 +19,6 @@
             "id": "l137",
             "type": "logo",
             "settings": {
-              "image": "assets/lumen-mark.svg",
               "text": "Lumen",
               "size": "medium"
             }
@@ -30,7 +29,7 @@
             "settings": {
               "menu": "header",
               "layout": "bar",
-              "align": "center"
+              "align": "left"
             }
           },
           {

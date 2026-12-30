@@ -182,7 +182,7 @@
       {
         "id": "glow",
         "name": "Centred glow",
-        "className": "lm-hero lm-hero-glow lm-reveal"
+        "className": "lm-hero lm-hero-glow"
       },
       {
         "id": "split",

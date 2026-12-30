@@ -19,7 +19,6 @@
             "id": "l141",
             "type": "logo",
             "settings": {
-              "image": "assets/lumen-mark.svg",
               "text": "Lumen",
               "size": "medium"
             }

@@ -116,7 +116,7 @@
             "id": "l98",
             "type": "table",
             "settings": {
-              "caption": "Compare plans",
+              "caption": "",
               "striped": false,
               "stickyHeader": false,
               "body": "| | Hobby | Team | Scale |\n|---|---|---|---|\n| Projects | 1 | 10 | Unlimited |\n| Team members | 3 | 15 | Unlimited |\n| Preview environments | ✓ | ✓ | ✓ |\n| Automatic rollback | – | ✓ | ✓ |\n| Log and metric retention | 7 days | 30 days | 1 year |\n| Alert escalations | – | ✓ | ✓ |\n| SSO and audit log | – | – | ✓ |\n| Self-hosted control plane | – | – | ✓ |\n| Support | Community | Email, 1 day | Priority, 2 hours |"

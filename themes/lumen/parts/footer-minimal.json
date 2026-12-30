@@ -19,7 +19,6 @@
             "id": "l155",
             "type": "logo",
             "settings": {
-              "image": "assets/lumen-mark.svg",
               "text": "Lumen",
               "size": "small"
             }
