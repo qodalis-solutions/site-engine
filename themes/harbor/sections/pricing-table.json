@@ -3,7 +3,7 @@
   "category": "Pricing",
   "blocks": [
     {
-      "id": "section-111",
+      "id": "section-108",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "pricing-110",
+          "id": "pricing-107",
           "type": "pricing",
           "settings": {
             "variant": "cards",

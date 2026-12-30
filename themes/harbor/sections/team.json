@@ -3,7 +3,7 @@
   "category": "Team",
   "blocks": [
     {
-      "id": "section-105",
+      "id": "section-102",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "team-104",
+          "id": "team-101",
           "type": "team",
           "settings": {
             "variant": "cards",

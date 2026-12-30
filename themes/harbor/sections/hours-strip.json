@@ -3,7 +3,7 @@
   "category": "Harbor",
   "blocks": [
     {
-      "id": "section-125",
+      "id": "section-122",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "harborhour-124",
+          "id": "harborhour-121",
           "type": "harbor:hours",
           "settings": {
             "title": "Visit the studio",

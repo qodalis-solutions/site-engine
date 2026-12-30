@@ -3,7 +3,7 @@
   "category": "Harbor",
   "blocks": [
     {
-      "id": "section-127",
+      "id": "section-124",
       "type": "section",
       "settings": {
         "background": "surface",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "harborcomp-126",
+          "id": "harborcomp-123",
           "type": "harbor:compare",
           "settings": {
             "title": "A boatshed, before and after",

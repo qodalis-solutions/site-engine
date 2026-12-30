@@ -3,7 +3,7 @@
   "category": "Social proof",
   "blocks": [
     {
-      "id": "section-121",
+      "id": "section-118",
       "type": "section",
       "settings": {
         "background": "surface",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "logos-120",
+          "id": "logos-117",
           "type": "logos",
           "settings": {
             "variant": "row",

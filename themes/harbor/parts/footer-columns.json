@@ -5,10 +5,10 @@
     "version": 1,
     "blocks": [
       {
-        "id": "columns-84",
+        "id": "columns-81",
         "type": "columns",
         "settings": {
-          "count": "4",
+          "count": "3",
           "gap": "large",
           "align": "top",
           "stackOn": "tablet"
@@ -36,7 +36,7 @@
                 "id": "richText-73",
                 "type": "richText",
                 "settings": {
-                  "body": "An independent architecture and interiors studio on the old quay. Houses, renovations and workplaces, designed around light.",
+                  "body": "An independent architecture and interiors studio on the old quay. Houses, renovations and workplaces, designed around light.\n\n14 Quay Lane, Port Elden, PE1 4AB  \n[020 7946 0731](tel:+442079460731)  \n[hello@harborstudio.example](mailto:hello@harborstudio.example)",
                   "align": "left",
                   "width": "normal"
                 }
@@ -87,43 +87,13 @@
                 "id": "heading-78",
                 "type": "heading",
                 "settings": {
-                  "text": "Contact",
+                  "text": "Opening hours",
                   "level": "4",
                   "align": "left"
                 }
               },
               {
-                "id": "richText-79",
-                "type": "richText",
-                "settings": {
-                  "body": "14 Quay Lane  \nPort Elden, PE1 4AB\n\n[020 7946 0731](tel:+442079460731)  \n[hello@harborstudio.example](mailto:hello@harborstudio.example)",
-                  "align": "left",
-                  "width": "normal"
-                }
-              }
-            ]
-          },
-          {
-            "id": "container-83",
-            "type": "container",
-            "settings": {
-              "direction": "column",
-              "align": "stretch",
-              "justify": "start",
-              "wrap": false
-            },
-            "children": [
-              {
-                "id": "heading-81",
-                "type": "heading",
-                "settings": {
-                  "text": "Hours",
-                  "level": "4",
-                  "align": "left"
-                }
-              },
-              {
-                "id": "harborhour-82",
+                "id": "harborhour-79",
                 "type": "harbor:hours",
                 "settings": {
                   "title": "",
@@ -131,7 +101,7 @@
                   "timezone": "Europe/Lisbon",
                   "rows": [
                     {
-                      "label": "Mon to Fri",
+                      "label": "Monday to Friday",
                       "days": "weekdays",
                       "hours": "09:00 - 17:30"
                     },
@@ -153,7 +123,7 @@
         ]
       },
       {
-        "id": "divider-85",
+        "id": "divider-82",
         "type": "divider",
         "settings": {
           "style": "line",
@@ -161,7 +131,7 @@
         }
       },
       {
-        "id": "container-88",
+        "id": "container-85",
         "type": "container",
         "settings": {
           "direction": "row",
@@ -171,7 +141,7 @@
         },
         "children": [
           {
-            "id": "richText-86",
+            "id": "richText-83",
             "type": "richText",
             "settings": {
               "body": "© 2026 Harbor Studio. All rights reserved.",
@@ -180,7 +150,7 @@
             }
           },
           {
-            "id": "social-87",
+            "id": "social-84",
             "type": "social",
             "settings": {
               "align": "right",

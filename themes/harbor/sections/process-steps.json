@@ -3,7 +3,7 @@
   "category": "Process",
   "blocks": [
     {
-      "id": "section-99",
+      "id": "section-96",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "steps-98",
+          "id": "steps-95",
           "type": "steps",
           "settings": {
             "variant": "horizontal",

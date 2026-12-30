@@ -3,7 +3,7 @@
   "category": "Testimonials",
   "blocks": [
     {
-      "id": "section-103",
+      "id": "section-100",
       "type": "section",
       "settings": {
         "background": "surface",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "testimonia-102",
+          "id": "testimonia-99",
           "type": "testimonials",
           "settings": {
             "variant": "cards",

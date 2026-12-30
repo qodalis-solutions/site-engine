@@ -5,7 +5,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "container-92",
+        "id": "container-89",
         "type": "container",
         "settings": {
           "direction": "row",
@@ -15,7 +15,7 @@
         },
         "children": [
           {
-            "id": "logo-89",
+            "id": "logo-86",
             "type": "logo",
             "settings": {
               "text": "Harbor Studio",
@@ -23,7 +23,7 @@
             }
           },
           {
-            "id": "menu-90",
+            "id": "menu-87",
             "type": "menu",
             "settings": {
               "menu": "footer",
@@ -32,7 +32,7 @@
             }
           },
           {
-            "id": "richText-91",
+            "id": "richText-88",
             "type": "richText",
             "settings": {
               "body": "© 2026 Harbor Studio",

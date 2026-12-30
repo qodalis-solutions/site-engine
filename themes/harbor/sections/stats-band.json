@@ -3,7 +3,7 @@
   "category": "Numbers",
   "blocks": [
     {
-      "id": "section-107",
+      "id": "section-104",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "stats-106",
+          "id": "stats-103",
           "type": "stats",
           "settings": {
             "variant": "row",

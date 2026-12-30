@@ -3,7 +3,7 @@
   "category": "Testimonials",
   "blocks": [
     {
-      "id": "section-101",
+      "id": "section-98",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "quote-100",
+          "id": "quote-97",
           "type": "quote",
           "settings": {
             "variant": "plain",

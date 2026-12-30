@@ -3,7 +3,7 @@
   "category": "Contact",
   "blocks": [
     {
-      "id": "section-119",
+      "id": "section-116",
       "type": "section",
       "settings": {
         "background": "surface",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "columns-118",
+          "id": "columns-115",
           "type": "columns",
           "settings": {
             "count": "3",
@@ -22,7 +22,7 @@
           },
           "children": [
             {
-              "id": "iconList-115",
+              "id": "iconList-112",
               "type": "iconList",
               "settings": {
                 "title": "Visit",
@@ -37,7 +37,7 @@
               }
             },
             {
-              "id": "iconList-116",
+              "id": "iconList-113",
               "type": "iconList",
               "settings": {
                 "title": "Call",
@@ -52,7 +52,7 @@
               }
             },
             {
-              "id": "iconList-117",
+              "id": "iconList-114",
               "type": "iconList",
               "settings": {
                 "title": "Write",

@@ -3,7 +3,7 @@
   "category": "FAQ",
   "blocks": [
     {
-      "id": "section-109",
+      "id": "section-106",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "faq-108",
+          "id": "faq-105",
           "type": "faq",
           "settings": {
             "variant": "accordion",

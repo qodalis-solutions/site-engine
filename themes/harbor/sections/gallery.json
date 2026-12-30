@@ -3,7 +3,7 @@
   "category": "Gallery",
   "blocks": [
     {
-      "id": "section-123",
+      "id": "section-120",
       "type": "section",
       "settings": {
         "background": "none",
@@ -12,7 +12,7 @@
       },
       "children": [
         {
-          "id": "gallery-122",
+          "id": "gallery-119",
           "type": "gallery",
           "settings": {
             "variant": "grid",
