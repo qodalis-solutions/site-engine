@@ -509,6 +509,11 @@ function paletteVars(p: Palette, buttons: 'solid' | 'outline' | 'pill', indent: 
         ['--qs-primary', primary],
         ['--qs-brand', primary],
         ['--qs-brand-hover', hover],
+        // the originals of the palette: the sections that sit on a colour (`.qs-on-primary`, `.qs-on-dark`, a palette background)
+        // redefine --qs-text, --qs-primary and the button variables, and never these
+        ['--qs-brand-text', primaryText],
+        ['--qs-root-text', text],
+        ['--qs-root-bg', bg],
         ['--qs-primary-text', primaryText],
         ['--qs-border', border],
         ['--qs-primary-soft', soft],
