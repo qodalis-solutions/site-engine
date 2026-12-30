@@ -19,12 +19,12 @@
             "lead": "We keep half the room for walk-ins.",
             "hours": [
               {
-                "days": "Bakery, Tue to Sat",
-                "time": "7:30 to 15:00"
+                "days": "Bakery",
+                "time": "Tue to Sat, 7:30 to 15:00"
               },
               {
-                "days": "Dinner, Tue to Sat",
-                "time": "17:30 to 22:30"
+                "days": "Dinner",
+                "time": "Tue to Sat, 17:30 to 22:30"
               },
               {
                 "days": "Sunday lunch",
