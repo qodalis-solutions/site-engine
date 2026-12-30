@@ -253,27 +253,43 @@ describe('L3: what validation accepts, the build writes', () => {
     });
 });
 
-/** Runs the consent file against a fake page and returns the storage it wrote, after pressing the button with this label. */
-async function consentRun(siteAttr: string | null, press: string, stored: Record<string, string> = {}): Promise<Record<string, string>> {
+/** Runs the consent file against a fake page with these categorised scripts; returns the storage, the labels of the buttons shown and the categories run. */
+async function consentRun(siteAttr: string | null, press: string | null, stored: Record<string, string> = {}, cats: string[] = ['analytics']): Promise<{ storage: Record<string, string>; shown: string[]; ran: string[] }> {
     const { CONSENT_SCRIPT_BODY } = await import('../src/site-scripts');
     const storage: Record<string, string> = { ...stored };
     const buttons: Record<string, () => void> = {};
+    const ran: string[] = [];
     const el = (): Record<string, unknown> => {
         const e: Record<string, unknown> = { style: {}, attributes: [], setAttribute: () => {}, appendChild: () => {}, addEventListener: (_t: string, f: () => void) => { buttons[String(e.textContent)] = f; } };
         return e;
-    }
+    };
     const attrs: Record<string, string | null> = { 'data-qs-text': 'T', 'data-qs-accept': 'Yes', 'data-qs-reject': 'No', 'data-qs-site': siteAttr };
+    const tags = cats.map((c) => {
+        const a: Record<string, string> = { 'data-qs-consent': c, 'data-src': `/${c}.js`, type: 'text/plain' };
+        const t: Record<string, unknown> = { attributes: Object.keys(a).map((name) => ({ name, value: a[name] })), getAttribute: (n: string) => a[n] ?? null, setAttribute: (n: string, v: string) => { a[n] = v; }, parentNode: { insertBefore: () => {} }, nextSibling: null };
+        return t;
+    });
     const document = {
         currentScript: { getAttribute: (n: string) => attrs[n] ?? null },
-        querySelectorAll: () => [],
-        createElement: el,
+        querySelectorAll: () => tags,
+        createElement: (tag: string) => {
+            const e = el();
+            if (tag === 'script') {
+                Object.defineProperty(e, 'src', { set: (v: string) => { ran.push(v.slice(1, -3)); } });
+                e.setAttribute = () => {};
+            }
+            return e;
+        },
         addEventListener: () => {},
         body: { appendChild: () => {} },
     };
     const localStorage = { getItem: (k: string) => storage[k] ?? null, setItem: (k: string, v: string) => { storage[k] = v; } };
     new Function('document', 'localStorage', CONSENT_SCRIPT_BODY)(document, localStorage);
-    buttons[press]?.();
-    return storage;
+    const shown = Object.keys(buttons);
+    if (press !== null) {
+        buttons[press]?.();
+    }
+    return { storage, shown, ran };
 }
 
 describe('L5: the consent choice is kept per site', () => {
@@ -281,17 +297,16 @@ describe('L5: the consent choice is kept per site', () => {
         const b = bundle([ext({ consent: 'analytics' })], { id: 'site-a' });
         const tag = siteScriptTags(b.site, 'P1').bodyEnd.find((t) => t.includes('data-qs-text='))!;
         expect(tag).toContain(' data-qs-site="site-a" ');
-        expect(await consentRun('site-a', 'Yes')).toEqual({ 'qs-consent:site-a': '{"v":1,"c":[]}' });
-        expect(await consentRun('site-b', 'No')).toEqual({ 'qs-consent:site-b': '{"v":1,"c":[]}' });
+        expect((await consentRun('site-a', 'Yes')).storage).toEqual({ 'qs-consent:site-a': '{"v":2,"a":{"analytics":true}}' });
+        expect((await consentRun('site-b', 'No')).storage).toEqual({ 'qs-consent:site-b': '{"v":2,"a":{"analytics":false}}' });
     });
     it('two sites on one origin do not share the choice', async () => {
-        const shared = await consentRun('site-a', 'No');
-        // site B finds no choice of its own: it asks again (the banner buttons exist), and writes its own key
+        const shared = (await consentRun('site-a', 'No')).storage;
         const after = await consentRun('site-b', 'No', shared);
-        expect(Object.keys(after).sort()).toEqual(['qs-consent:site-a', 'qs-consent:site-b']);
-        // the old shared key is not read
+        expect(after.shown).toEqual(['Yes', 'No']);
+        expect(Object.keys(after.storage).sort()).toEqual(['qs-consent:site-a', 'qs-consent:site-b']);
         const legacy = await consentRun('site-b', 'No', { 'qs-consent': '{"v":1,"c":["analytics"]}' });
-        expect(Object.keys(legacy).sort()).toEqual(['qs-consent', 'qs-consent:site-b']);
+        expect(Object.keys(legacy.storage).sort()).toEqual(['qs-consent', 'qs-consent:site-b']);
     });
     it('the site id is escaped in the tag', () => {
         const tag = siteScriptTags(bundle([ext({ consent: 'analytics' })], { id: 'a"b' }).site, 'P1').bodyEnd.find((t) => t.includes('data-qs-text='))!;
@@ -514,5 +529,31 @@ describe('L8: values that a port could read differently', () => {
         // a pair is one character, a BOM inside the code is just text
         expect(validateSiteScripts([code('x="\ud83d\ude00"; // \uFEFF')])).toEqual([]);
         expect(validateSiteTexts({ phone: 'a \ud83d\ude00 b' })).toEqual([]);
+    });
+});
+
+describe('the consent asks again for a category it never asked about', () => {
+    const key = 'qs-consent:s';
+    it('answers are kept per category; no banner when every category has one, and the accepted ones run', async () => {
+        const r = await consentRun('s', null, { [key]: '{"v":2,"a":{"analytics":true,"marketing":false}}' }, ['analytics', 'marketing']);
+        expect(r.shown).toEqual([]);
+        expect(r.ran).toEqual(['analytics']);
+    });
+    it('a new category: the banner shows, the earlier answers run and stay, accepting answers only the new one', async () => {
+        const stored = { [key]: '{"v":2,"a":{"analytics":true,"marketing":false}}' };
+        const r = await consentRun('s', 'Yes', stored, ['analytics', 'marketing', 'preferences']);
+        expect(r.shown).toEqual(['Yes', 'No']);
+        expect(JSON.parse(r.storage[key])).toEqual({ v: 2, a: { analytics: true, marketing: false, preferences: true } });
+        expect(r.ran).toEqual(['analytics', 'preferences']);
+        const n = await consentRun('s', 'No', stored, ['analytics', 'marketing', 'preferences']);
+        expect(JSON.parse(n.storage[key]).a).toEqual({ analytics: true, marketing: false, preferences: false });
+    });
+    it('no answer at all: the banner shows and nothing runs', async () => {
+        const r = await consentRun('s', null, {}, ['analytics']);
+        expect(r.shown).toEqual(['Yes', 'No']);
+        expect(r.ran).toEqual([]);
+    });
+    it('a page without a categorised script shows no banner', async () => {
+        expect((await consentRun('s', null, {}, [])).shown).toEqual([]);
     });
 });

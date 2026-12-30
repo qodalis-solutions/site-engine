@@ -884,7 +884,7 @@ apply). `BuildResult.scriptHosts` is the sorted list of the hosts of the enabled
 
 **Consent**: a script with a `consent` category is written as `<script type="text/plain" data-qs-consent="<category>" data-src="<address>" …>` (a browser does not run it), and the
 engine's consent file (**fixed**: `engineScripts.consent` has its address, SHA-256 and body; it is linked with `defer` last at the end of the body, and the site id and the banner texts are the `data-qs-site`, `data-qs-text`, `data-qs-accept` and `data-qs-reject` attributes of that tag) is added only on pages that have such a script. It shows a banner (texts:
-`bundle.site.consent` `{ text, accept, reject }`, else the default of the site's language, 11 languages), keeps the choice in `localStorage` under the key `qs-consent:<site id>` (sites that share an origin do not share a choice), and on consent turns the
+`bundle.site.consent` `{ text, accept, reject }`, else the default of the site's language, 11 languages), keeps the answers in `localStorage` under the key `qs-consent:<site id>` as `{ v: 2, a: { <category>: true|false } }` (a category the visitor never answered, for example one the owner added later, shows the banner again; earlier answers stay and their scripts run; the answer given then covers only the new categories, while `data-qs-consent-open` asks about all of them) (sites that share an origin do not share a choice), and on consent turns the
 scripts of the accepted categories into real scripts; an element with `data-qs-consent-open` shows the banner again. It uses no `innerHTML` and no `eval`. Without a categorised
 script there is no banner and no file.
 
