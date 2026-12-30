@@ -1,0 +1,79 @@
+{
+  "name": "Ways of working",
+  "category": "Practice",
+  "blocks": [
+    {
+      "id": "a3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "03 — Ways of working",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a2",
+          "type": "pricing",
+          "settings": {
+            "variant": "cards",
+            "title": "",
+            "text": "",
+            "plans": [
+              {
+                "name": "Diagnostic",
+                "price": "From €28,000",
+                "period": "fixed fee",
+                "description": "Six weeks to test one decision or one set of figures.",
+                "features": "A written opinion with the working attached\nTwo partner workshops\nOne revision round",
+                "buttonLabel": "Discuss a diagnostic",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "Programme",
+                "price": "From €120,000",
+                "period": "per engagement",
+                "description": "A designed piece of work from first question to implementation.",
+                "features": "Named partner and a standing team\nMonthly steering report\nHandover to your own people",
+                "buttonLabel": "Discuss a programme",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Retained counsel",
+                "price": "€9,500",
+                "period": "per month",
+                "description": "A partner on call for the board and the executive team.",
+                "features": "Up to four days of advice a month\nAttendance at one board meeting a quarter\nNo minimum term after month six",
+                "buttonLabel": "Ask about retainers",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          },
+          "variant": "table"
+        }
+      ]
+    }
+  ]
+}

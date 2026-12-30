@@ -1,0 +1,28 @@
+{
+  "name": "Hero: ledger",
+  "category": "Heroes",
+  "blocks": [
+    {
+      "id": "a1",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Independent advisory · Founded 2009",
+        "title": "Decisions that hold up when the numbers are tested.",
+        "text": "Atlas & Wren advises boards, investors and family owners on strategy, transactions and regulation. Partners lead every engagement, and every recommendation arrives with the working behind it.",
+        "image": "assets/colonnade.svg",
+        "primaryLabel": "Our practice areas",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "practice"
+        },
+        "secondaryLabel": "Speak to a partner",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "ledger"
+    }
+  ]
+}

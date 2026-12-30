@@ -1,0 +1,288 @@
+{
+  "name": "Case studies",
+  "description": "Six anonymised engagements with the problem, the result and one number.",
+  "slug": "cases",
+  "seo": {
+    "title": "Case studies: Atlas & Wren",
+    "description": "Six engagements for insurers, utilities, funds and family owners, each with the problem, the outcome and a headline number."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Case studies",
+          "title": "What changed, and by how much.",
+          "text": "Clients are described by sector, never by name. Every figure shown was measured after the work ended, and is in the final report."
+        },
+        "variant": "ledger"
+      },
+      {
+        "id": "a10",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a8",
+            "type": "heading",
+            "settings": {
+              "text": "01 — Engagements",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a9",
+            "type": "grid",
+            "settings": {
+              "columns": "3",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "a2",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Regional insurer",
+                  "title": "Releasing capital without selling the franchise",
+                  "challengeLabel": "Challenge",
+                  "challenge": "A solvency ratio close to the internal floor and three divisions that each claimed to be core.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A phased disposal plan that returned the ratio to target in 14 months.",
+                  "figure": "€410m",
+                  "figureLabel": "Capital released over two years",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a3",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Listed logistics group",
+                  "title": "One close calendar for nine countries",
+                  "challengeLabel": "Challenge",
+                  "challenge": "Nine local closes, four ledgers and a pack reconciled by hand every quarter.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A single close at day six, signed off by group and local finance together.",
+                  "figure": "9 → 6",
+                  "figureLabel": "Working days to close",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a4",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Family-owned manufacturer",
+                  "title": "A shareholder agreement for the next generation",
+                  "challengeLabel": "Challenge",
+                  "challenge": "Three branches of one family, no agreed way to value a share or to leave.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A signed agreement and an independent valuation formula, reached without litigation.",
+                  "figure": "0",
+                  "figureLabel": "Disputes in the six years since",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a5",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Public pension fund",
+                  "title": "Reading operational resilience rules before they applied",
+                  "challengeLabel": "Challenge",
+                  "challenge": "A new supervisory standard, nine critical services and no map of what depended on what.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A dependency map, tested recovery times and a board-approved tolerance for each service.",
+                  "figure": "31",
+                  "figureLabel": "Critical dependencies mapped",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a6",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Software scale-up",
+                  "title": "Preparing for a first audit without slowing the roadmap",
+                  "challengeLabel": "Challenge",
+                  "challenge": "Revenue recognised by hand across 14 contract types, ahead of a 12-month funding round.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "Automated policies for 11 of 14 types and an audit with no restatement.",
+                  "figure": "0",
+                  "figureLabel": "Restatements at first audit",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a7",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Municipal utility",
+                  "title": "Pricing a network upgrade the regulator could accept",
+                  "challengeLabel": "Challenge",
+                  "challenge": "A €1.2bn programme, a regulator sceptical of the cost base and a tariff cap.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A cost model accepted in full at the first review.",
+                  "figure": "100%",
+                  "figureLabel": "Of the submitted cost base allowed",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a11",
+            "type": "heading",
+            "settings": {
+              "text": "02 — Across the cases",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a12",
+            "type": "atlas:figures",
+            "settings": {
+              "title": "",
+              "items": [
+                {
+                  "value": "€1.9",
+                  "unit": "bn",
+                  "label": "Capital and cost released",
+                  "source": "Across the six cases shown"
+                },
+                {
+                  "value": "14",
+                  "unit": "months",
+                  "label": "Median time to target",
+                  "source": "From first workshop to measured result"
+                },
+                {
+                  "value": "0",
+                  "unit": "",
+                  "label": "Restatements or disputes",
+                  "source": "In the engagements shown"
+                },
+                {
+                  "value": "6",
+                  "unit": "of 6",
+                  "label": "Clients who retained us",
+                  "source": "For a second engagement"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "a16",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a14",
+            "type": "heading",
+            "settings": {
+              "text": "05 — From the working papers",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a15",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "images": [
+                {
+                  "image": "assets/rising-steps.svg",
+                  "caption": "Value bridge for a carve-out, 36 months"
+                },
+                {
+                  "image": "assets/line-chart.svg",
+                  "caption": "Liquidity outlook under three stress cases"
+                },
+                {
+                  "image": "assets/contour-map.svg",
+                  "caption": "Exposure map by jurisdiction and counterparty"
+                }
+              ],
+              "columns": "3"
+            },
+            "variant": "plates"
+          }
+        ]
+      },
+      {
+        "id": "a17",
+        "type": "cta",
+        "settings": {
+          "variant": "split",
+          "title": "Start with a conversation, not a proposal.",
+          "text": "Tell us what you are weighing. A partner replies within two working days, with questions first and a fee estimate second.",
+          "primaryLabel": "Write to us",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "rule"
+      }
+    ]
+  }
+}

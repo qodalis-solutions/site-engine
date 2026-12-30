@@ -1,0 +1,10 @@
+<div class="at-figures">
+    {{#if title}}<h2 class="at-figures-title">{{title}}</h2>{{/if}}
+    <dl class="at-figures-list">
+        {{#each items}}<div class="at-fig">
+            <dt class="at-fig-label">{{label}}</dt>
+            <dd class="at-fig-value"><span class="at-fig-num" data-at-count>{{value}}</span>{{#if unit}}<span class="at-fig-unit">{{unit}}</span>{{/if}}</dd>
+            {{#if source}}<dd class="at-fig-source">{{source}}</dd>{{/if}}
+        </div>{{/each}}
+    </dl>
+</div>

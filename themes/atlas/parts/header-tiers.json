@@ -1,0 +1,61 @@
+{
+  "kind": "header",
+  "name": "Two tiers with an offices strip",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a5",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "variant": "header-tiers",
+        "children": [
+          {
+            "id": "a1",
+            "type": "richText",
+            "settings": {
+              "body": "London · Zürich · Singapore  ·  +44 20 5550 0142",
+              "align": "left",
+              "width": "normal"
+            }
+          },
+          {
+            "id": "a4",
+            "type": "container",
+            "settings": {
+              "direction": "row",
+              "align": "center",
+              "justify": "between",
+              "wrap": false
+            },
+            "variant": "header-bar",
+            "children": [
+              {
+                "id": "a2",
+                "type": "logo",
+                "settings": {
+                  "text": "Atlas & Wren",
+                  "size": "medium"
+                }
+              },
+              {
+                "id": "a3",
+                "type": "menu",
+                "settings": {
+                  "menu": "header",
+                  "layout": "bar",
+                  "align": "right"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

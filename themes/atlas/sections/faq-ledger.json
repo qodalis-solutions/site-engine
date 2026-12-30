@@ -1,0 +1,59 @@
+{
+  "name": "Questions",
+  "category": "Practice",
+  "blocks": [
+    {
+      "id": "a3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "05 — Questions we are asked",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a2",
+          "type": "faq",
+          "settings": {
+            "variant": "accordion",
+            "title": "",
+            "items": [
+              {
+                "question": "Do you work with companies of any size?",
+                "answer": "We work mostly with organisations of 200 to 20,000 people, and with family owners whose assets are of a similar scale. Below that we will say so and, where we can, point you to a firm that fits."
+              },
+              {
+                "question": "Who actually does the work?",
+                "answer": "A named partner leads each engagement and is present at every steering meeting. The team beside them is ours, not subcontracted, and you will have their names before we start."
+              },
+              {
+                "question": "How is the fee set?",
+                "answer": "We agree a fixed fee or a monthly retainer before the first meeting. Expenses are passed on at cost with no mark-up, and a change of scope is agreed in writing before it is worked."
+              },
+              {
+                "question": "Can you work alongside our other advisers?",
+                "answer": "Yes. Most engagements involve your auditors, counsel or another consultancy. We share working papers openly and report conflicts of interest before we accept an engagement."
+              },
+              {
+                "question": "What do you do with our data?",
+                "answer": "It stays within a restricted workspace in the EU, is accessible only to the engagement team, and is deleted or returned to you within 90 days of the final report."
+              }
+            ]
+          },
+          "variant": "ledger"
+        }
+      ]
+    }
+  ]
+}

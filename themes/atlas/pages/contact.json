@@ -1,0 +1,165 @@
+{
+  "name": "Contact",
+  "description": "A form and the three offices.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact: Atlas & Wren",
+    "description": "Write to a partner at Atlas & Wren in London, Zürich or Singapore."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Contact",
+          "title": "Tell us what you are weighing.",
+          "text": "We read every message ourselves. A partner replies within two working days, and a first conversation is free of charge."
+        },
+        "variant": "ledger"
+      },
+      {
+        "id": "a10",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a5",
+            "type": "heading",
+            "settings": {
+              "text": "01 — Write to us",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a9",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "a6",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "a2",
+                    "type": "form",
+                    "settings": {
+                      "form": "contact",
+                      "title": "",
+                      "text": "Tell us who you are and what you are weighing. A partner will reply within two working days."
+                    },
+                    "variant": "ledger"
+                  }
+                ]
+              },
+              {
+                "id": "a8",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "a7",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Offices",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "a3",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**London**  \n41 Fenwick Row, EC2  \n+44 20 5550 0142\n\n**Zürich**  \nBleicherweg 12, 8002  \n+41 44 555 01 42\n\n**Singapore**  \n80 Robinson Road, 068898  \n+65 6555 0142",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "a4",
+                    "type": "richText",
+                    "settings": {
+                      "body": "General enquiries: [hello@atlaswren.example](mailto:hello@atlaswren.example)  \nPress and speaking: [press@atlaswren.example](mailto:press@atlaswren.example)",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a11",
+            "type": "heading",
+            "settings": {
+              "text": "02 — Before you write",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a12",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "",
+              "items": [
+                {
+                  "question": "What happens after I write?",
+                  "answer": "A partner reads your message, replies within two working days with questions, and proposes a call of 30 minutes. We discuss a fee only after we both think the engagement makes sense."
+                },
+                {
+                  "question": "Do you sign confidentiality agreements?",
+                  "answer": "Yes, before the call if you wish. We use your counterparty’s form or ours."
+                },
+                {
+                  "question": "Can I come to one of your offices?",
+                  "answer": "Gladly. Meetings are by appointment at any of the three offices, and we can also come to you."
+                }
+              ]
+            },
+            "variant": "ledger"
+          }
+        ]
+      }
+    ]
+  }
+}

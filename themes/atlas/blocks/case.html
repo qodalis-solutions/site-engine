@@ -1,0 +1,10 @@
+<article class="at-case">
+    <p class="at-case-sector">{{sector}}</p>
+    <h3 class="at-case-title">{{title}}</h3>
+    <dl class="at-case-facts">
+        <div><dt>{{challengeLabel}}</dt><dd>{{challenge}}</dd></div>
+        <div><dt>{{outcomeLabel}}</dt><dd>{{outcome}}</dd></div>
+    </dl>
+    <p class="at-case-figure"><span class="at-case-num">{{figure}}</span><span class="at-case-cap">{{figureLabel}}</span></p>
+    {{#if url}}<a class="at-case-link" href="{{link url}}">{{linkLabel}}</a>{{/if}}
+</article>

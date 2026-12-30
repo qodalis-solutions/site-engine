@@ -1,0 +1,12 @@
+{
+  "name": "@qodalis/site-theme-atlas",
+  "version": "3.1.1",
+  "description": "Atlas: a sober theme for consulting, finance, law and B2B advisory firms. Part of the Qodalis site builder.",
+  "keywords": [
+    "qodalis-site-theme"
+  ],
+  "qodalis": {
+    "kind": "site-theme"
+  },
+  "license": "MIT"
+}

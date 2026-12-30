@@ -1,0 +1,61 @@
+{
+  "kind": "footer",
+  "name": "Slim line",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a5",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "variant": "footer-slim",
+        "children": [
+          {
+            "id": "a1",
+            "type": "logo",
+            "settings": {
+              "text": "Atlas & Wren",
+              "size": "small"
+            }
+          },
+          {
+            "id": "a2",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "left"
+            }
+          },
+          {
+            "id": "a4",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "variant": "legal",
+            "children": [
+              {
+                "id": "a3",
+                "type": "richText",
+                "settings": {
+                  "body": "© 2026 Atlas & Wren Advisory Ltd",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

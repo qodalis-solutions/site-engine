@@ -1,0 +1,36 @@
+{
+  "name": "Client quotation",
+  "category": "Proof",
+  "blocks": [
+    {
+      "id": "a2",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "hair",
+      "children": [
+        {
+          "id": "a1",
+          "type": "testimonials",
+          "settings": {
+            "variant": "quote",
+            "title": "",
+            "items": [
+              {
+                "quote": "They told us not to do the deal we had spent a year preparing. The working was on the table, the logic was sound, and six months later we understood why it mattered.",
+                "name": "Marta Lindqvist",
+                "role": "Chair of the audit committee, a listed logistics group",
+                "photo": ""
+              }
+            ],
+            "columns": "1"
+          },
+          "variant": "margin"
+        }
+      ]
+    }
+  ]
+}

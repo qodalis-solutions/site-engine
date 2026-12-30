@@ -1,0 +1,78 @@
+{
+  "name": "Practice areas, numbered",
+  "category": "Practice",
+  "blocks": [
+    {
+      "id": "a4",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "02 — Practice",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a2",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "text": "",
+            "items": [
+              {
+                "icon": "none",
+                "title": "Strategy & transactions",
+                "text": "Portfolio choices, acquisitions, disposals and carve-outs, tested against the cash they actually release."
+              },
+              {
+                "icon": "none",
+                "title": "Risk & regulation",
+                "text": "Capital, conduct and resilience rules turned into plans a board can approve and a regulator can follow."
+              },
+              {
+                "icon": "none",
+                "title": "Finance transformation",
+                "text": "Reporting, planning and treasury redesigned around fewer systems and one version of the figures."
+              },
+              {
+                "icon": "none",
+                "title": "Governance & disputes",
+                "text": "Board effectiveness, shareholder agreements and the quiet work that keeps a disagreement from becoming a dispute."
+              }
+            ],
+            "columns": "4"
+          },
+          "variant": "numbered"
+        },
+        {
+          "id": "a3",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "All practice areas",
+                "link": {
+                  "type": "page",
+                  "pageId": "practice"
+                },
+                "style": "link"
+              }
+            ],
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "Key figures",
+  "category": "Numbers",
+  "blocks": [
+    {
+      "id": "a3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "01 — The firm in numbers",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a2",
+          "type": "atlas:figures",
+          "settings": {
+            "title": "",
+            "items": [
+              {
+                "value": "17",
+                "unit": "years",
+                "label": "Of independent advisory",
+                "source": "Founded 2009, no outside owners"
+              },
+              {
+                "value": "240",
+                "unit": "+",
+                "label": "Engagements completed",
+                "source": "Boards, investors and family owners"
+              },
+              {
+                "value": "€38",
+                "unit": "bn",
+                "label": "Transaction value advised",
+                "source": "Cumulative, 2015 to 2026"
+              },
+              {
+                "value": "92",
+                "unit": "%",
+                "label": "Clients who return",
+                "source": "Measured over five years"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

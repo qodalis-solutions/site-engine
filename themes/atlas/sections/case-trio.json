@@ -1,0 +1,113 @@
+{
+  "name": "Three case studies",
+  "category": "Cases",
+  "blocks": [
+    {
+      "id": "a7",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a4",
+          "type": "heading",
+          "settings": {
+            "text": "04 — Selected work",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a5",
+          "type": "grid",
+          "settings": {
+            "columns": "3",
+            "columnsTablet": "2",
+            "columnsMobile": "1"
+          },
+          "children": [
+            {
+              "id": "a1",
+              "type": "atlas:case",
+              "settings": {
+                "sector": "Regional insurer",
+                "title": "Releasing capital without selling the franchise",
+                "challengeLabel": "Challenge",
+                "challenge": "A solvency ratio close to the internal floor, and three divisions that each claimed to be core.",
+                "outcomeLabel": "Outcome",
+                "outcome": "A phased disposal plan that returned the ratio to target in 14 months.",
+                "figure": "€410m",
+                "figureLabel": "Capital released over two years",
+                "url": {
+                  "type": "page",
+                  "pageId": "cases"
+                },
+                "linkLabel": "Read the case"
+              }
+            },
+            {
+              "id": "a2",
+              "type": "atlas:case",
+              "settings": {
+                "sector": "Listed logistics group",
+                "title": "One close calendar for nine countries",
+                "challengeLabel": "Challenge",
+                "challenge": "Nine local closes, four ledgers and a reporting pack that was reconciled by hand each quarter.",
+                "outcomeLabel": "Outcome",
+                "outcome": "A single close at day six, signed off by group and local finance together.",
+                "figure": "9 → 6",
+                "figureLabel": "Working days to close",
+                "url": {
+                  "type": "page",
+                  "pageId": "cases"
+                },
+                "linkLabel": "Read the case"
+              }
+            },
+            {
+              "id": "a3",
+              "type": "atlas:case",
+              "settings": {
+                "sector": "Family-owned manufacturer",
+                "title": "A shareholder agreement written for the next generation",
+                "challengeLabel": "Challenge",
+                "challenge": "Three branches of one family, no agreed way to value a share or to leave.",
+                "outcomeLabel": "Outcome",
+                "outcome": "A signed agreement and an independent valuation formula, reached without litigation.",
+                "figure": "0",
+                "figureLabel": "Disputes in the six years since",
+                "url": {
+                  "type": "page",
+                  "pageId": "cases"
+                },
+                "linkLabel": "Read the case"
+              }
+            }
+          ]
+        },
+        {
+          "id": "a6",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "All case studies",
+                "link": {
+                  "type": "page",
+                  "pageId": "cases"
+                },
+                "style": "link"
+              }
+            ],
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

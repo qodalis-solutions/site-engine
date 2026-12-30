@@ -1,0 +1,79 @@
+{
+  "name": "Partners",
+  "category": "People",
+  "blocks": [
+    {
+      "id": "a3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "01 — Partners",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a2",
+          "type": "team",
+          "settings": {
+            "variant": "cards",
+            "title": "",
+            "items": [
+              {
+                "name": "Ingrid Halvorsen",
+                "role": "Managing partner · Strategy",
+                "image": "assets/portrait-ih.svg",
+                "text": "Led the firm’s transactions practice for eleven years. Previously in corporate finance in Oslo.",
+                "link": {
+                  "type": "url",
+                  "url": "mailto:ingrid.halvorsen@atlaswren.example"
+                }
+              },
+              {
+                "name": "Daniel Okafor",
+                "role": "Partner · Risk & regulation",
+                "image": "assets/portrait-do.svg",
+                "text": "Advises boards on capital and conduct rules. Formerly a supervisor at a national regulator.",
+                "link": {
+                  "type": "url",
+                  "url": "mailto:daniel.okafor@atlaswren.example"
+                }
+              },
+              {
+                "name": "Priya Ramanathan",
+                "role": "Partner · Finance transformation",
+                "image": "assets/portrait-pr.svg",
+                "text": "Has redesigned the close at nine listed groups. Trained as an auditor in Singapore.",
+                "link": {
+                  "type": "url",
+                  "url": "mailto:priya.ramanathan@atlaswren.example"
+                }
+              },
+              {
+                "name": "Matthias Keller",
+                "role": "Partner · Governance & disputes",
+                "image": "assets/portrait-mk.svg",
+                "text": "Works with family owners on succession and shareholder terms. Qualified as a solicitor in Zürich.",
+                "link": {
+                  "type": "url",
+                  "url": "mailto:matthias.keller@atlaswren.example"
+                }
+              }
+            ],
+            "columns": "4"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "api": 1,
+  "id": "atlas",
+  "name": "Atlas",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A sober theme for advisory, finance, law and B2B firms: deep navy and warm stone with one restrained brass accent, a strict twelve-column ledger with visible hairlines, numbered sections, large figures and case-study cards. Source Serif 4 and IBM Plex Sans. Schemes: Navy, Graphite and Oxblood.",
+  "license": "MIT (fonts: SIL OFL 1.1)",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#F6F3EC",
+      "surface": "#ECE7DC",
+      "text": "#13203B",
+      "muted": "#485066",
+      "primary": "#17294D",
+      "primaryText": "#FFFFFF",
+      "border": "#CFC8B8"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#0D1524",
+      "surface": "#142038",
+      "text": "#ECE8DD",
+      "muted": "#A8B1C3",
+      "primary": "#E0BF78",
+      "primaryText": "#0D1524",
+      "border": "#2A3855"
+    },
+    "fontBody": "system-sans",
+    "fontHeading": "system-serif",
+    "scale": "regular",
+    "radius": 0,
+    "containerWidth": 1200,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "none",
+    "density": "normal",
+    "headingWeight": 500,
+    "palette": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#13203B",
+        "dark": "#ECE8DD"
+      },
+      {
+        "id": "stone",
+        "name": "Stone",
+        "light": "#ECE7DC",
+        "dark": "#142038"
+      },
+      {
+        "id": "band",
+        "name": "Band",
+        "light": "#17294D",
+        "dark": "#16233D"
+      },
+      {
+        "id": "bandtext",
+        "name": "Band text",
+        "light": "#F6F3EC",
+        "dark": "#ECE8DD"
+      },
+      {
+        "id": "bandmute",
+        "name": "Band muted",
+        "light": "#C3CCDD",
+        "dark": "#B3BDD1"
+      },
+      {
+        "id": "bandaccent",
+        "name": "Band accent",
+        "light": "#E0BF78",
+        "dark": "#E0BF78"
+      },
+      {
+        "id": "accent",
+        "name": "Accent",
+        "light": "#7A5A14",
+        "dark": "#E0BF78"
+      },
+      {
+        "id": "steel",
+        "name": "Steel",
+        "light": "#4F6478",
+        "dark": "#9DB0C4"
+      },
+      {
+        "id": "moss",
+        "name": "Moss",
+        "light": "#4F6B52",
+        "dark": "#9DBBA0"
+      },
+      {
+        "id": "clay",
+        "name": "Clay",
+        "light": "#8A4B35",
+        "dark": "#E0A58C"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "navy",
+      "name": "Navy",
+      "tokens": {
+        "colors": {
+          "background": "#F6F3EC",
+          "surface": "#ECE7DC",
+          "text": "#13203B",
+          "muted": "#485066",
+          "primary": "#17294D",
+          "primaryText": "#FFFFFF",
+          "border": "#CFC8B8"
+        },
+        "darkColors": {
+          "background": "#0D1524",
+          "surface": "#142038",
+          "text": "#ECE8DD",
+          "muted": "#A8B1C3",
+          "primary": "#E0BF78",
+          "primaryText": "#0D1524",
+          "border": "#2A3855"
+        },
+        "palette": [
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#13203B",
+            "dark": "#ECE8DD"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#ECE7DC",
+            "dark": "#142038"
+          },
+          {
+            "id": "band",
+            "name": "Band",
+            "light": "#17294D",
+            "dark": "#16233D"
+          },
+          {
+            "id": "bandtext",
+            "name": "Band text",
+            "light": "#F6F3EC",
+            "dark": "#ECE8DD"
+          },
+          {
+            "id": "bandmute",
+            "name": "Band muted",
+            "light": "#C3CCDD",
+            "dark": "#B3BDD1"
+          },
+          {
+            "id": "bandaccent",
+            "name": "Band accent",
+            "light": "#E0BF78",
+            "dark": "#E0BF78"
+          },
+          {
+            "id": "accent",
+            "name": "Accent",
+            "light": "#7A5A14",
+            "dark": "#E0BF78"
+          },
+          {
+            "id": "steel",
+            "name": "Steel",
+            "light": "#4F6478",
+            "dark": "#9DB0C4"
+          },
+          {
+            "id": "moss",
+            "name": "Moss",
+            "light": "#4F6B52",
+            "dark": "#9DBBA0"
+          },
+          {
+            "id": "clay",
+            "name": "Clay",
+            "light": "#8A4B35",
+            "dark": "#E0A58C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "tokens": {
+        "colors": {
+          "background": "#F4F4F2",
+          "surface": "#E8E8E5",
+          "text": "#1C1E21",
+          "muted": "#4D5157",
+          "primary": "#2B2F36",
+          "primaryText": "#FFFFFF",
+          "border": "#CBCBC6"
+        },
+        "darkColors": {
+          "background": "#131416",
+          "surface": "#1C1E21",
+          "text": "#E9E9E6",
+          "muted": "#A9ABB0",
+          "primary": "#C9CDD6",
+          "primaryText": "#131416",
+          "border": "#33363B"
+        },
+        "palette": [
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#1C1E21",
+            "dark": "#E9E9E6"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#E8E8E5",
+            "dark": "#1C1E21"
+          },
+          {
+            "id": "band",
+            "name": "Band",
+            "light": "#2B2F36",
+            "dark": "#26292F"
+          },
+          {
+            "id": "bandtext",
+            "name": "Band text",
+            "light": "#F4F4F2",
+            "dark": "#E9E9E6"
+          },
+          {
+            "id": "bandmute",
+            "name": "Band muted",
+            "light": "#C4C7CD",
+            "dark": "#B5B8BF"
+          },
+          {
+            "id": "bandaccent",
+            "name": "Band accent",
+            "light": "#D8C58C",
+            "dark": "#CDB77A"
+          },
+          {
+            "id": "accent",
+            "name": "Accent",
+            "light": "#6B5B2E",
+            "dark": "#CDB77A"
+          },
+          {
+            "id": "steel",
+            "name": "Steel",
+            "light": "#555B66",
+            "dark": "#A3A9B5"
+          },
+          {
+            "id": "moss",
+            "name": "Moss",
+            "light": "#52624F",
+            "dark": "#A3B59F"
+          },
+          {
+            "id": "clay",
+            "name": "Clay",
+            "light": "#7D5A4A",
+            "dark": "#D3A793"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oxblood",
+      "name": "Oxblood",
+      "tokens": {
+        "colors": {
+          "background": "#F7F2EA",
+          "surface": "#EEE6DA",
+          "text": "#241418",
+          "muted": "#59474B",
+          "primary": "#6E1423",
+          "primaryText": "#FFFFFF",
+          "border": "#D6CABA"
+        },
+        "darkColors": {
+          "background": "#17100F",
+          "surface": "#211718",
+          "text": "#F0E7DD",
+          "muted": "#BBA9A6",
+          "primary": "#E8A39A",
+          "primaryText": "#17100F",
+          "border": "#3C2B2B"
+        },
+        "palette": [
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#241418",
+            "dark": "#F0E7DD"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#EEE6DA",
+            "dark": "#211718"
+          },
+          {
+            "id": "band",
+            "name": "Band",
+            "light": "#4A0F1B",
+            "dark": "#2A1519"
+          },
+          {
+            "id": "bandtext",
+            "name": "Band text",
+            "light": "#F7F2EA",
+            "dark": "#F0E7DD"
+          },
+          {
+            "id": "bandmute",
+            "name": "Band muted",
+            "light": "#E3CFCB",
+            "dark": "#C9B6B2"
+          },
+          {
+            "id": "bandaccent",
+            "name": "Band accent",
+            "light": "#EDB9B0",
+            "dark": "#E8A39A"
+          },
+          {
+            "id": "accent",
+            "name": "Accent",
+            "light": "#6E1423",
+            "dark": "#E8A39A"
+          },
+          {
+            "id": "steel",
+            "name": "Steel",
+            "light": "#52606C",
+            "dark": "#A3B1BD"
+          },
+          {
+            "id": "moss",
+            "name": "Moss",
+            "light": "#556A4F",
+            "dark": "#A5BC9F"
+          },
+          {
+            "id": "clay",
+            "name": "Clay",
+            "light": "#8A4B35",
+            "dark": "#E0A58C"
+          }
+        ]
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Source Serif 4",
+      "file": "fonts/source-serif-4.woff2",
+      "weight": "200 900",
+      "style": "normal"
+    },
+    {
+      "family": "Source Serif 4",
+      "file": "fonts/source-serif-4-italic.woff2",
+      "weight": "200 900",
+      "style": "italic"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "file": "fonts/ibm-plex-sans.woff2",
+      "weight": "100 700",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/atlas.css"
+  ],
+  "js": [
+    "js/atlas.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "ledger",
+        "name": "Ledger with column rules",
+        "className": "at-hero-ledger"
+      },
+      {
+        "id": "statement",
+        "name": "Statement on a navy band",
+        "className": "at-hero-statement"
+      },
+      {
+        "id": "plate",
+        "name": "Plate: wide picture below",
+        "className": "at-hero-plate"
+      }
+    ],
+    "features": [
+      {
+        "id": "numbered",
+        "name": "Numbered columns",
+        "className": "at-feat-numbered"
+      },
+      {
+        "id": "rows",
+        "name": "Definition rows",
+        "className": "at-feat-rows"
+      }
+    ],
+    "cards": [
+      {
+        "id": "ledger",
+        "name": "Ledger cards",
+        "className": "at-cards-ledger"
+      },
+      {
+        "id": "index",
+        "name": "Index rows",
+        "className": "at-cards-index"
+      },
+      {
+        "id": "plates",
+        "name": "Plates",
+        "className": "at-cards-plates"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "table",
+        "name": "Engagement table",
+        "className": "at-pricing-table"
+      }
+    ],
+    "stats": [
+      {
+        "id": "ledger",
+        "name": "Ledger figures",
+        "className": "at-stats-ledger"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "margin",
+        "name": "Quotation with a rule",
+        "className": "at-quote-margin"
+      }
+    ],
+    "quote": [
+      {
+        "id": "margin",
+        "name": "Quotation with a rule",
+        "className": "at-quote-margin"
+      }
+    ],
+    "cta": [
+      {
+        "id": "rule",
+        "name": "Framed by rules",
+        "className": "at-cta-rule"
+      },
+      {
+        "id": "navy",
+        "name": "Navy band",
+        "className": "at-band"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "plates",
+        "name": "Numbered plates",
+        "className": "at-gallery-plates"
+      }
+    ],
+    "faq": [
+      {
+        "id": "ledger",
+        "name": "Numbered questions",
+        "className": "at-faq-ledger"
+      }
+    ],
+    "table": [
+      {
+        "id": "ledger",
+        "name": "Ledger table",
+        "className": "at-table-ledger"
+      }
+    ],
+    "form": [
+      {
+        "id": "ledger",
+        "name": "Ledger form, two columns",
+        "className": "at-form-ledger"
+      }
+    ],
+    "section": [
+      {
+        "id": "ruled",
+        "name": "Rule above",
+        "className": "at-sec-ruled"
+      },
+      {
+        "id": "hair",
+        "name": "Hairline above",
+        "className": "at-sec-hair"
+      },
+      {
+        "id": "stone",
+        "name": "Stone band",
+        "className": "at-sec-stone"
+      },
+      {
+        "id": "band",
+        "name": "Navy band",
+        "className": "at-band"
+      },
+      {
+        "id": "narrow",
+        "name": "Narrow column",
+        "className": "at-sec-narrow"
+      }
+    ],
+    "heading": [
+      {
+        "id": "index",
+        "name": "Numbered section label",
+        "className": "at-h-index"
+      },
+      {
+        "id": "display",
+        "name": "Display statement",
+        "className": "at-h-display"
+      }
+    ],
+    "container": [
+      {
+        "id": "header-bar",
+        "name": "Header bar",
+        "className": "at-header-bar"
+      },
+      {
+        "id": "header-tiers",
+        "name": "Header with strip",
+        "className": "at-header-tiers"
+      },
+      {
+        "id": "footer-ledger",
+        "name": "Footer ledger",
+        "className": "at-footer-ledger"
+      },
+      {
+        "id": "footer-slim",
+        "name": "Footer slim line",
+        "className": "at-footer-slim"
+      },
+      {
+        "id": "legal",
+        "name": "Legal line",
+        "className": "at-legal"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "atlas:figures",
+      "name": "Key figures",
+      "category": "Atlas",
+      "icon": "chart",
+      "description": "A band of key figures: a large value, a unit, a label and an optional source note.",
+      "template": "blocks/figures.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 60,
+          "default": "Key figures"
+        },
+        {
+          "name": "items",
+          "label": "Figures",
+          "type": "list",
+          "maxItems": 8,
+          "itemLabel": "label",
+          "itemFields": [
+            {
+              "name": "value",
+              "label": "Value",
+              "type": "string",
+              "required": true,
+              "maxLength": 16
+            },
+            {
+              "name": "unit",
+              "label": "Unit (after the value)",
+              "type": "string",
+              "maxLength": 12
+            },
+            {
+              "name": "label",
+              "label": "Label",
+              "type": "string",
+              "required": true,
+              "maxLength": 60
+            },
+            {
+              "name": "source",
+              "label": "Source note",
+              "type": "string",
+              "maxLength": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "atlas:case",
+      "name": "Case study",
+      "category": "Atlas",
+      "icon": "briefcase",
+      "description": "A case-study card: client sector, challenge, outcome, a headline number and a link.",
+      "template": "blocks/case.html",
+      "fields": [
+        {
+          "name": "sector",
+          "label": "Client sector",
+          "type": "string",
+          "required": true,
+          "maxLength": 60
+        },
+        {
+          "name": "title",
+          "label": "Headline",
+          "type": "string",
+          "required": true,
+          "maxLength": 100
+        },
+        {
+          "name": "challengeLabel",
+          "label": "Label for the challenge",
+          "type": "string",
+          "maxLength": 30,
+          "default": "Challenge"
+        },
+        {
+          "name": "challenge",
+          "label": "Challenge",
+          "type": "text",
+          "maxLength": 300
+        },
+        {
+          "name": "outcomeLabel",
+          "label": "Label for the outcome",
+          "type": "string",
+          "maxLength": 30,
+          "default": "Outcome"
+        },
+        {
+          "name": "outcome",
+          "label": "Outcome",
+          "type": "text",
+          "maxLength": 300
+        },
+        {
+          "name": "figure",
+          "label": "Headline number",
+          "type": "string",
+          "maxLength": 14
+        },
+        {
+          "name": "figureLabel",
+          "label": "What the number measures",
+          "type": "string",
+          "maxLength": 80
+        },
+        {
+          "name": "url",
+          "label": "Link to the full case",
+          "type": "link"
+        },
+        {
+          "name": "linkLabel",
+          "label": "Link text",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Read the case"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-bar",
+    "header-tiers",
+    "footer-ledger",
+    "footer-slim"
+  ],
+  "pages": [
+    "home",
+    "practice",
+    "cases",
+    "people",
+    "insights",
+    "contact"
+  ],
+  "sections": [
+    "hero-ledger",
+    "hero-statement",
+    "figures-band",
+    "practice-numbered",
+    "statement-band",
+    "case-trio",
+    "quote-margin",
+    "insights-index",
+    "cta-band",
+    "engagement-models",
+    "faq-ledger",
+    "partners",
+    "contact-offices"
+  ],
+  "defaults": {
+    "header": "header-bar",
+    "footer": "footer-ledger",
+    "home": "home"
+  }
+}

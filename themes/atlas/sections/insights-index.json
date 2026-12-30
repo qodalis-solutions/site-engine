@@ -1,0 +1,85 @@
+{
+  "name": "Insights index",
+  "category": "Articles",
+  "blocks": [
+    {
+      "id": "a4",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "variant": "ruled",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "05 — Insights",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a2",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "items": [
+              {
+                "title": "What a covenant waiver really costs",
+                "text": "Treasury · 9 min · 12 December 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "insights"
+                },
+                "linkLabel": "Read"
+              },
+              {
+                "title": "Reading the new operational resilience rules as a board member",
+                "text": "Regulation · 11 min · 28 November 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "insights"
+                },
+                "linkLabel": "Read"
+              },
+              {
+                "title": "Carve-outs: the first hundred days are the whole deal",
+                "text": "Transactions · 14 min · 6 November 2026",
+                "link": {
+                  "type": "page",
+                  "pageId": "insights"
+                },
+                "linkLabel": "Read"
+              }
+            ],
+            "columns": "2",
+            "style": "plain"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "a3",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "All insights",
+                "link": {
+                  "type": "page",
+                  "pageId": "insights"
+                },
+                "style": "link"
+              }
+            ],
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

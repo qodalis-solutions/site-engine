@@ -1,0 +1,304 @@
+{
+  "name": "Practice areas",
+  "description": "Four disciplines, ways of working, how an engagement runs and common questions.",
+  "slug": "practice",
+  "seo": {
+    "title": "Practice areas: Atlas & Wren",
+    "description": "Strategy and transactions, risk and regulation, finance transformation, governance and disputes: how Atlas & Wren works."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Practice areas",
+          "title": "Four disciplines, led by partners who have run the work.",
+          "text": "Each practice is small by design. You will meet the partner who leads it in the first week, and again at the end."
+        },
+        "variant": "ledger"
+      },
+      {
+        "id": "a4",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a2",
+            "type": "heading",
+            "settings": {
+              "text": "02 — The four disciplines",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a3",
+            "type": "features",
+            "settings": {
+              "variant": "list",
+              "title": "",
+              "text": "",
+              "items": [
+                {
+                  "icon": "none",
+                  "title": "Strategy & transactions",
+                  "text": "Acquisitions, disposals, carve-outs and portfolio reviews. We value the deal on the cash it releases, test the integration plan, and stay for the first hundred days."
+                },
+                {
+                  "icon": "none",
+                  "title": "Risk & regulation",
+                  "text": "Capital planning, conduct risk and operational resilience. We turn rules into plans a board can approve and a supervisor can follow."
+                },
+                {
+                  "icon": "none",
+                  "title": "Finance transformation",
+                  "text": "Closing, planning and treasury redesigned around one set of figures. We measure the change in days to close and hours of manual work."
+                },
+                {
+                  "icon": "none",
+                  "title": "Governance & disputes",
+                  "text": "Board effectiveness, shareholder agreements and succession. Most of this work prevents a dispute; some of it resolves one."
+                }
+              ],
+              "columns": "2"
+            },
+            "variant": "rows"
+          }
+        ]
+      },
+      {
+        "id": "a7",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a5",
+            "type": "heading",
+            "settings": {
+              "text": "03 — Ways of working",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a6",
+            "type": "pricing",
+            "settings": {
+              "variant": "cards",
+              "title": "",
+              "text": "",
+              "plans": [
+                {
+                  "name": "Diagnostic",
+                  "price": "From €28,000",
+                  "period": "fixed fee",
+                  "description": "Six weeks to test one decision or one set of figures.",
+                  "features": "A written opinion with the working attached\nTwo partner workshops\nOne revision round",
+                  "buttonLabel": "Discuss a diagnostic",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                },
+                {
+                  "name": "Programme",
+                  "price": "From €120,000",
+                  "period": "per engagement",
+                  "description": "A designed piece of work from first question to implementation.",
+                  "features": "Named partner and a standing team\nMonthly steering report\nHandover to your own people",
+                  "buttonLabel": "Discuss a programme",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": true
+                },
+                {
+                  "name": "Retained counsel",
+                  "price": "€9,500",
+                  "period": "per month",
+                  "description": "A partner on call for the board and the executive team.",
+                  "features": "Up to four days of advice a month\nAttendance at one board meeting a quarter\nNo minimum term after month six",
+                  "buttonLabel": "Ask about retainers",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                }
+              ]
+            },
+            "variant": "table"
+          }
+        ]
+      },
+      {
+        "id": "a10",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a8",
+            "type": "heading",
+            "settings": {
+              "text": "04 — How an engagement runs",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a9",
+            "type": "steps",
+            "settings": {
+              "variant": "horizontal",
+              "title": "",
+              "items": [
+                {
+                  "title": "Frame",
+                  "text": "A partner meets the sponsor to agree the question, the evidence that would change our mind, and the date the answer is needed."
+                },
+                {
+                  "title": "Test",
+                  "text": "We build the working: the model, the interviews, the comparison set. Every assumption is written down and numbered."
+                },
+                {
+                  "title": "Recommend",
+                  "text": "A short report, then a session with the board. The recommendation names what we would do and what would make us wrong."
+                },
+                {
+                  "title": "Hand over",
+                  "text": "Your team receives the model, the papers and a plan for the first ninety days. We stay on call, and we invoice only for what was agreed."
+                }
+              ],
+              "numbered": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "a13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a11",
+            "type": "heading",
+            "settings": {
+              "text": "06 — What a typical engagement contains",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a12",
+            "type": "table",
+            "settings": {
+              "caption": "Indicative timings for a programme. Diagnostics run to six weeks in all.",
+              "body": "| Stage | Typical duration | Partner time | Output |\n|---|---|---|---|\n| Frame | 1 week | 3 days | Agreed question and evidence plan |\n| Test | 3 to 8 weeks | 1 day a week | Numbered working papers |\n| Recommend | 1 to 2 weeks | 4 days | Report and board session |\n| Hand over | 2 weeks | 2 days | Model, papers, 90-day plan |",
+              "striped": false,
+              "stickyHeader": false
+            },
+            "variant": "ledger"
+          }
+        ]
+      },
+      {
+        "id": "a16",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a14",
+            "type": "heading",
+            "settings": {
+              "text": "05 — Questions we are asked",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a15",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "",
+              "items": [
+                {
+                  "question": "Do you work with companies of any size?",
+                  "answer": "We work mostly with organisations of 200 to 20,000 people, and with family owners whose assets are of a similar scale. Below that we will say so and, where we can, point you to a firm that fits."
+                },
+                {
+                  "question": "Who actually does the work?",
+                  "answer": "A named partner leads each engagement and is present at every steering meeting. The team beside them is ours, not subcontracted, and you will have their names before we start."
+                },
+                {
+                  "question": "How is the fee set?",
+                  "answer": "We agree a fixed fee or a monthly retainer before the first meeting. Expenses are passed on at cost with no mark-up, and a change of scope is agreed in writing before it is worked."
+                },
+                {
+                  "question": "Can you work alongside our other advisers?",
+                  "answer": "Yes. Most engagements involve your auditors, counsel or another consultancy. We share working papers openly and report conflicts of interest before we accept an engagement."
+                },
+                {
+                  "question": "What do you do with our data?",
+                  "answer": "It stays within a restricted workspace in the EU, is accessible only to the engagement team, and is deleted or returned to you within 90 days of the final report."
+                }
+              ]
+            },
+            "variant": "ledger"
+          }
+        ]
+      },
+      {
+        "id": "a17",
+        "type": "cta",
+        "settings": {
+          "variant": "split",
+          "title": "Start with a conversation, not a proposal.",
+          "text": "Tell us what you are weighing. A partner replies within two working days, with questions first and a fee estimate second.",
+          "primaryLabel": "Write to us",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "rule"
+      }
+    ]
+  }
+}

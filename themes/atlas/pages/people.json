@@ -1,0 +1,197 @@
+{
+  "name": "People",
+  "description": "Four partners, the wider team by office, and the principles the firm holds itself to.",
+  "slug": "people",
+  "seo": {
+    "title": "People: Atlas & Wren",
+    "description": "The partners and directors of Atlas & Wren, by office and practice."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "People",
+          "title": "A small firm, deliberately.",
+          "text": "Forty-one people in three offices. Every engagement is led by one of four partners, and every report is signed by one."
+        },
+        "variant": "ledger"
+      },
+      {
+        "id": "a4",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a2",
+            "type": "heading",
+            "settings": {
+              "text": "01 — Partners",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a3",
+            "type": "team",
+            "settings": {
+              "variant": "cards",
+              "title": "",
+              "items": [
+                {
+                  "name": "Ingrid Halvorsen",
+                  "role": "Managing partner · Strategy",
+                  "image": "assets/portrait-ih.svg",
+                  "text": "Led the firm’s transactions practice for eleven years. Previously in corporate finance in Oslo.",
+                  "link": {
+                    "type": "url",
+                    "url": "mailto:ingrid.halvorsen@atlaswren.example"
+                  }
+                },
+                {
+                  "name": "Daniel Okafor",
+                  "role": "Partner · Risk & regulation",
+                  "image": "assets/portrait-do.svg",
+                  "text": "Advises boards on capital and conduct rules. Formerly a supervisor at a national regulator.",
+                  "link": {
+                    "type": "url",
+                    "url": "mailto:daniel.okafor@atlaswren.example"
+                  }
+                },
+                {
+                  "name": "Priya Ramanathan",
+                  "role": "Partner · Finance transformation",
+                  "image": "assets/portrait-pr.svg",
+                  "text": "Has redesigned the close at nine listed groups. Trained as an auditor in Singapore.",
+                  "link": {
+                    "type": "url",
+                    "url": "mailto:priya.ramanathan@atlaswren.example"
+                  }
+                },
+                {
+                  "name": "Matthias Keller",
+                  "role": "Partner · Governance & disputes",
+                  "image": "assets/portrait-mk.svg",
+                  "text": "Works with family owners on succession and shareholder terms. Qualified as a solicitor in Zürich.",
+                  "link": {
+                    "type": "url",
+                    "url": "mailto:matthias.keller@atlaswren.example"
+                  }
+                }
+              ],
+              "columns": "4"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a7",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a5",
+            "type": "heading",
+            "settings": {
+              "text": "02 — Directors and partners",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a6",
+            "type": "table",
+            "settings": {
+              "caption": "Partners and directors by office.",
+              "body": "| Name | Role | Office | Practice |\n|---|---|---|---|\n| Ingrid Halvorsen | Managing partner | London | Strategy |\n| Daniel Okafor | Partner | London | Risk & regulation |\n| Priya Ramanathan | Partner | Singapore | Finance transformation |\n| Matthias Keller | Partner | Zürich | Governance & disputes |\n| Aoife Brennan | Director | London | Strategy |\n| Jonas Eriksen | Director | Zürich | Risk & regulation |\n| Mei-Lin Tan | Director | Singapore | Finance transformation |",
+              "striped": false,
+              "stickyHeader": false
+            },
+            "variant": "ledger"
+          }
+        ]
+      },
+      {
+        "id": "a10",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a8",
+            "type": "heading",
+            "settings": {
+              "text": "03 — How we hold ourselves to account",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a9",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "text": "",
+              "items": [
+                {
+                  "icon": "none",
+                  "title": "Independence",
+                  "text": "No product to sell and no outside owners. Our advice is paid for by you and only by you."
+                },
+                {
+                  "icon": "none",
+                  "title": "Partner-led",
+                  "text": "A partner is present at every steering meeting and signs every report."
+                },
+                {
+                  "icon": "none",
+                  "title": "Plain reports",
+                  "text": "Short documents, numbered assumptions and the working attached, so that others can check it."
+                }
+              ],
+              "columns": "3"
+            },
+            "variant": "numbered"
+          }
+        ]
+      },
+      {
+        "id": "a11",
+        "type": "cta",
+        "settings": {
+          "variant": "split",
+          "title": "Work with a partner who has run the work.",
+          "text": "We hire a few experienced people a year, from audit, regulation and corporate finance. Tell us what you would want to learn here.",
+          "primaryLabel": "Introduce yourself",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "rule"
+      }
+    ]
+  }
+}

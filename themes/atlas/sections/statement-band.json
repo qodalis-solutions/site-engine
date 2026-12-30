@@ -1,0 +1,37 @@
+{
+  "name": "Statement on a band",
+  "category": "Statement",
+  "blocks": [
+    {
+      "id": "a3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "variant": "band",
+      "children": [
+        {
+          "id": "a1",
+          "type": "heading",
+          "settings": {
+            "text": "03 — How we work",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "display"
+        },
+        {
+          "id": "a2",
+          "type": "richText",
+          "settings": {
+            "body": "We take fewer engagements so that every one has a partner in the room. Reports are short, the working is attached, and the fee is agreed before the first meeting. If the answer is that you should not proceed, we will say so in writing.",
+            "align": "left",
+            "width": "normal"
+          }
+        }
+      ]
+    }
+  ]
+}

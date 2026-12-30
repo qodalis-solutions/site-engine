@@ -1,0 +1,28 @@
+{
+  "name": "Hero: statement band",
+  "category": "Heroes",
+  "blocks": [
+    {
+      "id": "a1",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Practice areas",
+        "title": "Four disciplines, one standard of proof.",
+        "text": "Each practice is led by a partner who has run the work, not only reviewed it. We take on a small number of engagements a year so that the people you meet in the first week are the people in the room at the end.",
+        "image": "assets/facade-grid.svg",
+        "primaryLabel": "See how we engage",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "practice"
+        },
+        "secondaryLabel": "Read the cases",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "cases"
+        }
+      },
+      "variant": "statement"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "kind": "footer",
+  "name": "Ledger with four columns",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a16",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "variant": "footer-ledger",
+        "children": [
+          {
+            "id": "a13",
+            "type": "columns",
+            "settings": {
+              "count": "4",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "a3",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "a1",
+                    "type": "logo",
+                    "settings": {
+                      "text": "Atlas & Wren",
+                      "size": "medium"
+                    }
+                  },
+                  {
+                    "id": "a2",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Independent advisory on strategy, transactions, regulation and governance. Founded 2009, owned by its partners.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "a6",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "a4",
+                    "type": "heading",
+                    "settings": {
+                      "text": "The firm",
+                      "level": "4",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "a5",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "a9",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "a7",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Offices",
+                      "level": "4",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "a8",
+                    "type": "richText",
+                    "settings": {
+                      "body": "London  \nZürich  \nSingapore",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "a12",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "a10",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Contact",
+                      "level": "4",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "a11",
+                    "type": "richText",
+                    "settings": {
+                      "body": "+44 20 5550 0142  \n[hello@atlaswren.example](mailto:hello@atlaswren.example)",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "a15",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "variant": "legal",
+            "children": [
+              {
+                "id": "a14",
+                "type": "richText",
+                "settings": {
+                  "body": "© 2026 Atlas & Wren Advisory Ltd, registered in England and Wales. Our articles are general commentary and not advice on your circumstances.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

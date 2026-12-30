@@ -1,0 +1,195 @@
+{
+  "name": "Insights",
+  "description": "Articles from the partners on treasury, regulation, transactions and governance.",
+  "slug": "insights",
+  "seo": {
+    "title": "Insights: Atlas & Wren",
+    "description": "Articles by the partners of Atlas & Wren on treasury, regulation, transactions and governance."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Insights",
+          "title": "Notes from the work.",
+          "text": "Short essays by the partners, written for people who sit on boards and read the footnotes. No newsletter pop-ups, and no ghost-writing."
+        },
+        "variant": "ledger"
+      },
+      {
+        "id": "a4",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a2",
+            "type": "heading",
+            "settings": {
+              "text": "01 — Latest",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a3",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "items": [
+                {
+                  "title": "What a covenant waiver really costs",
+                  "text": "Treasury · 9 min · 12 December 2026",
+                  "image": "assets/bar-chart.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Reading the new resilience rules as a board member",
+                  "text": "Regulation · 11 min · 28 November 2026",
+                  "image": "assets/bridge-span.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Carve-outs: the first hundred days are the whole deal",
+                  "text": "Transactions · 14 min · 6 November 2026",
+                  "image": "assets/floor-plan.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                }
+              ],
+              "columns": "3",
+              "style": "plain"
+            },
+            "variant": "plates"
+          }
+        ]
+      },
+      {
+        "id": "a7",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a5",
+            "type": "heading",
+            "settings": {
+              "text": "02 — Earlier",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a6",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "items": [
+                {
+                  "title": "Why the board pack is not the problem",
+                  "text": "Governance · 21 October 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "The cost of holding too much cash",
+                  "text": "Treasury · 9 October 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "A short guide to earn-outs that do not end in court",
+                  "text": "Transactions · 24 September 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Model risk in the mid-size lender",
+                  "text": "Risk · 11 September 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "What succession plans leave out",
+                  "text": "Family ownership · 28 August 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Closing faster without closing worse",
+                  "text": "Finance · 14 August 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                }
+              ],
+              "columns": "2",
+              "style": "plain"
+            },
+            "variant": "index"
+          }
+        ]
+      },
+      {
+        "id": "a8",
+        "type": "cta",
+        "settings": {
+          "variant": "split",
+          "title": "Start with a conversation, not a proposal.",
+          "text": "Tell us what you are weighing. A partner replies within two working days, with questions first and a fee estimate second.",
+          "primaryLabel": "Write to us",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card"
+        },
+        "variant": "rule"
+      }
+    ]
+  }
+}

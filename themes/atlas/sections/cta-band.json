@@ -1,0 +1,27 @@
+{
+  "name": "Call to action, navy",
+  "category": "Calls to action",
+  "blocks": [
+    {
+      "id": "a1",
+      "type": "cta",
+      "settings": {
+        "variant": "split",
+        "title": "Bring us the question you cannot yet put a number on.",
+        "text": "A first conversation with a partner is free of charge and under no obligation. We will tell you honestly whether we are the right firm.",
+        "primaryLabel": "Speak to a partner",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "style": "card",
+        "secondaryLabel": "Read the cases",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "cases"
+        }
+      },
+      "variant": "navy"
+    }
+  ]
+}

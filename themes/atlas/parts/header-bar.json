@@ -1,0 +1,56 @@
+{
+  "kind": "header",
+  "name": "Bar with menu and button",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a4",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "header-bar",
+        "children": [
+          {
+            "id": "a1",
+            "type": "logo",
+            "settings": {
+              "text": "Atlas & Wren",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "a2",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          },
+          {
+            "id": "a3",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "Speak to a partner",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "style": "primary"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

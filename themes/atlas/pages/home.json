@@ -1,0 +1,431 @@
+{
+  "name": "Home",
+  "description": "The firm, its numbers, its practice and a selection of work.",
+  "slug": "/",
+  "seo": {
+    "title": "Atlas & Wren: independent advisory",
+    "description": "Independent advisory on strategy, transactions, regulation and governance for boards, investors and family owners."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "a1",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Independent advisory · Founded 2009",
+          "title": "Decisions that hold up when the numbers are tested.",
+          "text": "Atlas & Wren advises boards, investors and family owners on strategy, transactions and regulation. Partners lead every engagement, and every recommendation arrives with the working behind it.",
+          "image": "assets/colonnade.svg",
+          "primaryLabel": "Our practice areas",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "practice"
+          },
+          "secondaryLabel": "Speak to a partner",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "ledger"
+      },
+      {
+        "id": "a4",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a2",
+            "type": "heading",
+            "settings": {
+              "text": "01 — The firm in numbers",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a3",
+            "type": "atlas:figures",
+            "settings": {
+              "title": "",
+              "items": [
+                {
+                  "value": "17",
+                  "unit": "years",
+                  "label": "Of independent advisory",
+                  "source": "Founded 2009, no outside owners"
+                },
+                {
+                  "value": "240",
+                  "unit": "+",
+                  "label": "Engagements completed",
+                  "source": "Boards, investors and family owners"
+                },
+                {
+                  "value": "€38",
+                  "unit": "bn",
+                  "label": "Transaction value advised",
+                  "source": "Cumulative, 2015 to 2026"
+                },
+                {
+                  "value": "92",
+                  "unit": "%",
+                  "label": "Clients who return",
+                  "source": "Measured over five years"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "a8",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a5",
+            "type": "heading",
+            "settings": {
+              "text": "02 — Practice",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a6",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "text": "",
+              "items": [
+                {
+                  "icon": "none",
+                  "title": "Strategy & transactions",
+                  "text": "Portfolio choices, acquisitions, disposals and carve-outs, tested against the cash they actually release."
+                },
+                {
+                  "icon": "none",
+                  "title": "Risk & regulation",
+                  "text": "Capital, conduct and resilience rules turned into plans a board can approve and a regulator can follow."
+                },
+                {
+                  "icon": "none",
+                  "title": "Finance transformation",
+                  "text": "Reporting, planning and treasury redesigned around fewer systems and one version of the figures."
+                },
+                {
+                  "icon": "none",
+                  "title": "Governance & disputes",
+                  "text": "Board effectiveness, shareholder agreements and the quiet work that keeps a disagreement from becoming a dispute."
+                }
+              ],
+              "columns": "4"
+            },
+            "variant": "numbered"
+          },
+          {
+            "id": "a7",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "All practice areas",
+                  "link": {
+                    "type": "page",
+                    "pageId": "practice"
+                  },
+                  "style": "link"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a11",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "band",
+        "children": [
+          {
+            "id": "a9",
+            "type": "heading",
+            "settings": {
+              "text": "03 — How we work",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "display"
+          },
+          {
+            "id": "a10",
+            "type": "richText",
+            "settings": {
+              "body": "We take fewer engagements so that every one has a partner in the room. Reports are short, the working is attached, and the fee is agreed before the first meeting. If the answer is that you should not proceed, we will say so in writing.",
+              "align": "left",
+              "width": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a18",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a15",
+            "type": "heading",
+            "settings": {
+              "text": "04 — Selected work",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a16",
+            "type": "grid",
+            "settings": {
+              "columns": "3",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "a12",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Regional insurer",
+                  "title": "Releasing capital without selling the franchise",
+                  "challengeLabel": "Challenge",
+                  "challenge": "A solvency ratio close to the internal floor, and three divisions that each claimed to be core.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A phased disposal plan that returned the ratio to target in 14 months.",
+                  "figure": "€410m",
+                  "figureLabel": "Capital released over two years",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a13",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Listed logistics group",
+                  "title": "One close calendar for nine countries",
+                  "challengeLabel": "Challenge",
+                  "challenge": "Nine local closes, four ledgers and a reporting pack that was reconciled by hand each quarter.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A single close at day six, signed off by group and local finance together.",
+                  "figure": "9 → 6",
+                  "figureLabel": "Working days to close",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              },
+              {
+                "id": "a14",
+                "type": "atlas:case",
+                "settings": {
+                  "sector": "Family-owned manufacturer",
+                  "title": "A shareholder agreement written for the next generation",
+                  "challengeLabel": "Challenge",
+                  "challenge": "Three branches of one family, no agreed way to value a share or to leave.",
+                  "outcomeLabel": "Outcome",
+                  "outcome": "A signed agreement and an independent valuation formula, reached without litigation.",
+                  "figure": "0",
+                  "figureLabel": "Disputes in the six years since",
+                  "url": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "linkLabel": "Read the case"
+                }
+              }
+            ]
+          },
+          {
+            "id": "a17",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "All case studies",
+                  "link": {
+                    "type": "page",
+                    "pageId": "cases"
+                  },
+                  "style": "link"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a20",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "hair",
+        "children": [
+          {
+            "id": "a19",
+            "type": "testimonials",
+            "settings": {
+              "variant": "quote",
+              "title": "",
+              "items": [
+                {
+                  "quote": "They told us not to do the deal we had spent a year preparing. The working was on the table, the logic was sound, and six months later we understood why it mattered.",
+                  "name": "Marta Lindqvist",
+                  "role": "Chair of the audit committee, a listed logistics group",
+                  "photo": ""
+                }
+              ],
+              "columns": "1"
+            },
+            "variant": "margin"
+          }
+        ]
+      },
+      {
+        "id": "a24",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "ruled",
+        "children": [
+          {
+            "id": "a21",
+            "type": "heading",
+            "settings": {
+              "text": "05 — Insights",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a22",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "items": [
+                {
+                  "title": "What a covenant waiver really costs",
+                  "text": "Treasury · 9 min · 12 December 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Reading the new operational resilience rules as a board member",
+                  "text": "Regulation · 11 min · 28 November 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                },
+                {
+                  "title": "Carve-outs: the first hundred days are the whole deal",
+                  "text": "Transactions · 14 min · 6 November 2026",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "linkLabel": "Read"
+                }
+              ],
+              "columns": "2",
+              "style": "plain"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "a23",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "All insights",
+                  "link": {
+                    "type": "page",
+                    "pageId": "insights"
+                  },
+                  "style": "link"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a25",
+        "type": "cta",
+        "settings": {
+          "variant": "split",
+          "title": "Bring us the question you cannot yet put a number on.",
+          "text": "A first conversation with a partner is free of charge and under no obligation. We will tell you honestly whether we are the right firm.",
+          "primaryLabel": "Speak to a partner",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "card",
+          "secondaryLabel": "Read the cases",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "cases"
+          }
+        },
+        "variant": "navy"
+      }
+    ]
+  }
+}
