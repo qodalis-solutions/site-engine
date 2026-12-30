@@ -26,6 +26,8 @@ function applyChanges(base: VFile[], changes: ReturnType<typeof packageCases>[nu
 }
 import { blockMarkupCases, buildCase, packCases, svgCases, zipCases } from '../scripts/site-theme-security-cases';
 import { checkBlockMarkup } from '../src/script-forms';
+import { validateSiteScripts } from '../src/site-scripts';
+import { presetCases, scriptsBuildCases, scriptsValidationCases } from '../scripts/site-scripts-cases';
 import { readZip, ZipError } from '../src/zip';
 
 describe('vectors/site-theme', () => {
@@ -99,7 +101,7 @@ describe('vectors/site-theme', () => {
 
     it('script forms', () => {
         for (const c of scriptFormCases()) {
-            const r = checkBuiltScripts(c.html, c.allowed);
+            const r = checkBuiltScripts(c.html, c.allowed, c.site ?? []);
             expect(r.ok, `${c.name}: ${r.message}`).toBe(c.ok);
             expect(r.code, c.name).toBe(c.code);
             if (c.ok) {
@@ -148,5 +150,21 @@ describe('vectors/site-theme (review of 2026-12-30)', () => {
         expect(c.files.every((f) => f.path.startsWith('/assets/') ? /\/assets\/(?:theme|pack\.shop|site)\.[0-9a-f]{12,20}\.[a-z0-9]+$/.test(f.path) : true)).toBe(true);
         expect(c.scripts['/']).toHaveLength(2);
         expect(c.scripts['/about']).toHaveLength(1);
+    });
+
+    it('site scripts: validation, presets, builds', () => {
+        for (const c of scriptsValidationCases()) {
+            expect(validateSiteScripts(c.scripts, c.pageIds ? { pageIds: c.pageIds } : {}).map((e) => ({ path: e.path, code: e.code })), c.name).toEqual(c.errors);
+        }
+        const { cases } = presetCases();
+        expect(cases).toHaveLength(10);
+        for (const c of scriptsBuildCases()) {
+            const out = buildSite(c.bundle);
+            expect(out.scriptHosts, c.name).toEqual(c.scriptHosts);
+            expect(out.files.filter((f) => /^\/assets\/site\.[0-9a-f]{20}\.js$/.test(f.path)).map((f) => f.path), c.name).toEqual(c.scriptFiles.map((f) => f.path));
+            for (const p of c.pages) {
+                expect(out.files.find((f) => f.path === p.path)?.content, `${c.name} ${p.path}`).toBe(p.html);
+            }
+        }
     });
 });

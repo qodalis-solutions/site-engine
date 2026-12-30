@@ -1,5 +1,130 @@
 [
   {
+    "name": "S1: an absolute address is refused for a theme or pack script",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"https://widget.example.com/w.js\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "invalid_script_address"
+  },
+  {
+    "name": "S1: a site script that the list does not name",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"https://widget.example.com/w.js\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://other.example.com/o.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "S1: a site script with attributes, after the theme script",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script>\n<script src=\"https://widget.example.com/w.js\" async crossorigin=\"anonymous\" integrity=\"sha384-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\" data-k=\"a&amp;b\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js",
+      "https://widget.example.com/w.js"
+    ]
+  },
+  {
+    "name": "S1: a site file script",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p><script src=\"/site/assets/site.0123456789abcdef0123.js\"></script></body></html>",
+    "allowed": [],
+    "site": [
+      "/site/assets/site.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/site.0123456789abcdef0123.js"
+    ]
+  },
+  {
+    "name": "S1: the address of the site list must be a script address of the site",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "http://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "invalid_script_address"
+  },
+  {
+    "name": "S1: a site script with inline code",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"https://widget.example.com/w.js\">alert(1)</script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "S1: a site script with an event handler",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"https://widget.example.com/w.js\" onload=\"x()\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "S1: a site script with an attribute that is not on the list",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"https://widget.example.com/w.js\" nonce=\"a\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "S1: a consent script",
+    "html": "<!doctype html><html><head><title>x</title><script type=\"text/plain\" data-qs-consent=\"analytics\" data-src=\"https://widget.example.com/w.js\" async></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "https://widget.example.com/w.js"
+    ]
+  },
+  {
+    "name": "S1: a consent script with a category that does not exist",
+    "html": "<!doctype html><html><head><title>x</title><script type=\"text/plain\" data-qs-consent=\"ads\" data-src=\"https://widget.example.com/w.js\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "S1: a consent script that also has a src",
+    "html": "<!doctype html><html><head><title>x</title><script type=\"text/plain\" data-qs-consent=\"analytics\" src=\"https://widget.example.com/w.js\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "site": [
+      "https://widget.example.com/w.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "S1: attributionsrc, ping and a wide referrerpolicy are never in a built page",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"/x\" attributionsrc>x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
     "name": "N3: attributionsrc on an img",
     "html": "<!doctype html><html><head><title>x</title></head><body><img src=\"/a.png\" alt=\"\" attributionsrc=\"https://evil.example/x\"></body></html>",
     "allowed": [],

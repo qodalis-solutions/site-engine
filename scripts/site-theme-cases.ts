@@ -496,6 +496,8 @@ export interface ScriptFormCase {
     html: string;
     /** The addresses of the scripts of the version the page was built with. */
     allowed: string[];
+    /** The addresses of the scripts of the site's own list (they may be absolute https addresses); default none. */
+    site?: string[];
     ok: boolean;
     code?: string;
     /** For an accepted page: the allowed scripts it links, in the order of the page. */
@@ -511,6 +513,100 @@ export function scriptFormCases(): ScriptFormCase[] {
     const no = (name: string, html: string, allowed: string[], code = 'script_not_allowed'): ScriptFormCase => ({ name, html, allowed, ok: false, code });
     const markup = (name: string, html: string, allowed: string[] = []): ScriptFormCase => no(name, html, allowed, 'markup_not_allowed');
     return [
+        {
+            name: 'S1: an absolute address is refused for a theme or pack script',
+            html: page('<script src="https://widget.example.com/w.js" defer></script>'),
+            allowed: ['https://widget.example.com/w.js'],
+            ok: false,
+            code: 'invalid_script_address',
+        },
+        {
+            name: 'S1: a site script that the list does not name',
+            html: page('<script src="https://widget.example.com/w.js"></script>'),
+            allowed: [],
+            site: ['https://other.example.com/o.js'],
+            ok: false,
+            code: 'script_not_allowed',
+        },
+        {
+            name: 'S1: a site script with attributes, after the theme script',
+            html: page(tag(T) + '\n<script src="https://widget.example.com/w.js" async crossorigin="anonymous" integrity="sha384-' + 'A'.repeat(64) + '" data-k="a&amp;b"></script>'),
+            allowed: [T],
+            site: ['https://widget.example.com/w.js'],
+            ok: true,
+            scripts: [T, 'https://widget.example.com/w.js'],
+        },
+        {
+            name: 'S1: a site file script',
+            html: page('', '<p>hi</p><script src="/site/assets/site.0123456789abcdef0123.js"></script>'),
+            allowed: [],
+            site: ['/site/assets/site.0123456789abcdef0123.js'],
+            ok: true,
+            scripts: ['/site/assets/site.0123456789abcdef0123.js'],
+        },
+        {
+            name: 'S1: the address of the site list must be a script address of the site',
+            html: page(''),
+            allowed: [],
+            site: ['http://widget.example.com/w.js'],
+            ok: false,
+            code: 'invalid_script_address',
+        },
+        {
+            name: 'S1: a site script with inline code',
+            html: page('<script src="https://widget.example.com/w.js">alert(1)</script>'),
+            allowed: [],
+            site: ['https://widget.example.com/w.js'],
+            ok: false,
+            code: 'script_not_allowed',
+        },
+        {
+            name: 'S1: a site script with an event handler',
+            html: page('<script src="https://widget.example.com/w.js" onload="x()"></script>'),
+            allowed: [],
+            site: ['https://widget.example.com/w.js'],
+            ok: false,
+            code: 'script_not_allowed',
+        },
+        {
+            name: 'S1: a site script with an attribute that is not on the list',
+            html: page('<script src="https://widget.example.com/w.js" nonce="a"></script>'),
+            allowed: [],
+            site: ['https://widget.example.com/w.js'],
+            ok: false,
+            code: 'script_not_allowed',
+        },
+        {
+            name: 'S1: a consent script',
+            html: page('<script type="text/plain" data-qs-consent="analytics" data-src="https://widget.example.com/w.js" async></script>'),
+            allowed: [],
+            site: ['https://widget.example.com/w.js'],
+            ok: true,
+            scripts: ['https://widget.example.com/w.js'],
+        },
+        {
+            name: 'S1: a consent script with a category that does not exist',
+            html: page('<script type="text/plain" data-qs-consent="ads" data-src="https://widget.example.com/w.js"></script>'),
+            allowed: [],
+            site: ['https://widget.example.com/w.js'],
+            ok: false,
+            code: 'script_not_allowed',
+        },
+        {
+            name: 'S1: a consent script that also has a src',
+            html: page('<script type="text/plain" data-qs-consent="analytics" src="https://widget.example.com/w.js"></script>'),
+            allowed: [],
+            site: ['https://widget.example.com/w.js'],
+            ok: false,
+            code: 'script_not_allowed',
+        },
+        {
+            name: 'S1: attributionsrc, ping and a wide referrerpolicy are never in a built page',
+            html: page('', '<a href="/x" attributionsrc>x</a>'),
+            allowed: [],
+            ok: false,
+            code: 'markup_not_allowed',
+        },
         markup('N3: attributionsrc on an img', page('', '<img src="/a.png" alt="" attributionsrc="https://evil.example/x">')),
         markup('N3: attributionsrc without a value', page('', '<a href="/x" attributionsrc>x</a>')),
         markup('N3: ping', page('', '<a href="/x" ping="https://evil.example/p">x</a>')),

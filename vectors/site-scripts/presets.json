@@ -1,0 +1,397 @@
+{
+  "presets": [
+    {
+      "id": "ga4",
+      "label": "Google Analytics 4",
+      "description": "Page views and events with Google Analytics (gtag.js).",
+      "values": [
+        {
+          "name": "measurementId",
+          "label": "Measurement ID",
+          "pattern": "^G-[A-Z0-9]{4,14}$",
+          "example": "G-ABC123DEF4",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "analytics.google.com",
+        "region1.google-analytics.com"
+      ],
+      "suggestedConsent": "analytics"
+    },
+    {
+      "id": "gtm",
+      "label": "Google Tag Manager",
+      "description": "The container loader of Google Tag Manager (without the noscript frame).",
+      "values": [
+        {
+          "name": "containerId",
+          "label": "Container ID",
+          "pattern": "^GTM-[A-Z0-9]{4,10}$",
+          "example": "GTM-ABC1234",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "analytics.google.com",
+        "region1.google-analytics.com"
+      ],
+      "suggestedConsent": "analytics"
+    },
+    {
+      "id": "plausible",
+      "label": "Plausible",
+      "description": "Privacy-friendly analytics, no cookies.",
+      "values": [
+        {
+          "name": "domain",
+          "label": "Site domain",
+          "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$",
+          "example": "example.com",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "plausible.io"
+      ],
+      "suggestedConsent": "none"
+    },
+    {
+      "id": "matomo",
+      "label": "Matomo",
+      "description": "Matomo, on your own server or on Matomo Cloud.",
+      "values": [
+        {
+          "name": "url",
+          "label": "Matomo address",
+          "pattern": "^https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+(:[0-9]{1,5})?(/[A-Za-z0-9._~-]+)*/?$",
+          "example": "https://analytics.example.com/",
+          "required": true
+        },
+        {
+          "name": "siteId",
+          "label": "Site ID",
+          "pattern": "^[0-9]{1,9}$",
+          "example": "1",
+          "required": true
+        }
+      ],
+      "hosts": [],
+      "hostFrom": "url",
+      "suggestedConsent": "analytics"
+    },
+    {
+      "id": "umami",
+      "label": "Umami",
+      "description": "Umami analytics, on Umami Cloud or your own server.",
+      "values": [
+        {
+          "name": "websiteId",
+          "label": "Website ID",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "example": "9f3b1c2e-1a2b-4c3d-8e9f-0a1b2c3d4e5f",
+          "required": true
+        },
+        {
+          "name": "scriptUrl",
+          "label": "Script address",
+          "pattern": "^https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+(:[0-9]{1,5})?(/[A-Za-z0-9._~-]+)*\\.js$",
+          "example": "https://cloud.umami.is/script.js",
+          "required": false,
+          "default": "https://cloud.umami.is/script.js"
+        }
+      ],
+      "hosts": [],
+      "hostFrom": "scriptUrl",
+      "suggestedConsent": "none"
+    },
+    {
+      "id": "fathom",
+      "label": "Fathom",
+      "description": "Privacy-friendly analytics, no cookies.",
+      "values": [
+        {
+          "name": "siteId",
+          "label": "Site ID",
+          "pattern": "^[A-Z]{4,12}$",
+          "example": "ABCDEFGH",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "cdn.usefathom.com"
+      ],
+      "suggestedConsent": "none"
+    },
+    {
+      "id": "clarity",
+      "label": "Microsoft Clarity",
+      "description": "Session recordings and heatmaps.",
+      "values": [
+        {
+          "name": "projectId",
+          "label": "Project ID",
+          "pattern": "^[a-z0-9]{8,12}$",
+          "example": "abcdefghij",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "www.clarity.ms",
+        "c.clarity.ms"
+      ],
+      "suggestedConsent": "analytics"
+    },
+    {
+      "id": "meta-pixel",
+      "label": "Meta Pixel",
+      "description": "The Meta (Facebook) pixel: page views.",
+      "values": [
+        {
+          "name": "pixelId",
+          "label": "Pixel ID",
+          "pattern": "^[0-9]{8,20}$",
+          "example": "123456789012345",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "connect.facebook.net",
+        "www.facebook.com"
+      ],
+      "suggestedConsent": "marketing"
+    },
+    {
+      "id": "hotjar",
+      "label": "Hotjar",
+      "description": "Heatmaps and recordings.",
+      "values": [
+        {
+          "name": "siteId",
+          "label": "Site ID",
+          "pattern": "^[0-9]{4,10}$",
+          "example": "1234567",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "static.hotjar.com",
+        "script.hotjar.com",
+        "vars.hotjar.com",
+        "in.hotjar.com"
+      ],
+      "suggestedConsent": "analytics"
+    },
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare Web Analytics",
+      "description": "Cloudflare's beacon, no cookies.",
+      "values": [
+        {
+          "name": "token",
+          "label": "Token",
+          "pattern": "^[0-9a-f]{32}$",
+          "example": "0123456789abcdef0123456789abcdef",
+          "required": true
+        }
+      ],
+      "hosts": [
+        "static.cloudflareinsights.com",
+        "cloudflareinsights.com"
+      ],
+      "suggestedConsent": "none"
+    }
+  ],
+  "cases": [
+    {
+      "id": "ga4",
+      "values": {
+        "measurementId": "G-ABC123DEF4"
+      },
+      "hosts": [
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "analytics.google.com",
+        "region1.google-analytics.com"
+      ],
+      "parts": [
+        {
+          "kind": "external",
+          "src": "https://www.googletagmanager.com/gtag/js?id=G-ABC123DEF4",
+          "attributes": {
+            "async": true
+          }
+        },
+        {
+          "kind": "code",
+          "code": "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',\"G-ABC123DEF4\");\n"
+        }
+      ]
+    },
+    {
+      "id": "gtm",
+      "values": {
+        "containerId": "GTM-ABC1234"
+      },
+      "hosts": [
+        "www.googletagmanager.com",
+        "www.google-analytics.com",
+        "analytics.google.com",
+        "region1.google-analytics.com"
+      ],
+      "parts": [
+        {
+          "kind": "code",
+          "code": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',\"GTM-ABC1234\");\n"
+        }
+      ]
+    },
+    {
+      "id": "plausible",
+      "values": {
+        "domain": "example.com"
+      },
+      "hosts": [
+        "plausible.io"
+      ],
+      "parts": [
+        {
+          "kind": "external",
+          "src": "https://plausible.io/js/script.js",
+          "attributes": {
+            "defer": true,
+            "data-domain": "example.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "matomo",
+      "values": {
+        "url": "https://stats.example.com",
+        "siteId": "3"
+      },
+      "hosts": [
+        "stats.example.com"
+      ],
+      "parts": [
+        {
+          "kind": "code",
+          "code": "var _paq=window._paq=window._paq||[];_paq.push(['trackPageView']);_paq.push(['enableLinkTracking']);(function(){var u=\"https://stats.example.com/\";_paq.push(['setTrackerUrl',u+'matomo.php']);_paq.push(['setSiteId',\"3\"]);var d=document,g=d.createElement('script'),s=d.getElementsByTagName('script')[0];g.async=true;g.src=u+'matomo.js';s.parentNode.insertBefore(g,s);})();\n"
+        }
+      ]
+    },
+    {
+      "id": "umami",
+      "values": {
+        "websiteId": "9f3b1c2e-1a2b-4c3d-8e9f-0a1b2c3d4e5f"
+      },
+      "hosts": [
+        "cloud.umami.is"
+      ],
+      "parts": [
+        {
+          "kind": "external",
+          "src": "https://cloud.umami.is/script.js",
+          "attributes": {
+            "defer": true,
+            "data-website-id": "9f3b1c2e-1a2b-4c3d-8e9f-0a1b2c3d4e5f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fathom",
+      "values": {
+        "siteId": "ABCDEFGH"
+      },
+      "hosts": [
+        "cdn.usefathom.com"
+      ],
+      "parts": [
+        {
+          "kind": "external",
+          "src": "https://cdn.usefathom.com/script.js",
+          "attributes": {
+            "defer": true,
+            "data-site": "ABCDEFGH"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarity",
+      "values": {
+        "projectId": "abcdefghij"
+      },
+      "hosts": [
+        "www.clarity.ms",
+        "c.clarity.ms"
+      ],
+      "parts": [
+        {
+          "kind": "code",
+          "code": "(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,\"clarity\",\"script\",\"abcdefghij\");\n"
+        }
+      ]
+    },
+    {
+      "id": "meta-pixel",
+      "values": {
+        "pixelId": "123456789012345"
+      },
+      "hosts": [
+        "connect.facebook.net",
+        "www.facebook.com"
+      ],
+      "parts": [
+        {
+          "kind": "code",
+          "code": "!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',\"123456789012345\");fbq('track','PageView');\n"
+        }
+      ]
+    },
+    {
+      "id": "hotjar",
+      "values": {
+        "siteId": "1234567"
+      },
+      "hosts": [
+        "static.hotjar.com",
+        "script.hotjar.com",
+        "vars.hotjar.com",
+        "in.hotjar.com"
+      ],
+      "parts": [
+        {
+          "kind": "code",
+          "code": "(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:1234567,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');\n"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "values": {
+        "token": "0123456789abcdef0123456789abcdef"
+      },
+      "hosts": [
+        "static.cloudflareinsights.com",
+        "cloudflareinsights.com"
+      ],
+      "parts": [
+        {
+          "kind": "external",
+          "src": "https://static.cloudflareinsights.com/beacon.min.js",
+          "attributes": {
+            "defer": true,
+            "data-cf-beacon": "{\"token\":\"0123456789abcdef0123456789abcdef\"}"
+          }
+        }
+      ]
+    }
+  ]
+}

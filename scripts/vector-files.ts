@@ -9,6 +9,7 @@ import { warningsCases } from './warnings-cases';
 import { partsCases } from './parts-cases';
 import { themeCases } from './theme-cases';
 import { validationCases } from './validation-cases';
+import { presetCases, scriptsBuildCases, scriptsValidationCases } from './site-scripts-cases';
 import { blockMarkupCases, buildCase, packCases, svgCases, zipCases } from './site-theme-security-cases';
 import { cssCases, exampleFiles, packageCases, scriptFormCases, templateCheckCases, templateRenderCases } from './site-theme-cases';
 
@@ -74,6 +75,9 @@ export function siteThemeVectorFiles(): Record<string, string> {
         'site-theme/packs.json': json(packCases()),
         'site-theme/zip.json': json(zipCases()),
         'site-theme/block-markup.json': json(blockMarkupCases()),
+        'site-scripts/validation.json': json(scriptsValidationCases()),
+        'site-scripts/presets.json': json(presetCases()),
+        'site-scripts/build.json': json(scriptsBuildCases()),
         'site-theme/build.json': json(buildCase()),
     };
 }

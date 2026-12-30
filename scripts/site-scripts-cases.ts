@@ -1,0 +1,118 @@
+// Cases of "Site scripts" (the scripts a site's owner adds), for the Python and .NET ports. Written by hand; the engine agrees.
+import { siteScriptPresets } from '../src/site-script-presets';
+import { renderPreset, presetHosts } from '../src/site-script-presets';
+import { sha256Hex } from '../src/sha256';
+import { validateSiteScripts } from '../src/site-scripts';
+import { buildSite } from '../src/site';
+import type { SiteBundle, SiteScript } from '../src/types';
+import { block, doc, makeBundle, makePage } from './fixtures';
+
+const base = { enabled: true, placement: 'head', pages: 'all', consent: 'none' } as const;
+const ext = (over: Record<string, unknown> = {}): unknown => ({ id: 'e1', name: 'Widget', kind: 'external', src: 'https://widget.example.com/w.js', ...base, ...over });
+const cod = (over: Record<string, unknown> = {}): unknown => ({ id: 'c1', name: 'Mine', kind: 'code', code: 'x=1', ...base, ...over });
+const pre = (preset: string, values: Record<string, string>, over: Record<string, unknown> = {}): unknown => ({ id: 'p1', name: preset, kind: 'preset', preset, values, ...base, ...over });
+
+export interface ScriptsValidationCase {
+    name: string;
+    scripts: unknown;
+    pageIds?: string[];
+    errors: Array<{ path: string; code: string }>;
+}
+
+export function scriptsValidationCases(): ScriptsValidationCase[] {
+    const c = (name: string, scripts: unknown, errors: Array<[string, string]> = [], pageIds?: string[]): ScriptsValidationCase => ({ name, scripts, ...(pageIds ? { pageIds } : {}), errors: errors.map(([path, code]) => ({ path, code })) });
+    const out: ScriptsValidationCase[] = [
+        c('no list', undefined),
+        c('an empty list', []),
+        c('the three kinds', [ext(), cod(), pre('ga4', { measurementId: 'G-ABC123DEF4' }, { id: 'p1', consent: 'analytics' })]),
+        c('not a list', 'x', [['scripts', 'invalid_type']]),
+        c('21 scripts', Array.from({ length: 21 }, (_, i) => ext({ id: `e${i}` })), [['scripts', 'too_many_scripts']]),
+        c('an entry that is not an object', [1], [['scripts[0]', 'invalid_script']]),
+        c('a duplicate id', [ext(), ext()], [['scripts[1].id', 'duplicate_script_id']]),
+        c('a bad id', [ext({ id: 'a b' })], [['scripts[0].id', 'invalid_script_id']]),
+        c('an empty name', [ext({ name: '' })], [['scripts[0].name', 'invalid_script_name']]),
+        c('enabled is not a boolean', [ext({ enabled: 1 })], [['scripts[0].enabled', 'invalid_type']]),
+        c('a bad placement', [ext({ placement: 'top' })], [['scripts[0].placement', 'invalid_placement']]),
+        c('a bad consent', [ext({ consent: 'ads' })], [['scripts[0].consent', 'invalid_consent']]),
+        c('a bad kind', [ext({ kind: 'x' })], [['scripts[0].kind', 'invalid_kind']]),
+        c('pages only, known', [ext({ pages: { only: ['P1'] } })], [], ['P1']),
+        c('pages except, unknown', [ext({ pages: { except: ['P9'] } })], [['scripts[0].pages', 'unknown_page']], ['P1']),
+        c('pages that are neither', [ext({ pages: { only: ['P1'], except: [] } })], [['scripts[0].pages', 'invalid_pages']]),
+        c('http src', [ext({ src: 'http://a.example.com/x.js' })], [['scripts[0].src', 'invalid_src']]),
+        c('protocol relative src', [ext({ src: '//a.example.com/x.js' })], [['scripts[0].src', 'invalid_src']]),
+        c('src with credentials', [ext({ src: 'https://u:p@a.example.com/x.js' })], [['scripts[0].src', 'invalid_src']]),
+        c('src with a quote', [ext({ src: 'https://a.example.com/"x' })], [['scripts[0].src', 'invalid_src']]),
+        c('src with a port, a query and a fragment', [ext({ src: 'https://a.example.com:8443/x.js?id=1#a' })]),
+        c('attributes that are allowed', [ext({ attributes: { async: true, defer: true, type: 'module', crossorigin: 'anonymous', integrity: 'sha384-' + 'A'.repeat(64), 'data-site': 'x' } })]),
+        c('an event handler attribute', [ext({ attributes: { onload: 'x()' } })], [['scripts[0].attributes.onload', 'invalid_script_attribute']]),
+        c('a type that is not module', [ext({ attributes: { type: 'text/javascript' } })], [['scripts[0].attributes.type', 'invalid_script_attribute']]),
+        c('data-qs-* is the engine\'s', [ext({ attributes: { 'data-qs-consent': 'x' } })], [['scripts[0].attributes.data-qs-consent', 'invalid_script_attribute']]),
+        c('a bad integrity', [ext({ attributes: { integrity: 'md5-abc' } })], [['scripts[0].attributes.integrity', 'invalid_integrity']]),
+        c('code at the limit', [cod({ code: 'a'.repeat(64 * 1024) })]),
+        c('code over the limit', [cod({ code: 'a'.repeat(64 * 1024 + 1) })], [['scripts[0].code', 'code_too_large']]),
+        c('code that is not text', [cod({ code: 5 })], [['scripts[0].code', 'invalid_code']]),
+        c('a field of another kind', [ext({ code: 'x' })], [['scripts[0].code', 'unexpected_field']]),
+        c('an unknown preset', [pre('nope', {})], [['scripts[0].preset', 'unknown_preset']]),
+        c('a missing value', [pre('ga4', {})], [['scripts[0].values.measurementId', 'missing_preset_value']]),
+        c('a bad value', [pre('ga4', { measurementId: "x');alert(1);('" })], [['scripts[0].values.measurementId', 'invalid_preset_value']]),
+        c('an unknown value', [pre('ga4', { measurementId: 'G-ABC123DEF4', x: 'y' })], [['scripts[0].values.x', 'unknown_preset_value']]),
+    ];
+    return out;
+}
+
+export interface PresetCase {
+    id: string;
+    values: Record<string, string>;
+    hosts: string[];
+    parts: ReturnType<typeof renderPreset>;
+}
+
+const GOOD: Record<string, Record<string, string>> = {
+    ga4: { measurementId: 'G-ABC123DEF4' },
+    gtm: { containerId: 'GTM-ABC1234' },
+    plausible: { domain: 'example.com' },
+    matomo: { url: 'https://stats.example.com', siteId: '3' },
+    umami: { websiteId: '9f3b1c2e-1a2b-4c3d-8e9f-0a1b2c3d4e5f' },
+    fathom: { siteId: 'ABCDEFGH' },
+    clarity: { projectId: 'abcdefghij' },
+    'meta-pixel': { pixelId: '123456789012345' },
+    hotjar: { siteId: '1234567' },
+    cloudflare: { token: '0123456789abcdef0123456789abcdef' },
+};
+
+/** The catalogue and what every preset writes for the example values. */
+export function presetCases(): { presets: typeof siteScriptPresets; cases: PresetCase[] } {
+    return { presets: siteScriptPresets, cases: Object.entries(GOOD).map(([id, values]) => ({ id, values, hosts: presetHosts(id, values), parts: renderPreset(id, values) })) };
+}
+
+export interface ScriptsBuildCase {
+    name: string;
+    bundle: SiteBundle;
+    scriptHosts: string[];
+    /** Every file the site's scripts add: path and the SHA-256 (hex) of the content. */
+    scriptFiles: Array<{ path: string; sha256: string }>;
+    /** The pages (path, HTML) that differ from a build without the scripts. */
+    pages: Array<{ path: string; html: string }>;
+}
+
+export function scriptsBuildCases(): ScriptsBuildCase[] {
+    const mk = (scripts: unknown[], over: Record<string, unknown> = {}): SiteBundle =>
+        makeBundle({ homePageId: 'P1', basePath: '/site', scripts: scripts as SiteScript[], ...over } as never, [makePage('P1', '/', 'Home', doc(block('h', 'hero', { title: 'Hi' }))), makePage('P2', '/about', 'About', doc(block('t', 'richText', { body: 'About' })))]);
+    const run = (name: string, bundle: SiteBundle): ScriptsBuildCase => {
+        const out = buildSite(bundle);
+        return {
+            name,
+            bundle,
+            scriptHosts: out.scriptHosts,
+            scriptFiles: out.files.filter((f) => /^\/assets\/site\.[0-9a-f]{20}\.js$/.test(f.path)).map((f) => ({ path: f.path, sha256: sha256Hex(f.content) })),
+            pages: out.files.filter((f) => f.contentType === 'text/html').map((f) => ({ path: f.path, html: f.content })),
+        };
+    };
+    return [
+        run('external at the head, code at the end of the body', mk([ext(), cod({ placement: 'bodyEnd' })])),
+        run('a preset: external and inline part', mk([pre('ga4', { measurementId: 'G-ABC123DEF4' })])),
+        run('the page filter and a disabled script', mk([ext({ id: 'a', src: 'https://a.example.com/a.js', pages: { only: ['P2'] } }), ext({ id: 'b', src: 'https://b.example.com/b.js', pages: { except: ['P2'] } }), ext({ id: 'c', src: 'https://c.example.com/c.js', enabled: false })])),
+        run('consent: text/plain scripts and the consent file', mk([ext({ consent: 'analytics' }), cod({ consent: 'marketing', placement: 'bodyEnd' })], { language: 'de', consent: { accept: 'Ja' } })),
+        run('no script, no file', mk([])),
+    ];
+}
