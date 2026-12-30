@@ -43,6 +43,25 @@ export function removeNul(s: string): string {
 }
 
 /** UTF-8 bytes of a string (lone surrogates become U+FFFD, like TextEncoder). */
+/** The length of a string in UTF-8 bytes (a lone surrogate is 3, as U+FFFD). */
+export function utf8Length(s: string): number {
+    let n = 0;
+    for (let i = 0; i < s.length; i++) {
+        const c = s.charCodeAt(i);
+        if (c < 0x80) {
+            n += 1;
+        } else if (c < 0x800) {
+            n += 2;
+        } else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length && s.charCodeAt(i + 1) >= 0xdc00 && s.charCodeAt(i + 1) <= 0xdfff) {
+            n += 4;
+            i++;
+        } else {
+            n += 3;
+        }
+    }
+    return n;
+}
+
 export function utf8Bytes(s: string): number[] {
     const out: number[] = [];
     for (let i = 0; i < s.length; i++) {

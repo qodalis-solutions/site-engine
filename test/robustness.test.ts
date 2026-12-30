@@ -158,9 +158,9 @@ describe('normalizeDocument safety', () => {
     it('never copies __proto__, constructor or prototype and touches no prototype', () => {
         const evil = JSON.parse('{"version":1,"blocks":[{"id":"a","type":"hero","settings":{"title":"T","__proto__":{"polluted":1},"constructor":{"prototype":{"polluted":2}}},"__proto__":{"polluted":3}}],"__proto__":{"polluted":4}}');
         const out = normalizeDocument(evil, catalog) as unknown as Record<string, unknown>;
-        expect(Object.keys(out)).toEqual(['version', 'blocks']);
+        expect(Object.keys(out)).toEqual(['blocks', 'version']);
         const b = (out.blocks as Array<Record<string, unknown>>)[0];
-        expect(Object.keys(b)).toEqual(['id', 'type', 'settings']);
+        expect(Object.keys(b)).toEqual(['id', 'settings', 'type']);
         expect(Object.keys(b.settings as object)).toEqual(['title']);
         expect(Object.getPrototypeOf(b.settings)).toBe(Object.prototype);
         expect(({} as Record<string, unknown>).polluted).toBeUndefined();

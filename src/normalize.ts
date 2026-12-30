@@ -1,13 +1,13 @@
 import type { BlockDefinition, Catalog, Field, PageDocument } from './types';
 import { hideOnToStyle } from './styles';
-import { isObject, removeNul } from './util';
+import { isObject, removeNul, sortedKeys } from './util';
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 
 /**
  * Step 1: a copy of the value without NUL characters in any string or object key. A key is cleaned first and the
  * cleaned key is then checked: `__proto__`, `constructor` and `prototype` are never copied. When two keys become
- * equal, the later one in the input's key order wins.
+ * equal, the later one wins in the order of the raw keys sorted by code point (never the order the language keeps them in).
  */
 function clean(value: unknown): unknown {
     if (typeof value === 'string') {
@@ -18,7 +18,7 @@ function clean(value: unknown): unknown {
     }
     if (isObject(value)) {
         const out: Record<string, unknown> = {};
-        for (const raw of Object.keys(value)) {
+        for (const raw of sortedKeys(value)) {
             const k = removeNul(raw);
             if (!FORBIDDEN_KEYS.has(k)) {
                 out[k] = clean(value[raw]);
@@ -62,7 +62,22 @@ function strip(node: unknown, defs: Map<string, BlockDefinition>): unknown {
             out[k] = v;
         }
     }
-    return moveHideOn(out);
+    return moveHeroLayout(moveHideOn(out));
+}
+
+const HERO_LAYOUT_TO_VARIANT: Record<string, string> = { centered: 'centered', split: 'image-right', 'image-background': 'image-behind' };
+
+/** A hero with the deprecated `layout` and no `variant` gets the matching `variant` (centered, image-right, image-behind) and loses `layout`. A hero with a `variant` keeps its `layout` untouched; an unknown `layout` stays for the validator. */
+function moveHeroLayout(node: Record<string, unknown>): Record<string, unknown> {
+    const s = node.settings;
+    if (node.type !== 'hero' || !isObject(s) || typeof s.layout !== 'string' || !Object.prototype.hasOwnProperty.call(HERO_LAYOUT_TO_VARIANT, s.layout)) {
+        return node;
+    }
+    if (s.variant !== undefined && s.variant !== null && s.variant !== '') {
+        return node;
+    }
+    const { layout, ...rest } = s;
+    return { ...node, settings: { ...rest, variant: HERO_LAYOUT_TO_VARIANT[layout] } };
 }
 
 /**

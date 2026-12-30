@@ -124,6 +124,7 @@ Limits: 500 blocks in all (nested ones count), nesting depth 6 (a `section`, the
 | nesting depth (a part's document counts from its own root: its first level is depth 1 wherever the `shared` block stands) | 6 | `too_deep` |
 | rows and columns of a `table` block (counted over the lines holding a `|`; over the limit: `too_many_items` at the body, and a build leaves the table out with a warning) | 100 rows, 12 columns | only the lines with a `|` are rendered |
 | `shared` blocks in one document | 20 | `too_many_shared` at `blocks` (the other errors are still reported) |
+| block HTML on one page (UTF-8 bytes, parts included) | 2 MB | once a page has passed it no further block is rendered; the same single `page_too_large` warning as the block budget |
 | blocks rendered on one page, the blocks of its header, footer and shared parts included | 2000 | the rest is left out, one warning per page: `Page <path>: page_too_large: ...` (`vectors/warnings.json`) |
 
 (Version 3.1.x had 300 and depth 3: documents that were valid stay valid.)
@@ -279,8 +280,13 @@ Servers run `normalizeDocument` first and validate its result. It has two steps,
 3. **Move `hideOn` into `style`.** A `hideOn` that is a list of `mobile`, `tablet` and `desktop` (any order, duplicates
    allowed) is removed and written as `style` (see "Styles"); one that is not such a list stays for the validator.
 
-Nothing else is changed: invalid values stay for the validator. `vectors/normalize.json` pins all of this
-(the order of keys in those files matters for the "later key wins" cases).
+4. **Move a hero's `layout` into `variant`.** A `hero` with the deprecated `layout` (`centered`, `split`, `image-background`)
+   and no `variant` (absent, `null` or `''`) gets `variant` `centered`, `image-right` or `image-behind` and loses `layout`.
+   A hero that has a `variant` keeps its `layout` as it is (the variant wins); a `layout` that is not an option stays for
+   the validator. Validation still accepts `layout` (deprecated), so a document that was not normalized stays valid.
+
+Nothing else is changed: invalid values stay for the validator. `vectors/normalize.json` pins all of this; keys that become
+equal after cleaning are resolved by sorting the raw keys by code point (the last wins), see "Portability rules".
 
 ### Themes
 
@@ -449,6 +455,9 @@ The vectors pin the results; these rules say how to get them in Python or C# wit
   `base`, `tablet`, `mobile` (those present), then every other top-level key sorted by code point; inside a set the keys are
   sorted by code point (`"10"` before `"2"`, U+FFFD before U+1F600: by code point, not by UTF-16 unit). The warnings of a bundle
   that follow a map (`media`, `collections`) are in the same sorted order. Vectors with integer-like, shuffled and astral keys pin it.
+- **Normalization does not depend on key order either.** When two keys become equal after NUL removal, the raw keys are
+  sorted by code point and the last one wins (`"ti\u0000tle"` sorts before `"title"`, so `title` wins, whatever order the
+  input lists them in). The output lists its keys in that order. Vectors with integer-like, shuffled and astral keys pin it.
 - **Every length limit counts code points**, never UTF-16 units: ids, labels, a style's `backgroundImage` (64), a font's `media`
   (64), a palette name (40). `validateTheme` and `resolveTheme` count the same way, so an emoji-only id of 64 characters is valid in both.
 - **Ports implement `validateDocument`, `validateTheme`, `validateChrome`, `validateParts` and `normalizeDocument` only.** Rendering,

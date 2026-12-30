@@ -215,6 +215,7 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         navNames: new Map(),
         carousels: 0,
         budgetWarned: false,
+        bytes: 0,
         part: null,
         builtin: false,
         sharedUses: new Map(),

@@ -686,4 +686,6 @@ export const MAX_DEPTH = 6;
 export const MAX_SHARED_BLOCKS = 20;
 /** A page renders at most this many blocks, the blocks of its header, footer and shared parts included; the rest is left out with a `page_too_large` warning. */
 export const MAX_RENDERED_BLOCKS = 2000;
+/** A page stops adding blocks once the HTML of its blocks passes this many bytes (UTF-8); same warning as the block budget. */
+export const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 export const MAX_DOCUMENT_BYTES = 512 * 1024;

@@ -445,7 +445,7 @@
             "title": "Everything in one page",
             "text": "A **bold** claim with a [link](/about) and a [page](https://example.org).",
             "image": "M1",
-            "layout": "split",
+            "variant": "image-right",
             "primaryLabel": "About us",
             "primaryLink": {
               "type": "page",
@@ -531,7 +531,7 @@
             "title": "A hero on an image",
             "text": "Text over the picture.",
             "image": "M1",
-            "layout": "image-background",
+            "variant": "image-behind",
             "primaryLabel": "Go",
             "primaryLink": {
               "type": "url",
@@ -1098,7 +1098,7 @@
             "title": "Everything in one page",
             "text": "A **bold** claim with a [link](/about) and a [page](https://example.org).",
             "image": "M1",
-            "layout": "split",
+            "variant": "image-right",
             "primaryLabel": "About us",
             "primaryLink": {
               "type": "page",
@@ -1184,7 +1184,7 @@
             "title": "A hero on an image",
             "text": "Text over the picture.",
             "image": "M1",
-            "layout": "image-background",
+            "variant": "image-behind",
             "primaryLabel": "Go",
             "primaryLink": {
               "type": "url",

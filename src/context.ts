@@ -24,6 +24,8 @@ export interface RenderCtx {
     navNames: Map<string, number>;
     carousels: number;
     budgetWarned: boolean;
+    /** The UTF-8 bytes of the block HTML rendered so far on this page, against `MAX_PAGE_BYTES`. */
+    bytes: number;
     /** How often each shared part has been used on this page. */
     sharedUses: Map<string, number>;
     /** Preview only: capture the HTML of the block with this id (and in this part: null = on the page itself). */

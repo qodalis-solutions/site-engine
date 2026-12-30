@@ -1,4 +1,4 @@
-import { catalog, MAX_DEPTH, MAX_RENDERED_BLOCKS } from './catalog';
+import { catalog, MAX_DEPTH, MAX_PAGE_BYTES, MAX_RENDERED_BLOCKS } from './catalog';
 import { Reader, firstCheckOfPart, hasBlockType, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
@@ -11,7 +11,7 @@ import { isValidAnchor } from './links';
 import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableLines, tableTooBig } from './table';
 import { menuHtml } from './menu';
 import { styleClasses } from './styles';
-import { isObject } from './util';
+import { isObject, utf8Length } from './util';
 import { validateDocument } from './validate';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
@@ -1043,10 +1043,10 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
         warn(ctx, node.id, `unknown block type "${node.type}"`);
         return ctx.preview ? placeholder(ctx, node.id, `Unknown block type "${node.type}"`, nested) : '';
     }
-    if (++ctx.rendered > MAX_RENDERED_BLOCKS) {
+    if (++ctx.rendered > MAX_RENDERED_BLOCKS || ctx.bytes > MAX_PAGE_BYTES) {
         if (!ctx.budgetWarned) {
             ctx.budgetWarned = true;
-            warn(ctx, null, `page_too_large: a page renders at most ${MAX_RENDERED_BLOCKS} blocks (parts included); the rest is left out`);
+            warn(ctx, null, `page_too_large: a page renders at most ${MAX_RENDERED_BLOCKS} blocks and ${MAX_PAGE_BYTES} bytes of block HTML (parts included); the rest is left out`);
         }
         return '';
     }
@@ -1058,7 +1058,10 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
     const block = node as unknown as BlockNode;
     const reader = new Reader(isObject(block.settings) ? block.settings : {}, def.fields, '', ctx.preview && !ctx.builtin);
     const before = ctx.warnings.length;
+    const startBytes = ctx.bytes;
     const html = render(block, reader, ctx, nested, depth);
+    // the block's own HTML: what its children already added is not counted twice
+    ctx.bytes += utf8Length(html) - (ctx.bytes - startBytes);
     if (html === '' && ctx.preview) {
         return placeholder(ctx, block.id, missingText(def, reader, ctx.warnings.slice(before)), nested);
     }
