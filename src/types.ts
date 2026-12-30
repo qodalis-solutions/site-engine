@@ -55,6 +55,8 @@ export type FieldType =
     | 'number'
     | 'boolean'
     | 'anchor'
+    /** A reference to an anchor of the page (`about`): rendered as `#about`, validated as an anchor name, never declared (a contents list refers to a heading; `anchor` declares it). */
+    | 'anchorRef'
     | 'select'
     | 'media'
     | 'link'

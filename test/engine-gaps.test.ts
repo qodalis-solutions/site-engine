@@ -89,3 +89,58 @@ describe('gap 3: a picture named by a package path carries its alt text as <fiel
         expect(packageMediaAlt({ imageAlt: 5 }, 'image')).toBeNull();
     });
 });
+
+import { compileTemplate, renderTemplate } from '../src/block-template';
+import { Reader } from '../src/context';
+import { catalogFor } from '../src/theme-blocks';
+import { validateDocument } from '../src/validate';
+import type { BlockPack, Field } from '../src/types';
+
+describe('gap 4: the field type anchorRef refers to an anchor and never declares one', () => {
+    const fields: Field[] = [
+        { name: 'id', label: 'Id', type: 'anchor' },
+        { name: 'target', label: 'Target', type: 'anchorRef' },
+    ];
+    const pack: BlockPack = {
+        id: 'shop',
+        name: 'Shop',
+        blocks: [
+            { type: 'shop:part', name: 'Part', category: 'Shop', template: 'blocks/a.html', fields: [fields[0]] },
+            { type: 'shop:toc', name: 'Toc', category: 'Shop', template: 'blocks/b.html', fields: [fields[1]] },
+        ],
+        files: [
+            { path: 'blocks/a.html', content: '<section>x</section>' },
+            { path: 'blocks/b.html', content: '<nav><a href="{{target}}">Go</a></nav>' },
+        ],
+    };
+    const cat = catalogFor(null, [pack]);
+    const block = (id: string, type: string, settings: Record<string, unknown>) => ({ id, type, settings });
+    const run = (...blocks: ReturnType<typeof block>[]): string[] => validateDocument({ version: 1, blocks }, cat).map((e) => e.code);
+    it('a contents list that refers to a heading does not report duplicate_anchor', () => {
+        expect(run(block('a', 'shop:part', { id: 'about' }), block('t1', 'shop:toc', { target: 'about' }), block('t2', 'shop:toc', { target: 'about' }))).toEqual([]);
+        // the field type anchor still declares: two declarations are a duplicate
+        expect(run(block('a', 'shop:part', { id: 'about' }), block('b', 'shop:part', { id: 'about' }))).toEqual(['duplicate_anchor']);
+    });
+    it('a reference is validated as an anchor name', () => {
+        expect(run(block('t', 'shop:toc', { target: 'Not an anchor!' }))).toEqual(['invalid_anchor']);
+        expect(run(block('t', 'shop:toc', { target: 'main' }))).toEqual(['invalid_anchor']);
+        expect(run(block('t', 'shop:toc', { target: 5 }))).toEqual(['invalid_type']);
+        expect(run(block('t', 'shop:toc', {}))).toEqual([]);
+    });
+    it('rendered as #id, also as a whole address (no fixed start needed)', () => {
+        const c = compileTemplate('<a href="{{target}}">Go</a>', { fields, container: false });
+        expect(c.errors).toEqual([]);
+        const render = (v: unknown): string => renderTemplate(c.template!, new Reader({ target: v }, fields, '', false), { link: () => null, media: () => null, markdown: (t) => t, asset: () => null, children: () => '' });
+        expect(render('about')).toBe('<a href="#about">Go</a>');
+        expect(render('')).toBe('<a href="#">Go</a>');
+        expect(render('x"><script>')).toBe('<a href="#">Go</a>');
+        // text of a plain string field in the same place is still refused (it could say javascript:)
+        expect(compileTemplate('<a href="{{id}}">Go</a>', { fields: [{ name: 'id', label: 'I', type: 'string' }], container: false }).errors.map((e) => e.code)).toContain('unsafe_url_template');
+    });
+    it('written as #{{target}} it is an error: the value already starts with #', () => {
+        expect(compileTemplate('<a href="#{{target}}">Go</a>', { fields, container: false }).errors.map((e) => e.code)).toContain('anchor_ref_prefix');
+    });
+    it('is a field type of an own block of a theme or pack', () => {
+        expect(catalogFor(null, [pack]).blocks.find((b) => b.type === 'shop:toc')?.fields[0].type).toBe('anchorRef');
+    });
+});

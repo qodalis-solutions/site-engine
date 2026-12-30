@@ -407,6 +407,15 @@ function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blo
             }
             return;
         }
+        case 'anchorRef': {
+            // a reference: the same name rules as an anchor, but it is not declared, so it never repeats
+            if (typeof value !== 'string') {
+                add(ctx, path, 'invalid_type', `${field.label} must be text.`, blockId);
+            } else if (!isValidAnchor(value)) {
+                add(ctx, path, 'invalid_anchor', `${field.label} has 1 to 64 characters of a-z, 0-9 and -, and is not "main" or a name ending in -sent or -error.`, blockId);
+            }
+            return;
+        }
         case 'number': {
             if (typeof value !== 'number' || !Number.isFinite(value)) {
                 add(ctx, path, 'invalid_type', `${field.label} must be a number.`, blockId);

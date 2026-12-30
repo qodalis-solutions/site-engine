@@ -1,5 +1,6 @@
 import type { Reader } from './context';
 import { esc } from './html';
+import { isValidAnchor } from './links';
 import type { Field, FieldType, LinkValue } from './types';
 
 /**
@@ -198,7 +199,7 @@ function lineAt(s: string, pos: number): number {
 
 // ---------------------------------------------------------------- checker (fields)
 
-const PLAIN_TYPES: FieldType[] = ['string', 'text', 'markdown', 'number', 'select', 'anchor'];
+const PLAIN_TYPES: FieldType[] = ['string', 'text', 'markdown', 'number', 'select', 'anchor', 'anchorRef'];
 const MD_TYPES: FieldType[] = ['markdown', 'text', 'string'];
 
 function checkFields(nodes: TplNode[], fields: Field[], inEach: boolean, o: CompileOptions, out: { errors: TplIssue[]; assets: Set<string>; children: number }): void {
@@ -567,8 +568,12 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
         }
         const absolute = local === 'a' && lname === 'href';
         const onlyTag = parts.length === 1 && 'ph' in parts[0] ? phs[parts[0].ph].node : null;
-        if (onlyTag && ((onlyTag.t === 'var' && (onlyTag.helper === 'link' || onlyTag.helper === 'media')) || onlyTag.t === 'asset')) {
+        if (onlyTag && ((onlyTag.t === 'var' && (onlyTag.helper === 'link' || onlyTag.helper === 'media' || (onlyTag.helper === 'text' && onlyTag.ftype === 'anchorRef'))) || onlyTag.t === 'asset')) {
             return { span: true, blank: false };
+        }
+        if (tags.some((t) => { const n = phs[t.ph]?.node; return n?.t === 'var' && n.helper === 'text' && n.ftype === 'anchorRef'; })) {
+            err('anchor_ref_prefix', 'A field of type anchorRef writes #name itself: use it alone as the whole address, href="{{target}}".', at);
+            return none;
         }
         const first = parts[0];
         if (!first || !('s' in first)) {
@@ -1240,6 +1245,10 @@ function renderVar(node: Extract<TplNode, { t: 'var' }>, r: Reader, env: Templat
             if (node.ftype === 'number') {
                 const v = r.value(node.name);
                 return typeof v === 'number' && Number.isFinite(v) ? esc(String(v)) : '';
+            }
+            if (node.ftype === 'anchorRef') {
+                const v = r.str(node.name);
+                return v !== '' && isValidAnchor(v) ? `#${v}` : '#';
             }
             return esc(node.ftype === 'select' ? r.sel(node.name) : r.str(node.name));
         case 'md':

@@ -69,6 +69,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -162,6 +167,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -255,6 +265,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -347,6 +362,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -437,6 +457,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -532,6 +557,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -627,6 +657,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -722,6 +757,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -814,6 +854,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -906,6 +951,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -996,6 +1046,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1086,6 +1141,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1176,6 +1236,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1275,6 +1340,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1367,6 +1437,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1470,6 +1545,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1564,6 +1644,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1585,6 +1670,295 @@
       "children": "<i>kids</i>"
     },
     "output": "<img src=\"/x/a..b/c.png\" alt=\"\">"
+  },
+  {
+    "name": "anchorRef writes #name",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": true,
+    "template": "<a href=\"{{target}}\">x</a>",
+    "settings": {
+      "target": "about"
+    },
+    "preview": false,
+    "env": {
+      "media": {
+        "m1": {
+          "url": "/media/m1/a.jpg",
+          "alt": "A \"quoted\" <alt>"
+        }
+      },
+      "assets": {
+        "assets/x.svg": "/assets/theme.0123456789ab.svg"
+      },
+      "children": "<i>kids</i>"
+    },
+    "output": "<a href=\"#about\">x</a>"
+  },
+  {
+    "name": "anchorRef that is not a name writes #",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": true,
+    "template": "<a href=\"{{target}}\">x</a>|<a href=\"{{target}}\">y</a>",
+    "settings": {
+      "target": "x\"><script>"
+    },
+    "preview": false,
+    "env": {
+      "media": {
+        "m1": {
+          "url": "/media/m1/a.jpg",
+          "alt": "A \"quoted\" <alt>"
+        }
+      },
+      "assets": {
+        "assets/x.svg": "/assets/theme.0123456789ab.svg"
+      },
+      "children": "<i>kids</i>"
+    },
+    "output": "<a href=\"#\">x</a>|<a href=\"#\">y</a>"
+  },
+  {
+    "name": "anchorRef that is empty writes #",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": true,
+    "template": "<a href=\"{{target}}\">x</a>",
+    "settings": {},
+    "preview": false,
+    "env": {
+      "media": {
+        "m1": {
+          "url": "/media/m1/a.jpg",
+          "alt": "A \"quoted\" <alt>"
+        }
+      },
+      "assets": {
+        "assets/x.svg": "/assets/theme.0123456789ab.svg"
+      },
+      "children": "<i>kids</i>"
+    },
+    "output": "<a href=\"#\">x</a>"
   },
   {
     "name": "no private marker leaks",
@@ -1656,6 +2030,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1748,6 +2127,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,
@@ -1842,6 +2226,11 @@
             "type": "link"
           }
         ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
       }
     ],
     "container": true,

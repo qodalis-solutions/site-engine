@@ -85,6 +85,10 @@ export function packageCases(): PackageCase[] {
         c('a decorative picture (empty alt)', [page((j) => (j.document.blocks[0].settings.imageAlt = ''))], [], []),
         c('an alt that is not text', [page((j) => (j.document.blocks[0].settings.imageAlt = 5))], [e('pages/home.json', 'invalid_alt')]),
         c('an alt that is too long', [page((j) => (j.document.blocks[0].settings.imageAlt = 'x'.repeat(301)))], [e('pages/home.json', 'invalid_alt')]),
+        // gap 4: anchor declares, anchorRef refers
+        c('two blocks that refer to one anchor (anchorRef)', [theme((m) => m.blocks[0].fields.push({ name: 'target', label: 'Target', type: 'anchorRef' })), page((j) => j.document.blocks.push({ id: 'r1', type: 'example:callout', settings: { title: 'a', target: 'about' } }, { id: 'r2', type: 'example:callout', settings: { title: 'b', target: 'about' } }))], [], []),
+        c('two blocks that declare one anchor (anchor)', [theme((m) => m.blocks[0].fields.push({ name: 'target', label: 'Target', type: 'anchor' })), page((j) => j.document.blocks.push({ id: 'r1', type: 'example:callout', settings: { title: 'a', target: 'about' } }, { id: 'r2', type: 'example:callout', settings: { title: 'b', target: 'about' } }))], [e('pages/home.json', 'duplicate_anchor')]),
+        c('an anchorRef that is not a name', [theme((m) => m.blocks[0].fields.push({ name: 'target', label: 'Target', type: 'anchorRef' })), page((j) => j.document.blocks.push({ id: 'r1', type: 'example:callout', settings: { title: 'a', target: 'Not a name!' } }))], [e('pages/home.json', 'invalid_anchor')]),
         // files
         c('no cover', [del('screenshots/cover.png')], [e('screenshots/cover.png', 'missing_cover')]),
         c('cover of the wrong size', [coverWith(999)], [e('screenshots/cover.png', 'cover_size')]),
@@ -214,6 +218,7 @@ export const TEMPLATE_FIELDS: Field[] = [
     { name: 'cta', label: 'Link', type: 'link' },
     { name: 'image', label: 'Image', type: 'media' },
     { name: 'items', label: 'Items', type: 'list', itemFields: [{ name: 'label', label: 'Label', type: 'string' }, { name: 'href', label: 'Href', type: 'link' }] },
+    { name: 'target', label: 'Target', type: 'anchorRef' },
 ];
 
 export function templateCheckCases(): TemplateCheckCase[] {
@@ -293,6 +298,10 @@ export function templateCheckCases(): TemplateCheckCase[] {
         c('R1: a < before a space or a digit', '<p>1 < 2</p><p>1<2</p>', [['bare_less_than', 1], ['bare_less_than', 1]]),
         c('R1: a literal less-than sign written as an entity', '<p>1 &lt; 2 &gt; 0 > -1</p>'),
         c('R1: an entity cut by a value', '<p>&{{title}}</p>', [['entity_split', 1]]),
+        // gap 4: anchorRef is written as #name by the engine and is the whole address
+        c('anchorRef as the whole address', '<a href="{{target}}">x</a>'),
+        c('anchorRef after a #', '<a href="#{{target}}">x</a>', [['anchor_ref_prefix', 1]]),
+        c('anchorRef in a longer address', '<a href="/p/{{target}}">x</a>', [['anchor_ref_prefix', 1]]),
         // R4: references are decoded before every address check, and a srcset is split as the HTML algorithm does
         ...[
             ['&#44;', '/a.png 1x&#44;https://evil.example/x.png 2x'],
@@ -335,6 +344,9 @@ export function templateRenderCases(): TemplateRenderCase[] {
         c('each with @index', '{{#each items}}[{{@index}}:{{label}}{{#if href}}>{{/if}}]{{/each}}', { items: [{ label: 'a', href: { type: 'url', url: '/x' } }, { label: 'b<' }] }, '[0:a>][1:b&lt;]'),
         c('R10: a field cannot climb out of the fixed part of an address', '<img src="/x/{{title}}" alt=""><img src="/x/{{note}}" alt=""><a href="/x/{{count}}/{{title}}">a</a>', { title: '../../api/v1', note: '%2e%2E/api', count: 3 }, '<img src="#" alt=""><img src="#" alt=""><a href="#">a</a>'),
         c('R10: dots inside a name are fine', '<img src="/x/{{title}}" alt="">', { title: 'a..b/c.png' }, '<img src="/x/a..b/c.png" alt="">'),
+        c('anchorRef writes #name', '<a href="{{target}}">x</a>', { target: 'about' }, '<a href="#about">x</a>'),
+        c('anchorRef that is not a name writes #', '<a href="{{target}}">x</a>|<a href="{{target}}">y</a>', { target: 'x"><script>' }, '<a href="#">x</a>|<a href="#">y</a>'),
+        c('anchorRef that is empty writes #', '<a href="{{target}}">x</a>', {}, '<a href="#">x</a>'),
         c('no private marker leaks', '{{title}}', { title: 'a\u0000b' }, 'a\u0000b'),
         c('preview: marker on an element with one field', '<h2>{{title}}</h2><p>{{title}} more</p><p>{{note}}</p><p class="x" >{{note}}</p><b>{{count}}</b>', { title: 'T', note: 'N', count: 1 }, '<h2 data-qs-field="title">T</h2><p>T more</p><p data-qs-field="note">N</p><p class="x"  data-qs-field="note">N</p><b>1</b>', true),
         c('no marker outside the preview', '<h2>{{title}}</h2>', { title: 'T' }, '<h2>T</h2>'),
