@@ -17,6 +17,16 @@
                 "default": "./dist/index.js"
             }
         },
+        "./zip": {
+            "import": {
+                "types": "./dist/zip.d.mts",
+                "default": "./dist/zip.mjs"
+            },
+            "require": {
+                "types": "./dist/zip.d.ts",
+                "default": "./dist/zip.js"
+            }
+        },
         "./catalog.json": "./dist/catalog.json",
         "./package.json": "./package.json"
     },

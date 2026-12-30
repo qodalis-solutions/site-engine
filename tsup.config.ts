@@ -11,6 +11,14 @@ export default defineConfig([
         outExtension: ({ format }) => ({ js: format === 'esm' ? '.mjs' : '.js' }),
     },
     {
+        entry: { zip: 'src/node.ts' },
+        format: ['cjs', 'esm'],
+        dts: true,
+        target: 'node20',
+        platform: 'node',
+        outExtension: ({ format }) => ({ js: format === 'esm' ? '.mjs' : '.js' }),
+    },
+    {
         entry: { bin: 'src/bin.ts' },
         format: ['cjs'],
         platform: 'node',

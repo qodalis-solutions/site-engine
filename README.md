@@ -802,6 +802,14 @@ dynsrc lowsrc xlink:href` after decoding character references and removing every
 allowed addresses. An allowed address is `<basePath>/assets/theme.<16-64 hex>.js` or `<basePath>/assets/pack.<id>.<16-64 hex>.js` (else `invalid_script_address`).
 Codes: `script_not_allowed`, `markup_not_allowed`, `invalid_script_address`.
 
+### Zip packages for hosts (Node only)
+
+`import { readThemeZip, writeThemeZip, readZip, writeZip, ZipError } from '@qodalis/site-engine/zip'`. The main entry stays free of `node:zlib` (it also runs in a browser); this
+one is Node only. `readThemeZip(bytes)` runs the zip reader (traversal, symbolic links, overlap, zip-bomb, trailing-byte and header checks) and then `readThemePackage`; it
+**never throws** for a bad archive: the result is `{ manifest, theme, errors, warnings, files }` with one error whose code is the `ZipError` code (`invalid_archive`,
+`package_too_large`, ...). `writeThemeZip(files)` checks the files as a package and returns `{ ..., zip }`, the same bytes for the same files, or `zip: null` with the errors.
+A server uploads with the first and downloads with the second, so it never assembles the steps itself.
+
 ### Command line
 
 ```sh
