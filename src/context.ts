@@ -16,6 +16,9 @@ export interface RenderCtx {
     /** A prefix for the element ids a block writes (tabs): '' on the page, another one inside a part, so a part used twice never repeats an id. */
     scope: string;
     scopeCounter: number;
+    /** Blocks rendered so far on this page (parts included), against `MAX_RENDERED_BLOCKS`. */
+    rendered: number;
+    budgetWarned: boolean;
     /** How often each shared part has been used on this page. */
     sharedUses: Map<string, number>;
     /** Preview only: capture the HTML of the block with this id (and in this part: null = on the page itself). */
@@ -94,6 +97,21 @@ export function hasBlockType(blocks: unknown, type: string, depth = 0): boolean 
         return false;
     }
     return blocks.some((b) => isObject(b) && (b.type === type || hasBlockType(b.children, type, depth + 1)));
+}
+
+const seenWarnings = new WeakMap<string[], Set<string>>();
+
+/** Adds a warning unless the build already has it (a Set, so a build of many warnings stays linear). */
+export function warnOnce(ctx: RenderCtx, message: string): void {
+    let seen = seenWarnings.get(ctx.warnings);
+    if (!seen) {
+        seen = new Set(ctx.warnings);
+        seenWarnings.set(ctx.warnings, seen);
+    }
+    if (!seen.has(message)) {
+        seen.add(message);
+        ctx.warnings.push(message);
+    }
 }
 
 export function warn(ctx: RenderCtx, blockId: string | null, message: string): void {

@@ -11788,6 +11788,869 @@
     ]
   },
   {
+    "name": "too_many_shared: 20 shared blocks are valid",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "s0",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s1",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s6",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s7",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s8",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s9",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s10",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s11",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s12",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s13",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s14",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s15",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s16",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s17",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s18",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s19",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "too_many_shared: 21 shared blocks at the top level",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "s0",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s1",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s6",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s7",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s8",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s9",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s10",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s11",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s12",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s13",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s14",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s15",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s16",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s17",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s18",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s19",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s20",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks",
+        "code": "too_many_shared"
+      }
+    ]
+  },
+  {
+    "name": "too_many_shared: nested shared blocks count too, the error comes before the block errors",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "c",
+          "type": "container",
+          "settings": {},
+          "children": [
+            {
+              "id": "s0",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s1",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s2",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s3",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s4",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s5",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s6",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s7",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s8",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s9",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s10",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s11",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s12",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s13",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s14",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s15",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s16",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s17",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s18",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s19",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            },
+            {
+              "id": "s20",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            }
+          ]
+        },
+        {
+          "id": "x",
+          "type": "hero",
+          "settings": {}
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "errors": [
+      {
+        "path": "blocks",
+        "code": "too_many_shared"
+      },
+      {
+        "path": "blocks[1].settings.title",
+        "code": "required"
+      }
+    ]
+  },
+  {
+    "name": "too_many_shared: 21 shared blocks in a part document (too_many_shared and shared_in_part)",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "s0",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s1",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s2",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s3",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s4",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s5",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s6",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s7",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s8",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s9",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s10",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s11",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s12",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s13",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s14",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s15",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s16",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s17",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s18",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s19",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        },
+        {
+          "id": "s20",
+          "type": "shared",
+          "settings": {
+            "part": "SH1"
+          }
+        }
+      ]
+    },
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "menuIds": [
+        "MENU1",
+        "MENU2"
+      ],
+      "parts": {
+        "SH1": {
+          "kind": "shared"
+        },
+        "HD1": {
+          "kind": "header"
+        },
+        "FT1": {
+          "kind": "footer"
+        }
+      }
+    },
+    "page": {
+      "part": "header"
+    },
+    "errors": [
+      {
+        "path": "blocks",
+        "code": "too_many_shared"
+      },
+      {
+        "path": "blocks[0].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[1].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[2].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[3].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[4].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[5].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[6].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[7].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[8].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[9].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[10].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[11].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[12].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[13].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[14].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[15].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[16].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[17].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[18].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[19].type",
+        "code": "shared_in_part"
+      },
+      {
+        "path": "blocks[20].type",
+        "code": "shared_in_part"
+      }
+    ]
+  },
+  {
     "name": "required: string missing",
     "document": {
       "version": 1,

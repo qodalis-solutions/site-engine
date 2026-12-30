@@ -1,4 +1,4 @@
-import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES } from './catalog';
+import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES, MAX_SHARED_BLOCKS } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
 import { BREAKPOINTS, STYLE_SPEC, styleValueOk } from './styles';
 import type { BlockDefinition, Catalog, CollectionInfo, Field, PageContext, Refs, ValidationError } from './types';
@@ -92,6 +92,9 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs, pa
         add(ctx, 'blocks', 'too_many_blocks', `A document has at most ${MAX_BLOCKS} blocks.`);
         return ctx.errors;
     }
+    if (countBlocksOfType(doc.blocks, 'shared') > MAX_SHARED_BLOCKS) {
+        add(ctx, 'blocks', 'too_many_shared', `A document has at most ${MAX_SHARED_BLOCKS} shared blocks.`);
+    }
     doc.blocks.forEach((b, i) => validateBlock(ctx, b, `blocks[${i}]`, 1, null));
     return ctx.errors;
 }
@@ -118,6 +121,21 @@ function validatePage(ctx: Ctx, page: PageContext): void {
             add(ctx, 'itemCollection', 'not_an_item_collection', 'The collection has no key field, so it cannot have item pages.');
         }
     }
+}
+
+function countBlocksOfType(blocks: unknown[], type: string): number {
+    let n = 0;
+    for (const b of blocks) {
+        if (isObject(b)) {
+            if (b.type === type) {
+                n++;
+            }
+            if (Array.isArray(b.children)) {
+                n += countBlocksOfType(b.children, type);
+            }
+        }
+    }
+    return n;
 }
 
 function countBlocks(blocks: unknown[]): number {

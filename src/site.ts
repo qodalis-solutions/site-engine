@@ -1,6 +1,6 @@
 import { catalog } from './catalog';
 import { findH1Block, renderBlock } from './blocks';
-import { firstCheckOfPart, itemParent, joinKey, pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
+import { firstCheckOfPart, warnOnce, itemParent, joinKey, pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
 import type { RenderCtx } from './context';
 import { prepareBundle } from './bundle';
 import { buildCss } from './css';
@@ -64,12 +64,6 @@ function chromeChoice(ctx: RenderCtx, kind: 'header' | 'footer'): Chrome {
     return { builtin: true };
 }
 
-function warnOnce(ctx: RenderCtx, message: string): void {
-    if (!ctx.warnings.includes(message)) {
-        ctx.warnings.push(message);
-    }
-}
-
 /** The built-in header: the logo and the header menu, on one line. */
 function builtinHeader(ctx: RenderCtx): BlockNode[] {
     const menu = ctx.bundle.site.headerMenuId;
@@ -124,7 +118,7 @@ function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
     }
     const savedScope = ctx.scope;
     const savedFirst = ctx.firstImage;
-    ctx.scope = kind === 'header' ? 'h-' : 'f-';
+    ctx.scope = kind === 'header' ? 'h' : 'f';
     ctx.part = 'shared';
     ctx.partId = part ? part.id : null;
     ctx.firstImage = false;
@@ -212,6 +206,8 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         partsById: new Map((Array.isArray(bundle.parts) ? bundle.parts : []).filter(isObject).map((p) => [p.id, p])),
         scope: '',
         scopeCounter: 0,
+        rendered: 0,
+        budgetWarned: false,
         part: null,
         builtin: false,
         sharedUses: new Map(),

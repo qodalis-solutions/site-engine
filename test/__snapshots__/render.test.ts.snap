@@ -130,7 +130,7 @@ exports[`a snapshot per block > table 1`] = `
 `;
 
 exports[`a snapshot per block > tabs 1`] = `
-"<h1 class="qs-sr">Home</h1><div class="qs-b qs-tabs qs-v-underline qs-top"><input class="qs-tab-input" type="radio" name="tabs1-tabs" id="tabs1-t0" checked><input class="qs-tab-input" type="radio" name="tabs1-tabs" id="tabs1-t1"><div class="qs-tab-list"><label class="qs-tab-label" for="tabs1-t0">One</label><label class="qs-tab-label" for="tabs1-t1">Two</label></div><div class="qs-tab-panels"><div class="qs-tab-panel"><div class="qs-prose"><p>First <strong>tab</strong></p>
+"<h1 class="qs-sr">Home</h1><div class="qs-b qs-tabs qs-v-underline qs-top"><input class="qs-tab-input" type="radio" name="qs_t_p_tabs1_g" id="qs_t_p_tabs1_0" checked><input class="qs-tab-input" type="radio" name="qs_t_p_tabs1_g" id="qs_t_p_tabs1_1"><div class="qs-tab-list"><label class="qs-tab-label" for="qs_t_p_tabs1_0">One</label><label class="qs-tab-label" for="qs_t_p_tabs1_1">Two</label></div><div class="qs-tab-panels"><div class="qs-tab-panel"><div class="qs-prose"><p>First <strong>tab</strong></p>
 </div></div><div class="qs-tab-panel"><div class="qs-prose"><p>Second tab</p>
 </div></div></div></div>"
 `;

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { partsCases } from '../scripts/parts-cases';
 import { partsVectorFile } from '../scripts/vector-files';
 import { block, doc, makeBundle, makePage, MEDIA, url } from '../scripts/fixtures';
-import { buildSite, renderPreview, validateChrome, validateParts } from '../src';
+import { buildSite, catalog, renderPreview, validateChrome, validateDocument, validateParts } from '../src';
 import type { BundlePart, SiteBundle } from '../src';
 import { assertSafeHtml } from './helpers';
 
@@ -129,8 +129,8 @@ describe('the shared block', () => {
         const html = at(b, '/');
         const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
         expect(new Set(ids).size).toBe(ids.length);
-        expect(html).toContain('id="s1-sh-t-t0"');
-        expect(html).toContain('id="s2-sh-t-t0"');
+        expect(html).toContain('id="qs_t_s1_sh-t_0"');
+        expect(html).toContain('id="qs_t_s2_sh-t_0"');
     });
 
     it('an unknown part, or one of another kind, shows nothing (a placeholder in the preview) and warns', () => {
@@ -181,5 +181,62 @@ describe('parts are validated once per build', () => {
         const bad: BundlePart = { id: 'BAD', kind: 'shared', document: doc(block('x', 'richText', { body: 'ok' }), block('x', 'richText', { body: 'dup' })) };
         const b = withParts([makePage('P1', '/', 'Home', doc(block('s1', 'shared', { part: 'BAD' }), block('s2', 'shared', { part: 'BAD' }))), makePage('P2', '/b', 'B', doc(block('s3', 'shared', { part: 'BAD' })))], {}, [bad]);
         expect(buildSite(b).warnings.filter((w) => w.startsWith('Part BAD:'))).toHaveLength(1);
+    });
+});
+
+describe('ids and limits (review fixes)', () => {
+    const tabs = (id: string) => block(id, 'tabs', { items: [{ label: 'A', body: 'a' }, { label: 'B', body: 'b' }] });
+    const idsOf = (html: string) => [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+
+    it('a page block h-t and a header block t never share ids or a radio group', () => {
+        const hd: BundlePart = { id: 'HD1', kind: 'header', document: doc(tabs('t')) };
+        const sh: BundlePart = { id: 'SH', kind: 'shared', document: doc(block('hh', 'heading', { text: 'X', anchor: 'dup' }), tabs('s1-t')) };
+        const b = withParts([makePage('P1', '/', 'Home', doc(tabs('h-t'), block('a', 'heading', { text: 'A', anchor: 'h-t-t1' }), block('u1', 'shared', { part: 'SH' }), block('u2', 'shared', { part: 'SH' }), tabs('s1-t')))], { header: 'HD1' }, [hd, sh]);
+        const html = at(b, '/');
+        const ids = idsOf(html);
+        expect(new Set(ids).size).toBe(ids.length);
+        const groups = [...html.matchAll(/name="(qs_t_[^"]+)"/g)].map((m) => m[1]);
+        // one radio group per tabs block: 5 tab sets (header, h-t, two shared uses, s1-t of the page)
+        expect(new Set(groups).size).toBe(5);
+        expect(html.match(/id="dup"/g)).toHaveLength(1);
+    });
+
+    it('more than 20 shared blocks is too_many_shared at blocks; 20 are fine', () => {
+        const mk = (n: number) => doc(...Array.from({ length: n }, (_, i) => block(`s${i}`, 'shared', { part: 'SH1' })));
+        expect(validateDocument(mk(20), catalog).map((e) => e.code)).toEqual([]);
+        expect(validateDocument(mk(21), catalog).map((e) => `${e.path}:${e.code}`)).toEqual(['blocks:too_many_shared']);
+        const nested = doc(block('c', 'container', {}, Array.from({ length: 21 }, (_, i) => block(`s${i}`, 'shared', { part: 'SH1' }))));
+        expect(validateDocument(nested, catalog).map((e) => e.code)).toEqual(['too_many_shared']);
+    });
+
+    it('a page renders at most 2000 blocks, parts included, with one page_too_large warning per page', () => {
+        const part: BundlePart = { id: 'BIG', kind: 'shared', document: doc(...Array.from({ length: 500 }, (_, i) => block(`h${i}`, 'heading', { text: `H${i}` }))) };
+        const pages = [makePage('P1', '/', 'Home', doc(...Array.from({ length: 20 }, (_, i) => block(`s${i}`, 'shared', { part: 'BIG' })))), makePage('P2', '/two', 'Two', doc(...Array.from({ length: 20 }, (_, i) => block(`s${i}`, 'shared', { part: 'BIG' }))))];
+        const out = buildSite(withParts(pages, {}, [part]));
+        const html = out.files.find((f) => f.path === '/')!.content;
+        expect((html.match(/qs-heading/g) ?? []).length).toBeLessThan(2001);
+        expect(out.warnings.filter((w) => w.includes('page_too_large'))).toHaveLength(2);
+        expect(out.warnings.filter((w) => w.includes('Page /:') && w.includes('page_too_large'))).toHaveLength(1);
+    });
+
+    it('a part is its own tree: a depth-6 part renders in full inside nested containers', () => {
+        let inner: ReturnType<typeof block> = block('deep', 'heading', { text: 'DEEPEST' });
+        for (let i = 5; i >= 1; i--) {
+            inner = block(`c${i}`, 'container', {}, [inner]);
+        }
+        const part: BundlePart = { id: 'DEEP', kind: 'shared', document: doc(inner) };
+        const page = doc(block('o1', 'container', {}, [block('o2', 'container', {}, [block('s', 'shared', { part: 'DEEP' })])]));
+        const out = buildSite(withParts([makePage('P1', '/', 'Home', page)], {}, [part]));
+        expect(out.files.find((f) => f.path === '/')!.content).toContain('DEEPEST');
+        expect(out.warnings.filter((w) => !w.startsWith('Menu '))).toEqual([]);
+    });
+
+    it('a block left out because it is nested too deep is warned about, not dropped silently', () => {
+        let inner: ReturnType<typeof block> = block('deep', 'heading', { text: 'GONE' });
+        for (let i = 6; i >= 1; i--) {
+            inner = block(`c${i}`, 'container', {}, [inner]);
+        }
+        const out = buildSite(withParts([makePage('P1', '/', 'Home', doc(inner))], {}, []));
+        expect(out.warnings.join('\n')).toContain('nested too deep');
     });
 });

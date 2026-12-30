@@ -219,6 +219,13 @@ export function validationCases(): ValidationCase[] {
         errors: [e('blocks', 'too_many_blocks')],
     });
 
+    const sharedRefs = ALL_BLOCKS_REFS;
+    const shared = (n: number, prefix = 's') => Array.from({ length: n }, (_, i) => block(`${prefix}${i}`, 'shared', { part: 'SH1' }));
+    add({ name: 'too_many_shared: 20 shared blocks are valid', document: doc(...shared(20)), refs: sharedRefs, errors: [] });
+    add({ name: 'too_many_shared: 21 shared blocks at the top level', document: doc(...shared(21)), refs: sharedRefs, errors: [e('blocks', 'too_many_shared')] });
+    add({ name: 'too_many_shared: nested shared blocks count too, the error comes before the block errors', document: doc(block('c', 'container', {}, shared(21)), block('x', 'hero', {})), refs: sharedRefs, errors: [e('blocks', 'too_many_shared'), e('blocks[1].settings.title', 'required')] });
+    add({ name: 'too_many_shared: 21 shared blocks in a part document (too_many_shared and shared_in_part)', document: doc(...shared(21)), refs: sharedRefs, page: { part: 'header' }, errors: [e('blocks', 'too_many_shared'), ...Array.from({ length: 21 }, (_, i) => e(`blocks[${i}].type`, 'shared_in_part'))] });
+
     // required
     add({ name: 'required: string missing', document: doc(block('a', 'hero')), errors: [e('blocks[0].settings.title', 'required')] });
     add({ name: 'required: empty string', document: doc(block('a', 'hero', { title: '' })), errors: [e('blocks[0].settings.title', 'required')] });

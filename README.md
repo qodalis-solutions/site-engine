@@ -116,7 +116,16 @@ interface BlockNode {
 }
 ```
 
-Limits: 500 blocks in all (nested ones count), nesting depth 6 (a `section`, then up to four `container`, `grid` or `columns` blocks, then a leaf), a stored size of 512 KB. (Version 3.1.x had 300 and depth 3: documents that were valid stay valid.)
+Limits: 500 blocks in all (nested ones count), nesting depth 6 (a `section`, then up to four `container`, `grid` or `columns` blocks, then a leaf), a stored size of 512 KB.
+
+| limit | value | what happens |
+|---|---|---|
+| blocks in a document | 500 | `too_many_blocks` |
+| nesting depth (a part's document counts from its own root: its first level is depth 1 wherever the `shared` block stands) | 6 | `too_deep` |
+| `shared` blocks in one document | 20 | `too_many_shared` at `blocks` (the other errors are still reported) |
+| blocks rendered on one page, the blocks of its header, footer and shared parts included | 2000 | the rest is left out, one warning per page: `Page <path>: page_too_large: ...` (`vectors/warnings.json`) |
+
+(Version 3.1.x had 300 and depth 3: documents that were valid stay valid.)
 
 ## The catalogue
 
@@ -180,7 +189,8 @@ document; inside a link `...settings.link.url`, `...settings.link.pageId`, `...s
 3. `blocks` not an array → `invalid_document` at `blocks`, stop.
 4. Each implementation refuses a document whose own stored JSON is over 512 KB → `too_long` at `''`, stop. The exact byte count near the limit may differ between implementations (the engine counts the UTF-8 bytes of the compact JSON: 524288). No vector.
 5. More than 500 blocks counting every nested block → `too_many_blocks` at `blocks`, stop (no block is checked).
-6. Every top-level block, in order, is validated as below.
+6. More than 20 blocks of type `shared` at any depth → `too_many_shared` at `blocks` (and go on).
+7. Every top-level block, in order, is validated as below.
 
 ### One block (depth 1 at the top level)
 
@@ -247,7 +257,7 @@ the next character is neither `/` nor `\`; or starts, in any letter case, with `
 ### All codes
 
 `invalid_document`, `unknown_block`, `duplicate_id`, `invalid_id`, `not_container`, `child_not_allowed`, `too_deep`,
-`too_many_blocks`, `required`, `invalid_type`, `too_long`, `out_of_range`, `invalid_option`, `invalid_link`,
+`too_many_blocks`, `too_many_shared`, `required`, `invalid_type`, `too_long`, `out_of_range`, `invalid_option`, `invalid_link`,
 `too_many_items`, `unknown_media`, `unknown_form`, `unknown_page`, `invalid_anchor`, `duplicate_anchor`,
 `unknown_style`, `invalid_style`, `unknown_collection`, `unknown_field`, `multiple_paged_lists`, `item_block_outside_item_page`, `not_an_item_collection`.
 
@@ -529,6 +539,8 @@ and a background image is a rule with the media address.
 `npx tsx scripts/look.ts <outDir>` writes, for every theme preset, three pages with `renderPreview` and the pictures they use (generated SVG files in `<outDir>/look-media/`, made relative to the page; `loading="lazy"` is dropped so full-page screenshots show every picture): `<preset>-showcase.html` (one long marketing page of a fictional product, composed with the new blocks: header part, banner, hero, logos, features, steps, stats, tabs, pricing, testimonials, faq, cta and a footer part with menu and social links), `<preset>-landing.html` (the `landing` template with the built-in header menu and footer) and `<preset>-designs.html` (every block in every design with realistic content, each preceded by a label naming block and variant), plus an `index.html`. The content is in `scripts/look-content.ts`.
 
 **Columns never exceed the items.** In `cards`, `features`, `testimonials`, `team`, `stats` and `gallery` the column count is the setting but at most the number of items, and a single item is centred (max width 32 rem), so a lone testimonial or card does not leave half a row empty.
+
+**Element ids.** Tab sets write ids that no anchor and no other block can equal: `qs_t_<scope>_<block id>_<n>` and the radio group `qs_t_<scope>_<block id>_g`, where the scope is `p` (the page), `h` (header), `f` (footer) or `s<n>` (the n-th use of a shared part on the page). Anchors are `[a-z0-9-]` and never hold `_`. An author anchor inside a shared part is written on the first use only; later uses of the part on the same page leave it out.
 
 ## Preview hooks
 

@@ -661,4 +661,8 @@ export const DEFAULT_MAX_LENGTH = { string: 300, text: 2000, markdown: 20000 } a
 export const DEFAULT_MAX_ITEMS = 24;
 export const MAX_BLOCKS = 500;
 export const MAX_DEPTH = 6;
+/** A document holds at most this many `shared` blocks (each one renders a whole part again). */
+export const MAX_SHARED_BLOCKS = 20;
+/** A page renders at most this many blocks, the blocks of its header, footer and shared parts included; the rest is left out with a `page_too_large` warning. */
+export const MAX_RENDERED_BLOCKS = 2000;
 export const MAX_DOCUMENT_BYTES = 512 * 1024;

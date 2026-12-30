@@ -1,4 +1,4 @@
-import { catalog, MAX_DEPTH } from './catalog';
+import { catalog, MAX_DEPTH, MAX_RENDERED_BLOCKS } from './catalog';
 import { Reader, firstCheckOfPart, hasBlockType, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
@@ -35,7 +35,7 @@ function open(
     use.palette.forEach((p) => ctx.stylePalette.add(p));
     const c = cls('qs-b', `qs-${TYPE_CLASS[node.type] ?? node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...use.classes);
     let h = `<${tag} class="${c}"`;
-    if (anchor && isValidAnchor(anchor)) {
+    if (anchor && isValidAnchor(anchor) && !(ctx.partId !== null && ctx.part === 'shared' && ctx.scope.startsWith('s') && (ctx.sharedUses.get(ctx.partId) ?? 0) > 1)) {
         h += ` id="${anchor}"`;
     }
     if (ctx.preview && !ctx.builtin) {
@@ -86,7 +86,13 @@ function placeholder(ctx: RenderCtx, id: string, text: string, nested: boolean):
 }
 
 function renderChildren(node: BlockNode, ctx: RenderCtx, depth: number, wrapCols: boolean): string {
-    if (!Array.isArray(node.children) || depth >= MAX_DEPTH) {
+    if (!Array.isArray(node.children)) {
+        return '';
+    }
+    if (depth >= MAX_DEPTH) {
+        if (node.children.length > 0) {
+            warn(ctx, node.id, 'blocks are nested too deep: the children are left out');
+        }
         return '';
     }
     let out = '';
@@ -499,13 +505,14 @@ const table: Renderer = (node, r, ctx, nested) => {
 
 const tabs: Renderer = (node, r, ctx, nested) => {
     const items = r.list('items').slice(0, 8);
-    const id = esc(ctx.scope + node.id);
+    // `_` is in no anchor and the scope has none, so this id can equal no anchor and no other block's id, on the page or in a part
+    const id = esc(`qs_t_${ctx.scope || 'p'}_${node.id}`);
     let radios = '';
     let labels = '';
     let panels = '';
     items.forEach((it, i) => {
-        radios += `<input class="qs-tab-input" type="radio" name="${id}-tabs" id="${id}-t${i}"${i === 0 ? ' checked' : ''}>`;
-        labels += `<label class="qs-tab-label" for="${id}-t${i}"${it.fa('label')}>${esc(it.str('label'))}</label>`;
+        radios += `<input class="qs-tab-input" type="radio" name="${id}_g" id="${id}_${i}"${i === 0 ? ' checked' : ''}>`;
+        labels += `<label class="qs-tab-label" for="${id}_${i}"${it.fa('label')}>${esc(it.str('label'))}</label>`;
         panels += `<div class="qs-tab-panel">${prose(ctx, it.str('body'))}</div>`;
     });
     return open('div', node, ctx, nested, [vcls(r)]) + radios + `<div class="qs-tab-list">${labels}</div><div class="qs-tab-panels">${panels}</div></div>`;
@@ -681,14 +688,15 @@ const shared: Renderer = (node, r, ctx, nested, depth) => {
     }
     const saved = ctx.scope;
     const savedPartId = ctx.partId;
-    ctx.scope = `s${++ctx.scopeCounter}-`;
+    ctx.scope = `s${++ctx.scopeCounter}`;
     ctx.part = 'shared';
     ctx.partId = part.id;
+    // a part's document is its own tree: its blocks start at depth 1 wherever the shared block stands
+    const uses = (ctx.sharedUses.get(part.id) ?? 0) + 1;
+    ctx.sharedUses.set(part.id, uses);
     let inner = '';
-    if (depth < MAX_DEPTH) {
-        for (const child of part.document.blocks) {
-            inner += renderBlock(child, ctx, nested, depth + 1);
-        }
+    for (const child of part.document.blocks) {
+        inner += renderBlock(child, ctx, nested, 1);
     }
     ctx.part = null;
     ctx.partId = savedPartId;
@@ -698,8 +706,6 @@ const shared: Renderer = (node, r, ctx, nested, depth) => {
             ctx.warnings.push(`Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
         }
     }
-    const uses = (ctx.sharedUses.get(part.id) ?? 0) + 1;
-    ctx.sharedUses.set(part.id, uses);
     if (uses === 2 && hasBlockType(part.document.blocks, 'form')) {
         warn(ctx, node.id, `repeated_form_part: the shared part ${part.id} holds a form and is used more than once on this page; the message anchors of the form repeat`);
     }
@@ -1030,6 +1036,13 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
     if (!def || !render) {
         warn(ctx, node.id, `unknown block type "${node.type}"`);
         return ctx.preview ? placeholder(ctx, node.id, `Unknown block type "${node.type}"`, nested) : '';
+    }
+    if (++ctx.rendered > MAX_RENDERED_BLOCKS) {
+        if (!ctx.budgetWarned) {
+            ctx.budgetWarned = true;
+            warn(ctx, null, `page_too_large: a page renders at most ${MAX_RENDERED_BLOCKS} blocks (parts included); the rest is left out`);
+        }
+        return '';
     }
     if (depth > MAX_DEPTH) {
         warn(ctx, node.id, 'blocks are nested too deep');

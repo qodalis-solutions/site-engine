@@ -165,8 +165,8 @@ describe('the new blocks', () => {
 
     it('tabs: radio inputs first, labels for them, panels; no script', () => {
         const out = html(one(block('tb', 'tabs', { items: [{ label: 'One', body: 'a' }, { label: 'Two', body: 'b' }] })));
-        expect(out).toMatch(/<input class="qs-tab-input" type="radio" name="tb-tabs" id="tb-t0" checked><input class="qs-tab-input" type="radio" name="tb-tabs" id="tb-t1">/);
-        expect(out).toContain('<label class="qs-tab-label" for="tb-t1">Two</label>');
+        expect(out).toMatch(/<input class="qs-tab-input" type="radio" name="qs_t_p_tb_g" id="qs_t_p_tb_0" checked><input class="qs-tab-input" type="radio" name="qs_t_p_tb_g" id="qs_t_p_tb_1">/);
+        expect(out).toContain('<label class="qs-tab-label" for="qs_t_p_tb_1">Two</label>');
         expect(out.match(/qs-tab-panel"/g)).toHaveLength(2);
         expect(out).not.toMatch(/<script|onclick/i);
         const sheet = buildSite(one(block('tb', 'tabs', { items: [{ label: 'One', body: 'a' }] }))).files.find((f) => f.contentType === 'text/css')!.content;
