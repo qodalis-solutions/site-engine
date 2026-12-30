@@ -387,37 +387,104 @@ export interface ScriptFormCase {
     allowed: string[];
     ok: boolean;
     code?: string;
+    /** For an accepted page: the allowed scripts it links, in the order of the page. */
+    scripts?: string[];
 }
 
 export function scriptFormCases(): ScriptFormCase[] {
-    const T = '/site/assets/theme.0123456789ab.js';
-    const P = '/site/assets/pack-shop.abcdefabcdef.js';
+    const T = '/site/assets/theme.0123456789abcdef0123.js';
+    const P = '/site/assets/pack.shop.abcdefabcdefabcdefab.js';
     const page = (head: string, body = '<p>hi</p>'): string => `<!doctype html><html><head><title>x</title>${head}</head><body>${body}</body></html>`;
     const tag = (a: string): string => `<script src="${a}" defer></script>`;
-    const ok = (name: string, html: string, allowed: string[]): ScriptFormCase => ({ name, html, allowed, ok: true });
+    const ok = (name: string, html: string, allowed: string[], scripts: string[] = []): ScriptFormCase => ({ name, html, allowed, ok: true, scripts });
     const no = (name: string, html: string, allowed: string[], code = 'script_not_allowed'): ScriptFormCase => ({ name, html, allowed, ok: false, code });
+    const markup = (name: string, html: string, allowed: string[] = []): ScriptFormCase => no(name, html, allowed, 'markup_not_allowed');
     return [
         ok('no script at all', page(''), []),
-        ok('the theme script', page(tag(T)), [T]),
-        ok('the theme script and a pack script', page(tag(T) + '\n' + tag(P)), [T, P]),
+        ok('the theme script', page(tag(T)), [T], [T]),
+        ok('the theme script and a pack script', page(tag(T) + '\n' + tag(P)), [T, P], [T, P]),
+        ok('the order of the allowed addresses does not matter', page(tag(T) + '\n' + tag(P)), [P, T], [T, P]),
+        ok('the same script twice is listed twice', page(tag(T) + tag(T)), [T], [T, T]),
         ok('an allowed script that the page does not link', page(''), [T]),
+        ok('capitals in the tag and its attributes are folded', page(`<SCRIPT SRC="${T}" DEFER></SCRIPT>`), [T], [T]),
+        ok('single quotes and defer first', page(`<script defer src='${T}'></script>`), [T], [T]),
+        ok('defer with an empty value', page(`<script src="${T}" defer=""></script>`), [T], [T]),
+        ok('the word script in text is not a tag', page('', '<p>write &lt;script&gt; to ...</p>'), []),
+        ok('a handler-like word in text and in a quoted value', page('', '<p title="onclick=x" class="onload">onerror=1 javascript:x</p>'), []),
+        ok('a link, an image and a form with plain addresses', page('<link rel="stylesheet" href="/site/assets/site.0123456789ab.css">', '<a href="/a?b=1&amp;c=2">x</a><img src="data:image/png;base64,AAAA" alt=""><form action="/x"></form><link rel="preload" as="style" href="/x.css">'), []),
+        ok('meta charset, description and viewport', page('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="description" content="a b">'), []),
+        ok('a < in text that starts no tag', page('', '<p>1 < 2 and 3 <4 and <3 and <= </ x </3</p>'), []),
+        ok('an unquoted attribute value', page('', '<p class=a data-x=1>x</p>'), []),
+        // the review (M5)
+        markup('M5: a script cut by another allowed tag, address order A B', page(`<script src="${T}" de<script src="${P}" defer></script>fer></script>`), [T, P]),
+        markup('M5: the same page, address order B A', page(`<script src="${T}" de<script src="${P}" defer></script>fer></script>`), [P, T]),
+        no('M5: an event handler', page('', '<img src="/a.png" onerror="alert(1)">'), []),
+        no('M5: an event handler in capitals after a slash', page('', '<img/src="x"/OnError="alert(1)">'), []),
+        no('M5: an unquoted event handler', page('', '<img src=x onerror=alert(1)>'), []),
+        no('M5: an event handler on the body', `<body onload=x>`, []),
+        no('M5: a javascript: address', page('', '<a href="javascript:alert(1)">x</a>'), []),
+        no('M5: a javascript: address with a tab reference', page('', '<a href="java&#9;script:alert(1)">x</a>'), []),
+        no('M5: a javascript: address with new line and a hex reference', page('', '<a href="&#x6A;ava&NewLine;script:alert(1)">x</a>'), []),
+        no('M5: a javascript: address after spaces and control characters', page('', '<a href=" \u0001javascript:alert(1)">x</a>'), []),
+        no('M5: a vbscript: address', page('', '<a href="VBScript:x">x</a>'), []),
+        no('M5: a data page', page('', '<a href="data:text/html;base64,PGI+eDwvYj4=">x</a>'), []),
+        markup('M5: a data page in an iframe is refused as an iframe', page('', '<iframe src="data:text/html,x"></iframe>')),
+        markup('M5: an iframe to another site', page('', '<iframe src="https://evil.example/embed/aaaaaaaaaaa"></iframe>')),
+        markup('M5: an iframe that only starts like the embed', page('', '<iframe src="https://www.youtube-nocookie.com/embed/aaaaaaaaaaa/../../x"></iframe>')),
+        markup('M5: an iframe without a src', page('', '<iframe></iframe>')),
+        no('M5: an iframe to the embed with a handler', page('', '<iframe src="https://www.youtube-nocookie.com/embed/aaaaaaaaaaa" onload="x()"></iframe>'), []),
+        markup('M5: an iframe to the embed with srcdoc', page('', '<iframe src="https://www.youtube-nocookie.com/embed/aaaaaaaaaaa" srcdoc="x"></iframe>')),
+        ok('the embed the video block writes', page('', '<figure><div class="qs-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ" title="a &amp; b" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></figure><iframe src="https://player.vimeo.com/video/12345"></iframe>'), []),
+        no('M5: a javascript: srcset candidate', page('', '<img srcset="/a.png 1x, javascript:alert(1) 2x" alt="">'), []),
+        no('M5: a javascript: action', page('', '<form action="javascript:alert(1)"></form>'), []),
+        no('M5: an xlink:href in svg', page('', '<svg><a xlink:href="javascript:alert(1)"><text>x</text></a></svg>'), []),
+        markup('M5: base', page('<base href="https://evil.example/">')),
+        markup('M5: meta http-equiv refresh', page('<meta http-equiv="refresh" content="0;url=javascript:x">')),
+        markup('M5: iframe with srcdoc', page('', '<iframe srcdoc="&lt;script&gt;alert(1)&lt;/script&gt;"></iframe>')),
+        markup('M5: object', page('', '<object data="/x"></object>')),
+        markup('M5: embed', page('', '<embed src="/x">')),
+        markup('M5: link rel modulepreload', page('<link rel="modulepreload" href="/x.js">')),
+        markup('M5: link rel import', page('<link rel="import" href="/x.html">')),
+        markup('M5: link rel preload as script', page('<link rel="Preload" as="SCRIPT" href="/x.js">')),
+        markup('M5: link rel with several tokens', page('<link rel="stylesheet  modulepreload" href="/x.js">')),
+        markup('M5: svg animation sets a href', page('', '<svg><a><set attributeName="href" to="javascript:alert(1)"/></a></svg>')),
+        markup('M5: srcdoc on any element', page('', '<div srcdoc="x"></div>')),
+        markup('M5: noscript', page('', '<noscript><p title="</noscript><script>alert(1)</script>"></noscript>')),
+        no('M5: a script hidden in a comment-like text is still seen', page('<!-- <script>alert(1)</script> -->'), []),
+        no('M5: a script after a comment that ends with --!>', page('<!-- x --!><script>alert(1)</script>'), []),
+        no('M5: a script after <![CDATA[', page('<svg><![CDATA[ <!-- ]]><script>alert(1)</script>'), []),
+        no('M5: a script after a raw text close', page('<style><a title="</style><script>alert(1)</script>"></style>'), [], 'markup_not_allowed'),
+        no('M5: a script inside svg', page('', '<svg><script>alert(1)</script></svg>'), []),
+        no('M5: a script inside title in svg', page('', '<svg><title><script>alert(1)</script></title></svg>'), []),
+        // the form of the script tag
         no('a script nobody allowed', page(tag(T)), []),
-        no('a script of another hash', page(tag('/site/assets/theme.ffffffffffff.js')), [T]),
+        no('a script of another hash', page(tag('/site/assets/theme.ffffffffffffffffffff.js')), [T]),
+        no('a script with the old 12 character hash', page(tag('/site/assets/theme.0123456789ab.js')), [T]),
         no('an inline script', page('<script>alert(1)</script>'), [T]),
         no('an inline script next to the right one', page(tag(T) + '<script>alert(1)</script>'), [T]),
         no('async instead of defer', page(`<script src="${T}" async></script>`), [T]),
-        no('no defer', page(`<script src="${T}"></script>`), [T]),
+        no('no defer: the form has it', page(`<script src="${T}"></script>`), [T]),
         no('another attribute', page(`<script src="${T}" defer onload="x()"></script>`), [T]),
         no('type module', page(`<script type="module" src="${T}" defer></script>`), [T]),
-        no('capitals', page(`<SCRIPT src="${T}" defer></SCRIPT>`), [T]),
-        no('single quotes', page(`<script src='${T}' defer></script>`), [T]),
+        no('defer with a value', page(`<script src="${T}" defer="defer"></script>`), [T]),
+        no('src twice', page(`<script src="${T}" src="${T}" defer></script>`), [T]),
+        no('a slash in the tag', page(`<script/src="${T}" defer></script>`), [T]),
+        no('self-closing', page(`<script src="${T}" defer/>`), [T]),
+        no('a space before the end tag is more than the form', page(`<script src="${T}" defer> </script>`), [T]),
         no('a script from another site', page('<script src="https://evil.example/x.js" defer></script>'), [T]),
         no('a script at another path', page('<script src="/site/api/x.js" defer></script>'), [T]),
+        no('a script address written with a reference', page(`<script src="/site/assets/theme.0123456789abcdef0123.js&#x3f;x" defer></script>`), [T]),
         no('a script inside the body', page('', `<p>x</p><script>alert(1)</script>`), []),
         no('a script that is not closed', page('<script src="' + T + '" defer>'), [T]),
         no('a closing tag alone', page('</script>'), []),
+        no('a closing tag alone in capitals', page('</SCRIPT >'), []),
+        markup('a tag that never ends', '<p>x</p><a href="x'),
+        markup('a tag with a name that is not plain', '<img src="a.png" "onerror"=x>'),
+        markup('a quote in an unquoted value', '<img src=a"b>'),
+        markup('a < in a value', '<a title="<b>">x</a>'),
         { name: 'an allowed address that is not a script address', html: page(''), allowed: ['/site/x.js'], ok: false, code: 'invalid_script_address' },
-        { name: 'an allowed address with a quote in it', html: page(''), allowed: ['/site/assets/theme.0123456789ab.js" onload="x'], ok: false, code: 'invalid_script_address' },
-        ok('the word script in text is not a tag', page('', '<p>write &lt;script&gt; to ...</p>'), []),
+        { name: 'an allowed address with a quote in it', html: page(''), allowed: ['/site/assets/theme.0123456789abcdef0123.js" onload="x'], ok: false, code: 'invalid_script_address' },
+        { name: 'an allowed address with the old 12 character hash', html: page(''), allowed: ['/site/assets/theme.0123456789ab.js'], ok: false, code: 'invalid_script_address' },
+        { name: 'an allowed address of a pack in the old form', html: page(''), allowed: ['/site/assets/pack-shop.abcdefabcdefabcdefab.js'], ok: false, code: 'invalid_script_address' },
     ];
 }

@@ -55,7 +55,7 @@ describe('block packs', () => {
         const bundle = makeBundle({ homePageId: 'P1' }, pages, { packs: [shop()] });
         const out = buildSite(bundle);
         expect(out.warnings).toEqual([]);
-        const js = out.files.filter((f) => f.path.startsWith('/assets/pack-shop.') && f.path.endsWith('.js'));
+        const js = out.files.filter((f) => f.path.startsWith('/assets/pack.shop.') && f.path.endsWith('.js'));
         expect(js).toHaveLength(1);
         expect(out.files.find((f) => f.path === '/')!.content).toContain(`<script src="${js[0].path}" defer></script>`);
         expect(out.files.find((f) => f.path === '/')!.content).toContain('<h2>Shelf</h2>');
@@ -65,7 +65,7 @@ describe('block packs', () => {
         expect(checkBuiltScripts(out.files.find((f) => f.path === '/')!.content, [js[0].path]).ok).toBe(true);
         // no page uses it: nothing of the pack is emitted
         const unused = buildSite(makeBundle({ homePageId: 'P2' }, [pages[1]], { packs: [shop()] }));
-        expect(unused.files.some((f) => f.path.includes('pack-shop'))).toBe(false);
+        expect(unused.files.some((f) => f.path.includes('pack.shop'))).toBe(false);
         expect(unused.files.find((f) => f.path.startsWith('/assets/site.'))!.content).not.toContain('.grid');
         // preview of the same page
         expect(renderPreview(bundle, 'P1')).toContain('data-block-id="a"');

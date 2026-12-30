@@ -91,8 +91,11 @@ describe('vectors/site-theme', () => {
     it('script forms', () => {
         for (const c of scriptFormCases()) {
             const r = checkBuiltScripts(c.html, c.allowed);
-            expect(r.ok, c.name).toBe(c.ok);
+            expect(r.ok, `${c.name}: ${r.message}`).toBe(c.ok);
             expect(r.code, c.name).toBe(c.code);
+            if (c.ok) {
+                expect(r.scripts, c.name).toEqual(c.scripts);
+            }
         }
     });
 });

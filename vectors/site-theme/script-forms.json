@@ -3,45 +3,449 @@
     "name": "no script at all",
     "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
     "allowed": [],
-    "ok": true
+    "ok": true,
+    "scripts": []
   },
   {
     "name": "the theme script",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
-    "ok": true
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ]
   },
   {
     "name": "the theme script and a pack script",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer></script>\n<script src=\"/site/assets/pack-shop.abcdefabcdef.js\" defer></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script>\n<script src=\"/site/assets/pack.shop.abcdefabcdefabcdefab.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js",
-      "/site/assets/pack-shop.abcdefabcdef.js"
+      "/site/assets/theme.0123456789abcdef0123.js",
+      "/site/assets/pack.shop.abcdefabcdefabcdefab.js"
     ],
-    "ok": true
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js",
+      "/site/assets/pack.shop.abcdefabcdefabcdefab.js"
+    ]
+  },
+  {
+    "name": "the order of the allowed addresses does not matter",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script>\n<script src=\"/site/assets/pack.shop.abcdefabcdefabcdefab.js\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/pack.shop.abcdefabcdefabcdefab.js",
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js",
+      "/site/assets/pack.shop.abcdefabcdefabcdefab.js"
+    ]
+  },
+  {
+    "name": "the same script twice is listed twice",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js",
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ]
   },
   {
     "name": "an allowed script that the page does not link",
     "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
-    "ok": true
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "capitals in the tag and its attributes are folded",
+    "html": "<!doctype html><html><head><title>x</title><SCRIPT SRC=\"/site/assets/theme.0123456789abcdef0123.js\" DEFER></SCRIPT></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ]
+  },
+  {
+    "name": "single quotes and defer first",
+    "html": "<!doctype html><html><head><title>x</title><script defer src='/site/assets/theme.0123456789abcdef0123.js'></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ]
+  },
+  {
+    "name": "defer with an empty value",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer=\"\"></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": true,
+    "scripts": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ]
+  },
+  {
+    "name": "the word script in text is not a tag",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p>write &lt;script&gt; to ...</p></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "a handler-like word in text and in a quoted value",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p title=\"onclick=x\" class=\"onload\">onerror=1 javascript:x</p></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "a link, an image and a form with plain addresses",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"stylesheet\" href=\"/site/assets/site.0123456789ab.css\"></head><body><a href=\"/a?b=1&amp;c=2\">x</a><img src=\"data:image/png;base64,AAAA\" alt=\"\"><form action=\"/x\"></form><link rel=\"preload\" as=\"style\" href=\"/x.css\"></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "meta charset, description and viewport",
+    "html": "<!doctype html><html><head><title>x</title><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\"><meta name=\"description\" content=\"a b\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "a < in text that starts no tag",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p>1 < 2 and 3 <4 and <3 and <= </ x </3</p></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "an unquoted attribute value",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p class=a data-x=1>x</p></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "M5: a script cut by another allowed tag, address order A B",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" de<script src=\"/site/assets/pack.shop.abcdefabcdefabcdefab.js\" defer></script>fer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js",
+      "/site/assets/pack.shop.abcdefabcdefabcdefab.js"
+    ],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: the same page, address order B A",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" de<script src=\"/site/assets/pack.shop.abcdefabcdefabcdefab.js\" defer></script>fer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/pack.shop.abcdefabcdefabcdefab.js",
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: an event handler",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img src=\"/a.png\" onerror=\"alert(1)\"></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: an event handler in capitals after a slash",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img/src=\"x\"/OnError=\"alert(1)\"></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: an unquoted event handler",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img src=x onerror=alert(1)></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: an event handler on the body",
+    "html": "<body onload=x>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a javascript: address",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"javascript:alert(1)\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a javascript: address with a tab reference",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"java&#9;script:alert(1)\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a javascript: address with new line and a hex reference",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"&#x6A;ava&NewLine;script:alert(1)\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a javascript: address after spaces and control characters",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\" \u0001javascript:alert(1)\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a vbscript: address",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"VBScript:x\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a data page",
+    "html": "<!doctype html><html><head><title>x</title></head><body><a href=\"data:text/html;base64,PGI+eDwvYj4=\">x</a></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a data page in an iframe is refused as an iframe",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe src=\"data:text/html,x\"></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: an iframe to another site",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe src=\"https://evil.example/embed/aaaaaaaaaaa\"></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: an iframe that only starts like the embed",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe src=\"https://www.youtube-nocookie.com/embed/aaaaaaaaaaa/../../x\"></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: an iframe without a src",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: an iframe to the embed with a handler",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe src=\"https://www.youtube-nocookie.com/embed/aaaaaaaaaaa\" onload=\"x()\"></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: an iframe to the embed with srcdoc",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe src=\"https://www.youtube-nocookie.com/embed/aaaaaaaaaaa\" srcdoc=\"x\"></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "the embed the video block writes",
+    "html": "<!doctype html><html><head><title>x</title></head><body><figure><div class=\"qs-video-frame\"><iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"a &amp; b\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></div></figure><iframe src=\"https://player.vimeo.com/video/12345\"></iframe></body></html>",
+    "allowed": [],
+    "ok": true,
+    "scripts": []
+  },
+  {
+    "name": "M5: a javascript: srcset candidate",
+    "html": "<!doctype html><html><head><title>x</title></head><body><img srcset=\"/a.png 1x, javascript:alert(1) 2x\" alt=\"\"></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a javascript: action",
+    "html": "<!doctype html><html><head><title>x</title></head><body><form action=\"javascript:alert(1)\"></form></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: an xlink:href in svg",
+    "html": "<!doctype html><html><head><title>x</title></head><body><svg><a xlink:href=\"javascript:alert(1)\"><text>x</text></a></svg></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: base",
+    "html": "<!doctype html><html><head><title>x</title><base href=\"https://evil.example/\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: meta http-equiv refresh",
+    "html": "<!doctype html><html><head><title>x</title><meta http-equiv=\"refresh\" content=\"0;url=javascript:x\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: iframe with srcdoc",
+    "html": "<!doctype html><html><head><title>x</title></head><body><iframe srcdoc=\"&lt;script&gt;alert(1)&lt;/script&gt;\"></iframe></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: object",
+    "html": "<!doctype html><html><head><title>x</title></head><body><object data=\"/x\"></object></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: embed",
+    "html": "<!doctype html><html><head><title>x</title></head><body><embed src=\"/x\"></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: link rel modulepreload",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"modulepreload\" href=\"/x.js\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: link rel import",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"import\" href=\"/x.html\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: link rel preload as script",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"Preload\" as=\"SCRIPT\" href=\"/x.js\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: link rel with several tokens",
+    "html": "<!doctype html><html><head><title>x</title><link rel=\"stylesheet  modulepreload\" href=\"/x.js\"></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: svg animation sets a href",
+    "html": "<!doctype html><html><head><title>x</title></head><body><svg><a><set attributeName=\"href\" to=\"javascript:alert(1)\"/></a></svg></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: srcdoc on any element",
+    "html": "<!doctype html><html><head><title>x</title></head><body><div srcdoc=\"x\"></div></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: noscript",
+    "html": "<!doctype html><html><head><title>x</title></head><body><noscript><p title=\"</noscript><script>alert(1)</script>\"></noscript></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: a script hidden in a comment-like text is still seen",
+    "html": "<!doctype html><html><head><title>x</title><!-- <script>alert(1)</script> --></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a script after a comment that ends with --!>",
+    "html": "<!doctype html><html><head><title>x</title><!-- x --!><script>alert(1)</script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a script after <![CDATA[",
+    "html": "<!doctype html><html><head><title>x</title><svg><![CDATA[ <!-- ]]><script>alert(1)</script></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a script after a raw text close",
+    "html": "<!doctype html><html><head><title>x</title><style><a title=\"</style><script>alert(1)</script>\"></style></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "M5: a script inside svg",
+    "html": "<!doctype html><html><head><title>x</title></head><body><svg><script>alert(1)</script></svg></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "M5: a script inside title in svg",
+    "html": "<!doctype html><html><head><title>x</title></head><body><svg><title><script>alert(1)</script></title></svg></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
   },
   {
     "name": "a script nobody allowed",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
     "name": "a script of another hash",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.ffffffffffff.js\" defer></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.ffffffffffffffffffff.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "a script with the old 12 character hash",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
@@ -50,70 +454,97 @@
     "name": "an inline script",
     "html": "<!doctype html><html><head><title>x</title><script>alert(1)</script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
     "name": "an inline script next to the right one",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer></script><script>alert(1)</script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script><script>alert(1)</script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
     "name": "async instead of defer",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" async></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" async></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
-    "name": "no defer",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\"></script></head><body><p>hi</p></body></html>",
+    "name": "no defer: the form has it",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\"></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
     "name": "another attribute",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer onload=\"x()\"></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer onload=\"x()\"></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
     "name": "type module",
-    "html": "<!doctype html><html><head><title>x</title><script type=\"module\" src=\"/site/assets/theme.0123456789ab.js\" defer></script></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script type=\"module\" src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
-    "name": "capitals",
-    "html": "<!doctype html><html><head><title>x</title><SCRIPT src=\"/site/assets/theme.0123456789ab.js\" defer></SCRIPT></head><body><p>hi</p></body></html>",
+    "name": "defer with a value",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer=\"defer\"></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
   },
   {
-    "name": "single quotes",
-    "html": "<!doctype html><html><head><title>x</title><script src='/site/assets/theme.0123456789ab.js' defer></script></head><body><p>hi</p></body></html>",
+    "name": "src twice",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "a slash in the tag",
+    "html": "<!doctype html><html><head><title>x</title><script/src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "self-closing",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer/></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "a space before the end tag is more than the form",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer> </script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
@@ -122,7 +553,7 @@
     "name": "a script from another site",
     "html": "<!doctype html><html><head><title>x</title><script src=\"https://evil.example/x.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
@@ -131,7 +562,16 @@
     "name": "a script at another path",
     "html": "<!doctype html><html><head><title>x</title><script src=\"/site/api/x.js\" defer></script></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
+    ],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "a script address written with a reference",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js&#x3f;x\" defer></script></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
@@ -145,9 +585,9 @@
   },
   {
     "name": "a script that is not closed",
-    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789ab.js\" defer></head><body><p>hi</p></body></html>",
+    "html": "<!doctype html><html><head><title>x</title><script src=\"/site/assets/theme.0123456789abcdef0123.js\" defer></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js"
+      "/site/assets/theme.0123456789abcdef0123.js"
     ],
     "ok": false,
     "code": "script_not_allowed"
@@ -158,6 +598,41 @@
     "allowed": [],
     "ok": false,
     "code": "script_not_allowed"
+  },
+  {
+    "name": "a closing tag alone in capitals",
+    "html": "<!doctype html><html><head><title>x</title></SCRIPT ></head><body><p>hi</p></body></html>",
+    "allowed": [],
+    "ok": false,
+    "code": "script_not_allowed"
+  },
+  {
+    "name": "a tag that never ends",
+    "html": "<p>x</p><a href=\"x",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "a tag with a name that is not plain",
+    "html": "<img src=\"a.png\" \"onerror\"=x>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "a quote in an unquoted value",
+    "html": "<img src=a\"b>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
+  },
+  {
+    "name": "a < in a value",
+    "html": "<a title=\"<b>\">x</a>",
+    "allowed": [],
+    "ok": false,
+    "code": "markup_not_allowed"
   },
   {
     "name": "an allowed address that is not a script address",
@@ -172,15 +647,27 @@
     "name": "an allowed address with a quote in it",
     "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
     "allowed": [
-      "/site/assets/theme.0123456789ab.js\" onload=\"x"
+      "/site/assets/theme.0123456789abcdef0123.js\" onload=\"x"
     ],
     "ok": false,
     "code": "invalid_script_address"
   },
   {
-    "name": "the word script in text is not a tag",
-    "html": "<!doctype html><html><head><title>x</title></head><body><p>write &lt;script&gt; to ...</p></body></html>",
-    "allowed": [],
-    "ok": true
+    "name": "an allowed address with the old 12 character hash",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/theme.0123456789ab.js"
+    ],
+    "ok": false,
+    "code": "invalid_script_address"
+  },
+  {
+    "name": "an allowed address of a pack in the old form",
+    "html": "<!doctype html><html><head><title>x</title></head><body><p>hi</p></body></html>",
+    "allowed": [
+      "/site/assets/pack-shop.abcdefabcdefabcdefab.js"
+    ],
+    "ok": false,
+    "code": "invalid_script_address"
   }
 ]

@@ -23,7 +23,7 @@ export type ViewMode = { kind: 'build' } | { kind: 'preview'; resolve?: AssetRes
 interface Owner {
     kind: 'theme' | 'pack';
     id: string;
-    /** The file name prefix in `/assets/`: `theme` or `pack-<id>`. */
+    /** The file name prefix in `/assets/`: `theme` or `pack.<id>`, so a built address says whose file it is. */
     prefix: string;
     files: Map<string, Uint8Array | string>;
     css: Array<{ path: string; content: string }>;
@@ -42,6 +42,8 @@ const MIME: Record<string, string> = {
     png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', svg: 'image/svg+xml', ico: 'image/x-icon', woff2: 'font/woff2',
 };
 const ASSET_PATH = /^(?:assets\/(?:[a-z0-9._-]+\/){0,3}[a-z0-9._-]+\.(?:png|jpe?g|gif|webp|avif|svg|ico)|fonts\/[a-z0-9._-]+\.woff2)$/;
+/** The length of the hash in the name of a built file. */
+export const HASH_LENGTH = 20;
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
 export function toBase64(bytes: Uint8Array): string {
@@ -115,7 +117,7 @@ export class ThemeView {
                     }
                     return [{ path, content: s }];
                 });
-            this.packs.set(p.id, { kind: 'pack', id: p.id, prefix: `pack-${p.id}`, files, css: text(p.css), js: text(p.js), fonts: [], publicRoutes: p.publicRoutes ?? [] });
+            this.packs.set(p.id, { kind: 'pack', id: p.id, prefix: `pack.${p.id}`, files, css: text(p.css), js: text(p.js), fonts: [], publicRoutes: p.publicRoutes ?? [] });
         }
         this.catalog = catalogFor(t, bundle.packs);
         const defs = new Map(this.catalog.blocks.filter((b) => b.source).map((b) => [b.type, b]));
@@ -143,6 +145,21 @@ export class ThemeView {
                 continue;
             }
             this.own.set(block.type, { def, template: c.template, owner });
+        }
+    }
+
+    /** The first 20 hex characters (80 bits) of the SHA-256 of a file: the name of a built file. */
+    protected hash(content: Uint8Array | string): string {
+        return sha256Hex(content).slice(0, HASH_LENGTH);
+    }
+
+    /** Adds a built file; two different files with one address are an error of the build. */
+    private emit(file: string, entry: SiteFile): void {
+        const known = this.emitted.get(file);
+        if (known === undefined) {
+            this.emitted.set(file, entry);
+        } else if (known.content !== entry.content || known.contentType !== entry.contentType) {
+            throw new Error(`asset_collision: two different files of the theme or its plugins have the address ${file}`);
         }
     }
 
@@ -180,16 +197,14 @@ export class ThemeView {
         }
         const isText = ext === 'svg';
         const text = isText ? asText(content) : null;
-        const hash = sha256Hex(isText && text !== null ? text : typeof content === 'string' ? new TextEncoder().encode(content) : content).slice(0, 12);
+        const hash = this.hash(isText && text !== null ? text : typeof content === 'string' ? new TextEncoder().encode(content) : content);
         const file = `/assets/${owner.prefix}.${hash}.${ext}`;
-        if (!this.emitted.has(file)) {
-            this.emitted.set(
-                file,
-                isText && text !== null
-                    ? { path: file, contentType: mime, content: text }
-                    : { path: file, contentType: mime, content: toBase64(typeof content === 'string' ? new TextEncoder().encode(content) : content), encoding: 'base64' },
-            );
-        }
+        this.emit(
+            file,
+            isText && text !== null
+                ? { path: file, contentType: mime, content: text }
+                : { path: file, contentType: mime, content: toBase64(typeof content === 'string' ? new TextEncoder().encode(content) : content), encoding: 'base64' },
+        );
         return this.bundle.site.basePath + file;
     }
 
@@ -250,10 +265,8 @@ export class ThemeView {
             const given = this.mode.resolve?.({ owner: owner.kind, id: owner.id, path: js.path, kind: 'script' });
             return typeof given === 'string' ? given : null;
         }
-        const file = `/assets/${owner.prefix}.${sha256Hex(js.content).slice(0, 12)}.js`;
-        if (!this.emitted.has(file)) {
-            this.emitted.set(file, { path: file, contentType: 'text/javascript', content: js.content });
-        }
+        const file = `/assets/${owner.prefix}.${this.hash(js.content)}.js`;
+        this.emit(file, { path: file, contentType: 'text/javascript', content: js.content });
         return this.bundle.site.basePath + file;
     }
 

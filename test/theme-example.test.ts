@@ -72,9 +72,9 @@ describe('the example theme, end to end', () => {
         const paths = built.files.map((f) => f.path);
         const js = built.files.filter((f) => f.path.endsWith('.js'));
         expect(js).toHaveLength(1);
-        expect(js[0].path).toMatch(/^\/assets\/theme\.[0-9a-f]{12}\.js$/);
+        expect(js[0].path).toMatch(/^\/assets\/theme\.[0-9a-f]{20}\.js$/);
         const svgs = built.files.filter((f) => f.path.endsWith('.svg'));
-        expect(svgs.map((f) => f.path).every((p) => /^\/assets\/theme\.[0-9a-f]{12}\.svg$/.test(p))).toBe(true);
+        expect(svgs.map((f) => f.path).every((p) => /^\/assets\/theme\.[0-9a-f]{20}\.svg$/.test(p))).toBe(true);
         expect(svgs).toHaveLength(2);
         const home = built.files.find((f) => f.path === '/')!.content;
         expect(home).toContain(`<script src="/site${js[0].path}" defer></script>`);
@@ -87,7 +87,7 @@ describe('the example theme, end to end', () => {
         expect(home).toContain('alt="A bright office"');
         expect(home).toContain('<li data-index="1">Two <a href="https://example.com/m">more</a></li>');
         expect(home).toContain(`href="/site">Read on`);
-        expect(home).toMatch(/<img class="ex-mark" src="\/site\/assets\/theme\.[0-9a-f]{12}\.svg"/);
+        expect(home).toMatch(/<img class="ex-mark" src="\/site\/assets\/theme\.[0-9a-f]{20}\.svg"/);
         expect(home).toContain('inside');
         expect(home).not.toContain('data-block-id');
         expect(home).not.toContain('data-qs-field');
@@ -95,7 +95,7 @@ describe('the example theme, end to end', () => {
         expect(built.files.find((f) => f.path === '/404')!.content).toContain('<script src=');
         const css = built.files.find((f) => f.path.startsWith('/assets/site.'))!.content;
         expect(css).toContain('.ex-hero-split{');
-        expect(css).toMatch(/url\("\/site\/assets\/theme\.[0-9a-f]{12}\.svg"\) right top no-repeat/);
+        expect(css).toMatch(/url\("\/site\/assets\/theme\.[0-9a-f]{20}\.svg"\) right top no-repeat/);
         expect(css.indexOf('.qs-hero')).toBeLessThan(css.indexOf('.ex-hero-split'));
         expect(css).not.toContain('<');
         expect(css).not.toContain('../assets');
