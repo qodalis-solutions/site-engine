@@ -252,3 +252,49 @@ describe('L3: what validation accepts, the build writes', () => {
         }
     });
 });
+
+/** Runs the consent file against a fake page and returns the storage it wrote, after pressing the button with this label. */
+async function consentRun(siteAttr: string | null, press: string, stored: Record<string, string> = {}): Promise<Record<string, string>> {
+    const { CONSENT_SCRIPT_BODY } = await import('../src/site-scripts');
+    const storage: Record<string, string> = { ...stored };
+    const buttons: Record<string, () => void> = {};
+    const el = (): Record<string, unknown> => {
+        const e: Record<string, unknown> = { style: {}, attributes: [], setAttribute: () => {}, appendChild: () => {}, addEventListener: (_t: string, f: () => void) => { buttons[String(e.textContent)] = f; } };
+        return e;
+    }
+    const attrs: Record<string, string | null> = { 'data-qs-text': 'T', 'data-qs-accept': 'Yes', 'data-qs-reject': 'No', 'data-qs-site': siteAttr };
+    const document = {
+        currentScript: { getAttribute: (n: string) => attrs[n] ?? null },
+        querySelectorAll: () => [],
+        createElement: el,
+        addEventListener: () => {},
+        body: { appendChild: () => {} },
+    };
+    const localStorage = { getItem: (k: string) => storage[k] ?? null, setItem: (k: string, v: string) => { storage[k] = v; } };
+    new Function('document', 'localStorage', CONSENT_SCRIPT_BODY)(document, localStorage);
+    buttons[press]?.();
+    return storage;
+}
+
+describe('L5: the consent choice is kept per site', () => {
+    it('the consent tag names the site, and the key holds its id', async () => {
+        const b = bundle([ext({ consent: 'analytics' })], { id: 'site-a' });
+        const tag = siteScriptTags(b.site, 'P1').bodyEnd.find((t) => t.includes('data-qs-text='))!;
+        expect(tag).toContain(' data-qs-site="site-a" ');
+        expect(await consentRun('site-a', 'Yes')).toEqual({ 'qs-consent:site-a': '{"v":1,"c":[]}' });
+        expect(await consentRun('site-b', 'No')).toEqual({ 'qs-consent:site-b': '{"v":1,"c":[]}' });
+    });
+    it('two sites on one origin do not share the choice', async () => {
+        const shared = await consentRun('site-a', 'No');
+        // site B finds no choice of its own: it asks again (the banner buttons exist), and writes its own key
+        const after = await consentRun('site-b', 'No', shared);
+        expect(Object.keys(after).sort()).toEqual(['qs-consent:site-a', 'qs-consent:site-b']);
+        // the old shared key is not read
+        const legacy = await consentRun('site-b', 'No', { 'qs-consent': '{"v":1,"c":["analytics"]}' });
+        expect(Object.keys(legacy).sort()).toEqual(['qs-consent', 'qs-consent:site-b']);
+    });
+    it('the site id is escaped in the tag', () => {
+        const tag = siteScriptTags(bundle([ext({ consent: 'analytics' })], { id: 'a"b' }).site, 'P1').bodyEnd.find((t) => t.includes('data-qs-text='))!;
+        expect(tag).toContain('data-qs-site="a&quot;b"');
+    });
+});

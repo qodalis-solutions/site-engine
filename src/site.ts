@@ -439,7 +439,7 @@ export function buildSite(input: SiteBundle): BuildResult {
     }
     // the scripts of the theme go on every page, those of a pack only on the pages that use one of its blocks
     // the scripts of the site's own list come after those of the theme and the packs, each at its placement
-    const plan = planSiteScripts(bundle.site.scripts, basePath, bundle.site.language, bundle.site.consent);
+    const plan = planSiteScripts(bundle.site.scripts, basePath, bundle.site.language, bundle.site.consent, bundle.site.id);
     const head = (r: Rendered): string => {
         const usedPacks = view.packsUsed(r.used);
         return [link, ...[...usedPacks].sort().flatMap((id) => packLinks.get(id) ?? []), ...view.scriptTags(usedPacks), ...plan.tags(r.page.id, 'head')].join('\n');

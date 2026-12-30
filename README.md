@@ -831,7 +831,7 @@ The third argument is the **plan of the page**: `siteBuiltPlan(bundle, pageId)` 
 the page with (`siteScriptTags(site, pageId)` gives `head` and `bodyEnd`, `siteFormTargets(bundle)` gives `forms`). `head` and `bodyEnd` are the **exact `<script>…</script>` strings** the engine writes
 for the site's own scripts on that page: the plain tag, the consent-gated `<script type="text/plain" data-qs-consent="…" data-src="…" …></script>` (with its `integrity`, `crossorigin`, `data-*`),
 and, at `bodyEnd`, the engine's forms script (`<script src="<basePath>/assets/site.<hash>.js" defer></script>`) and the consent file with its banner texts
-(`<script src="…" defer data-qs-text="…" data-qs-accept="…" data-qs-reject="…"></script>`), which is last. A `<script` that is not a theme or pack script is accepted only when the characters
+(`<script src="…" defer data-qs-site="<site id>" data-qs-text="…" data-qs-accept="…" data-qs-reject="…"></script>`), which is last. A `<script` that is not a theme or pack script is accepted only when the characters
 from its `<` to the end of its `</script>` equal one planned tag **byte for byte** (case, quotes, attribute order and spaces included), the tag is not used up yet (each planned tag counts once;
 every planned tag is optional on a page: a server need not require it), and it stands in its placement: a `head` tag before the first `</head` (followed by white space, `/` or `>`, ASCII case folded),
 a `bodyEnd` tag after it. A tag planned only for another page is therefore `script_not_allowed`. The addresses these tags load (`data-src` of a consent-gated tag, else `src`) are in `scripts`,
@@ -881,8 +881,8 @@ apply). `BuildResult.scriptHosts` is the sorted list of the hosts of the enabled
 `connect-src` and `img-src`. Every built page is checked with `checkBuiltScripts` and the plan of the page (see "The script form of a built page"); a **server that accepts a built page from a client** must check it with `siteBuiltPlan` of the same bundle, never with a list of addresses.
 
 **Consent**: a script with a `consent` category is written as `<script type="text/plain" data-qs-consent="<category>" data-src="<address>" …>` (a browser does not run it), and the
-engine's consent file (**fixed**: `engineScripts.consent` has its address, SHA-256 and body; it is linked with `defer` last at the end of the body, and the banner texts are the `data-qs-text`, `data-qs-accept` and `data-qs-reject` attributes of that tag) is added only on pages that have such a script. It shows a banner (texts:
-`bundle.site.consent` `{ text, accept, reject }`, else the default of the site's language, 11 languages), keeps the choice in `localStorage` (`qs-consent`), and on consent turns the
+engine's consent file (**fixed**: `engineScripts.consent` has its address, SHA-256 and body; it is linked with `defer` last at the end of the body, and the site id and the banner texts are the `data-qs-site`, `data-qs-text`, `data-qs-accept` and `data-qs-reject` attributes of that tag) is added only on pages that have such a script. It shows a banner (texts:
+`bundle.site.consent` `{ text, accept, reject }`, else the default of the site's language, 11 languages), keeps the choice in `localStorage` under the key `qs-consent:<site id>` (sites that share an origin do not share a choice), and on consent turns the
 scripts of the accepted categories into real scripts; an element with `data-qs-consent-open` shows the banner again. It uses no `innerHTML` and no `eval`. Without a categorised
 script there is no banner and no file.
 

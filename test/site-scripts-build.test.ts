@@ -139,12 +139,12 @@ describe('site scripts: consent', () => {
         expect(html).not.toMatch(/<script src="https:\/\/widget/);
         const tail = html.slice(html.lastIndexOf('<script'));
         const consentFile = out.files.find((f) => f.path === engineScripts.consent.address)!;
-        expect(tail).toMatch(new RegExp(`^<script src="${consentFile.path}" defer data-qs-text="[^"]+" data-qs-accept="[^"]+" data-qs-reject="[^"]+"></script>\\n</body>\\n</html>\\n$`));
+        expect(tail).toMatch(new RegExp(`^<script src="${consentFile.path}" defer data-qs-site="[^"]*" data-qs-text="[^"]+" data-qs-accept="[^"]+" data-qs-reject="[^"]+"></script>\\n</body>\\n</html>\\n$`));
         expect(checkBuiltScripts(html, [], siteBuiltPlan(bundle(scripts(), {}, false), 'P1')).ok).toBe(true);
     });
     it('the consent file is one fixed file; the texts are attributes of its tag (the site\'s own, else the language default)', () => {
         const mk = (over: Partial<SiteBundle['site']>) => buildSite(bundle(scripts(), over, false));
-        const tagOf = (o: ReturnType<typeof buildSite>): string => page(o, '/').match(/<script src="[^"]*" defer data-qs-text[^>]*><\/script>/)![0];
+        const tagOf = (o: ReturnType<typeof buildSite>): string => page(o, '/').match(/<script src="[^"]*" defer data-qs-site[^>]*><\/script>/)![0];
         expect(tagOf(mk({}))).toContain('data-qs-text="This site uses scripts');
         expect(tagOf(mk({ language: 'ro' }))).toContain('Acest site folosește');
         expect(tagOf(mk({ consent: { text: 'We count </script><b>', accept: 'Yes', reject: 'No' } }))).toContain('data-qs-text="We count &lt;/script&gt;&lt;b&gt;" data-qs-accept="Yes" data-qs-reject="No"');

@@ -228,12 +228,12 @@ export function consentTexts(language: string, own: SiteConsentTexts | undefined
 
 /**
  * The engine's consent script (only written when a script has a category): shows a banner with the texts, remembers the choice in
- * `localStorage` (`qs-consent`), and runs the `<script type="text/plain" data-qs-consent>` of the accepted categories by making a
+ * `localStorage` (`qs-consent:<site id>`), and runs the `<script type="text/plain" data-qs-consent>` of the accepted categories by making a
  * real script of each. An element with `data-qs-consent-open` opens the banner again. No `innerHTML`, no `eval`.
  */
 function buildConsentScript(): string {
     return (
-        `(function(){var S=document.currentScript,K='qs-consent';` +
+        `(function(){var S=document.currentScript,K='qs-consent:'+(S.getAttribute('data-qs-site')||'');` +
         `function cats(){var l=document.querySelectorAll('script[type="text/plain"][data-qs-consent]'),o=[];for(var i=0;i<l.length;i++){var c=l[i].getAttribute('data-qs-consent');if(o.indexOf(c)<0)o.push(c)}return o}` +
         `var C={t:S.getAttribute('data-qs-text')||'',a:S.getAttribute('data-qs-accept')||'OK',r:S.getAttribute('data-qs-reject')||''};` +
         `function read(){try{var v=JSON.parse(localStorage.getItem(K));return v&&v.v===1&&Array.isArray(v.c)?v.c:null}catch(e){return null}}` +
@@ -365,7 +365,7 @@ function attrText(attrs: Record<string, string | true> | undefined, skipType: bo
 }
 
 /** What the site's scripts write: files, tags per page and placement, hosts. `basePath` is the site's. */
-export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: string, language: string, consent: SiteConsentTexts | undefined): SitePlan {
+export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: string, language: string, consent: SiteConsentTexts | undefined, siteId = ''): SitePlan {
     const hosts = new Set<string>();
     const addresses = new Set<string>();
     const entries: Array<{ script: SiteScript; tag: string }> = [];
@@ -423,7 +423,7 @@ export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: str
             const mine = entries.filter((e) => e.script.placement === placement && applies(e.script, pageId));
             const out = mine.map((e) => e.tag);
             if (placement === 'bodyEnd' && entries.some((e) => e.script.consent !== 'none' && applies(e.script, pageId))) {
-                out.push(`<script src="${esc(consentAddress)}" defer data-qs-text="${esc(texts.text)}" data-qs-accept="${esc(texts.accept)}" data-qs-reject="${esc(texts.reject)}"></script>`);
+                out.push(`<script src="${esc(consentAddress)}" defer data-qs-site="${esc(siteId)}" data-qs-text="${esc(texts.text)}" data-qs-accept="${esc(texts.accept)}" data-qs-reject="${esc(texts.reject)}"></script>`);
             }
             return out;
         },
@@ -441,8 +441,8 @@ export function formsScriptTag(basePath: string): string {
 
 /**
  * The exact `<script>` tags the engine writes for the site's own list on one page, by placement: what `checkBuiltScripts` compares a built
- * page with, byte for byte. `site` is `bundle.site` (only `scripts`, `basePath`, `language` and `consent` are read); `pageId` the page's id.
+ * page with, byte for byte. `site` is `bundle.site` (only `id`, `scripts`, `basePath`, `language` and `consent` are read); `pageId` the page's id.
  */
-export function siteScriptTags(site: { scripts?: SiteScript[]; basePath?: string; language?: string; consent?: SiteConsentTexts }, pageId: string): SiteScriptTags {
-    return planSiteScripts(usableSiteScripts(site.scripts).scripts, site.basePath ?? '', site.language ?? 'en', site.consent).pageTags(pageId);
+export function siteScriptTags(site: { id?: string; scripts?: SiteScript[]; basePath?: string; language?: string; consent?: SiteConsentTexts }, pageId: string): SiteScriptTags {
+    return planSiteScripts(usableSiteScripts(site.scripts).scripts, site.basePath ?? '', site.language ?? 'en', site.consent, site.id ?? '').pageTags(pageId);
 }
