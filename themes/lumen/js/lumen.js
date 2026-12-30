@@ -15,17 +15,33 @@
         els.forEach(function (el) { o.observe(el); });
     }
 
-    /* Scroll reveal: only elements with data-lm-reveal (or the class lm-reveal); the hiding rule needs .lm-js, which is set here. */
+    /* Reveal (opt-in): shown once, never hidden again; a sweep covers what fast scrolling skips. */
     function reveal() {
         var els = all('[data-lm-reveal],.lm-reveal');
         if (!els.length || reduce || !io) { return; }
         root.classList.add('lm-js');
-        whenSeen(els, function (el) { el.classList.add('lm-in'); }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
-        // never leave something hidden if the observer is slow
-        w.setTimeout(function () { els.forEach(function (el) { el.classList.add('lm-in'); }); }, 4000);
+        function show(el) { el.classList.add('lm-in'); }
+        function sweep() {
+            var limit = (w.innerHeight || root.clientHeight) + 200;
+            els = els.filter(function (el) {
+                if (el.getBoundingClientRect().top < limit) { show(el); return false; }
+                return true;
+            });
+        }
+        var o = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { o.unobserve(e.target); show(e.target); } });
+        }, { threshold: 0, rootMargin: '200px 0px 200px 0px' });
+        els.forEach(function (el) { o.observe(el); });
+        var queued = false;
+        function later() { if (!queued) { queued = true; w.requestAnimationFrame(function () { queued = false; sweep(); }); } }
+        w.addEventListener('scroll', later, { passive: true });
+        w.addEventListener('resize', later);
+        sweep();
+        w.addEventListener('load', function () { w.setTimeout(sweep, 2500); });
+        w.setTimeout(sweep, 2500);
     }
 
-    /* Terminal: the prompt lines are typed once, when the window is on screen; without this script the text is all there. */
+    /* Terminal: prompts are typed once, only if on screen. */
     function type(term) {
         var body = term.querySelector('.lm-term-body');
         var lines = all('.lm-line', term);
@@ -60,10 +76,13 @@
     function terminals() {
         var els = all('[data-lm-term]');
         if (!els.length || reduce || !io) { return; }
-        whenSeen(els, type, { threshold: 0.4 });
+        whenSeen(els, function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < (w.innerHeight || 0)) { type(el); }
+        }, { threshold: 0.4 });
     }
 
-    /* Pointer glow: cards inside .lm-glow follow the pointer (custom properties only; the styles live in the CSS). */
+    /* Pointer glow. */
     function glow() {
         if (reduce || !all('.lm-glow').length) { return; }
         var sel = '.lm-glow .qs-feature,.lm-glow .qs-plan,.lm-glow .qs-quote,.lm-glow .qs-card,.lm-glow .qs-stat';
@@ -77,7 +96,7 @@
         }, { passive: true });
     }
 
-    /* Copy buttons on code blocks of prose (the clipboard may be refused: nothing happens then). */
+    /* Copy buttons; a refused clipboard does nothing. */
     function copy() {
         if (!w.navigator || !w.navigator.clipboard) { return; }
         all('.qs-prose pre').forEach(function (pre) {
