@@ -93,6 +93,8 @@ export class ThemeView {
     readonly budget: RenderBudget = newRenderBudget();
     /** The origins of the addresses the caller gave a preview (`'self'` for a relative one): what its policy lets scripts and fonts load from. */
     readonly assetOrigins = new Set<string>();
+    /** What a preview's policy lets run as a script: the exact address of each script (`https://host/path`), `'self'` for a relative one, `blob:` for a blob. */
+    readonly scriptSources = new Set<string>();
     readonly packs = new Map<string, Owner>();
     readonly theme: Owner | null;
     readonly themeVersion: string | null;
@@ -282,6 +284,9 @@ export class ThemeView {
             const given = this.mode.resolve?.({ owner: owner.kind, id: owner.id, path: js.path, kind: 'script' });
             if (typeof given === 'string') {
                 this.noteOrigin(given);
+                const exact = /^https?:\/\/[^?#\s;,'"]+/i.exec(given);
+                this.scriptSources.add(exact ? exact[0] : /^blob:/i.test(given) ? 'blob:' : given.startsWith('/') && !given.startsWith('//') ? "'self'" : '');
+                this.scriptSources.delete('');
                 return given;
             }
             return null;

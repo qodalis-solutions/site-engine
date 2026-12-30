@@ -533,31 +533,49 @@ export function renderPreview(input: SiteBundle, pageId: string, options: Previe
 }
 
 /**
- * `renderPreview` and the `Content-Security-Policy` the Console must apply to the frame that shows it (as a header, or in the
- * `<meta>` of a `srcdoc` frame without `frame-ancestors`): nothing is loaded from another site but what a published site may load
- * (images and media over https), styles are inline, scripts and fonts come only from the origins of the addresses `options.assets`
- * gave (`'self'` for a relative one), no request is made by script, no form is sent, no `<base>`.
+ * `renderPreview` and what the Console must apply to the frame that shows it:
+ *
+ *  - `sandbox`: the value of the `sandbox` attribute of the `<iframe>`. `'allow-scripts'` when the page carries a script of the theme
+ *    or of a pack, `''` (everything sandboxed) when it carries none. The frame is `<iframe sandbox="<this value>" srcdoc=...>` or a
+ *    blob URL; NEVER add `allow-same-origin` and never use a same-origin `src`: a theme script would then run on the Console's
+ *    origin and could read its storage and call its API. A `<meta>` policy cannot sandbox (browsers ignore `sandbox` there), so
+ *    the attribute is the only way and the policy below does not repeat it.
+ *  - `csp`: the `Content-Security-Policy` (as a header, or in the `<meta>` of a `srcdoc` frame, which cannot carry `frame-ancestors`):
+ *    styles are inline, scripts load only from the exact addresses `options.assets` gave, fonts and media only from the origins of
+ *    those addresses, no request is made by script, no form is sent, no `<base>`. When scripts run, images, fonts and media do not
+ *    come from arbitrary `https:` hosts either (a script could send data out in an image address).
  */
-export function renderPreviewDocument(input: SiteBundle, pageId: string, options: PreviewOptions = {}): { html: string; csp: string } {
+export function renderPreviewDocument(input: SiteBundle, pageId: string, options: PreviewOptions = {}): { html: string; csp: string; sandbox: string } {
     const { bundle, page, rendered: r, view } = previewPage(input, pageId, null, options.assets);
     const packs = view.packsUsed(r.used);
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media) + view.themeCss() + view.packCss(packs);
     const entries = view.scriptEntries(packs);
     const html = fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...entries.map((e) => e.tag)].join('\n')), previewSources(bundle, page, options));
     assertPageSafe(view, page.path, html, entries.map((e) => e.address), false);
-    return { html, csp: previewCsp([...view.assetOrigins].sort()) };
+    const scripts = entries.length > 0;
+    return { html, csp: previewCsp([...view.assetOrigins].sort(), { scripts, scriptSources: [...view.scriptSources].sort() }), sandbox: scripts ? 'allow-scripts' : '' };
+}
+
+export interface PreviewCspOptions {
+    /** Whether the page runs scripts (default true: the strict policy). Without scripts the images and media of the site may come over https. */
+    scripts?: boolean;
+    /** What `script-src` allows (exact addresses, `'self'`, `blob:`); default: the `origins`. */
+    scriptSources?: string[];
 }
 
 /** The policy of a preview frame for assets served from `origins` (`'self'` or `https://host`). */
-export function previewCsp(origins: string[]): string {
+export function previewCsp(origins: string[], options: PreviewCspOptions = {}): string {
+    const scripts = options.scripts !== false;
     const own = origins.length > 0 ? origins.join(' ') : "'none'";
+    const scriptSources = options.scriptSources ?? origins;
+    const fromOrigins = (...base: string[]): string => [...base, ...origins].join(' ');
     return [
         "default-src 'none'",
-        `script-src ${own}`,
+        `script-src ${scriptSources.length > 0 ? scriptSources.join(' ') : "'none'"}`,
         `style-src 'unsafe-inline' ${origins.join(' ')}`.trim(),
-        "img-src 'self' data: https:",
+        scripts ? `img-src ${fromOrigins('data:', 'blob:')}` : "img-src 'self' data: https:",
         `font-src ${own} data:`,
-        "media-src 'self' https:",
+        scripts ? `media-src ${fromOrigins('blob:')}` : "media-src 'self' https:",
         'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
         "connect-src 'none'",
         "form-action 'none'",

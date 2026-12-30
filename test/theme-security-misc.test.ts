@@ -107,7 +107,7 @@ describe('L7: the preview comes with its policy', () => {
         const b = makeBundle({ homePageId: 'P1' }, [makePage('P1', '/', 'Home', doc(block('h', 'hero', { title: 'Hi' })))], { theme: { id: 'one', version: '1.0.0', css: [], js: [{ path: 'js/a.js', content: 'void 0;' }], files: [], blocks: [], blockStyles: {} } });
         const withAssets = renderPreviewDocument(b, 'P1', { assets: (ref) => `https://cdn.example/${ref.path}` });
         expect(withAssets.html).toBe(renderPreview(b, 'P1', { assets: (ref) => `https://cdn.example/${ref.path}` }));
-        expect(withAssets.csp).toContain("script-src https://cdn.example;");
+        expect(withAssets.csp).toContain("script-src https://cdn.example/js/a.js;");
         expect(withAssets.csp).toContain("default-src 'none'");
         expect(withAssets.csp).toContain("base-uri 'none'");
         expect(withAssets.csp).toContain("connect-src 'none'");
