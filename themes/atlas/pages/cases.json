@@ -250,14 +250,17 @@
               "images": [
                 {
                   "image": "assets/rising-steps.svg",
+                  "imageAlt": "Eight bars rising like a staircase with a brass trend line above them",
                   "caption": "Value bridge for a carve-out, 36 months"
                 },
                 {
                   "image": "assets/line-chart.svg",
+                  "imageAlt": "Two lines rising on a dark grid, one solid in brass and one dashed in pale blue",
                   "caption": "Liquidity outlook under three stress cases"
                 },
                 {
                   "image": "assets/contour-map.svg",
+                  "imageAlt": "Contour lines of a hill and a smaller rise, with a brass summit marker",
                   "caption": "Exposure map by jurisdiction and counterparty"
                 }
               ],

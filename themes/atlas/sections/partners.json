@@ -33,6 +33,7 @@
                 "name": "Ingrid Halvorsen",
                 "role": "Managing partner · Strategy",
                 "image": "assets/portrait-ih.svg",
+                "imageAlt": "Ingrid Halvorsen, managing partner",
                 "text": "Led the firm’s transactions practice for eleven years. Previously in corporate finance in Oslo.",
                 "link": {
                   "type": "url",
@@ -43,6 +44,7 @@
                 "name": "Daniel Okafor",
                 "role": "Partner · Risk & regulation",
                 "image": "assets/portrait-do.svg",
+                "imageAlt": "Daniel Okafor, partner",
                 "text": "Advises boards on capital and conduct rules. Formerly a supervisor at a national regulator.",
                 "link": {
                   "type": "url",
@@ -53,6 +55,7 @@
                 "name": "Priya Ramanathan",
                 "role": "Partner · Finance transformation",
                 "image": "assets/portrait-pr.svg",
+                "imageAlt": "Priya Ramanathan, partner",
                 "text": "Has redesigned the close at nine listed groups. Trained as an auditor in Singapore.",
                 "link": {
                   "type": "url",
@@ -63,6 +66,7 @@
                 "name": "Matthias Keller",
                 "role": "Partner · Governance & disputes",
                 "image": "assets/portrait-mk.svg",
+                "imageAlt": "Matthias Keller, partner",
                 "text": "Works with family owners on succession and shareholder terms. Qualified as a solicitor in Zürich.",
                 "link": {
                   "type": "url",

@@ -51,6 +51,7 @@
                   "title": "What a covenant waiver really costs",
                   "text": "Treasury · 9 min · 12 December 2026",
                   "image": "assets/bar-chart.svg",
+                  "imageAlt": "Nine columns in a bar chart, one in brass, on ruled gridlines",
                   "link": {
                     "type": "page",
                     "pageId": "insights"
@@ -61,6 +62,7 @@
                   "title": "Reading the new resilience rules as a board member",
                   "text": "Regulation · 11 min · 28 November 2026",
                   "image": "assets/bridge-span.svg",
+                  "imageAlt": "A bridge of five arches over still water under a brass sun",
                   "link": {
                     "type": "page",
                     "pageId": "insights"
@@ -71,6 +73,7 @@
                   "title": "Carve-outs: the first hundred days are the whole deal",
                   "text": "Transactions · 14 min · 6 November 2026",
                   "image": "assets/floor-plan.svg",
+                  "imageAlt": "Architectural floor plan drawn in stone lines on navy, with brass door swings",
                   "link": {
                     "type": "page",
                     "pageId": "insights"
