@@ -17,6 +17,7 @@ h2{font-size:clamp(1.6rem,1.25rem + 1.6vw,2.4rem);line-height:1.15}
 h3{font-size:1.3rem;line-height:1.25;letter-spacing:-.01em}
 h4{font-size:1.1rem;line-height:1.3;letter-spacing:0}
 p{margin:0 0 1em}
+figure{margin:0}
 ul,ol{margin:0 0 1em}
 a{color:var(--qs-primary);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
