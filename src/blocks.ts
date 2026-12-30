@@ -13,6 +13,10 @@ import { menuHtml } from './menu';
 import { styleClasses } from './styles';
 import { isObject, utf8Length } from './util';
 import { validateDocument } from './validate';
+import { renderTemplate } from './block-template';
+import type { TemplateEnv } from './block-template';
+import { OWN_TYPE } from './theme-blocks';
+import type { OwnRuntime } from './theme-view';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
 
@@ -34,7 +38,9 @@ function open(
     use.classes.forEach((c) => ctx.styleUsed.add(c));
     use.media.forEach((m) => ctx.styleMedia.add(m));
     use.palette.forEach((p) => ctx.stylePalette.add(p));
-    const c = cls('qs-b', `qs-${TYPE_CLASS[node.type] ?? node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...use.classes);
+    const typeClass = TYPE_CLASS[node.type] ?? (node.type.includes(':') ? 'x-' + node.type.replace(':', '-') : node.type);
+    const style = typeof node.variant === 'string' ? ctx.defs.get(node.type)?.variants?.find((v) => v.id === node.variant) : undefined;
+    const c = cls('qs-b', `qs-${typeClass}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...use.classes, style?.className);
     let h = `<${tag} class="${c}"`;
     if (anchor && isValidAnchor(anchor) && !(ctx.partId !== null && ctx.part === 'shared' && ctx.scope.startsWith('s') && (ctx.sharedUses.get(ctx.partId) ?? 0) > 1)) {
         h += ` id="${anchor}"`;
@@ -111,6 +117,33 @@ function renderChildren(node: BlockNode, ctx: RenderCtx, depth: number, wrapCols
         }
     }
     return out;
+}
+
+/** The renderer of an own block of a theme or a pack: a `div` with the usual classes around the template's output. */
+function ownRenderer(own: OwnRuntime): Renderer {
+    return (node, r, ctx, nested, depth) => {
+        const env: TemplateEnv = {
+            link: (value) => {
+                const resolved = resolveLink(ctx, value);
+                return resolved ? resolved.href : null;
+            },
+            media: (id) => {
+                const m = id ? ctx.bundle.media[id] : undefined;
+                const url = m ? safeAssetUrl(m.url) : null;
+                return m && url ? { url, alt: typeof m.alt === 'string' ? m.alt : '' } : null;
+            },
+            markdown: (text) => renderMarkdown(text, ctx.basePath),
+            asset: (path) => {
+                const address = ctx.view.assetUrl(own.owner, path);
+                if (address === null) {
+                    warn(ctx, node.id, `asset_missing: the block ${node.type} asks for ${path}, which the package does not have`);
+                }
+                return address;
+            },
+            children: () => renderChildren(node, ctx, depth, false),
+        };
+        return open('div', node, ctx, nested, []) + renderTemplate(own.template, r, env) + '</div>';
+    };
 }
 
 const section: Renderer = (node, r, ctx, _nested, depth) => {
@@ -1038,8 +1071,14 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
         return isObject(node) && typeof node.id === 'string' && ctx.preview ? placeholder(ctx, node.id, 'This block has no type', nested) : '';
     }
     const def: BlockDefinition | undefined = ctx.defs.get(node.type);
-    const render = def ? RENDERERS[node.type] : undefined;
+    const own = ctx.view.own.get(node.type);
+    const render = def ? (own ? ownRenderer(own) : def.source ? undefined : RENDERERS[node.type]) : undefined;
     if (!def || !render) {
+        const m = OWN_TYPE.exec(node.type);
+        if (m) {
+            warn(ctx, node.id, `block_unavailable: the block type "${node.type}" is not provided by the theme or the plugins of the site: it is left out`);
+            return ctx.preview ? placeholder(ctx, node.id, `Block from "${m[1]}" is not available`, nested) : '';
+        }
         warn(ctx, node.id, `unknown block type "${node.type}"`);
         return ctx.preview ? placeholder(ctx, node.id, `Unknown block type "${node.type}"`, nested) : '';
     }

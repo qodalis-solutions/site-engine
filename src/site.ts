@@ -14,9 +14,21 @@ import type { FillContext, RowSource } from './template';
 import { sha256Hex } from './sha256';
 import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
+import { ThemeView } from './theme-view';
+import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
 
 const PAGE_PATH = /^(?:\/|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)$/;
+const views = new WeakMap<SiteBundle, ThemeView>();
+/** The theme and packs of a prepared bundle (made once per build or preview). */
+function viewOf(bundle: SiteBundle): ThemeView {
+    let v = views.get(bundle);
+    if (!v) {
+        v = new ThemeView(bundle);
+        views.set(bundle, v);
+    }
+    return v;
+}
 const BLOCK_ORDER = [...catalog.blocks.map((b) => b.type), 'placeholder'];
 interface Rendered {
     page: BundlePage;
@@ -114,7 +126,7 @@ function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
     const part = 'part' in choice ? choice.part : null;
     const blocks = part ? (part.document.blocks as BlockNode[]) : kind === 'header' ? builtinHeader(ctx) : builtinFooter(ctx);
     if (part && firstCheckOfPart(ctx, part.id)) {
-        for (const e of validateDocument(part.document, catalog, undefined, { part: part.kind })) {
+        for (const e of validateDocument(part.document, ctx.view.catalog, undefined, { part: part.kind })) {
             ctx.warnings.push(`Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
         }
     }
@@ -201,7 +213,9 @@ function bodyHtml(bodyClass: string, header: string, main: string, footer: strin
 }
 
 function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warnings: string[], pagesById: Map<string, BundlePage>): RenderCtx {
+    const view = viewOf(bundle);
     return {
+        view,
         bundle,
         page,
         preview,
@@ -223,7 +237,7 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         captured: null,
         partId: null,
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
-        defs: new Map(catalog.blocks.map((b) => [b.type, b])),
+        defs: new Map(view.catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
         styleUsed: new Set(),
         styleMedia: new Set(),
@@ -250,7 +264,7 @@ function renderPage(
     const itemId = page.kind === 'item' && page.itemCollection ? page.itemCollection : null;
     const itemInfo = itemId ? collectionInfo(bundle.collections, itemId) : null;
     ctx.item = itemId && itemInfo ? { id: itemId, info: itemInfo } : null;
-    for (const e of validateDocument(page.document, catalog, undefined, { kind: page.kind, itemCollection: page.itemCollection })) {
+    for (const e of validateDocument(page.document, ctx.view.catalog, undefined, { kind: page.kind, itemCollection: page.itemCollection })) {
         warnings.push(`Page ${page.path}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
     }
     const source = isObject(page.document) ? page.document : { version: 1 as const, blocks: [] };
@@ -368,6 +382,8 @@ function xml(s: string): string {
 /** Renders the whole site to files (see the README for the list). Deterministic: same bundle, same bytes. */
 export function buildSite(input: SiteBundle): BuildResult {
     const { bundle, warnings } = prepareBundle(input);
+    const view = new ThemeView(bundle, { kind: 'build' });
+    views.set(bundle, view);
     const basePath = bundle.site.basePath;
     const pages = collectPages(bundle, warnings);
     const pagesById = new Map(pages.map((p) => [p.id, p]));
@@ -381,17 +397,29 @@ export function buildSite(input: SiteBundle): BuildResult {
         r.styles.used.forEach((c) => styles.used.add(c));
         r.styles.media.forEach((m) => styles.media.add(m));
     });
-    const css = buildCss(bundle.site.theme, used, BLOCK_ORDER, styles, bundle.media);
+    // one stylesheet for the site: the engine's rules, then the theme's, then the CSS of every pack a page uses
+    const packs = view.packsUsed(used);
+    const css = buildCss(bundle.site.theme, used, BLOCK_ORDER, styles, bundle.media) + view.themeCss() + view.packCss(packs);
     const cssPath = `/assets/site.${sha256Hex(css).slice(0, 12)}.css`;
     const link = `<link rel="stylesheet" href="${esc(basePath + cssPath)}">`;
+    // the scripts of the theme go on every page, those of a pack only on the pages that use one of its blocks
+    const head = (r: Rendered): string => [link, ...view.scriptTags(view.packsUsed(r.used))].join('\n');
+    if (bundle.theme && bundle.theme.js.length > 0) {
+        for (const type of used) {
+            const def = view.own.get(type)?.def;
+            if (def?.needsStorage && def.source?.kind === 'pack') {
+                warnings.push(`needs_storage: the block ${type} of the plugin ${def.source.id} keeps data in the browser, but the pages of this site run the scripts of the theme ${bundle.theme.id} in a sandbox, where cookies and localStorage do not work`);
+            }
+        }
+    }
 
     const files: SiteFile[] = rendered.map((r) => ({
         // An item page has no file of its own and is addressed under its parent: its file is `<parent>/[key]`, filled for every row.
         path: r.page.kind === 'item' ? joinKey(itemParent(r.page.path), '[key]') : r.page.path,
         contentType: 'text/html',
-        content: r.html(link),
+        content: r.html(head(r)),
     }));
-    files.push({ path: '/404', contentType: 'text/html', content: notFound.html(link), status: 404 });
+    files.push({ path: '/404', contentType: 'text/html', content: notFound.html(head(notFound)), status: 404 });
 
     const baseUrl = bundle.site.baseUrl;
     if (baseUrl) {
@@ -427,11 +455,15 @@ export function buildSite(input: SiteBundle): BuildResult {
     }
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
+    files.push(...view.files());
+    warnings.push(...view.warnings);
 
     return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)] };
 }
 
 export interface PreviewOptions {
+    /** The address of a file of the theme or of a pack (an image, a font, a script). Without it images and fonts travel inside the page as data: addresses and scripts are left out. */
+    assets?: AssetResolver;
     /** Sample rows by collection id (`<source>/<collection>`): the regions of the page are filled with them, an item page shows the first row. Without rows for a collection its regions show the "not available" text. */
     data?: Record<string, DataRow[]>;
 }
@@ -448,14 +480,16 @@ function previewSources(bundle: SiteBundle, page: BundlePage, options: PreviewOp
     return { rows, row: Array.isArray(itemRows) && itemRows.length > 0 ? itemRows[0] : null, page: 1, url: pageHref(bundle.site.basePath, page.kind === 'item' ? itemParent(page.path) : page.path) };
 }
 
-function previewPage(input: SiteBundle, pageId: string, capture: { id: string; partId: string | null } | null): { bundle: SiteBundle; page: BundlePage; rendered: Rendered } {
+function previewPage(input: SiteBundle, pageId: string, capture: { id: string; partId: string | null } | null, assets?: AssetResolver): { bundle: SiteBundle; page: BundlePage; rendered: Rendered; view: ThemeView } {
     const { bundle } = prepareBundle(input);
+    const view = new ThemeView(bundle, { kind: 'preview', resolve: assets });
+    views.set(bundle, view);
     const page = bundle.pages.find((p) => p.id === pageId);
     if (!page) {
         throw new Error(`The bundle has no page ${pageId}.`);
     }
     const pagesById = new Map(bundle.pages.map((p) => [p.id, p]));
-    return { bundle, page, rendered: renderPage(bundle, page, true, [], pagesById, capture) };
+    return { bundle, page, rendered: renderPage(bundle, page, true, [], pagesById, capture), view };
 }
 
 /**
@@ -464,9 +498,10 @@ function previewPage(input: SiteBundle, pageId: string, capture: { id: string; p
  * filled with `options.data`.
  */
 export function renderPreview(input: SiteBundle, pageId: string, options: PreviewOptions = {}): string {
-    const { bundle, page, rendered: r } = previewPage(input, pageId, null);
-    const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media);
-    return fillTemplate(r.html(`<style>\n${inlineCss(css)}</style>`), previewSources(bundle, page, options));
+    const { bundle, page, rendered: r, view } = previewPage(input, pageId, null, options.assets);
+    const packs = view.packsUsed(r.used);
+    const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media) + view.themeCss() + view.packCss(packs);
+    return fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...view.scriptTags(packs)].join('\n')), previewSources(bundle, page, options));
 }
 
 /** The stylesheet for the inline `<style>` of a preview. Never holds `</`: refuses (throws) when it does, instead of letting the element close early. */
@@ -488,7 +523,7 @@ export interface PreviewBlockOptions extends PreviewOptions {
  * the page or the block does not exist.
  */
 export function renderPreviewBlock(input: SiteBundle, pageId: string, blockId: string, options: PreviewBlockOptions = {}): string {
-    const { bundle, page, rendered } = previewPage(input, pageId, { id: blockId, partId: typeof options.partId === 'string' ? options.partId : null });
+    const { bundle, page, rendered } = previewPage(input, pageId, { id: blockId, partId: typeof options.partId === 'string' ? options.partId : null }, options.assets);
     if (rendered.captured === null || rendered.captured === undefined) {
         throw new Error(`The page ${pageId} has no block ${blockId}.`);
     }

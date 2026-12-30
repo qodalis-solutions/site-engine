@@ -1,5 +1,6 @@
 import { resolveTheme } from './theme';
-import type { BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, MenuItem, SiteBundle } from './types';
+import { pathProblem } from './theme-package';
+import type { BlockPack, BundleForm, BundleMedia, BundlePage, BundlePart, BundleTheme, CollectionInfo, MenuItem, SiteBundle, ThemeFont } from './types';
 import { isObject, sortedKeys } from './util';
 
 export const BASE_PATH = /^(\/[a-z0-9][a-z0-9-]{0,62}){0,3}$/;
@@ -18,6 +19,9 @@ const idOrNull = (o: Record<string, unknown>, k: string): string | null => {
 /** The two private-use characters the renderer uses to mark places it fills later: a bundle never holds them. */
 const PRIVATE = /[\uE000\uE001]/g;
 function clean<T>(v: T): T {
+    if (ArrayBuffer.isView(v)) {
+        return v;
+    }
     if (typeof v === 'string') {
         return v.replace(PRIVATE, '') as unknown as T;
     }
@@ -37,6 +41,74 @@ function clean<T>(v: T): T {
 }
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+const OWNER_ID = /^[a-z][a-z0-9-]{1,39}$/;
+const MAX_STYLE_BYTES = 512 * 1024;
+
+/** The files of a theme or pack: a list of `{ path, content }` with valid paths; anything else is skipped. */
+function prepareFiles(v: unknown): Array<{ path: string; content: Uint8Array | string }> {
+    return (Array.isArray(v) ? v.slice(0, 400) : [])
+        .filter(isObject)
+        .filter((f) => typeof f.path === 'string' && pathProblem(f.path) === null && (typeof f.content === 'string' || f.content instanceof Uint8Array))
+        .map((f) => ({ path: f.path as string, content: f.content as Uint8Array | string }));
+}
+
+const textList = (v: unknown, max: number): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.length <= MAX_STYLE_BYTES).slice(0, max) : []);
+
+function prepareTheme(v: unknown, warnings: string[]): BundleTheme | undefined {
+    if (v === undefined || v === null) {
+        return undefined;
+    }
+    if (!isObject(v) || typeof v.id !== 'string' || !OWNER_ID.test(v.id) || v.id === 'base' || typeof v.version !== 'string') {
+        warnings.push('theme_invalid: the theme of the bundle needs an id (a-z, 0-9, -; not "base") and a version: the built-in theme is used');
+        return undefined;
+    }
+    const fonts: ThemeFont[] = (Array.isArray(v.fonts) ? v.fonts : [])
+        .filter(isObject)
+        .filter((f) => typeof f.family === 'string' && /^[A-Za-z0-9 ._-]{1,40}$/.test(f.family) && typeof f.file === 'string' && /^fonts\/[a-z0-9._-]+\.woff2$/.test(f.file) && typeof f.weight === 'string' && /^[1-9]00(?: [1-9]00)?$/.test(f.weight) && (f.style === 'normal' || f.style === 'italic'))
+        .slice(0, 16)
+        .map((f) => ({ family: f.family as string, file: f.file as string, weight: f.weight as string, style: f.style as 'normal' | 'italic' }));
+    const js = (Array.isArray(v.js) ? v.js : [])
+        .filter(isObject)
+        .filter((j) => typeof j.path === 'string' && typeof j.content === 'string' && (j.content as string).length <= MAX_STYLE_BYTES)
+        .slice(0, 8)
+        .map((j) => ({ path: j.path as string, content: j.content as string }));
+    return {
+        id: v.id,
+        version: v.version,
+        css: textList(v.css, 8),
+        js,
+        files: prepareFiles(v.files),
+        blocks: (Array.isArray(v.blocks) ? v.blocks.filter(isObject) : []) as unknown as BundleTheme['blocks'],
+        blockStyles: (isObject(v.blockStyles) ? v.blockStyles : {}) as BundleTheme['blockStyles'],
+        ...(fonts.length > 0 ? { fonts } : {}),
+    };
+}
+
+function preparePacks(v: unknown, themeId: string | undefined, warnings: string[]): BlockPack[] | undefined {
+    if (!Array.isArray(v)) {
+        return undefined;
+    }
+    const out: BlockPack[] = [];
+    for (const p of v) {
+        if (!isObject(p) || typeof p.id !== 'string' || !OWNER_ID.test(p.id)) {
+            warnings.push('pack_invalid: a block pack without a valid plugin id is skipped');
+        } else if (p.id === themeId || out.some((x) => x.id === p.id)) {
+            warnings.push(`pack_invalid: the block pack ${p.id} has the id of the theme or of another pack and is skipped`);
+        } else {
+            out.push({
+                id: p.id,
+                name: typeof p.name === 'string' ? p.name : p.id,
+                blocks: (Array.isArray(p.blocks) ? p.blocks.filter(isObject) : []) as unknown as BlockPack['blocks'],
+                css: textList(p.css, 8),
+                js: textList(p.js, 8),
+                files: prepareFiles(p.files),
+                ...(Array.isArray(p.publicRoutes) ? { publicRoutes: p.publicRoutes.filter((r): r is string => typeof r === 'string' && /^\/[A-Za-z0-9._~/-]{0,200}$/.test(r)).slice(0, 8) } : {}),
+            });
+        }
+    }
+    return out;
+}
 
 /**
  * Makes a complete bundle out of a possibly incomplete one: missing texts are '', `menus`, `forms` and `media`
@@ -176,6 +248,8 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
         }
     }
 
+    const theme = prepareTheme(own(input, 'theme'), warnings);
+    const packs = preparePacks(own(input, 'packs'), theme?.id, warnings);
     return {
         warnings,
         bundle: {
@@ -205,6 +279,8 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
             media,
             parts,
             collections,
+            ...(theme ? { theme } : {}),
+            ...(packs && packs.length > 0 ? { packs } : {}),
         },
     };
 }

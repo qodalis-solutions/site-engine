@@ -2,6 +2,7 @@ import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableTooBig } from './table';
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES, MAX_SHARED_BLOCKS } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
 import { BREAKPOINTS, STYLE_SPEC, styleValueOk } from './styles';
+import { OWN_TYPE } from './theme-blocks';
 import type { BlockDefinition, Catalog, CollectionInfo, Field, PageContext, Refs, ValidationError } from './types';
 import { codePointLength, isObject, sortedKeys, toSet, utf8Bytes } from './util';
 
@@ -174,9 +175,15 @@ function validateBlock(
 
     const def = typeof node.type === 'string' ? ctx.catalog.get(node.type) : undefined;
     if (!def) {
+        if (typeof node.type === 'string' && OWN_TYPE.test(node.type)) {
+            // a block of a theme or a plugin the site does not have (any more): the document stays valid, the page leaves the block out
+            validateForeign(ctx, node, path, depth, blockId);
+            return;
+        }
         add(ctx, `${path}.type`, 'unknown_block', 'Unknown block type.', blockId);
         return;
     }
+    validateVariant(ctx, node, path, blockId);
     if (def.itemPageOnly && ctx.page.kind !== 'item') {
         add(ctx, `${path}.type`, 'item_block_outside_item_page', `A ${def.type} block belongs on an item page.`, blockId);
     }
@@ -235,6 +242,34 @@ function validateBlock(
                 node.children.forEach((c, k) =>
                     validateBlock(ctx, c, `${path}.children[${k}]`, depth + 1, def),
                 );
+            }
+        }
+    }
+}
+
+const VARIANT = /^[a-z][a-z0-9-]{0,31}$/;
+
+/** `variant` is a block style id of the theme: its form is checked, an id the theme does not have is not an error (a theme can change under a document). */
+function validateVariant(ctx: Ctx, node: Record<string, unknown>, path: string, blockId?: string): void {
+    if (node.variant !== undefined && node.variant !== null && (typeof node.variant !== 'string' || !VARIANT.test(node.variant))) {
+        add(ctx, `${path}.variant`, 'invalid_variant', 'A block style id has 1 to 32 characters of a-z, 0-9 and -, and starts with a letter.', blockId);
+    }
+}
+
+/** A block whose type has the form of a theme's or plugin's (`owner:name`) but is not in the catalogue: only the structure is checked. */
+function validateForeign(ctx: Ctx, node: Record<string, unknown>, path: string, depth: number, blockId?: string): void {
+    validateVariant(ctx, node, path, blockId);
+    if (!isObject(node.settings)) {
+        add(ctx, `${path}.settings`, 'invalid_document', 'A block must have settings (an object).', blockId);
+    }
+    if (node.children !== undefined) {
+        if (!Array.isArray(node.children)) {
+            add(ctx, `${path}.children`, 'invalid_type', 'children must be a list.', blockId);
+        } else if (node.children.length > 0) {
+            if (depth + 1 > MAX_DEPTH) {
+                add(ctx, `${path}.children`, 'too_deep', 'Blocks can be nested six levels deep.', blockId);
+            } else {
+                node.children.forEach((c, k) => validateBlock(ctx, c, `${path}.children[${k}]`, depth + 1, null));
             }
         }
     }

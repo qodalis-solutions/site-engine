@@ -62,7 +62,8 @@ function escapeIdent(value: string, hash = false): string {
     return out;
 }
 
-function escapeString(value: string): string {
+/** A CSS string literal for `value` (no `<`, so it can sit in a `<style>` element). */
+export function cssQuote(value: string): string {
     let out = '"';
     for (const ch of value) {
         const code = ch.codePointAt(0)!;
@@ -280,7 +281,7 @@ export function processCss(input: string, options: CssOptions): { css: string; e
         return built + fragment;
     };
     const writeUrl = (address: string): void => {
-        out.push(`url(${escapeString(cssUrl(address))})`);
+        out.push(`url(${cssQuote(cssUrl(address))})`);
     };
 
     // a stack of the open parentheses: true for an `attr(` function
@@ -311,7 +312,7 @@ export function processCss(input: string, options: CssOptions): { css: string; e
                 i = str.next;
                 continue;
             }
-            out.push(escapeString(str.value));
+            out.push(cssQuote(str.value));
             i = str.next;
         } else if (ch === '@') {
             if (startsIdent(i + 1)) {

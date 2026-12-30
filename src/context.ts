@@ -1,6 +1,7 @@
 import { DEFAULT_MAX_ITEMS } from './catalog';
 import { esc, safeAssetUrl } from './html';
 import { isExternalUrl, isValidUrl } from './links';
+import type { ThemeView } from './theme-view';
 import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, Field, LinkValue, SiteBundle } from './types';
 import { isObject } from './util';
 
@@ -38,6 +39,8 @@ export interface RenderCtx {
     /** The kind of the part being rendered inside a `shared` block (a part cannot hold another `shared`). */
     part: 'shared' | null;
     defs: Map<string, BlockDefinition>;
+    /** The theme and block packs of the site: own blocks, block styles, files. */
+    view: ThemeView;
     usedTypes: Set<string>;
     /** Style classes (`qs-pt-lg`, `qs-t:bg-primary`...) the blocks of the page use: the stylesheet gets their rules. */
     styleUsed: Set<string>;
