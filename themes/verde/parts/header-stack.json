@@ -1,0 +1,76 @@
+{
+  "kind": "header",
+  "name": "Centred header with call and book buttons",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-10",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "center",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "logo-6",
+            "type": "logo",
+            "settings": {
+              "text": "Verde Family Clinic",
+              "size": "large"
+            }
+          },
+          {
+            "id": "container-9",
+            "type": "container",
+            "settings": {
+              "direction": "row",
+              "align": "center",
+              "justify": "center",
+              "wrap": true
+            },
+            "children": [
+              {
+                "id": "menu-7",
+                "type": "menu",
+                "settings": {
+                  "menu": "header",
+                  "layout": "bar",
+                  "align": "center"
+                }
+              },
+              {
+                "id": "buttons-8",
+                "type": "buttons",
+                "settings": {
+                  "align": "center",
+                  "items": [
+                    {
+                      "label": "Call 020 7946 0128",
+                      "link": {
+                        "type": "url",
+                        "url": "tel:+442079460128"
+                      },
+                      "style": "secondary"
+                    },
+                    {
+                      "label": "Book a visit",
+                      "link": {
+                        "type": "page",
+                        "pageId": "contact"
+                      },
+                      "style": "primary"
+                    }
+                  ]
+                },
+                "variant": "nav"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

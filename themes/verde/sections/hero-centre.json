@@ -1,0 +1,28 @@
+{
+  "name": "Hero: centred with soft shapes",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-28",
+      "type": "hero",
+      "settings": {
+        "variant": "centered",
+        "eyebrow": "Millbrook, since 2009",
+        "title": "Looking after you, one visit at a time",
+        "text": "Doctors, nurses, physiotherapists and a dentist who know your name and take their time.",
+        "image": "",
+        "primaryLabel": "Book a visit",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "Call 020 7946 0128",
+        "secondaryLink": {
+          "type": "url",
+          "url": "tel:+442079460128"
+        }
+      },
+      "variant": "centre"
+    }
+  ]
+}

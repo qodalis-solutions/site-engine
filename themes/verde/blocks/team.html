@@ -1,0 +1,9 @@
+<article class="vd-team">
+    <div class="vd-team-avatar" data-figure="{{figure}}" data-tone="{{tone}}" aria-hidden="true"></div>
+    <h3 class="vd-team-name">{{name}}</h3>
+    <p class="vd-team-role">{{role}}</p>
+    {{#if qualifications}}<p class="vd-team-quals">{{qualifications}}</p>{{/if}}
+    {{#if bio}}<div class="vd-team-bio">{{md bio}}</div>{{/if}}
+    {{#if languages}}<p class="vd-team-langs"><b>{{languagesLabel}}</b> {{languages}}</p>{{/if}}
+    {{#if link}}<a class="qs-btn qs-btn-secondary vd-team-link" href="{{link link}}">{{linkLabel}}</a>{{/if}}
+</article>

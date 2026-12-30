@@ -1,0 +1,15 @@
+<article class="vd-service" data-group="{{group}}">
+    <span class="vd-service-icon" data-icon="{{icon}}" aria-hidden="true"></span>
+    <h3 class="vd-service-name">{{name}}</h3>
+    {{#if text}}<div class="vd-service-text">{{md text}}</div>{{/if}}
+    {{#if duration}}
+    <ul class="vd-service-facts">
+        <li><span class="vd-chip">{{duration}}</span></li>
+    </ul>
+    {{/if}}
+    {{#if audience}}<p class="vd-service-for"><b>{{audienceLabel}}</b> {{audience}}</p>{{/if}}
+    <div class="vd-service-foot">
+        <p class="vd-service-price">{{#if pricePrefix}}<span class="vd-service-from">{{pricePrefix}}</span>{{/if}}<span class="vd-service-amount">{{price}}</span></p>
+        {{#if link}}<a class="vd-service-link" href="{{link link}}">{{linkLabel}}</a>{{/if}}
+    </div>
+</article>

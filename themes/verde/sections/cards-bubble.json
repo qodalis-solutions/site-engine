@@ -1,0 +1,60 @@
+{
+  "name": "Cards: pictures in blobs",
+  "category": "Cards",
+  "blocks": [
+    {
+      "id": "section-35",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "cards-34",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "Rooms that feel like home",
+            "columns": "3",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Consultation rooms",
+                "text": "Daylight, a real sofa and a plant that is always watered.",
+                "image": "assets/room-consult.svg",
+                "linkLabel": "Meet the doctors",
+                "link": {
+                  "type": "page",
+                  "pageId": "team"
+                }
+              },
+              {
+                "title": "Movement room",
+                "text": "Space for the physiotherapist to show you the exercises, not just describe them.",
+                "image": "assets/room-physio.svg",
+                "linkLabel": "See physiotherapy",
+                "link": {
+                  "type": "page",
+                  "pageId": "services"
+                }
+              },
+              {
+                "title": "Waiting room",
+                "text": "Tea, picture books and chairs you can get out of easily.",
+                "image": "assets/waiting-room.svg",
+                "linkLabel": "Plan your visit",
+                "link": {
+                  "type": "page",
+                  "pageId": "first-visit"
+                }
+              }
+            ]
+          },
+          "variant": "bubble"
+        }
+      ]
+    }
+  ]
+}

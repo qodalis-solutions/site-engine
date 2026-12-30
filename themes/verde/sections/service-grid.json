@@ -1,0 +1,88 @@
+{
+  "name": "Services: three cards",
+  "category": "Services",
+  "blocks": [
+    {
+      "id": "section-57",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "grid-56",
+          "type": "grid",
+          "settings": {
+            "columns": "3",
+            "columnsTablet": "2",
+            "columnsMobile": "1"
+          },
+          "children": [
+            {
+              "id": "verdeservice-53",
+              "type": "verde:service",
+              "settings": {
+                "name": "GP appointment",
+                "icon": "heart",
+                "text": "For anything on your mind, from a cough that will not leave to a form that needs signing. We take the time it takes.",
+                "duration": "20 min",
+                "pricePrefix": "",
+                "price": "£45",
+                "audienceLabel": "For",
+                "audience": "Everyone from age 5",
+                "group": "all",
+                "linkLabel": "Book a doctor",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                }
+              }
+            },
+            {
+              "id": "verdeservice-54",
+              "type": "verde:service",
+              "settings": {
+                "name": "Children's check-up",
+                "icon": "child",
+                "text": "Growth, hearing, sleep and school worries, in a room with toys and a doctor who kneels down to say hello.",
+                "duration": "25 min",
+                "pricePrefix": "",
+                "price": "£35",
+                "audienceLabel": "For",
+                "audience": "Babies to 16",
+                "group": "children",
+                "linkLabel": "Book for a child",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                }
+              }
+            },
+            {
+              "id": "verdeservice-55",
+              "type": "verde:service",
+              "settings": {
+                "name": "Physiotherapy",
+                "icon": "hands",
+                "text": "Back, neck, knees and shoulders. A full assessment first, then a plan of exercises you can really do at home.",
+                "duration": "45 min",
+                "pricePrefix": "from",
+                "price": "£70",
+                "audienceLabel": "For",
+                "audience": "Adults and teenagers",
+                "group": "adults",
+                "linkLabel": "Book physio",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

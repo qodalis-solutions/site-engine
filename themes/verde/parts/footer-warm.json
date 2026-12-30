@@ -1,0 +1,127 @@
+{
+  "kind": "footer",
+  "name": "Footer with address, links and hours",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "columns-21",
+        "type": "columns",
+        "settings": {
+          "count": "3",
+          "gap": "large",
+          "align": "top",
+          "stackOn": "tablet"
+        },
+        "children": [
+          {
+            "id": "container-13",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "logo-11",
+                "type": "logo",
+                "settings": {
+                  "text": "Verde Family Clinic",
+                  "size": "medium"
+                }
+              },
+              {
+                "id": "richText-12",
+                "type": "richText",
+                "settings": {
+                  "body": "A neighbourhood practice for the whole family. Doctors, nurses, physiotherapy and dental care, with time to listen.\n\n12 Orchard Lane, Millbrook, MB2 4QT  \n**[020 7946 0128](tel:+442079460128)**  \n[hello@verdeclinic.example](mailto:hello@verdeclinic.example)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-16",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-14",
+                "type": "heading",
+                "settings": {
+                  "text": "Explore",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "menu-15",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "vertical",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-20",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-17",
+                "type": "heading",
+                "settings": {
+                  "text": "Opening hours",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "richText-18",
+                "type": "richText",
+                "settings": {
+                  "body": "Monday to Friday, 08:00 to 18:00  \nSaturday, 09:00 to 13:00  \nSunday, closed\n\nUrgent and out of hours: call **111**, or **999** in an emergency.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "buttons-19",
+                "type": "buttons",
+                "settings": {
+                  "align": "left",
+                  "items": [
+                    {
+                      "label": "Book a visit",
+                      "link": {
+                        "type": "page",
+                        "pageId": "contact"
+                      },
+                      "style": "primary"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

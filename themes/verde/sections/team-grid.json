@@ -1,0 +1,85 @@
+{
+  "name": "Team: three portraits",
+  "category": "Team",
+  "blocks": [
+    {
+      "id": "section-62",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "grid-61",
+          "type": "grid",
+          "settings": {
+            "columns": "3",
+            "columnsTablet": "2",
+            "columnsMobile": "1"
+          },
+          "children": [
+            {
+              "id": "verdeteam-58",
+              "type": "verde:team",
+              "settings": {
+                "name": "Dr Amara Okafor",
+                "role": "Family doctor, lead clinician",
+                "qualifications": "MBBS, MRCGP",
+                "bio": "Has looked after three generations of some Millbrook families. Keeps a jar of stickers on her desk and uses it on adults too.",
+                "languagesLabel": "Speaks",
+                "languages": "English, Igbo",
+                "figure": "leaf",
+                "tone": "sage",
+                "linkLabel": "Book a visit",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                }
+              }
+            },
+            {
+              "id": "verdeteam-59",
+              "type": "verde:team",
+              "settings": {
+                "name": "Priya Raman",
+                "role": "Practice nurse",
+                "qualifications": "RGN, travel health diploma",
+                "bio": "The calm voice behind vaccinations, dressings and health checks. Will tell you exactly what is about to happen, every time.",
+                "languagesLabel": "Speaks",
+                "languages": "English, Tamil, Hindi",
+                "figure": "wave",
+                "tone": "sun",
+                "linkLabel": "Book a visit",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                }
+              }
+            },
+            {
+              "id": "verdeteam-60",
+              "type": "verde:team",
+              "settings": {
+                "name": "Jonas Ferreira",
+                "role": "Physiotherapist",
+                "qualifications": "BSc, MCSP",
+                "bio": "Former rowing coach who loves a stubborn shoulder. Gives every patient a plan on paper and a phone number for questions.",
+                "languagesLabel": "Speaks",
+                "languages": "English, Portuguese",
+                "figure": "sun",
+                "tone": "coral",
+                "linkLabel": "Book a visit",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

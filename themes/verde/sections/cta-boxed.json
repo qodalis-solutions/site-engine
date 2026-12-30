@@ -1,0 +1,38 @@
+{
+  "name": "Call to action: soft box",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "section-44",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "cta-43",
+          "type": "cta",
+          "settings": {
+            "variant": "centered",
+            "title": "Not sure which visit you need?",
+            "text": "Call us and tell us what is wrong in your own words. Marta or a nurse will point you to the right person.",
+            "primaryLabel": "Book a visit",
+            "primaryLink": {
+              "type": "page",
+              "pageId": "contact"
+            },
+            "secondaryLabel": "Call 020 7946 0128",
+            "secondaryLink": {
+              "type": "url",
+              "url": "tel:+442079460128"
+            },
+            "style": "card"
+          },
+          "variant": "boxed"
+        }
+      ]
+    }
+  ]
+}

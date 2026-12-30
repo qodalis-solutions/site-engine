@@ -1,0 +1,45 @@
+{
+  "name": "Features: colour tiles",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "section-31",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "features-30",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "Why families choose us",
+            "text": "Small things that make a big difference when you are not feeling your best.",
+            "columns": "3",
+            "items": [
+              {
+                "icon": "clock",
+                "title": "Time to talk",
+                "text": "Twenty minutes for a doctor, longer when you need it. We never watch the clock at you."
+              },
+              {
+                "icon": "users",
+                "title": "One practice, whole family",
+                "text": "Grandparents, parents and children can all be seen on the same morning, in the same building."
+              },
+              {
+                "icon": "phone",
+                "title": "A real person answers",
+                "text": "Call and you reach Marta or her colleagues, not a menu. Most calls are answered within three rings."
+              }
+            ]
+          },
+          "variant": "tiles"
+        }
+      ]
+    }
+  ]
+}

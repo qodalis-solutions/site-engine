@@ -1,0 +1,56 @@
+{
+  "kind": "footer",
+  "name": "Centred footer with phone",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-26",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "center",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "logo-22",
+            "type": "logo",
+            "settings": {
+              "text": "Verde Family Clinic",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "menu-23",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "center"
+            }
+          },
+          {
+            "id": "richText-24",
+            "type": "richText",
+            "settings": {
+              "body": "12 Orchard Lane, Millbrook, MB2 4QT · **[020 7946 0128](tel:+442079460128)** · Open Monday to Friday 08:00 to 18:00",
+              "align": "center",
+              "width": "normal"
+            }
+          },
+          {
+            "id": "richText-25",
+            "type": "richText",
+            "settings": {
+              "body": "Urgent and out of hours: call 111, or 999 in an emergency.",
+              "align": "center",
+              "width": "normal"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

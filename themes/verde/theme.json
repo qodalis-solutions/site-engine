@@ -1,0 +1,750 @@
+{
+  "api": 1,
+  "id": "verde",
+  "name": "Verde",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A soft, very readable theme for clinics, dentists, physiotherapy, wellness and care services, and friendly local trades: sage green on warm white with a coral and sun accent, large text, blob shapes behind pictures and pill buttons. Fonts: Nunito (headings) and Atkinson Hyperlegible Next (text), SIL Open Font License 1.1 (texts in licenses/), self-hosted from @fontsource-variable.",
+  "license": "MIT",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#fbfaf4",
+      "surface": "#edf3e4",
+      "text": "#1c2b23",
+      "muted": "#4a5d52",
+      "primary": "#2c6a4c",
+      "primaryText": "#ffffff",
+      "border": "#d6e0c9"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#111915",
+      "surface": "#1a261f",
+      "text": "#e8f1ea",
+      "muted": "#a5b9ab",
+      "primary": "#8ed0a7",
+      "primaryText": "#08170e",
+      "border": "#2a3b31"
+    },
+    "fontBody": "humanist",
+    "fontHeading": "geometric",
+    "scale": "spacious",
+    "radius": 24,
+    "containerWidth": 1160,
+    "buttonStyle": "solid",
+    "buttons": "pill",
+    "shadow": "sm",
+    "density": "airy",
+    "headingWeight": 800,
+    "palette": [
+      {
+        "id": "sage",
+        "name": "Sage",
+        "light": "#2c6a4c",
+        "dark": "#8ed0a7"
+      },
+      {
+        "id": "forest",
+        "name": "Forest",
+        "light": "#1d4636",
+        "dark": "#cfe6d6"
+      },
+      {
+        "id": "leaf",
+        "name": "Leaf",
+        "light": "#78a98a",
+        "dark": "#78a98a"
+      },
+      {
+        "id": "mint",
+        "name": "Mint wash",
+        "light": "#edf3e4",
+        "dark": "#1a261f"
+      },
+      {
+        "id": "sun",
+        "name": "Sun",
+        "light": "#f3b941",
+        "dark": "#f3c768"
+      },
+      {
+        "id": "coral",
+        "name": "Coral",
+        "light": "#b9432c",
+        "dark": "#f29a82"
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#1c2b23",
+        "dark": "#e8f1ea"
+      },
+      {
+        "id": "stone",
+        "name": "Stone",
+        "light": "#7d8a81",
+        "dark": "#93a198"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "sage",
+      "name": "Sage",
+      "tokens": {}
+    },
+    {
+      "id": "sky",
+      "name": "Sky",
+      "tokens": {
+        "colors": {
+          "background": "#f9fbfc",
+          "surface": "#e5f0f6",
+          "text": "#182a36",
+          "muted": "#47606f",
+          "primary": "#22668f",
+          "primaryText": "#ffffff",
+          "border": "#cfe0ea"
+        },
+        "darkColors": {
+          "background": "#0e171d",
+          "surface": "#16242d",
+          "text": "#e6f0f5",
+          "muted": "#9fb7c4",
+          "primary": "#86c4ea",
+          "primaryText": "#06141c",
+          "border": "#273944"
+        },
+        "palette": [
+          {
+            "id": "sage",
+            "name": "Sage",
+            "light": "#22668f",
+            "dark": "#86c4ea"
+          },
+          {
+            "id": "forest",
+            "name": "Forest",
+            "light": "#1d4636",
+            "dark": "#cfe6d6"
+          },
+          {
+            "id": "leaf",
+            "name": "Leaf",
+            "light": "#78a98a",
+            "dark": "#78a98a"
+          },
+          {
+            "id": "mint",
+            "name": "Mint wash",
+            "light": "#e5f0f6",
+            "dark": "#16242d"
+          },
+          {
+            "id": "sun",
+            "name": "Sun",
+            "light": "#f3b941",
+            "dark": "#f3c768"
+          },
+          {
+            "id": "coral",
+            "name": "Coral",
+            "light": "#b4472c",
+            "dark": "#f4a085"
+          },
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#182a36",
+            "dark": "#e6f0f5"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#7d8a81",
+            "dark": "#93a198"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blossom",
+      "name": "Blossom",
+      "tokens": {
+        "colors": {
+          "background": "#fefaf7",
+          "surface": "#f9e8e6",
+          "text": "#2d1d22",
+          "muted": "#665058",
+          "primary": "#a23b66",
+          "primaryText": "#ffffff",
+          "border": "#ecd3d0"
+        },
+        "darkColors": {
+          "background": "#1a1114",
+          "surface": "#26191d",
+          "text": "#f6e9ec",
+          "muted": "#bda5ac",
+          "primary": "#f0a2c0",
+          "primaryText": "#2a0d19",
+          "border": "#3d2a30"
+        },
+        "palette": [
+          {
+            "id": "sage",
+            "name": "Sage",
+            "light": "#a23b66",
+            "dark": "#f0a2c0"
+          },
+          {
+            "id": "forest",
+            "name": "Forest",
+            "light": "#1d4636",
+            "dark": "#cfe6d6"
+          },
+          {
+            "id": "leaf",
+            "name": "Leaf",
+            "light": "#78a98a",
+            "dark": "#78a98a"
+          },
+          {
+            "id": "mint",
+            "name": "Mint wash",
+            "light": "#f9e8e6",
+            "dark": "#26191d"
+          },
+          {
+            "id": "sun",
+            "name": "Sun",
+            "light": "#f3b941",
+            "dark": "#f3c768"
+          },
+          {
+            "id": "coral",
+            "name": "Coral",
+            "light": "#a8531f",
+            "dark": "#f0a470"
+          },
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#2d1d22",
+            "dark": "#f6e9ec"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#7d8a81",
+            "dark": "#93a198"
+          }
+        ]
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Nunito",
+      "file": "fonts/nunito.woff2",
+      "weight": "200 900",
+      "style": "normal"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "file": "fonts/atkinson-hyperlegible-next.woff2",
+      "weight": "200 800",
+      "style": "normal"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "file": "fonts/atkinson-hyperlegible-next-italic.woff2",
+      "weight": "200 800",
+      "style": "italic"
+    }
+  ],
+  "css": [
+    "css/verde.css"
+  ],
+  "js": [
+    "js/verde.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "blob",
+        "name": "Copy and picture in a blob",
+        "className": "vd-hero-blob"
+      },
+      {
+        "id": "centre",
+        "name": "Centred with soft shapes",
+        "className": "vd-hero-centre"
+      },
+      {
+        "id": "card",
+        "name": "Picture panel with a text card",
+        "className": "vd-hero-card"
+      }
+    ],
+    "cards": [
+      {
+        "id": "soft",
+        "name": "Soft tiles",
+        "className": "vd-cards-soft"
+      },
+      {
+        "id": "lined",
+        "name": "Outlined",
+        "className": "vd-cards-lined"
+      },
+      {
+        "id": "bubble",
+        "name": "Pictures in blobs",
+        "className": "vd-cards-bubble"
+      }
+    ],
+    "features": [
+      {
+        "id": "tiles",
+        "name": "Colour tiles",
+        "className": "vd-features-tiles"
+      },
+      {
+        "id": "rows",
+        "name": "Pill rows",
+        "className": "vd-features-rows"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "soft",
+        "name": "Soft cards",
+        "className": "vd-pricing-soft"
+      },
+      {
+        "id": "flat",
+        "name": "Outlined cards",
+        "className": "vd-pricing-flat"
+      }
+    ],
+    "stats": [
+      {
+        "id": "pills",
+        "name": "Pills",
+        "className": "vd-stats-pills"
+      },
+      {
+        "id": "blobs",
+        "name": "Colour blobs",
+        "className": "vd-stats-blobs"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "bubble",
+        "name": "Speech bubbles",
+        "className": "vd-quote-bubble"
+      },
+      {
+        "id": "soft",
+        "name": "Soft cards",
+        "className": "vd-quote-soft"
+      }
+    ],
+    "quote": [
+      {
+        "id": "bubble",
+        "name": "Speech bubble",
+        "className": "vd-quote-bubble"
+      },
+      {
+        "id": "soft",
+        "name": "Soft card",
+        "className": "vd-quote-soft"
+      }
+    ],
+    "cta": [
+      {
+        "id": "band",
+        "name": "Rounded band",
+        "className": "vd-cta-band"
+      },
+      {
+        "id": "boxed",
+        "name": "Soft box",
+        "className": "vd-cta-boxed"
+      }
+    ],
+    "logos": [
+      {
+        "id": "pills",
+        "name": "Pills",
+        "className": "vd-logos-pills"
+      },
+      {
+        "id": "soft",
+        "name": "Soft tiles",
+        "className": "vd-logos-soft"
+      },
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "vd-logos-plain"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "blobs",
+        "name": "Blob shapes",
+        "className": "vd-gallery-blobs"
+      },
+      {
+        "id": "framed",
+        "name": "Framed",
+        "className": "vd-gallery-framed"
+      }
+    ],
+    "faq": [
+      {
+        "id": "pills",
+        "name": "Soft pills",
+        "className": "vd-faq-pills"
+      },
+      {
+        "id": "lines",
+        "name": "Lines",
+        "className": "vd-faq-lines"
+      }
+    ],
+    "table": [
+      {
+        "id": "soft",
+        "name": "Soft",
+        "className": "vd-table-soft"
+      },
+      {
+        "id": "hours",
+        "name": "Opening hours (marks today)",
+        "className": "vd-table-hours"
+      }
+    ],
+    "form": [
+      {
+        "id": "card",
+        "name": "In a card",
+        "className": "vd-form-card"
+      },
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "vd-form-plain"
+      }
+    ],
+    "richText": [
+      {
+        "id": "strip",
+        "name": "Header strip (phone and hours)",
+        "className": "vd-strip"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "nav",
+        "name": "Header buttons",
+        "className": "vd-nav-cta"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "verde:service",
+      "name": "Service",
+      "category": "Verde",
+      "icon": "heart",
+      "description": "A service card: name, short text, duration, price or \"from\" price, who it is for and a link. Several cards in one grid get a filter by group when scripts run.",
+      "template": "blocks/service.html",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "maxLength": 80,
+          "default": "Family health check"
+        },
+        {
+          "name": "icon",
+          "label": "Icon",
+          "type": "select",
+          "default": "heart",
+          "options": [
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "hands",
+              "label": "Helping hand"
+            },
+            {
+              "value": "smile",
+              "label": "Smile"
+            },
+            {
+              "value": "check",
+              "label": "Check-up"
+            },
+            {
+              "value": "child",
+              "label": "Child"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            }
+          ]
+        },
+        {
+          "name": "text",
+          "label": "Short text",
+          "type": "markdown"
+        },
+        {
+          "name": "duration",
+          "label": "Duration",
+          "type": "string",
+          "maxLength": 30,
+          "default": "30 min"
+        },
+        {
+          "name": "pricePrefix",
+          "label": "Before the price (for example \"from\")",
+          "type": "string",
+          "maxLength": 20
+        },
+        {
+          "name": "price",
+          "label": "Price",
+          "type": "string",
+          "required": true,
+          "maxLength": 24,
+          "default": "£45"
+        },
+        {
+          "name": "audienceLabel",
+          "label": "Label before \"who it is for\"",
+          "type": "string",
+          "maxLength": 30,
+          "default": "For"
+        },
+        {
+          "name": "audience",
+          "label": "Who it is for",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "name": "group",
+          "label": "Filter group",
+          "type": "select",
+          "default": "all",
+          "options": [
+            {
+              "value": "all",
+              "label": "Everyone"
+            },
+            {
+              "value": "children",
+              "label": "Children"
+            },
+            {
+              "value": "adults",
+              "label": "Adults"
+            },
+            {
+              "value": "seniors",
+              "label": "Seniors"
+            },
+            {
+              "value": "families",
+              "label": "Families"
+            }
+          ]
+        },
+        {
+          "name": "linkLabel",
+          "label": "Link text",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Book this"
+        },
+        {
+          "name": "link",
+          "label": "Link",
+          "type": "link"
+        }
+      ]
+    },
+    {
+      "type": "verde:team",
+      "name": "Team member",
+      "category": "Verde",
+      "icon": "user",
+      "description": "A team member: a friendly abstract portrait tile, name, role, qualifications and languages spoken.",
+      "template": "blocks/team.html",
+      "fields": [
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "maxLength": 80,
+          "default": "Dr Sam Example"
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "type": "string",
+          "maxLength": 80,
+          "default": "General practitioner"
+        },
+        {
+          "name": "qualifications",
+          "label": "Qualifications",
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "name": "bio",
+          "label": "About",
+          "type": "markdown"
+        },
+        {
+          "name": "languagesLabel",
+          "label": "Label before the languages",
+          "type": "string",
+          "maxLength": 30,
+          "default": "Speaks"
+        },
+        {
+          "name": "languages",
+          "label": "Languages spoken",
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "name": "figure",
+          "label": "Portrait",
+          "type": "select",
+          "default": "leaf",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Bob, white coat"
+            },
+            {
+              "value": "sun",
+              "label": "Short hair, coral"
+            },
+            {
+              "value": "wave",
+              "label": "Bun, sage"
+            },
+            {
+              "value": "bloom",
+              "label": "Curls, yellow"
+            },
+            {
+              "value": "sky",
+              "label": "Bald, blue"
+            },
+            {
+              "value": "rose",
+              "label": "Long hair, rose"
+            }
+          ]
+        },
+        {
+          "name": "tone",
+          "label": "Tile colour",
+          "type": "select",
+          "default": "sage",
+          "options": [
+            {
+              "value": "sage",
+              "label": "Sage"
+            },
+            {
+              "value": "sun",
+              "label": "Sun"
+            },
+            {
+              "value": "coral",
+              "label": "Coral"
+            },
+            {
+              "value": "sky",
+              "label": "Sky"
+            },
+            {
+              "value": "blush",
+              "label": "Blush"
+            }
+          ]
+        },
+        {
+          "name": "linkLabel",
+          "label": "Link text",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Book a visit"
+        },
+        {
+          "name": "link",
+          "label": "Link",
+          "type": "link"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-clinic",
+    "header-stack",
+    "footer-warm",
+    "footer-simple"
+  ],
+  "pages": [
+    "home",
+    "services",
+    "team",
+    "prices",
+    "first-visit",
+    "contact"
+  ],
+  "sections": [
+    "hero-blob",
+    "hero-centre",
+    "hero-card",
+    "features-tiles",
+    "features-rows",
+    "cards-bubble",
+    "pricing-cards",
+    "stats-pills",
+    "testimonials-bubbles",
+    "cta-band",
+    "cta-boxed",
+    "logos-insurers",
+    "gallery-blobs",
+    "faq-pills",
+    "table-hours",
+    "service-grid",
+    "team-grid",
+    "visit-steps"
+  ],
+  "defaults": {
+    "header": "header-clinic",
+    "footer": "footer-warm",
+    "home": "home"
+  }
+}

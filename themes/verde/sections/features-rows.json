@@ -1,0 +1,50 @@
+{
+  "name": "Features: pill rows",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "section-33",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "features-32",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "Included with every visit",
+            "text": "",
+            "columns": "2",
+            "items": [
+              {
+                "icon": "check",
+                "title": "A written summary",
+                "text": "You leave with a page that says what we found and what happens next."
+              },
+              {
+                "icon": "chat",
+                "title": "Questions by message",
+                "text": "Ask a follow-up within a week and a nurse will reply the same day."
+              },
+              {
+                "icon": "home",
+                "title": "Step-free and calm",
+                "text": "Wide doors, a quiet room and seats with arms, from the front gate to the treatment room."
+              },
+              {
+                "icon": "globe",
+                "title": "Interpreters on request",
+                "text": "Tell us your language when you book and we will arrange a free interpreter."
+              }
+            ]
+          },
+          "variant": "rows"
+        }
+      ]
+    }
+  ]
+}

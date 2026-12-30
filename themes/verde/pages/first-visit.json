@@ -1,0 +1,268 @@
+{
+  "name": "First visit",
+  "description": "A picture panel hero, five steps, what to bring, the rooms, and a booking call.",
+  "slug": "first-visit",
+  "seo": {
+    "title": "Your first visit: Verde Family Clinic",
+    "description": "What happens from booking to goodbye at Verde Family Clinic, and what to bring to your first visit."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-140",
+        "type": "hero",
+        "settings": {
+          "variant": "image-behind",
+          "eyebrow": "Your first visit",
+          "title": "Nothing to prepare except yourself",
+          "text": "We will take care of the forms, the questions and the kettle. This page shows what happens from the moment you book to the moment you leave.",
+          "image": "assets/waiting-room.svg",
+          "primaryLabel": "Book your first visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Read the steps",
+          "secondaryLink": {
+            "type": "url",
+            "url": "#steps"
+          }
+        },
+        "variant": "card"
+      },
+      {
+        "id": "section-142",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large",
+          "anchor": "steps"
+        },
+        "children": [
+          {
+            "id": "steps-141",
+            "type": "steps",
+            "settings": {
+              "variant": "vertical",
+              "title": "From booking to goodbye",
+              "numbered": true,
+              "items": [
+                {
+                  "title": "Book",
+                  "text": "Online or by phone. Tell us who is coming and what it is about, in a line or two."
+                },
+                {
+                  "title": "We confirm",
+                  "text": "A text message the day before, with the room number and a map."
+                },
+                {
+                  "title": "Arrive",
+                  "text": "Come five minutes early. Tea is on, forms are on a clipboard, and help is at the desk."
+                },
+                {
+                  "title": "Your visit",
+                  "text": "Time to talk, time to be examined, time to ask questions. You can stop us at any moment."
+                },
+                {
+                  "title": "Your plan",
+                  "text": "A written summary before you leave and a follow-up message a few days later."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-148",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-147",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "image-143",
+                "type": "image",
+                "settings": {
+                  "image": "assets/bag-checklist.svg",
+                  "caption": "Everything fits in one bag.",
+                  "width": "normal",
+                  "rounded": true
+                }
+              },
+              {
+                "id": "container-146",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-144",
+                    "type": "heading",
+                    "settings": {
+                      "text": "What to bring",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-145",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "card",
+                          "text": "Photo ID and your insurance card",
+                          "description": "Or just your policy number if you left the card at home"
+                        },
+                        {
+                          "icon": "book",
+                          "text": "A list of your medicines",
+                          "description": "A photo of the boxes on your phone is perfect"
+                        },
+                        {
+                          "icon": "search",
+                          "text": "Glasses and hearing aids",
+                          "description": "So you can read the forms and hear the answers"
+                        },
+                        {
+                          "icon": "users",
+                          "text": "A friend or relative, if you like",
+                          "description": "To listen with you and remember afterwards"
+                        },
+                        {
+                          "icon": "chat",
+                          "text": "Your questions",
+                          "description": "Write them down; we will go through every one"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-150",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "gallery-149",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "3",
+              "images": [
+                {
+                  "image": "assets/room-consult.svg",
+                  "caption": "The consultation room, with the good sofa"
+                },
+                {
+                  "image": "assets/room-physio.svg",
+                  "caption": "The physiotherapy room"
+                },
+                {
+                  "image": "assets/plants-shelf.svg",
+                  "caption": "The plant shelf by reception"
+                }
+              ]
+            },
+            "variant": "blobs"
+          }
+        ]
+      },
+      {
+        "id": "section-152",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-151",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Ready for your first visit?",
+              "text": "Choose a time that suits you. We will send you a confirmation and a map.",
+              "primaryLabel": "Book a visit",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "Call 020 7946 0128",
+              "secondaryLink": {
+                "type": "url",
+                "url": "tel:+442079460128"
+              },
+              "style": "card"
+            },
+            "variant": "boxed"
+          }
+        ]
+      },
+      {
+        "id": "section-154",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-153",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Before you arrive",
+              "items": [
+                {
+                  "question": "Can I use the toilet and baby-change?",
+                  "answer": "Yes, both are step-free on the ground floor, with a handrail, an alarm cord and a changing shelf."
+                },
+                {
+                  "question": "What if I am running late?",
+                  "answer": "Phone and tell us. A few minutes is fine; if you are more than fifteen minutes late we will offer you the next slot."
+                },
+                {
+                  "question": "Can someone come with me for physiotherapy?",
+                  "answer": "Of course. Many people bring a friend to learn the exercises with them."
+                }
+              ]
+            },
+            "variant": "lines"
+          }
+        ]
+      }
+    ]
+  }
+}

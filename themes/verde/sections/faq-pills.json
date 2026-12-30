@@ -1,0 +1,40 @@
+{
+  "name": "FAQ: soft pills",
+  "category": "FAQ",
+  "blocks": [
+    {
+      "id": "section-50",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "faq-49",
+          "type": "faq",
+          "settings": {
+            "variant": "accordion",
+            "title": "Questions people often ask",
+            "items": [
+              {
+                "question": "Do I need to be registered to come?",
+                "answer": "No. Anyone can book a private visit. Registering as a member gives you a lower price and priority slots."
+              },
+              {
+                "question": "Can I bring a friend or relative?",
+                "answer": "Yes, always. Many people bring someone to listen and remember. Just tell us when you book if you would like an interpreter."
+              },
+              {
+                "question": "What if I need to cancel?",
+                "answer": "Call or message us up to 4 hours before and there is no charge. We will find you a new time straight away."
+              }
+            ]
+          },
+          "variant": "pills"
+        }
+      ]
+    }
+  ]
+}

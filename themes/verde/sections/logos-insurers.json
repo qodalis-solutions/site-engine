@@ -1,0 +1,47 @@
+{
+  "name": "Logos: insurers",
+  "category": "Logos",
+  "blocks": [
+    {
+      "id": "section-46",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "logos-45",
+          "type": "logos",
+          "settings": {
+            "variant": "grid",
+            "title": "Insurers we bill directly",
+            "items": [
+              {
+                "image": "assets/mark-1.svg"
+              },
+              {
+                "image": "assets/mark-2.svg"
+              },
+              {
+                "image": "assets/mark-3.svg"
+              },
+              {
+                "image": "assets/mark-4.svg"
+              },
+              {
+                "image": "assets/mark-5.svg"
+              },
+              {
+                "image": "assets/mark-6.svg"
+              }
+            ],
+            "grayscale": false
+          },
+          "variant": "pills"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "name": "Contact and hours",
+  "description": "A booking form, address, phone and email, opening hours that mark today, a map and getting here.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact and opening hours: Verde Family Clinic",
+    "description": "Book a visit at Verde Family Clinic, call 020 7946 0128, find the address and see our opening hours and a map of Millbrook."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-155",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "",
+          "title": "Book a visit or just say hello",
+          "text": "Write to us below, or call and talk to a real person. We answer every message within one working day.",
+          "image": "",
+          "primaryLabel": "Call 020 7946 0128",
+          "primaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          },
+          "secondaryLabel": "See the map",
+          "secondaryLink": {
+            "type": "url",
+            "url": "#map"
+          }
+        }
+      },
+      {
+        "id": "section-163",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-162",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "form-156",
+                "type": "form",
+                "settings": {
+                  "title": "Book a visit",
+                  "text": "Tell us who the visit is for and roughly when. We will reply with a time."
+                },
+                "variant": "card"
+              },
+              {
+                "id": "container-161",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-157",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Visit, call or write",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-158",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "pin",
+                          "text": "12 Orchard Lane, Millbrook, MB2 4QT",
+                          "description": "Next to the pharmacy, opposite the little park"
+                        },
+                        {
+                          "icon": "phone",
+                          "text": "020 7946 0128",
+                          "description": "Monday to Friday 08:00 to 18:00, Saturday 09:00 to 13:00"
+                        },
+                        {
+                          "icon": "mail",
+                          "text": "hello@verdeclinic.example",
+                          "description": "We reply within one working day"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "table-159",
+                    "type": "table",
+                    "settings": {
+                      "caption": "Opening hours",
+                      "body": "| Day | Opening hours |\n| --- | --- |\n| Monday to Friday | 08:00 - 18:00 |\n| Saturday | 09:00 - 13:00 |\n| Sunday | Closed |",
+                      "striped": false,
+                      "stickyHeader": false
+                    },
+                    "variant": "hours"
+                  },
+                  {
+                    "id": "richText-160",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Urgent and out of hours: call **111**, or **999** in an emergency.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-169",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large",
+          "anchor": "map"
+        },
+        "children": [
+          {
+            "id": "columns-168",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "image-164",
+                "type": "image",
+                "settings": {
+                  "image": "assets/map-clinic.svg",
+                  "caption": "Orchard Lane, with the clinic pin, the park and the 14 bus stop.",
+                  "width": "normal",
+                  "rounded": true
+                }
+              },
+              {
+                "id": "container-167",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-165",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Getting here",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-166",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "pin",
+                          "text": "By bus",
+                          "description": "The 14 stops at Orchard Lane corner, 40 metres away"
+                        },
+                        {
+                          "icon": "home",
+                          "text": "By car",
+                          "description": "Four spaces behind the building, two for blue badge holders"
+                        },
+                        {
+                          "icon": "user",
+                          "text": "On foot or by wheelchair",
+                          "description": "Step-free from the pavement to every room"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-171",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-170",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Good to know",
+              "items": [
+                {
+                  "question": "Can I just walk in?",
+                  "answer": "Yes, between 16:00 and 18:00 on weekdays and 09:00 to 11:00 on Saturdays. Booking guarantees a time, walking in means a short wait."
+                },
+                {
+                  "question": "Do you have a female doctor available?",
+                  "answer": "Yes. Dr Okafor and Nurse Raman are both available for most appointments. Tell us your preference when you book."
+                }
+              ]
+            },
+            "variant": "pills"
+          }
+        ]
+      }
+    ]
+  }
+}

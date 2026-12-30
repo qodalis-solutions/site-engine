@@ -1,0 +1,328 @@
+{
+  "name": "Services",
+  "description": "Every service as a card with time, price and who it is for; extras included with each visit.",
+  "slug": "services",
+  "seo": {
+    "title": "Services and prices: Verde Family Clinic",
+    "description": "Doctors, nurses, physiotherapy, dental check-ups, counselling and care at home, each with its time and price on the page."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-93",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "eyebrow": "Services",
+          "title": "Everything under one calm roof",
+          "text": "Eight kinds of visit, each with the time it takes and what it costs, so there are no surprises. Not sure? Call us and we will help you choose.",
+          "image": "",
+          "primaryLabel": "Book a visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call 020 7946 0128",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          }
+        },
+        "variant": "centre"
+      },
+      {
+        "id": "section-103",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "grid-102",
+            "type": "grid",
+            "settings": {
+              "columns": "3",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "verdeservice-94",
+                "type": "verde:service",
+                "settings": {
+                  "name": "GP appointment",
+                  "icon": "heart",
+                  "text": "For anything on your mind, from a cough that will not leave to a form that needs signing. We take the time it takes.",
+                  "duration": "20 min",
+                  "pricePrefix": "",
+                  "price": "£45",
+                  "audienceLabel": "For",
+                  "audience": "Everyone from age 5",
+                  "group": "all",
+                  "linkLabel": "Book a doctor",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-95",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Children's check-up",
+                  "icon": "child",
+                  "text": "Growth, hearing, sleep and school worries, in a room with toys and a doctor who kneels down to say hello.",
+                  "duration": "25 min",
+                  "pricePrefix": "",
+                  "price": "£35",
+                  "audienceLabel": "For",
+                  "audience": "Babies to 16",
+                  "group": "children",
+                  "linkLabel": "Book for a child",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-96",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Family health check",
+                  "icon": "check",
+                  "text": "A calm hour with a doctor and a nurse: blood pressure, bloods, a proper talk, and a written plan you can keep.",
+                  "duration": "45 min",
+                  "pricePrefix": "",
+                  "price": "£95",
+                  "audienceLabel": "For",
+                  "audience": "Adults, once a year",
+                  "group": "adults",
+                  "linkLabel": "Book a check",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-97",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Physiotherapy",
+                  "icon": "hands",
+                  "text": "Back, neck, knees and shoulders. A full assessment first, then a plan of exercises you can really do at home.",
+                  "duration": "45 min",
+                  "pricePrefix": "from",
+                  "price": "£70",
+                  "audienceLabel": "For",
+                  "audience": "Adults and teenagers",
+                  "group": "adults",
+                  "linkLabel": "Book physio",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-98",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Dental check-up",
+                  "icon": "smile",
+                  "text": "A gentle examination, a clean and honest advice. Nervous patients get longer slots and a slower start.",
+                  "duration": "30 min",
+                  "pricePrefix": "from",
+                  "price": "£48",
+                  "audienceLabel": "For",
+                  "audience": "Everyone from age 3",
+                  "group": "all",
+                  "linkLabel": "Book a dentist",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-99",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Vaccinations and travel",
+                  "icon": "check",
+                  "text": "Flu, shingles and travel jabs, with advice on what to pack for the trip and what to do if you feel unwell abroad.",
+                  "duration": "15 min",
+                  "pricePrefix": "from",
+                  "price": "£25",
+                  "audienceLabel": "For",
+                  "audience": "Everyone from age 5",
+                  "group": "all",
+                  "linkLabel": "Book a jab",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-100",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Counselling",
+                  "icon": "heart",
+                  "text": "A quiet room and a trained listener for stress, sleep, grief or a bad patch at work. No judgement, no hurry.",
+                  "duration": "50 min",
+                  "pricePrefix": "",
+                  "price": "£60",
+                  "audienceLabel": "For",
+                  "audience": "Adults and teenagers",
+                  "group": "adults",
+                  "linkLabel": "Book a session",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-101",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Care at home",
+                  "icon": "leaf",
+                  "text": "A nurse or doctor visits you at home for check-ups, dressings, medicine reviews and a friendly look around.",
+                  "duration": "40 min",
+                  "pricePrefix": "from",
+                  "price": "£120",
+                  "audienceLabel": "For",
+                  "audience": "People who find it hard to travel",
+                  "group": "seniors",
+                  "linkLabel": "Ask about visits",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-105",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "features-104",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "Included with every visit",
+              "text": "",
+              "columns": "2",
+              "items": [
+                {
+                  "icon": "check",
+                  "title": "A written summary",
+                  "text": "You leave with a page that says what we found and what happens next."
+                },
+                {
+                  "icon": "chat",
+                  "title": "Questions by message",
+                  "text": "Ask a follow-up within a week and a nurse will reply the same day."
+                },
+                {
+                  "icon": "home",
+                  "title": "Step-free and calm",
+                  "text": "Wide doors, a quiet room and seats with arms, from the front gate to the treatment room."
+                },
+                {
+                  "icon": "globe",
+                  "title": "Interpreters on request",
+                  "text": "Tell us your language when you book and we will arrange a free interpreter."
+                }
+              ]
+            },
+            "variant": "rows"
+          }
+        ]
+      },
+      {
+        "id": "section-107",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-106",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Prefer to talk it through?",
+              "text": "Phone us and tell us what is wrong. Fifteen minutes with a nurse is often all it takes to find the right visit.",
+              "primaryLabel": "Book a visit",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "Call 020 7946 0128",
+              "secondaryLink": {
+                "type": "url",
+                "url": "tel:+442079460128"
+              },
+              "style": "card"
+            },
+            "variant": "boxed"
+          }
+        ]
+      },
+      {
+        "id": "section-109",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-108",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "About our services",
+              "items": [
+                {
+                  "question": "How long is a visit really?",
+                  "answer": "The time on the card is the time we plan for. If you need more, we have a rule: we stay until you have asked everything. The next patient waits, and so does the kettle."
+                },
+                {
+                  "question": "Can children come without a parent?",
+                  "answer": "Children under 16 come with an adult. Teenagers can ask to see a doctor alone for part of the visit."
+                },
+                {
+                  "question": "Do you do home visits?",
+                  "answer": "Yes, for people who find it hard to travel. A nurse or doctor visits for about forty minutes and you pay the price on the card."
+                }
+              ]
+            },
+            "variant": "lines"
+          }
+        ]
+      }
+    ]
+  }
+}

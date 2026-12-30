@@ -1,0 +1,49 @@
+{
+  "name": "Steps: your first visit",
+  "category": "Steps",
+  "blocks": [
+    {
+      "id": "section-64",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large",
+        "anchor": "steps"
+      },
+      "children": [
+        {
+          "id": "steps-63",
+          "type": "steps",
+          "settings": {
+            "variant": "vertical",
+            "title": "From booking to goodbye",
+            "numbered": true,
+            "items": [
+              {
+                "title": "Book",
+                "text": "Online or by phone. Tell us who is coming and what it is about, in a line or two."
+              },
+              {
+                "title": "We confirm",
+                "text": "A text message the day before, with the room number and a map."
+              },
+              {
+                "title": "Arrive",
+                "text": "Come five minutes early. Tea is on, forms are on a clipboard, and help is at the desk."
+              },
+              {
+                "title": "Your visit",
+                "text": "Time to talk, time to be examined, time to ask questions."
+              },
+              {
+                "title": "Your plan",
+                "text": "A written summary before you leave and a follow-up message a few days later."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

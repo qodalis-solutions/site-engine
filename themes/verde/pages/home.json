@@ -1,0 +1,510 @@
+{
+  "name": "Home",
+  "description": "Welcome: hero, quick facts, services, why us, team, kind words, rooms, call to action and questions.",
+  "slug": "/",
+  "seo": {
+    "title": "Verde Family Clinic: friendly care for the whole family",
+    "description": "A neighbourhood clinic in Millbrook: family doctors, nurses, physiotherapy and dental care. Same-week visits, long appointments and a warm welcome."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-65",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Open today, 08:00 to 18:00",
+          "title": "Care that feels like a friendly hello",
+          "text": "A neighbourhood clinic for the whole family: doctors, nurses, physiotherapy and dental care under one calm, green roof. Same-week visits, no rushing, and a cup of tea in the waiting room.",
+          "image": "assets/hero-reception.svg",
+          "primaryLabel": "Book a visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call 020 7946 0128",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          }
+        },
+        "variant": "blob"
+      },
+      {
+        "id": "section-67",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-66",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "08-18",
+                  "label": "Open Monday to Friday"
+                },
+                {
+                  "value": "3 days",
+                  "label": "To your next free visit"
+                },
+                {
+                  "value": "7",
+                  "label": "Languages spoken here"
+                },
+                {
+                  "value": "15 min",
+                  "label": "Average time in the waiting room"
+                }
+              ]
+            },
+            "variant": "pills"
+          }
+        ]
+      },
+      {
+        "id": "section-74",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "richText-68",
+            "type": "richText",
+            "settings": {
+              "body": "## What we can help with\n\nFrom a first cough to a long-term plan. These are the visits people book most. Every price is final: what you see is what you pay.",
+              "align": "center",
+              "width": "narrow"
+            }
+          },
+          {
+            "id": "grid-72",
+            "type": "grid",
+            "settings": {
+              "columns": "3",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "verdeservice-69",
+                "type": "verde:service",
+                "settings": {
+                  "name": "GP appointment",
+                  "icon": "heart",
+                  "text": "For anything on your mind, from a cough that will not leave to a form that needs signing. We take the time it takes.",
+                  "duration": "20 min",
+                  "pricePrefix": "",
+                  "price": "£45",
+                  "audienceLabel": "For",
+                  "audience": "Everyone from age 5",
+                  "group": "all",
+                  "linkLabel": "Book a doctor",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-70",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Children's check-up",
+                  "icon": "child",
+                  "text": "Growth, hearing, sleep and school worries, in a room with toys and a doctor who kneels down to say hello.",
+                  "duration": "25 min",
+                  "pricePrefix": "",
+                  "price": "£35",
+                  "audienceLabel": "For",
+                  "audience": "Babies to 16",
+                  "group": "children",
+                  "linkLabel": "Book for a child",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-71",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Physiotherapy",
+                  "icon": "hands",
+                  "text": "Back, neck, knees and shoulders. A full assessment first, then a plan of exercises you can really do at home.",
+                  "duration": "45 min",
+                  "pricePrefix": "from",
+                  "price": "£70",
+                  "audienceLabel": "For",
+                  "audience": "Adults and teenagers",
+                  "group": "adults",
+                  "linkLabel": "Book physio",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "buttons-73",
+            "type": "buttons",
+            "settings": {
+              "align": "center",
+              "items": [
+                {
+                  "label": "See every service",
+                  "link": {
+                    "type": "page",
+                    "pageId": "services"
+                  },
+                  "style": "secondary"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-76",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "features-75",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "Why families choose us",
+              "text": "Small things that make a big difference when you are not feeling your best.",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "clock",
+                  "title": "Time to talk",
+                  "text": "Twenty minutes for a doctor, longer when you need it. We never watch the clock at you."
+                },
+                {
+                  "icon": "users",
+                  "title": "One practice, whole family",
+                  "text": "Grandparents, parents and children can all be seen on the same morning, in the same building."
+                },
+                {
+                  "icon": "phone",
+                  "title": "A real person answers",
+                  "text": "Call and you reach Marta or her colleagues, not a menu. Most calls are answered within three rings."
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "section-83",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "richText-77",
+            "type": "richText",
+            "settings": {
+              "body": "## The people behind the desk\n\nSix friendly professionals who speak seven languages between them.",
+              "align": "center",
+              "width": "narrow"
+            }
+          },
+          {
+            "id": "grid-81",
+            "type": "grid",
+            "settings": {
+              "columns": "3",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "verdeteam-78",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Dr Amara Okafor",
+                  "role": "Family doctor, lead clinician",
+                  "qualifications": "MBBS, MRCGP",
+                  "bio": "Has looked after three generations of some Millbrook families. Keeps a jar of stickers on her desk and uses it on adults too.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Igbo",
+                  "figure": "leaf",
+                  "tone": "sage",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-79",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Priya Raman",
+                  "role": "Practice nurse",
+                  "qualifications": "RGN, travel health diploma",
+                  "bio": "The calm voice behind vaccinations, dressings and health checks. Will tell you exactly what is about to happen, every time.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Tamil, Hindi",
+                  "figure": "wave",
+                  "tone": "sun",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-80",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Dr Hana Kobayashi",
+                  "role": "Dentist",
+                  "qualifications": "BDS, MFDS",
+                  "bio": "Believes the best dental visit is a short and boring one. Offers headphones, blankets and as many breaks as you like.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Japanese",
+                  "figure": "bloom",
+                  "tone": "blush",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "buttons-82",
+            "type": "buttons",
+            "settings": {
+              "align": "center",
+              "items": [
+                {
+                  "label": "Meet the whole team",
+                  "link": {
+                    "type": "page",
+                    "pageId": "team"
+                  },
+                  "style": "secondary"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-85",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "testimonials-84",
+            "type": "testimonials",
+            "settings": {
+              "variant": "cards",
+              "title": "Kind words from Millbrook",
+              "columns": "3",
+              "items": [
+                {
+                  "quote": "Dr Okafor explained everything twice without being asked, and drew a little picture for my daughter. We have been coming for six years.",
+                  "name": "Hollie Brandt",
+                  "role": "Mother of two"
+                },
+                {
+                  "quote": "The physio plan was so clear that I did the exercises every morning. My back has not troubled me since February.",
+                  "name": "Gareth Pollard",
+                  "role": "Retired carpenter"
+                },
+                {
+                  "quote": "I am nervous at the dentist, and Dr Kobayashi let me hold up my hand whenever I needed a break. She did not mind once.",
+                  "name": "Ioana Preda",
+                  "role": "Teacher"
+                }
+              ]
+            },
+            "variant": "bubble"
+          }
+        ]
+      },
+      {
+        "id": "section-87",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "cards-86",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "Rooms that feel like home",
+              "text": "Daylight, plants and chairs you can get out of easily.",
+              "columns": "3",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Consultation rooms",
+                  "text": "A real sofa, a plant that is always watered and a desk that does not sit between you and the doctor.",
+                  "image": "assets/room-consult.svg",
+                  "linkLabel": "Meet the doctors",
+                  "link": {
+                    "type": "page",
+                    "pageId": "team"
+                  }
+                },
+                {
+                  "title": "Movement room",
+                  "text": "Space for the physiotherapist to show you the exercises, not just describe them.",
+                  "image": "assets/room-physio.svg",
+                  "linkLabel": "See physiotherapy",
+                  "link": {
+                    "type": "page",
+                    "pageId": "services"
+                  }
+                },
+                {
+                  "title": "Waiting room",
+                  "text": "Tea, picture books and a clock you can actually see.",
+                  "image": "assets/waiting-room.svg",
+                  "linkLabel": "Plan your first visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "first-visit"
+                  }
+                }
+              ]
+            },
+            "variant": "bubble"
+          }
+        ]
+      },
+      {
+        "id": "section-89",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-88",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Not sure which visit you need?",
+              "text": "Call us and tell us what is wrong in your own words. Marta or a nurse will point you to the right person.",
+              "primaryLabel": "Book a visit",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "Call 020 7946 0128",
+              "secondaryLink": {
+                "type": "url",
+                "url": "tel:+442079460128"
+              },
+              "style": "card"
+            },
+            "variant": "boxed"
+          }
+        ]
+      },
+      {
+        "id": "section-91",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-90",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Questions people often ask",
+              "items": [
+                {
+                  "question": "Do I need to be registered to come?",
+                  "answer": "No. Anyone can book a private visit. Registering as a member gives you a lower price and priority slots."
+                },
+                {
+                  "question": "Can I bring a friend or relative?",
+                  "answer": "Yes, always. Many people bring someone to listen and remember. Tell us when you book if you would like an interpreter."
+                },
+                {
+                  "question": "What if I need to cancel?",
+                  "answer": "Call or message us up to 4 hours before and there is no charge. We will find you a new time straight away."
+                },
+                {
+                  "question": "Is there parking?",
+                  "answer": "Four spaces at the back, two of them for blue badge holders. The 14 bus stops at the corner."
+                }
+              ]
+            },
+            "variant": "pills"
+          }
+        ]
+      },
+      {
+        "id": "cta-92",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Ready when you are",
+          "text": "Book online in two minutes, or call us and talk to a real person. We are open until 18:00 today.",
+          "primaryLabel": "Book a visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call 020 7946 0128",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          },
+          "style": "band"
+        },
+        "variant": "band"
+      }
+    ]
+  }
+}

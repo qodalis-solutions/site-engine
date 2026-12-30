@@ -1,0 +1,44 @@
+{
+  "name": "Stats: pills",
+  "category": "Stats",
+  "blocks": [
+    {
+      "id": "section-39",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "stats-38",
+          "type": "stats",
+          "settings": {
+            "variant": "row",
+            "columns": "4",
+            "items": [
+              {
+                "value": "15 min",
+                "label": "Average wait in the waiting room"
+              },
+              {
+                "value": "3 days",
+                "label": "Typical time to the next free visit"
+              },
+              {
+                "value": "7",
+                "label": "Languages spoken by the team"
+              },
+              {
+                "value": "4.9",
+                "label": "Average rating from 1,200 patients"
+              }
+            ]
+          },
+          "variant": "pills"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "name": "Prices and insurance",
+  "description": "Three price cards, a full price table, insurers we bill directly and a short FAQ.",
+  "slug": "prices",
+  "seo": {
+    "title": "Prices and insurance: Verde Family Clinic",
+    "description": "Clear prices for every visit at Verde Family Clinic, the insurers we bill directly and answers to the questions people ask about paying."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-129",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "eyebrow": "Prices and insurance",
+          "title": "You know the price before you sit down",
+          "text": "Every visit has a fixed price, shown here and again when you book. If you have health insurance, we can usually bill your insurer directly.",
+          "image": "",
+          "primaryLabel": "Book a visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call 020 7946 0128",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          }
+        },
+        "variant": "centre"
+      },
+      {
+        "id": "section-131",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "pricing-130",
+            "type": "pricing",
+            "settings": {
+              "variant": "cards",
+              "title": "Three ways to see us",
+              "text": "Pay as you go, book a yearly check, or join a plan that covers the whole family.",
+              "plans": [
+                {
+                  "name": "Single visit",
+                  "price": "£45",
+                  "period": "20 minutes",
+                  "description": "One doctor, one conversation, one plan.",
+                  "features": "A GP appointment\nA written summary\nPrescription if needed",
+                  "buttonLabel": "Book a visit",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                },
+                {
+                  "name": "Health check",
+                  "price": "£95",
+                  "period": "45 minutes",
+                  "description": "Our most booked visit: the full picture, once a year.",
+                  "features": "Doctor and nurse\nBlood tests included\nA plan you can keep\nFollow-up call after a week",
+                  "buttonLabel": "Book a check",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": true
+                },
+                {
+                  "name": "Family plan",
+                  "price": "£29",
+                  "period": "per person, per month",
+                  "description": "For households who want us on speed dial.",
+                  "features": "Two GP visits each year\nFree under-16 check-ups\nPriority same-day slots\nMessages answered within a day",
+                  "buttonLabel": "Ask about plans",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                }
+              ]
+            },
+            "variant": "soft"
+          }
+        ]
+      },
+      {
+        "id": "section-133",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "table-132",
+            "type": "table",
+            "settings": {
+              "caption": "Every visit and what it costs",
+              "body": "| Visit | Time | Price |\n| --- | --- | --- |\n| GP appointment | 20 min | £45 |\n| Children's check-up (under 16) | 25 min | £35 |\n| Family health check | 45 min | £95 |\n| Physiotherapy, first session | 45 min | £70 |\n| Physiotherapy, follow-up | 30 min | £55 |\n| Dental check-up | 30 min | from £48 |\n| Dental hygienist | 30 min | £62 |\n| Counselling | 50 min | £60 |\n| Vaccination | 15 min | from £25 |\n| Care at home | 40 min | from £120 |",
+              "striped": true,
+              "stickyHeader": false
+            },
+            "variant": "soft"
+          }
+        ]
+      },
+      {
+        "id": "section-136",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "logos-134",
+            "type": "logos",
+            "settings": {
+              "variant": "grid",
+              "title": "Insurers we bill directly",
+              "items": [
+                {
+                  "image": "assets/mark-1.svg"
+                },
+                {
+                  "image": "assets/mark-2.svg"
+                },
+                {
+                  "image": "assets/mark-3.svg"
+                },
+                {
+                  "image": "assets/mark-4.svg"
+                },
+                {
+                  "image": "assets/mark-5.svg"
+                },
+                {
+                  "image": "assets/mark-6.svg"
+                }
+              ],
+              "grayscale": false
+            },
+            "variant": "pills"
+          },
+          {
+            "id": "richText-135",
+            "type": "richText",
+            "settings": {
+              "body": "We bill Northfield Health Cover, Greenbridge Mutual, Lantern Care Plan, Oakline Insurance, Harbourlight Health and Fairway Benefits directly. Bring your membership card and your policy number, and we take care of the paperwork. If your insurer is not on the list, we give you an itemised receipt to claim back.",
+              "align": "center",
+              "width": "narrow"
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-138",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-137",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Paying for your visit",
+              "items": [
+                {
+                  "question": "How do I pay?",
+                  "answer": "By card or contactless at the desk, or by bank transfer for plans. We do not take cash, which keeps the desk calmer and the queue shorter."
+                },
+                {
+                  "question": "What if I cannot afford a visit?",
+                  "answer": "Tell Marta before you book. We keep a small fund for people who are between jobs or on a low income, and no one is ever asked to explain twice."
+                },
+                {
+                  "question": "Do I get a receipt for my insurer?",
+                  "answer": "Yes, always. It lists the visit, the time and the code your insurer needs. We email it before you leave the building."
+                },
+                {
+                  "question": "Are children cheaper?",
+                  "answer": "Children under 16 pay £35 for a check-up, and are free on the Family plan. Dental check-ups for children start at £30."
+                }
+              ]
+            },
+            "variant": "pills"
+          }
+        ]
+      },
+      {
+        "id": "cta-139",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Questions about a price?",
+          "text": "Marta can tell you exactly what a visit will cost, and what your insurer will cover, in a two-minute call.",
+          "primaryLabel": "Book a visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call 020 7946 0128",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          },
+          "style": "band"
+        },
+        "variant": "band"
+      }
+    ]
+  }
+}

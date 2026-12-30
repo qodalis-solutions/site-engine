@@ -1,0 +1,28 @@
+{
+  "name": "Hero: copy and picture in a blob",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-27",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Open today, 08:00 to 18:00",
+        "title": "Care that feels like a friendly hello",
+        "text": "A neighbourhood clinic for the whole family: doctors, nurses, physiotherapy and dental care under one calm, green roof. Same-week visits, no rushing, and a cup of tea in the waiting room.",
+        "image": "assets/hero-reception.svg",
+        "primaryLabel": "Book a visit",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "Call 020 7946 0128",
+        "secondaryLink": {
+          "type": "url",
+          "url": "tel:+442079460128"
+        }
+      },
+      "variant": "blob"
+    }
+  ]
+}

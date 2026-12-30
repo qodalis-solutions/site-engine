@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Soft illustration of two open hands gently holding a green sprout under a warm sun"><title>Soft illustration of two open hands gently holding a green sprout under a warm sun</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#e6efdb"/></linearGradient></defs><rect width="1200" height="900" fill="url(#bg)"/>
+<circle cx="600" cy="330" r="150" fill="#f3b941"/><circle cx="600" cy="330" r="202.5" fill="#f3b941" opacity=".22"/>
+<path d="M600 520V340" stroke="#2c6a4c" stroke-width="16" stroke-linecap="round"/><path d="M600 420c-110-10-150-90-130-150 80 0 130 60 130 150z" fill="#4f8a68"/><path d="M600 380c100-10 140-80 126-130-76 0-126 50-126 130z" fill="#78a98a"/>
+<path d="M120 620c120-30 250-10 380 70 40 26 36 68-12 74-60 8-180-10-260-20-52-7-90-36-108-124z" fill="#efc3a0"/><path d="M1080 620c-120-30-250-10-380 70-40 26-36 68 12 74 60 8 180-10 260-20 52-7 90-36 108-124z" fill="#d79c75"/>
+<path d="M120 620c-20 140 20 220 160 220h160z" fill="#fbf7ec"/><path d="M1080 620c20 140-20 220-160 220H760z" fill="#d0e1c2"/>
+<path d="M260 650c40 10 90 30 140 56M300 676c-20-4-40-2-60 6" stroke="#d9a47f" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M940 650c-40 10-90 30-140 56" stroke="#bd8461" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="260" cy="190" r="18" fill="#f7bba5"/><circle cx="960" cy="200" r="26" fill="#fadf94"/><circle cx="1040" cy="330" r="14" fill="#ec7b5e" opacity=".7"/>
+</svg>

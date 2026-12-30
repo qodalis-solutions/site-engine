@@ -1,0 +1,66 @@
+{
+  "kind": "header",
+  "name": "Clinic header with phone strip",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "richText-1",
+        "type": "richText",
+        "settings": {
+          "body": "**Call [020 7946 0128](tel:+442079460128)** · Open today 08:00 to 18:00 · Saturdays 09:00 to 13:00 · [Walk-ins welcome](/contact)",
+          "align": "center",
+          "width": "normal"
+        },
+        "variant": "strip"
+      },
+      {
+        "id": "container-5",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "logo-2",
+            "type": "logo",
+            "settings": {
+              "text": "Verde Family Clinic",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "menu-3",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          },
+          {
+            "id": "buttons-4",
+            "type": "buttons",
+            "settings": {
+              "align": "right",
+              "items": [
+                {
+                  "label": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "style": "primary"
+                }
+              ]
+            },
+            "variant": "nav"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Testimonials: speech bubbles",
+  "category": "Testimonials",
+  "blocks": [
+    {
+      "id": "section-41",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "testimonials-40",
+          "type": "testimonials",
+          "settings": {
+            "variant": "cards",
+            "title": "Kind words from Millbrook",
+            "columns": "3",
+            "items": [
+              {
+                "quote": "Dr Okafor explained everything twice without being asked, and drew a little picture for my daughter. We have been coming for six years.",
+                "name": "Hollie Brandt",
+                "role": "Mother of two"
+              },
+              {
+                "quote": "The physio plan was so clear that I did the exercises every morning. My back has not troubled me since February.",
+                "name": "Gareth Pollard",
+                "role": "Retired carpenter"
+              },
+              {
+                "quote": "I am nervous at the dentist, and Dr Kobayashi let me hold up my hand whenever I needed a break. I needed three, she did not mind once.",
+                "name": "Ioana Preda",
+                "role": "Teacher"
+              }
+            ]
+          },
+          "variant": "bubble"
+        }
+      ]
+    }
+  ]
+}

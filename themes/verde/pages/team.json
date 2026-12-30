@@ -1,0 +1,303 @@
+{
+  "name": "Our team",
+  "description": "Six portraits with roles, qualifications and languages, a welcome quote and a closing call.",
+  "slug": "team",
+  "seo": {
+    "title": "Our team: Verde Family Clinic",
+    "description": "Meet the doctors, nurse, physiotherapist, dentist and practice manager at Verde Family Clinic, and the languages they speak."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-110",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "eyebrow": "Our team",
+          "title": "Six people who will remember your name",
+          "text": "We are small on purpose. You will usually see the same doctor, the same nurse and the same smile at the desk.",
+          "image": "",
+          "primaryLabel": "Book with us",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "See our services",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "services"
+          }
+        },
+        "variant": "centre"
+      },
+      {
+        "id": "section-118",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "grid-117",
+            "type": "grid",
+            "settings": {
+              "columns": "3",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "verdeteam-111",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Dr Amara Okafor",
+                  "role": "Family doctor, lead clinician",
+                  "qualifications": "MBBS, MRCGP",
+                  "bio": "Has looked after three generations of some Millbrook families. Keeps a jar of stickers on her desk and uses it on adults too.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Igbo",
+                  "figure": "leaf",
+                  "tone": "sage",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-112",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Dr Tomas Lindqvist",
+                  "role": "Family doctor",
+                  "qualifications": "MD, MRCGP",
+                  "bio": "Cycles to work and prescribes walking more often than pills. Particular interest in sleep and in long-term conditions.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Swedish, German",
+                  "figure": "sky",
+                  "tone": "sky",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-113",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Priya Raman",
+                  "role": "Practice nurse",
+                  "qualifications": "RGN, travel health diploma",
+                  "bio": "The calm voice behind vaccinations, dressings and health checks. Will tell you exactly what is about to happen, every time.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Tamil, Hindi",
+                  "figure": "wave",
+                  "tone": "sun",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-114",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Jonas Ferreira",
+                  "role": "Physiotherapist",
+                  "qualifications": "BSc, MCSP",
+                  "bio": "Former rowing coach who loves a stubborn shoulder. Gives every patient a plan on paper and a phone number for questions.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Portuguese",
+                  "figure": "sun",
+                  "tone": "coral",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-115",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Dr Hana Kobayashi",
+                  "role": "Dentist",
+                  "qualifications": "BDS, MFDS",
+                  "bio": "Believes the best dental visit is a short and boring one. Offers headphones, blankets and as many breaks as you like.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Japanese",
+                  "figure": "bloom",
+                  "tone": "blush",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeteam-116",
+                "type": "verde:team",
+                "settings": {
+                  "name": "Marta Silva",
+                  "role": "Practice manager",
+                  "qualifications": "Diploma in practice management",
+                  "bio": "The first friendly voice on the phone and the person who sorts out insurance forms so you do not have to.",
+                  "languagesLabel": "Speaks",
+                  "languages": "English, Portuguese, Spanish",
+                  "figure": "rose",
+                  "tone": "sage",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-120",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "quote-119",
+            "type": "quote",
+            "settings": {
+              "variant": "bar",
+              "text": "We built the practice we wished we could find as patients: time to talk, rooms that feel like home, and nobody who is too busy to say hello.",
+              "author": "Dr Amara Okafor",
+              "role": "Lead clinician and founder"
+            },
+            "variant": "soft"
+          }
+        ]
+      },
+      {
+        "id": "section-127",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-126",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "image-121",
+                "type": "image",
+                "settings": {
+                  "image": "assets/hands-care.svg",
+                  "caption": "Care is mostly listening.",
+                  "width": "normal",
+                  "rounded": true
+                }
+              },
+              {
+                "id": "container-125",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-122",
+                    "type": "heading",
+                    "settings": {
+                      "text": "How we work together",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "richText-123",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Doctors, nurses, the physiotherapist and the dentist meet every Tuesday for twenty minutes to talk about the people we are worried about. It means you rarely have to repeat your story.\n\nWe also keep a list of every language the team speaks on the front desk, so you can ask for someone who speaks yours.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "iconList-124",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "users",
+                          "text": "Weekly team meeting",
+                          "description": "Everyone involved in your care talks to each other"
+                        },
+                        {
+                          "icon": "globe",
+                          "text": "Seven languages",
+                          "description": "English, Igbo, Swedish, German, Tamil, Hindi, Portuguese, Japanese and Spanish"
+                        },
+                        {
+                          "icon": "heart",
+                          "text": "Same faces",
+                          "description": "You usually see the same doctor and nurse each time"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cta-128",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Come and say hello",
+          "text": "Book a first visit and meet the team. We will put the kettle on.",
+          "primaryLabel": "Book a visit",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Call 020 7946 0128",
+          "secondaryLink": {
+            "type": "url",
+            "url": "tel:+442079460128"
+          },
+          "style": "band"
+        },
+        "variant": "band"
+      }
+    ]
+  }
+}

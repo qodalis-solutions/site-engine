@@ -1,0 +1,27 @@
+{
+  "name": "Call to action: rounded band",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "cta-42",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Ready when you are",
+        "text": "Book online in two minutes, or call us and talk to a real person. We are open until 18:00 today.",
+        "primaryLabel": "Book a visit",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "Call 020 7946 0128",
+        "secondaryLink": {
+          "type": "url",
+          "url": "tel:+442079460128"
+        },
+        "style": "band"
+      },
+      "variant": "band"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Gallery: blob shapes",
+  "category": "Gallery",
+  "blocks": [
+    {
+      "id": "section-48",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "gallery-47",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "3",
+            "images": [
+              {
+                "image": "assets/room-consult.svg",
+                "caption": "The consultation room, with the good sofa"
+              },
+              {
+                "image": "assets/room-physio.svg",
+                "caption": "The physiotherapy room"
+              },
+              {
+                "image": "assets/plants-shelf.svg",
+                "caption": "The plant shelf by reception"
+              }
+            ]
+          },
+          "variant": "blobs"
+        }
+      ]
+    }
+  ]
+}

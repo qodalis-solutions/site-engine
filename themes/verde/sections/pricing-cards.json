@@ -1,0 +1,68 @@
+{
+  "name": "Pricing: three soft cards",
+  "category": "Pricing",
+  "blocks": [
+    {
+      "id": "section-37",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "pricing-36",
+          "type": "pricing",
+          "settings": {
+            "variant": "cards",
+            "title": "Clear prices, agreed before you sit down",
+            "text": "No surprises at the desk. If something needs more time we say so first.",
+            "plans": [
+              {
+                "name": "Single visit",
+                "price": "£45",
+                "period": "20 minutes",
+                "description": "One doctor, one conversation, one plan.",
+                "features": "A GP appointment\nA written summary\nPrescription if needed",
+                "buttonLabel": "Book a visit",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "Health check",
+                "price": "£95",
+                "period": "45 minutes",
+                "description": "Our most booked visit: the full picture, once a year.",
+                "features": "Doctor and nurse\nBlood tests included\nA plan you can keep\nFollow-up call after a week",
+                "buttonLabel": "Book a check",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Family plan",
+                "price": "£29",
+                "period": "per person, per month",
+                "description": "For households who want us on speed dial.",
+                "features": "Two GP visits each year\nFree under-16 check-ups\nPriority same-day slots\nMessages answered within a day",
+                "buttonLabel": "Ask about plans",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          },
+          "variant": "soft"
+        }
+      ]
+    }
+  ]
+}
