@@ -637,6 +637,7 @@ import {
     processCss,                                                 // the CSS checker and rewriter
     catalogFor, baseTheme,                                      // catalogue with the own blocks; the built-in theme
     checkBuiltScripts,                                          // the one script form of a built page (takes siteBuiltPlan)
+    siteBuiltPlan, siteScriptTags, siteFormTargets,             // what the site plans for a page: exact script tags, form targets
 } from '@qodalis/site-engine';
 ```
 
