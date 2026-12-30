@@ -501,8 +501,8 @@ export interface ScriptFormCase {
     html: string;
     /** The addresses of the scripts of the version the page was built with. */
     allowed: string[];
-    /** The addresses of the scripts of the site's own list (they may be absolute https addresses); default none. */
-    site?: string[];
+    /** What the site plans for this page (`siteBuiltPlan`): the exact site-script tags per placement and the paths a form may post to; default none. */
+    plan?: { head: string[]; bodyEnd: string[]; forms: string[] };
     ok: boolean;
     code?: string;
     /** For an accepted page: the allowed scripts it links, in the order of the page. */
@@ -514,14 +514,17 @@ export function scriptFormCases(): ScriptFormCase[] {
     const P = '/site/assets/pack.shop.abcdefabcdefabcdefab.js';
     const page = (head: string, body = '<p>hi</p>'): string => `<!doctype html><html><head><title>x</title>${head}</head><body>${body}</body></html>`;
     const tag = (a: string): string => `<script src="${a}" defer></script>`;
+    const PLAIN = '<script src="https://widget.example.com/w.js"></script>';
     const ok = (name: string, html: string, allowed: string[], scripts: string[] = []): ScriptFormCase => ({ name, html, allowed, ok: true, scripts });
     const no = (name: string, html: string, allowed: string[], code = 'script_not_allowed'): ScriptFormCase => ({ name, html, allowed, ok: false, code });
-    const markup = (name: string, html: string, allowed: string[] = []): ScriptFormCase => no(name, html, allowed, 'markup_not_allowed');
+    const markup = (name: string, html: string, allowed: string[] = [], forms: string[] = []): ScriptFormCase => ({ ...no(name, html, allowed, 'markup_not_allowed'), ...(forms.length > 0 ? { plan: { head: [], bodyEnd: [], forms } } : {}) });
+    const okForms = (name: string, forms: string[], html: string, allowed: string[]): ScriptFormCase => ({ ...ok(name, html, allowed), plan: { head: [], bodyEnd: [], forms } });
     return [
         {
             name: 'A1: a form that posts to a path of the server',
             html: page('', '<form class="qs-action" method="post" action="/api/qd/site/public/sites/S1/actions/a1"><button type="submit">x</button></form>'),
             allowed: [],
+            plan: { head: [], bodyEnd: [], forms: ['/api/qd/site/public/sites/S1/actions/a1'] },
             ok: true,
             scripts: [],
         },
@@ -535,7 +538,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'A1: the forms script of the engine, a site script address',
             html: page('<script src="/site/assets/site.0123456789abcdef0123.js" defer></script>'),
             allowed: [],
-            site: ['/site/assets/site.0123456789abcdef0123.js'],
+            plan: { head: ['<script src="/site/assets/site.0123456789abcdef0123.js" defer></script>'], bodyEnd: [], forms: [] },
             ok: true,
             scripts: ['/site/assets/site.0123456789abcdef0123.js'],
         },
@@ -550,7 +553,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a site script that the list does not name',
             html: page('<script src="https://widget.example.com/w.js"></script>'),
             allowed: [],
-            site: ['https://other.example.com/o.js'],
+            plan: { head: ['<script src="https://other.example.com/o.js"></script>'], bodyEnd: [], forms: [] },
             ok: false,
             code: 'script_not_allowed',
         },
@@ -558,7 +561,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a site script with attributes, after the theme script',
             html: page(tag(T) + '\n<script src="https://widget.example.com/w.js" async crossorigin="anonymous" integrity="sha384-' + 'A'.repeat(64) + '" data-k="a&amp;b"></script>'),
             allowed: [T],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: ['<script src="https://widget.example.com/w.js" async crossorigin="anonymous" integrity="sha384-' + 'A'.repeat(64) + '" data-k="a&amp;b"></script>'], bodyEnd: [], forms: [] },
             ok: true,
             scripts: [T, 'https://widget.example.com/w.js'],
         },
@@ -566,23 +569,15 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a site file script',
             html: page('', '<p>hi</p><script src="/site/assets/site.0123456789abcdef0123.js"></script>'),
             allowed: [],
-            site: ['/site/assets/site.0123456789abcdef0123.js'],
+            plan: { head: [], bodyEnd: ['<script src="/site/assets/site.0123456789abcdef0123.js"></script>'], forms: [] },
             ok: true,
             scripts: ['/site/assets/site.0123456789abcdef0123.js'],
-        },
-        {
-            name: 'S1: the address of the site list must be a script address of the site',
-            html: page(''),
-            allowed: [],
-            site: ['http://widget.example.com/w.js'],
-            ok: false,
-            code: 'invalid_script_address',
         },
         {
             name: 'S1: a site script with inline code',
             html: page('<script src="https://widget.example.com/w.js">alert(1)</script>'),
             allowed: [],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: [PLAIN], bodyEnd: [], forms: [] },
             ok: false,
             code: 'script_not_allowed',
         },
@@ -590,7 +585,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a site script with an event handler',
             html: page('<script src="https://widget.example.com/w.js" onload="x()"></script>'),
             allowed: [],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: [PLAIN], bodyEnd: [], forms: [] },
             ok: false,
             code: 'script_not_allowed',
         },
@@ -598,7 +593,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a site script with an attribute that is not on the list',
             html: page('<script src="https://widget.example.com/w.js" nonce="a"></script>'),
             allowed: [],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: [PLAIN], bodyEnd: [], forms: [] },
             ok: false,
             code: 'script_not_allowed',
         },
@@ -606,7 +601,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a consent script',
             html: page('<script type="text/plain" data-qs-consent="analytics" data-src="https://widget.example.com/w.js" async></script>'),
             allowed: [],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: ['<script type="text/plain" data-qs-consent="analytics" data-src="https://widget.example.com/w.js" async></script>'], bodyEnd: [], forms: [] },
             ok: true,
             scripts: ['https://widget.example.com/w.js'],
         },
@@ -614,7 +609,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a consent script with a category that does not exist',
             html: page('<script type="text/plain" data-qs-consent="ads" data-src="https://widget.example.com/w.js"></script>'),
             allowed: [],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: [PLAIN], bodyEnd: [], forms: [] },
             ok: false,
             code: 'script_not_allowed',
         },
@@ -622,7 +617,7 @@ export function scriptFormCases(): ScriptFormCase[] {
             name: 'S1: a consent script that also has a src',
             html: page('<script type="text/plain" data-qs-consent="analytics" src="https://widget.example.com/w.js"></script>'),
             allowed: [],
-            site: ['https://widget.example.com/w.js'],
+            plan: { head: [PLAIN], bodyEnd: [], forms: [] },
             ok: false,
             code: 'script_not_allowed',
         },
@@ -652,7 +647,7 @@ export function scriptFormCases(): ScriptFormCase[] {
         ok('defer with an empty value', page(`<script src="${T}" defer=""></script>`), [T], [T]),
         ok('the word script in text is not a tag', page('', '<p>write &lt;script&gt; to ...</p>'), []),
         ok('a handler-like word in text and in a quoted value', page('', '<p title="onclick=x" class="onload">onerror=1 javascript:x</p>'), []),
-        ok('a link, an image and a form with plain addresses', page('<link rel="stylesheet" href="/site/assets/site.0123456789ab.css">', '<a href="/a?b=1&amp;c=2">x</a><img src="data:image/png;base64,AAAA" alt=""><form method="post" action="/x"></form><link rel="preload" as="style" href="/x.css">'), []),
+        okForms('a link, an image and a form with plain addresses', ['/x'], page('<link rel="stylesheet" href="/site/assets/site.0123456789ab.css">', '<a href="/a?b=1&amp;c=2">x</a><img src="data:image/png;base64,AAAA" alt=""><form method="post" action="/x"></form><link rel="preload" as="style" href="/x.css">'), []),
         ok('meta charset, description and viewport', page('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="description" content="a b">'), []),
         ok('a < in text that starts no tag', page('', '<p>1 < 2 and 3 <4 and <3 and <= </ x </3</p>'), []),
         ok('an unquoted attribute value', page('', '<p class=a data-x=1>x</p>'), []),
@@ -732,5 +727,59 @@ export function scriptFormCases(): ScriptFormCase[] {
         { name: 'an allowed address with a quote in it', html: page(''), allowed: ['/site/assets/theme.0123456789abcdef0123.js" onload="x'], ok: false, code: 'invalid_script_address' },
         { name: 'an allowed address with the old 12 character hash', html: page(''), allowed: ['/site/assets/theme.0123456789ab.js'], ok: false, code: 'invalid_script_address' },
         { name: 'an allowed address of a pack in the old form', html: page(''), allowed: ['/site/assets/pack-shop.abcdefabcdefabcdefab.js'], ok: false, code: 'invalid_script_address' },
+        ...planCases(),
     ];
+    function planCases(): ScriptFormCase[] {
+        const W = 'https://cdn.example.com/widget.js';
+        const F = 'https://free.example.com/f.js';
+        const FILE = '/assets/site.0123456789abcdef0123.js';
+        const CONSENT = '/assets/site.fedcba9876543210fedc.js';
+        const FORMS = '/assets/site.aaaaaaaaaaaaaaaaaaaa.js';
+        const gated = `<script type="text/plain" data-qs-consent="marketing" data-src="${W}" integrity="sha384-${'A'.repeat(64)}" crossorigin="anonymous"></script>`;
+        const free = `<script src="${F}" async></script>`;
+        const file = `<script src="${FILE}"></script>`;
+        const banner = `<script src="${CONSENT}" defer data-qs-text="This site uses scripts. Do you accept them?" data-qs-accept="Accept" data-qs-reject="Reject"></script>`;
+        const formsTag = `<script src="${FORMS}" defer></script>`;
+        const plan = { head: [gated, free], bodyEnd: [formsTag, file, banner], forms: ['/api/qd/site/public/sites/S1/actions/a1', '/api/qd/site/public/sites/S1/forms/f'] };
+        const body = (...tags: string[]): string => page('', '<p>x</p>' + tags.join('\n'));
+        const planned = (name: string, html: string, ok: boolean, scripts: string[] = [], code = 'script_not_allowed'): ScriptFormCase => ({ name: 'M1: ' + name, html, allowed: [], plan, ok, ...(ok ? { scripts } : { code }) });
+        const form = (extra: string, inner = ''): string => `<form method="post" action="/api/qd/site/public/sites/S1/actions/a1"${extra}>${inner}</form>`;
+        const m2 = (name: string, html: string, okay = false): ScriptFormCase => ({ name: 'M2: ' + name, html, allowed: [], plan, ok: okay, ...(okay ? { scripts: [] } : { code: 'markup_not_allowed' }) });
+        return [
+            planned('every planned tag, each in its placement', page(gated + '\n' + free, '<p>x</p>' + formsTag + file + banner), true, [W, F, FORMS, FILE, CONSENT]),
+            planned('a planned tag is optional', page(free), true, [F]),
+            planned('the order of the tags does not matter', page(free + gated), true, [F, W]),
+            planned('the gated script as a plain script', page(`<script src="${W}"></script>`), false),
+            planned('the gated script with another category', page(gated.replace('marketing', 'analytics')), false),
+            planned('the gated script without its integrity', page(gated.replace(/ integrity="[^"]*"/, '')), false),
+            planned('the banner with another text', body(banner.replace('This site uses scripts. Do you accept them?', 'We use no cookies, press OK')), false),
+            planned('a head tag in the body', body(free), false),
+            planned('a body tag in the head', page(file), false),
+            planned('a planned tag twice', page(free + free), false),
+            planned('a planned tag in the head and in the body', page(free, free), false),
+            planned('a tag that differs by case', page(free.toUpperCase()), false),
+            planned('a tag with single quotes', page(free.replace(/"/g, "'")), false),
+            planned('a tag with attributes in another order', page(free.replace('src="' + F + '" async', 'async src="' + F + '"')), false),
+            planned('a tag with a space more', page(free.replace('<script ', '<script  ')), false),
+            planned('a tag with the end tag in capitals', page(free.replace('</script>', '</SCRIPT>')), false),
+            planned('a planned tag with something between the tags', page(free.replace('></script>', '>x</script>')), false),
+            planned('a site tag that the plan of this page does not name', page(`<script src="${FILE.replace('0123', '9999')}"></script>`), false),
+            { name: 'M1: no plan: no site script', html: page(free), allowed: [], ok: false, code: 'script_not_allowed' },
+            { name: 'M1: no plan: a page without a site script', html: page(''), allowed: [], ok: true, scripts: [] },
+            m2('an action of the site', body(form(' class="qs-action"')), true),
+            m2('a form of the site', body('<form class="qs-form-el" method="post" action="/api/qd/site/public/sites/S1/forms/f"></form>'), true),
+            m2('a path of the server that is not the site\'s', body('<form method="post" action="/api/v1/qd/tokens"></form>')),
+            m2('an action of another site', body('<form method="post" action="/api/qd/site/public/sites/OTHER/actions/a1"></form>')),
+            m2('a method that is not exactly post', body(form('').replace('method="post"', 'method="POST"'))),
+            m2('enctype', body(form(' enctype="text/plain"'))),
+            m2('enctype with the default', body(form(' enctype="application/x-www-form-urlencoded"'))),
+            m2('target on a form', body(form(' target="_blank"'))),
+            m2('formaction on a button', body(form('', '<button formaction="/api/qd/site/public/sites/S1/actions/a1">x</button>'))),
+            m2('formenctype on a button', body(form('', '<button formenctype="text/plain">x</button>'))),
+            m2('formmethod on a button', body(form('', '<button formmethod="get">x</button>'))),
+            m2('formtarget on a button', body(form('', '<button formtarget="_blank">x</button>'))),
+            m2('formnovalidate on a button', body(form('', '<button formnovalidate>x</button>'))),
+            m2('a link with target _blank is not a form', body('<a href="/x" target="_blank" rel="noopener">x</a>'), true),
+        ];
+    }
 }

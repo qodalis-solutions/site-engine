@@ -5,6 +5,7 @@ import { engineScripts, siteScriptFiles } from '../src/site-scripts';
 import { sha256Hex } from '../src/sha256';
 import { validateSiteScripts } from '../src/site-scripts';
 import { buildSite } from '../src/site';
+import { siteBuiltPlan } from '../src/built-plan';
 import type { SiteBundle, SiteScript } from '../src/types';
 import { block, doc, makeBundle, makePage } from './fixtures';
 
@@ -106,6 +107,8 @@ export interface ScriptsBuildCase {
     scriptFiles: Array<{ path: string; sha256: string }>;
     /** The pages (path, HTML) that differ from a build without the scripts. */
     pages: Array<{ path: string; html: string }>;
+    /** `siteBuiltPlan` of each page (by page id): the exact site-script tags per placement (`bodyEnd` starts with the forms script's tag) and the form targets. */
+    plans: Record<string, { head: string[]; bodyEnd: string[]; forms: string[] }>;
 }
 
 export function scriptsBuildCases(): ScriptsBuildCase[] {
@@ -119,6 +122,7 @@ export function scriptsBuildCases(): ScriptsBuildCase[] {
             scriptHosts: out.scriptHosts,
             scriptFiles: out.files.filter((f) => /^\/assets\/site\.[0-9a-f]{20}\.js$/.test(f.path)).map((f) => ({ path: f.path, sha256: sha256Hex(f.content) })),
             pages: out.files.filter((f) => f.contentType === 'text/html').map((f) => ({ path: f.path, html: f.content })),
+            plans: Object.fromEntries(bundle.pages.map((p) => [p.id, siteBuiltPlan(bundle, p.id)])),
         };
     };
     return [

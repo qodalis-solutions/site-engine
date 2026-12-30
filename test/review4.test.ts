@@ -1,0 +1,159 @@
+// Round 4 of the security review (2026-12-31): one `describe` per finding.
+import { describe, expect, it } from 'vitest';
+import { buildSite, checkBuiltScripts, siteBuiltPlan, siteScriptTags } from '../src';
+import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
+import type { SiteBundle, SiteScript } from '../src/types';
+
+const base = { enabled: true, placement: 'head', pages: 'all', consent: 'none' } as const;
+const ext = (over: Record<string, unknown> = {}): SiteScript => ({ id: 'e1', name: 'Widget', kind: 'external', src: 'https://cdn.example.com/widget.js', ...base, ...over }) as SiteScript;
+const code = (c: string, over: Record<string, unknown> = {}): SiteScript => ({ id: 'c1', name: 'Mine', kind: 'code', code: c, ...base, ...over }) as SiteScript;
+const bundle = (scripts: SiteScript[], over: Record<string, unknown> = {}, extra: Partial<SiteBundle> = {}): SiteBundle =>
+    makeBundle(
+        { homePageId: 'P1', scripts, ...over } as never,
+        [makePage('P1', '/', 'Home', doc(block('h', 'hero', { title: 'Hi' }))), makePage('P2', '/about', 'About', doc(block('t', 'richText', { body: 'About' })))],
+        extra,
+    );
+const pageOf = (out: ReturnType<typeof buildSite>, path: string): string => out.files.find((f) => f.path === path)!.content;
+const wrap = (head: string, body = '<p>x</p>'): string => `<!doctype html><html><head><title>x</title>${head}</head><body>${body}</body></html>`;
+
+describe('M1: a built page carries the site script tags exactly as the engine writes them', () => {
+    const scripts = (): SiteScript[] => [
+        ext({ id: 'm', consent: 'marketing', attributes: { integrity: 'sha384-' + 'A'.repeat(64), crossorigin: 'anonymous' } }),
+        code('window.__a=1;', { id: 'c', pages: { only: ['P2'] }, placement: 'bodyEnd' }),
+        ext({ id: 'f', src: 'https://free.example.com/f.js', pages: { except: ['P2'] }, attributes: { async: true } }),
+    ];
+    it('siteScriptTags gives, per page, the tags the build writes, per placement', () => {
+        const b = bundle(scripts());
+        const out = buildSite(b);
+        for (const [id, path] of [['P1', '/'], ['P2', '/about']] as const) {
+            const html = pageOf(out, path);
+            const t = siteScriptTags(b.site, id);
+            for (const tag of [...t.head, ...t.bodyEnd.slice(1)]) {
+                expect(html, tag).toContain(tag);
+            }
+        }
+        const p1 = siteScriptTags(b.site, 'P1');
+        expect(p1.head).toEqual(['<script type="text/plain" data-qs-consent="marketing" data-src="https://cdn.example.com/widget.js" integrity="sha384-' + 'A'.repeat(64) + '" crossorigin="anonymous"></script>', '<script src="https://free.example.com/f.js" async></script>']);
+        expect(p1.bodyEnd.some((t) => t.startsWith('<script src="/assets/site.') && t.includes('data-qs-text='))).toBe(true);
+        const p2 = siteScriptTags(b.site, 'P2');
+        expect(p2.head).toHaveLength(1);
+        expect(p2.bodyEnd.some((t) => t.includes('data-qs-text='))).toBe(true);
+        expect(p2.bodyEnd.some((t) => /^<script src="\/assets\/site\.[0-9a-f]{20}\.js"><\/script>$/.test(t))).toBe(true);
+    });
+    it('the pages the build writes pass the check with their own plan', () => {
+        const b = bundle(scripts());
+        const out = buildSite(b);
+        for (const [id, path] of [['P1', '/'], ['P2', '/about'], ['P1', '/404']] as const) {
+            const r = checkBuiltScripts(pageOf(out, path), [], siteBuiltPlan(b, id));
+            expect(r.ok, `${path}: ${r.message}`).toBe(true);
+        }
+    });
+    describe('the uploader cannot change how the owner\'s scripts run', () => {
+        const b = bundle(scripts());
+        const plan = siteBuiltPlan(b, 'P1');
+        const planned = (i: number): string => plan.head[i];
+        const consentTag = plan.bodyEnd.find((t) => t.includes('data-qs-text='))!;
+        const fileTag = siteBuiltPlan(b, 'P2').bodyEnd.find((t) => /^<script src="\/assets\/site\.[0-9a-f]{20}\.js"><\/script>$/.test(t))!;
+        const check = (head: string, body = '', p = plan) => checkBuiltScripts(wrap(head, body), [], p);
+        it('accepts the planned tags, in the placement', () => {
+            expect(check(planned(0) + planned(1)).ok).toBe(true);
+            expect(check(planned(1), consentTag).ok).toBe(true);
+            expect(check('', planned(0) + planned(1) + consentTag).ok).toBe(false);
+        });
+        it('refuses the consent-gated script as a plain script (no consent, no integrity)', () => {
+            expect(check('<script src="https://cdn.example.com/widget.js"></script>').code).toBe('script_not_allowed');
+            expect(check('<script src="https://cdn.example.com/widget.js" crossorigin="anonymous"></script>').ok).toBe(false);
+        });
+        it('refuses another category, another attribute, a changed banner text', () => {
+            expect(check(planned(0).replace('marketing', 'analytics')).ok).toBe(false);
+            expect(check(planned(0).replace(/ integrity="[^"]*"/, '')).ok).toBe(false);
+            expect(check('', consentTag.replace(/data-qs-text="[^"]*"/, 'data-qs-text="We use no cookies"')).ok).toBe(false);
+        });
+        it('refuses a tag planned only for another page, and a tag in the wrong placement', () => {
+            expect(check('', fileTag).code).toBe('script_not_allowed');
+            expect(checkBuiltScripts(wrap(''), [], siteBuiltPlan(b, 'P2')).ok).toBe(true);
+            expect(check(fileTag, '', siteBuiltPlan(b, 'P2')).ok).toBe(false);
+            expect(check('', fileTag, siteBuiltPlan(b, 'P2')).ok).toBe(true);
+            expect(check('', planned(1)).ok).toBe(false);
+        });
+        it('refuses a planned tag twice', () => {
+            expect(check(planned(1) + planned(1)).ok).toBe(false);
+            expect(check(planned(1), planned(1)).ok).toBe(false);
+        });
+        it('refuses a tag that differs by one byte (capitals, quotes, attribute order, a space, the end tag)', () => {
+            const t = planned(1);
+            for (const bad of [t.toUpperCase(), t.replace(/"/g, "'"), t.replace('<script src="https://free.example.com/f.js" async>', '<script async src="https://free.example.com/f.js">'), t.replace('<script ', '<script  '), t.replace('</script>', '</SCRIPT>'), t.replace('async>', 'async >')]) {
+                expect(check(bad).ok, bad).toBe(false);
+            }
+        });
+        it('without a plan no site script is accepted', () => {
+            expect(checkBuiltScripts(wrap(planned(1)), []).ok).toBe(false);
+            expect(checkBuiltScripts(wrap(''), []).ok).toBe(true);
+        });
+        it('the theme and pack scripts keep their own rule', () => {
+            const T = '/assets/theme.0123456789abcdef0123.js';
+            expect(checkBuiltScripts(wrap(`<script src="${T}" defer></script>` + planned(1)), [T], plan)).toMatchObject({ ok: true, scripts: [T, 'https://free.example.com/f.js'] });
+        });
+        it('the engine\'s forms script is a planned tag too, at most once, at the end of the body', () => {
+            const forms = plan.bodyEnd.find((t) => t.includes('defer></script>') && !t.includes('data-qs-text'))!;
+            expect(forms).toMatch(/^<script src="\/assets\/site\.[0-9a-f]{20}\.js" defer><\/script>$/);
+            expect(check('', forms).ok).toBe(true);
+            expect(check('', forms + forms).ok).toBe(false);
+        });
+    });
+});
+
+describe('M2: a form of a built page posts only to the site\'s own form or action route', () => {
+    const action = { id: 'a1', name: 'Call', enabled: true, flowId: 'f1', success: { message: 'ok' } };
+    const b = bundle([], { id: 'S1', actions: [action, { ...action, id: 'off', enabled: false }, { ...action, id: 'noflow', flowId: undefined }] });
+    b.forms = [{ id: 'f', action: '/api/qd/site/public/sites/S1/forms/f', fields: [], submitLabel: 'Send', successMessage: 'ok', errorMessage: 'no', consentLabel: null }];
+    const plan = siteBuiltPlan(b, 'P1');
+    const check = (body: string) => checkBuiltScripts(wrap('', body), [], plan);
+    it('the plan holds the site\'s form actions and the route of each action that starts a flow', () => {
+        expect(plan.forms).toEqual(['/api/qd/site/public/sites/S1/actions/a1', '/api/qd/site/public/sites/S1/forms/f']);
+        expect(siteBuiltPlan(bundle([], { id: 'S1', actionsPath: '/x/acts', actions: [action] }), 'P1').forms).toEqual(['/x/acts/a1']);
+        expect(siteBuiltPlan(bundle([], { id: 'S1', flows: false, actions: [action] }), 'P1').forms).toEqual([]);
+    });
+    it('accepts the two routes with method post', () => {
+        expect(check('<form class="qs-action" method="post" action="/api/qd/site/public/sites/S1/actions/a1"></form>').ok).toBe(true);
+        expect(check('<form class="qs-form-el" method="post" action="/api/qd/site/public/sites/S1/forms/f"></form>').ok).toBe(true);
+    });
+    it('refuses any other path, another site\'s action, an action that is off', () => {
+        for (const bad of ['/api/v1/qd/tokens', '/x', '/api/qd/site/public/sites/OTHER/actions/a1', '/api/qd/site/public/sites/S1/actions/off', '/api/qd/site/public/sites/S1/actions/a9', '/api/qd/site/public/sites/S1/actions/a1/', '/api/qd/site/public/sites/S1/actions/a1?x=1']) {
+            expect(check(`<form method="post" action="${bad}"></form>`).code, bad).toBe('markup_not_allowed');
+        }
+    });
+    it('refuses a method that is not exactly post', () => {
+        for (const m of ['POST', 'Post', 'get', 'dialog', '']) {
+            expect(check(`<form method="${m}" action="/api/qd/site/public/sites/S1/actions/a1"></form>`).ok, m).toBe(false);
+        }
+    });
+    it('refuses enctype and target on a form, and formaction, formenctype, formmethod, formtarget, formnovalidate anywhere', () => {
+        const f = 'method="post" action="/api/qd/site/public/sites/S1/actions/a1"';
+        for (const extra of ['enctype="text/plain"', 'enctype="application/x-www-form-urlencoded"', 'target="_blank"', 'target="x"']) {
+            expect(check(`<form ${f} ${extra}></form>`).code, extra).toBe('markup_not_allowed');
+        }
+        for (const a of ['formaction="/api/qd/site/public/sites/S1/actions/a1"', 'formenctype="text/plain"', 'formmethod="get"', 'formtarget="_blank"', 'formnovalidate']) {
+            expect(check(`<form ${f}><button ${a}>x</button></form>`).code, a).toBe('markup_not_allowed');
+            expect(check(`<input type="image" ${a}>`).code, a).toBe('markup_not_allowed');
+        }
+        expect(check('<a href="/x" target="_blank" rel="noopener">x</a>').ok).toBe(true);
+    });
+    it('what the engine builds passes: forms, actions and links with target=_blank', () => {
+        const home = bundle([], { id: 'S1', actions: [action] });
+        home.forms = b.forms;
+        home.pages[0].document = doc(block('f1', 'form', { form: 'f' }), block('h', 'hero', { title: 'Hi', primaryLink: { type: 'action', actionId: 'a1' }, primaryLabel: 'Go' }));
+        const out = buildSite(home);
+        const html = pageOf(out, '/');
+        expect(html).toContain('<form class="qs-form-el"');
+        expect(checkBuiltScripts(html, [], siteBuiltPlan(home, 'P1'))).toMatchObject({ ok: true });
+        expect(checkBuiltScripts(html, []).code).toBe('markup_not_allowed');
+    });
+    it('a template may not write enctype or formnovalidate either', async () => {
+        const { compileTemplate } = await import('../src');
+        for (const a of ['enctype="text/plain"', 'formnovalidate', 'formtarget="_blank"', 'formenctype="text/plain"']) {
+            const codes = compileTemplate(`<div><button ${a}>x</button></div>`, { fields: [], container: false }).errors.map((e) => e.code);
+            expect(codes.length, a).toBeGreaterThan(0);
+        }
+    });
+});

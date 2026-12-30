@@ -123,14 +123,15 @@ describe('site actions: rendering a button', () => {
 
 describe('site actions: the check of a built page', () => {
     const page = (body: string) => `<!doctype html><html><head><title>x</title></head><body>${body}</body></html>`;
-    const ok = (body: string) => checkBuiltScripts(page(body), []).ok;
+    const targets = ['/api/x/actions/a1', '/y', '/x'];
+    const ok = (body: string) => checkBuiltScripts(page(body), [], { head: [], bodyEnd: [], forms: targets }).ok;
     it('a form must post to a path of this server', () => {
         expect(ok('<form method="post" action="/api/x/actions/a1"></form>')).toBe(true);
         for (const bad of ['<form action="/x"></form>', '<form method="get" action="/x"></form>', '<form method="post"></form>', '<form method="post" action="https://evil.example/"></form>', '<form method="post" action="//evil.example/"></form>', '<form method="post" action="/\\evil.example"></form>', '<form method="post" action="javascript:x"></form>', '<form method="post" action="x"></form>']) {
             expect(ok(bad), bad).toBe(false);
         }
         expect(ok('<form method="post" action="/x"><button formaction="https://evil.example/">x</button></form>')).toBe(false);
-        expect(ok('<form method="post" action="/x"><button formaction="/y">x</button></form>')).toBe(true);
+        expect(ok('<form method="post" action="/x"><button formaction="/y">x</button></form>')).toBe(false);
     });
 });
 

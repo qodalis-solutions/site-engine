@@ -369,7 +369,7 @@ export const RESERVED_DOM_NAMES: ReadonlySet<string> = new Set(
 const RESERVED_DOM_PREFIX = /^(?:(?:qs|qd)[-_]|__)/;
 /** What a `referrerpolicy` may say: the policies that send no more than the default does. */
 const REFERRER_POLICIES = new Set(['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']);
-const FORBIDDEN_ATTRIBUTES = new Set(['style', 'srcdoc', 'formaction', 'form', 'formtarget', 'formmethod', 'formenctype', 'ping']);
+const FORBIDDEN_ATTRIBUTES = new Set(['style', 'srcdoc', 'formaction', 'form', 'formtarget', 'formmethod', 'formenctype', 'formnovalidate', 'enctype', 'ping']);
 const DENIED_SCHEMES = new Set(['javascript', 'vbscript', 'livescript', 'mocha', 'data', 'blob', 'file', 'filesystem']);
 /** The schemes an address may carry, and only in the `href` of an `<a>`. */
 const LINK_SCHEMES = new Set(['http', 'https', 'mailto', 'tel']);

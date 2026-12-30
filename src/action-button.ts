@@ -4,13 +4,16 @@ import { token, type RenderCtx } from './context';
 import type { LinkValue, SiteAction } from './types';
 
 /** A route path the host serves: one leading `/`, no backslash, no white space or control character. */
-const SAFE_PATH = /^\/(?![/\\])[^\s\u0000-\u001f\u007f\\]*$/;
+export const SAFE_PATH = /^\/(?![/\\])[^\s\u0000-\u001f\u007f\\]*$/;
 
-/** The public route of the actions of a site: `site.actionsPath`, else `/api/qd/site/public/sites/<id>/actions`. */
-export function actionsPath(ctx: RenderCtx): string | null {
-    const site = ctx.bundle.site;
+/** The public route of the actions of a site: `actionsPath`, else `/api/qd/site/public/sites/<id>/actions`; null when it is not a safe path. */
+export function actionsRoute(site: { id: string; actionsPath?: unknown }): string | null {
     const p = typeof site.actionsPath === 'string' ? site.actionsPath : `/api/qd/site/public/sites/${site.id}/actions`;
     return SAFE_PATH.test(p) && !p.endsWith('/') ? p : null;
+}
+
+export function actionsPath(ctx: RenderCtx): string | null {
+    return actionsRoute(ctx.bundle.site);
 }
 
 function actionById(ctx: RenderCtx, id: string): SiteAction | undefined {

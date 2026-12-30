@@ -18,6 +18,7 @@ import { HASH_LENGTH, ThemeView } from './theme-view';
 import { usableSiteTexts } from './site-texts';
 import { usableSiteActions } from './site-actions';
 import { FORMS_SCRIPT_ADDRESS, FORMS_SCRIPT_BODY, planSiteScripts } from './site-scripts';
+import { siteFormTargets, type BuiltPagePlan } from './built-plan';
 import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
 import { scanBuilt } from './script-forms';
@@ -48,11 +49,8 @@ interface Rendered {
 }
 
 /** Defence in depth: a page of a site with a theme or packs is scanned once more, whole, when it is written. */
-function assertPageSafe(view: ThemeView, label: string, html: string, allowed: string[], strict: boolean, siteAddresses: string[] = []): void {
-    if (!view.hasThemeOrPacks && siteAddresses.length === 0) {
-        return;
-    }
-    const r = scanBuilt(html, allowed, strict, siteAddresses);
+function assertPageSafe(label: string, html: string, allowed: string[], strict: boolean, plan: BuiltPagePlan): void {
+    const r = scanBuilt(html, allowed, strict, plan);
     if (!r.ok) {
         throw new Error(`built_page_unsafe: the page ${label} holds markup that is not safe to publish (${r.code}: ${r.message})`);
     }
@@ -455,19 +453,19 @@ export function buildSite(input: SiteBundle): BuildResult {
         }
     }
 
+    const formTargets = siteFormTargets(bundle);
     let formsUsed = false;
     const pageFile = (r: Rendered, path: string): string => {
         let content = r.html(head(r));
-        const end = plan.tags(r.page.id, 'bodyEnd');
-        if (content.includes('<form class="qs-action" ')) {
-            formsUsed = true;
-            end.unshift(`<script src="${basePath}${FORMS_SCRIPT_ADDRESS}" defer></script>`);
-        }
+        const tags = plan.pageTags(r.page.id);
+        const usesForms = content.includes('<form class="qs-action" ');
+        formsUsed = formsUsed || usesForms;
+        const end = usesForms ? tags.bodyEnd : tags.bodyEnd.slice(1);
         if (end.length > 0) {
             const at = content.lastIndexOf('</body>');
             content = content.slice(0, at) + end.join('\n') + '\n' + content.slice(at);
         }
-        assertPageSafe(view, path, content, view.scriptAddresses(view.packsUsed(r.used)), true, plan.addresses);
+        assertPageSafe(path, content, view.scriptAddresses(view.packsUsed(r.used)), true, { head: tags.head, bodyEnd: tags.bodyEnd, forms: formTargets });
         return content;
     };
     const files: SiteFile[] = rendered.map((r) => {
@@ -587,7 +585,7 @@ export function renderPreviewDocument(input: SiteBundle, pageId: string, options
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media) + view.themeCss() + view.packCss(packs);
     const entries = view.scriptEntries(packs);
     const html = fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...entries.map((e) => e.tag)].join('\n')), previewSources(bundle, page, options));
-    assertPageSafe(view, page.path, html, entries.map((e) => e.address), false);
+    assertPageSafe(page.path, html, entries.map((e) => e.address), false, { head: [], bodyEnd: [], forms: siteFormTargets(bundle) });
     const scripts = entries.length > 0;
     return { html, csp: previewCsp([...view.assetOrigins].sort(), { scripts, scriptSources: [...view.scriptSources].sort() }), sandbox: scripts ? 'allow-scripts' : '' };
 }
@@ -644,6 +642,6 @@ export function renderPreviewBlock(input: SiteBundle, pageId: string, blockId: s
         throw new Error(`The page ${pageId} has no block ${blockId}.`);
     }
     const html = fillTemplate(rendered.captured, previewSources(bundle, page, options));
-    assertPageSafe(viewOf(bundle), `${page.path} (block ${blockId})`, html, [], false);
+    assertPageSafe(`${page.path} (block ${blockId})`, html, [], false, { head: [], bodyEnd: [], forms: siteFormTargets(bundle) });
     return html;
 }

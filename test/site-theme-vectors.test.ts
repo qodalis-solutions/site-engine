@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildSite, checkBlockPack, compileTemplate, checkBuiltScripts, svgProblem, processCss, readThemePackage, renderTemplate } from '../src';
+import { buildSite, siteBuiltPlan, checkBlockPack, compileTemplate, checkBuiltScripts, svgProblem, processCss, readThemePackage, renderTemplate } from '../src';
 import { Reader } from '../src/context';
 import { siteThemeVectorFiles } from '../scripts/vector-files';
 import { cssCases, exampleFiles, packageCases, scriptFormCases, templateCheckCases, templateRenderCases } from '../scripts/site-theme-cases';
@@ -106,7 +106,7 @@ describe('vectors/site-theme', () => {
 
     it('script forms', () => {
         for (const c of scriptFormCases()) {
-            const r = checkBuiltScripts(c.html, c.allowed, c.site ?? []);
+            const r = checkBuiltScripts(c.html, c.allowed, c.plan);
             expect(r.ok, `${c.name}: ${r.message}`).toBe(c.ok);
             expect(r.code, c.name).toBe(c.code);
             if (c.ok) {
@@ -173,6 +173,12 @@ describe('vectors/site-theme (review of 2026-12-30)', () => {
             expect(out.files.filter((f) => /^\/assets\/site\.[0-9a-f]{20}\.js$/.test(f.path)).map((f) => f.path), c.name).toEqual(c.scriptFiles.map((f) => f.path));
             for (const p of c.pages) {
                 expect(out.files.find((f) => f.path === p.path)?.content, `${c.name} ${p.path}`).toBe(p.html);
+                // a page the engine wrote passes the check with the plan of the vector
+                const id = c.bundle.pages.find((q) => q.path === p.path)?.id ?? c.bundle.site.homePageId;
+                expect(checkBuiltScripts(p.html, [], c.plans[id]).ok, `${c.name} ${p.path}`).toBe(true);
+            }
+            for (const p of c.bundle.pages) {
+                expect(siteBuiltPlan(c.bundle, p.id), `${c.name} ${p.id}`).toEqual(c.plans[p.id]);
             }
         }
     });

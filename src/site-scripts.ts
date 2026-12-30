@@ -337,6 +337,14 @@ export interface SitePlan {
     addresses: string[];
     /** The `<script>` tags a page gets at a placement, in list order; the consent file is last at `bodyEnd`. */
     tags(pageId: string, placement: 'head' | 'bodyEnd'): string[];
+    /** The exact tags allowed on a page (`siteScriptTags`): `bodyEnd` starts with the forms script's tag, which only pages with an action button write. */
+    pageTags(pageId: string): SiteScriptTags;
+}
+
+/** The exact `<script>` tags of the site's own list (and the engine's two files) a built page may hold, by placement. Each is optional and at most once. */
+export interface SiteScriptTags {
+    head: string[];
+    bodyEnd: string[];
 }
 
 function attrText(attrs: Record<string, string | true> | undefined, skipType: boolean): string {
@@ -401,7 +409,8 @@ export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: str
         files.set(f.address, { path: f.address, contentType: 'text/javascript', content: f.body });
     }
     const applies = (s: SiteScript, pageId: string): boolean => (s.pages === 'all' ? true : 'only' in s.pages ? s.pages.only.includes(pageId) : !s.pages.except.includes(pageId));
-    return {
+    const formsTag = formsScriptTag(basePath);
+    const plan: SitePlan = {
         files: [...files.values()].sort((a, b) => (a.path < b.path ? -1 : 1)),
         hosts: [...hosts].sort(),
         addresses: [...addresses].sort(),
@@ -413,5 +422,22 @@ export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: str
             }
             return out;
         },
+        pageTags(pageId) {
+            return { head: plan.tags(pageId, 'head'), bodyEnd: [formsTag, ...plan.tags(pageId, 'bodyEnd')] };
+        },
     };
+    return plan;
+}
+
+/** The tag of the engine's forms script, as the build writes it (`basePath` is the site's). */
+export function formsScriptTag(basePath: string): string {
+    return `<script src="${esc(basePath + FORMS_SCRIPT_ADDRESS)}" defer></script>`;
+}
+
+/**
+ * The exact `<script>` tags the engine writes for the site's own list on one page, by placement: what `checkBuiltScripts` compares a built
+ * page with, byte for byte. `site` is `bundle.site` (only `scripts`, `basePath`, `language` and `consent` are read); `pageId` the page's id.
+ */
+export function siteScriptTags(site: { scripts?: SiteScript[]; basePath?: string; language?: string; consent?: SiteConsentTexts }, pageId: string): SiteScriptTags {
+    return planSiteScripts(usableSiteScripts(site.scripts).scripts, site.basePath ?? '', site.language ?? 'en', site.consent).pageTags(pageId);
 }

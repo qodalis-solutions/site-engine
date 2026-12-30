@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { engineScripts, siteScriptFiles, buildSite, checkBuiltScripts, renderPreview, renderPreviewBlock, renderPreviewDocument } from '../src';
+import { engineScripts, siteScriptFiles, siteBuiltPlan, buildSite, checkBuiltScripts, renderPreview, renderPreviewBlock, renderPreviewDocument } from '../src';
 import { sha256Hex } from '../src/sha256';
 import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
 import type { SiteBundle, SiteScript } from '../src/types';
@@ -31,7 +31,7 @@ describe('site scripts: rendering', () => {
         expect(tail).toContain(`<script src="${file.path}"></script>\n</body>`);
         expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
         expect(html).not.toContain('__mine');
-        expect(checkBuiltScripts(html, [html.match(/\/assets\/theme\.[0-9a-f]{20}\.js/)![0]], [file.path, 'https://widget.example.com/w.js']).ok).toBe(true);
+        expect(checkBuiltScripts(html, [html.match(/\/assets\/theme\.[0-9a-f]{20}\.js/)![0]], siteBuiltPlan(bundle([ext(), code('window.__mine = 1;', { placement: 'bodyEnd' })]), 'P1')).ok).toBe(true);
     });
     it('a preset writes its external part and its inline part as a file', () => {
         const out = buildSite(bundle([{ id: 'g', name: 'GA', kind: 'preset', preset: 'ga4', values: { measurementId: 'G-ABC123DEF4' }, ...base }], {}, false));
@@ -75,24 +75,22 @@ describe('site scripts: the check of a built page', () => {
     const T = '/assets/theme.0123456789abcdef0123.js';
     const S = '/assets/site.0123456789abcdef0123.js';
     const page2 = (body: string): string => `<!doctype html><html><head><title>x</title></head><body>${body}</body></html>`;
-    it('an absolute address is still refused for a theme or pack script, and accepted only from the site list', () => {
+    const plan = (head: string[] = [], bodyEnd: string[] = []) => ({ head, bodyEnd, forms: [] as string[] });
+    const inHeadOf = (t: string): string => `<!doctype html><html><head>${t}</head><body></body></html>`;
+    it('an absolute address is still refused for a theme or pack script, and accepted only as a planned tag', () => {
         const abs = 'https://widget.example.com/w.js';
-        const html = page2(`<script src="${abs}" defer></script>`);
+        const tag = `<script src="${abs}" defer></script>`;
+        const html = page2(tag);
         expect(checkBuiltScripts(html, [abs]).code).toBe('invalid_script_address');
         expect(checkBuiltScripts(html, []).code).toBe('script_not_allowed');
-        expect(checkBuiltScripts(html, [], [abs])).toMatchObject({ ok: true, scripts: [abs] });
-        expect(checkBuiltScripts(page2(`<script src="${S}"></script>`), [], [S]).ok).toBe(true);
+        expect(checkBuiltScripts(inHeadOf(tag), [], plan([tag]))).toMatchObject({ ok: true, scripts: [abs] });
+        expect(checkBuiltScripts(page2(`<script src="${S}"></script>`), [], plan([], [`<script src="${S}"></script>`])).ok).toBe(true);
         expect(checkBuiltScripts(page2(`<script src="${S}"></script>`), [S]).code).toBe('invalid_script_address');
     });
-    it('the site list may not smuggle an address that is not a script address', () => {
-        for (const a of ['http://x.example.com/a.js', 'javascript:alert(1)', '/assets/theme.0123456789abcdef0123.js', '/x.js', 'https://x.example.com/"x']) {
-            expect(checkBuiltScripts(page2(''), [], [a]).code, a).toBe('invalid_script_address');
-        }
-    });
-    it('only the exact forms: the attributes, no inline code, nothing between the tags', () => {
+    it('only the exact tags of the plan: the attributes, no inline code, nothing between the tags', () => {
         const abs = 'https://widget.example.com/w.js';
-        const ok = (body: string): boolean => checkBuiltScripts(page2(body), [], [abs, S]).ok;
-        expect(ok(`<script src="${abs}" async defer type="module" crossorigin="anonymous" integrity="sha384-${'A'.repeat(64)}" data-x="y"></script>`)).toBe(true);
+        const good = `<script src="${abs}" async defer type="module" crossorigin="anonymous" integrity="sha384-${'A'.repeat(64)}" data-x="y"></script>`;
+        expect(checkBuiltScripts(inHeadOf(good), [], plan([good])).ok).toBe(true);
         for (const bad of [
             `<script src="${abs}">alert(1)</script>`,
             `<script src="${abs}" onload="x()"></script>`,
@@ -106,14 +104,16 @@ describe('site scripts: the check of a built page', () => {
             `<script src="${abs}" async async></script>`,
             `<script>${abs}</script>`,
         ]) {
-            expect(ok(bad), bad).toBe(false);
+            expect(checkBuiltScripts(inHeadOf(bad), [], plan([good])).ok, bad).toBe(false);
         }
+        expect(checkBuiltScripts(page2(good), [], plan([good])).ok).toBe(false); // in the body, not in the head
     });
     it('the consent form: type text/plain, a category and data-src, never a src', () => {
         const abs = 'https://widget.example.com/w.js';
-        const ok = (body: string): boolean => checkBuiltScripts(page2(body), [], [abs, S]).ok;
-        expect(ok(`<script type="text/plain" data-qs-consent="analytics" data-src="${abs}" async></script>`)).toBe(true);
-        expect(ok(`<script type="text/plain" data-qs-consent="marketing" data-src="${S}" data-type="module"></script>`)).toBe(true);
+        const good = [`<script type="text/plain" data-qs-consent="analytics" data-src="${abs}" async></script>`, `<script type="text/plain" data-qs-consent="marketing" data-src="${S}" data-type="module"></script>`];
+        const inHead = (t: string): boolean => checkBuiltScripts(inHeadOf(t), [], plan(good)).ok;
+        expect(inHead(good[0])).toBe(true);
+        expect(inHead(good[1])).toBe(true);
         for (const bad of [
             `<script type="text/plain" data-qs-consent="ads" data-src="${abs}"></script>`,
             `<script type="text/plain" data-qs-consent="analytics" data-src="https://evil.example/e.js"></script>`,
@@ -123,7 +123,7 @@ describe('site scripts: the check of a built page', () => {
             `<script data-qs-consent="analytics" data-src="${abs}"></script>`,
             `<script type="text/plain" data-qs-consent="analytics" data-src="${abs}" onerror="x()"></script>`,
         ]) {
-            expect(ok(bad), bad).toBe(false);
+            expect(inHead(bad), bad).toBe(false);
         }
     });
 });
@@ -140,8 +140,7 @@ describe('site scripts: consent', () => {
         const tail = html.slice(html.lastIndexOf('<script'));
         const consentFile = out.files.find((f) => f.path === engineScripts.consent.address)!;
         expect(tail).toMatch(new RegExp(`^<script src="${consentFile.path}" defer data-qs-text="[^"]+" data-qs-accept="[^"]+" data-qs-reject="[^"]+"></script>\\n</body>\\n</html>\\n$`));
-        const site = [...html.matchAll(/(?:src|data-src)="([^"]+)"/g)].map((m) => m[1]).filter((a) => a.startsWith('/assets/site.') || /^https:\/\/(?:widget|free)/.test(a));
-        expect(checkBuiltScripts(html, [], site).ok).toBe(true);
+        expect(checkBuiltScripts(html, [], siteBuiltPlan(bundle(scripts(), {}, false), 'P1')).ok).toBe(true);
     });
     it('the consent file is one fixed file; the texts are attributes of its tag (the site\'s own, else the language default)', () => {
         const mk = (over: Partial<SiteBundle['site']>) => buildSite(bundle(scripts(), over, false));

@@ -26,14 +26,18 @@
  *     letter is refused), every character up to U+0020 and U+007F is removed, the rest folded to lower case; it is refused when it
  *     starts with `javascript:` or `vbscript:`, or with `data:` that is not followed by `image/`. For `srcset` every part between
  *     commas and white space is checked.
- *  7. `<script>` is allowed only as the exact form `<script src="A" defer></script>`: the tag has no `/`, only the attributes `src`
+ *  7. `<script>` is allowed in two ways. (a) The exact form `<script src="A" defer></script>`: the tag has no `/`, only the attributes `src`
  *     (once; its value is exactly one of the allowed addresses) and `defer` (once, required; no value, or an empty one), and the next nine
- *     characters are `</script>` (any ASCII case), nothing between. The scan continues after them.
+ *     characters are `</script>` (any ASCII case), nothing between. (b) A tag of the site's own scripts: the characters from the `<` to the end
+ *     of `</script>` equal, byte for byte, one tag of the plan of the page (`head`: the `<` is before the first `</head` followed by white
+ *     space, `/` or `>`; `bodyEnd`: after it), and that tag was not used before on the page. The scan continues after `</script>`.
+ *  8. A `<form>` has `method` exactly `post`, an `action` that is a path (one leading `/`, no backslash, no white space, no control
+ *     character; the five basic references are decoded first) listed in `plan.forms`, and no `enctype` and no `target`. No element has
+ *     `formaction`, `formenctype`, `formmethod`, `formtarget` or `formnovalidate`. Without a plan (`null`, the scan of a block) the path
+ *     is only checked for its shape.
  *
- * The result does not depend on the order of `allowed`.
+ * The result does not depend on the order of `allowed` or of the lists of the plan.
  */
-import { isSiteScriptSrc, siteScriptAttributeProblem } from './site-scripts';
-
 const ADDRESS = /^(?:\/[a-z0-9][a-z0-9-]{0,62}){0,3}\/assets\/(?:theme|pack\.[a-z][a-z0-9-]{1,39})\.[0-9a-f]{16,64}\.js$/;
 
 export interface ScriptCheck {
@@ -52,6 +56,8 @@ const REFUSED_ELEMENTS = new Set([
 const URL_ATTRIBUTES = new Set(['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'longdesc', 'ping', 'manifest', 'codebase', 'usemap', 'icon', 'dynsrc', 'lowsrc', 'xlink:href', 'attributionsrc', 'imagesrcset', 'profile', 'archive', 'classid']);
 /** Attributes that make the browser send a request on their own, to any address: never in a built page. */
 const REQUEST_ATTRIBUTES = new Set(['attributionsrc', 'ping', 'imagesrcset']);
+/** Attributes of a button or input that send its form somewhere else, in another way: the engine writes none. */
+const FORM_OVERRIDES = new Set(['formaction', 'formenctype', 'formmethod', 'formtarget', 'formnovalidate']);
 const REFERRER_POLICIES = new Set(['no-referrer', 'same-origin', 'strict-origin', 'strict-origin-when-cross-origin']);
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 
@@ -240,7 +246,7 @@ const FORM_ACTION = { test: (v: string): boolean => !/&(?!(?:amp|lt|gt|quot|apos
 /** The only frames the engine writes (the `video` block): the privacy-friendly embed of YouTube or the player of Vimeo, by id. */
 const EMBED = /^https:\/\/(?:www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}|player\.vimeo\.com\/video\/[0-9]{1,12})$/;
 
-function checkTag(tag: StartTag): void {
+function checkTag(tag: StartTag, formTargets: ReadonlySet<string> | null): void {
     if (tag.name === 'iframe') {
         const src = tag.attributes.find((a) => a.name === 'src')?.value;
         if (typeof src !== 'string' || !EMBED.test(src)) {
@@ -285,14 +291,24 @@ function checkTag(tag: StartTag): void {
         }
     }
     const get = (name: string): string | null | undefined => tag.attributes.find((a) => a.name === name)?.value;
-    if (tag.name === 'form') {
-        const action = get('action');
-        if (typeof action !== 'string' || !FORM_ACTION.test(action) || lower(get('method') ?? '') !== 'post') {
-            throw new Refusal('markup_not_allowed', 'A <form> must have method="post" and an action that is a path of this server (one leading /, no backslash, no white space).');
+    for (const a of tag.attributes) {
+        if (FORM_OVERRIDES.has(a.name)) {
+            throw new Refusal('markup_not_allowed', `The attribute ${a.name} changes where or how a form posts and is not allowed in a built page.`);
         }
     }
-    if (tag.attributes.some((a) => a.name === 'formaction') && !FORM_ACTION.test(get('formaction') ?? '')) {
-        throw new Refusal('markup_not_allowed', 'formaction must be a path of this server.');
+    if (tag.name === 'form') {
+        for (const a of tag.attributes) {
+            if (a.name === 'enctype' || a.name === 'target') {
+                throw new Refusal('markup_not_allowed', `The attribute ${a.name} of a <form> is not allowed in a built page.`);
+            }
+        }
+        const action = get('action');
+        if (typeof action !== 'string' || !FORM_ACTION.test(action) || get('method') !== 'post') {
+            throw new Refusal('markup_not_allowed', 'A <form> must have method="post" and an action that is a path of this server (one leading /, no backslash, no white space).');
+        }
+        if (formTargets !== null && !formTargets.has(decodeBasic(action))) {
+            throw new Refusal('markup_not_allowed', 'A <form> may only post to a form or an action of this site.');
+        }
     }
     if (tag.name === 'meta' && tag.attributes.some((a) => a.name === 'http-equiv')) {
         throw new Refusal('markup_not_allowed', '<meta http-equiv> is not allowed in a built page.');
@@ -305,82 +321,73 @@ function checkTag(tag: StartTag): void {
     }
 }
 
-/** The relative address of a script the site's own list wrote (`code` and the inline parts of presets, the consent file). */
-const SITE_ADDRESS = /^(?:\/[a-z0-9][a-z0-9-]{0,62}){0,3}\/assets\/site\.[0-9a-f]{20}\.js$/;
-/** The texts of the consent banner, on the tag of the engine's consent file. */
-const CONSENT_TEXT_ATTRS = new Set(['data-qs-text', 'data-qs-accept', 'data-qs-reject']);
-const CONSENT_CATEGORIES = new Set(['analytics', 'marketing', 'preferences']);
-
 /** A value as the engine wrote it: the five basic references decoded. */
 function decodeBasic(v: string): string {
     return v.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_m, n: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" })[n] as string);
 }
 
 /**
- * The two forms of a script of the site's own list (rule 8): `<script src="S" [attributes]></script>` where S is one of the site's
- * addresses, and `<script type="text/plain" data-qs-consent="analytics|marketing|preferences" data-src="S" [attributes]></script>`
- * (which a browser does not run). The attributes are `async`, `defer` (no value), `type="module"` (first form), `crossorigin`,
- * `integrity` and `data-*` but not `data-qs-*`; none twice; `</script>` right after the tag. Returns S, or null.
+ * What the site itself plans for one page (`siteBuiltPlan`): the exact `<script>` tags of its own list and of the engine's two files, per
+ * placement, and the paths its forms post to. A tag of the plan is optional on the page, at most once, and only in its placement.
  */
-function siteScriptForm(tag: StartTag, html: string, site: Set<string>): string | null {
-    if (tag.slash || lower(html.slice(tag.end, tag.end + 9)) !== '</script>') {
-        return null;
-    }
-    const names = new Set<string>();
-    let src: string | null = null;
-    let consent = false;
-    let plain = false;
-    let target: string | null = null;
-    for (const a of tag.attributes) {
-        if (names.has(a.name)) {
-            return null;
-        }
-        names.add(a.name);
-        const v = a.value === null ? '' : decodeBasic(a.value);
-        if (a.name === 'src') {
-            src = v;
-        } else if (a.name === 'data-src') {
-            target = v;
-        } else if (a.name === 'data-qs-consent') {
-            if (!CONSENT_CATEGORIES.has(v)) {
-                return null;
-            }
-            consent = true;
-        } else if (a.name === 'type' && v === 'text/plain') {
-            plain = true;
-        } else if (CONSENT_TEXT_ATTRS.has(a.name)) {
-            if (v.length > 500 || /[\u0000-\u001f\u007f]/.test(v)) {
-                return null;
-            }
-        } else if (siteScriptAttributeProblem(a.name, a.name === 'async' || a.name === 'defer' ? (a.value === null ? true : v) : v) !== null) {
-            return null;
-        }
-    }
-    if (consent) {
-        return plain && src === null && target !== null && site.has(target) ? target : null;
-    }
-    return !plain && target === null && src !== null && site.has(src) ? src : null;
+export interface BuiltPlan {
+    /** Tags allowed before `</head>`. */
+    head: readonly string[];
+    /** Tags allowed after `</head>`. */
+    bodyEnd: readonly string[];
+    /** The paths a `<form>` may post to. */
+    forms?: readonly string[];
 }
 
-/** `allowed`: the addresses of the scripts of the version (`/site/assets/theme.0123456789abcdef0123.js`). */
-export function checkBuiltScripts(html: string, allowed: Iterable<string>, siteScripts: Iterable<string> = []): ScriptCheck {
-    return scanBuilt(html, allowed, true, siteScripts);
+const NO_PLAN: BuiltPlan = { head: [], bodyEnd: [], forms: [] };
+
+function counts(list: readonly string[]): Map<string, number> {
+    const m = new Map<string, number>();
+    for (const t of list) {
+        m.set(t, (m.get(t) ?? 0) + 1);
+    }
+    return m;
 }
 
-/** The same scan; `strictAddresses` false lets the allowed addresses be any (a preview's, given by its host). */
-export function scanBuilt(html: string, allowed: Iterable<string>, strictAddresses: boolean, siteScripts: Iterable<string> = []): ScriptCheck {
+/** The address a planned site-script tag loads: its `data-src` (the consent form) or its `src`. */
+function plannedAddress(tag: StartTag): string {
+    const a = tag.attributes.find((x) => x.name === 'data-src') ?? tag.attributes.find((x) => x.name === 'src');
+    return decodeBasic(a?.value ?? '');
+}
+
+/** The index of the first `</head` followed by white space, `/` or `>` (any ASCII case), or -1. */
+function headEnd(html: string): number {
+    let i = html.indexOf('</');
+    while (i !== -1) {
+        if (lower(html.slice(i + 2, i + 6)) === 'head' && (i + 6 >= html.length || isWs(html[i + 6]) || html[i + 6] === '/' || html[i + 6] === '>')) {
+            return i;
+        }
+        i = html.indexOf('</', i + 2);
+    }
+    return -1;
+}
+
+/**
+ * `allowed`: the addresses of the scripts of the version (`/site/assets/theme.0123456789abcdef0123.js`). `plan`: what the site plans for
+ * this page (`siteBuiltPlan`); without it the page may hold no script of the site's own list and no form.
+ */
+export function checkBuiltScripts(html: string, allowed: Iterable<string>, plan: BuiltPlan = NO_PLAN): ScriptCheck {
+    return scanBuilt(html, allowed, true, plan);
+}
+
+/** The same scan; `strictAddresses` false lets the allowed addresses be any (a preview's, given by its host); `plan` null (a block, not a page) checks no form target and allows no site script. */
+export function scanBuilt(html: string, allowed: Iterable<string>, strictAddresses: boolean, plan: BuiltPlan | null = null): ScriptCheck {
     const addresses = new Set(allowed);
     for (const a of addresses) {
         if (strictAddresses && !ADDRESS.test(a)) {
             return { ok: false, code: 'invalid_script_address', message: `${a} is not the address of a theme or pack script.`, scripts: [] };
         }
     }
-    const site = new Set(siteScripts);
-    for (const a of site) {
-        if (!SITE_ADDRESS.test(a) && !isSiteScriptSrc(a)) {
-            return { ok: false, code: 'invalid_script_address', message: `${a} is not the address of a site script.`, scripts: [] };
-        }
-    }
+    const planned = plan ?? NO_PLAN;
+    const formTargets = plan === null ? null : new Set(planned.forms ?? []);
+    const inHead = counts(planned.head);
+    const inBody = counts(planned.bodyEnd);
+    const headEndAt = planned.head.length + planned.bodyEnd.length > 0 ? headEnd(html) : -1;
     const scripts: string[] = [];
     try {
         let i = html.indexOf('<');
@@ -388,9 +395,20 @@ export function scanBuilt(html: string, allowed: Iterable<string>, strictAddress
             const c = html[i + 1] ?? '';
             if (isLetter(c)) {
                 const tag = readStartTag(html, i);
-                checkTag(tag);
-                if (tag.name === 'script' && site.size > 0 && siteScriptForm(tag, html, site) !== null) {
-                    scripts.push(siteScriptForm(tag, html, site) as string);
+                checkTag(tag, formTargets);
+                let took = false;
+                if (tag.name === 'script') {
+                    // a tag of the site's own list: byte for byte one of the plan, once, in its placement
+                    const raw = html.slice(i, tag.end + 9);
+                    const list = headEndAt !== -1 && i < headEndAt ? inHead : inBody;
+                    const left = list.get(raw) ?? 0;
+                    if (left > 0 && (list === inBody ? i > headEndAt : true)) {
+                        list.set(raw, left - 1);
+                        scripts.push(plannedAddress(tag));
+                        took = true;
+                    }
+                }
+                if (took) {
                     i = html.indexOf('<', tag.end + 9);
                 } else if (tag.name === 'script') {
                     const src = tag.attributes.filter((a) => a.name === 'src');
@@ -405,7 +423,7 @@ export function scanBuilt(html: string, allowed: Iterable<string>, strictAddress
                         tag.attributes.length === src.length + defer.length &&
                         lower(html.slice(tag.end, tag.end + 9)) === '</script>';
                     if (!ok) {
-                        throw new Refusal('script_not_allowed', 'The page holds a script that is not a linked script of its theme or plugins.');
+                        throw new Refusal('script_not_allowed', 'The page holds a script that is not a linked script of its theme or plugins, or a tag of the site\'s own scripts exactly as the engine writes it for this page.');
                     }
                     scripts.push(src[0].value as string);
                     i = html.indexOf('<', tag.end + 9);

@@ -636,7 +636,7 @@ import {
     compileTemplate, renderTemplate, parseTemplate,             // the template language of own blocks
     processCss,                                                 // the CSS checker and rewriter
     catalogFor, baseTheme,                                      // catalogue with the own blocks; the built-in theme
-    checkBuiltScripts,                                          // the one script form of a built page
+    checkBuiltScripts,                                          // the one script form of a built page (takes siteBuiltPlan)
 } from '@qodalis/site-engine';
 ```
 
@@ -814,7 +814,7 @@ Case folding is ASCII only in every check (`A-Z` to `a-z`, nothing else). The sa
 
 ### The script form of a built page
 
-`checkBuiltScripts(html, allowedAddresses, siteScriptAddresses?): { ok, code?, message?, scripts }` is the check a server that cannot render runs on the HTML it stores. It is **one
+`checkBuiltScripts(html, allowedAddresses, plan?): { ok, code?, message?, scripts }` is the check a server that cannot render runs on the HTML it stores. It is **one
 left-to-right pass over the characters**, the same in every language; the specification is the comment at the top of `src/script-forms.ts` and the cases are
 `vectors/site-theme/script-forms.json` (60+). In short: ASCII case folding only; a tag starts at `<` followed by an ASCII letter; the start tag is read the way a
 browser reads it (name, attributes with quoted or unquoted values, `/`), and anything it cannot read is `markup_not_allowed`; **nothing is skipped** (comments, raw text,
@@ -827,11 +827,23 @@ dynsrc lowsrc xlink:href attributionsrc imagesrcset profile archive classid` aft
 allowed addresses. An allowed address is `<basePath>/assets/theme.<16-64 hex>.js` or `<basePath>/assets/pack.<id>.<16-64 hex>.js` (else `invalid_script_address`).
 Codes: `script_not_allowed`, `markup_not_allowed`, `invalid_script_address`.
 
-The third argument is the list of the **site's own scripts** (see "Site scripts"): their addresses may be absolute `https` addresses or `<basePath>/assets/site.<20 hex>.js`.
-It is the only place an absolute address is accepted: the second argument (theme and pack scripts) still refuses one with `invalid_script_address`. Two more forms are
-then allowed, and only with an address of that list: `<script src="A" [async] [defer] [type="module"] [crossorigin] [integrity] [data-*]></script>` and, for a script that
-needs consent, `<script type="text/plain" data-qs-consent="analytics|marketing|preferences" data-src="A" …></script>` (no `src`). The attributes are the ones of
-`siteScriptAttributeProblem`; `data-qs-*` belongs to the engine, so a site cannot set it.
+The third argument is the **plan of the page**: `siteBuiltPlan(bundle, pageId)` = `{ head: string[], bodyEnd: string[], forms: string[] }`, built from the same code the build writes
+the page with (`siteScriptTags(site, pageId)` gives `head` and `bodyEnd`, `siteFormTargets(bundle)` gives `forms`). `head` and `bodyEnd` are the **exact `<script>…</script>` strings** the engine writes
+for the site's own scripts on that page: the plain tag, the consent-gated `<script type="text/plain" data-qs-consent="…" data-src="…" …></script>` (with its `integrity`, `crossorigin`, `data-*`),
+and, at `bodyEnd`, the engine's forms script (`<script src="<basePath>/assets/site.<hash>.js" defer></script>`) and the consent file with its banner texts
+(`<script src="…" defer data-qs-text="…" data-qs-accept="…" data-qs-reject="…"></script>`), which is last. A `<script` that is not a theme or pack script is accepted only when the characters
+from its `<` to the end of its `</script>` equal one planned tag **byte for byte** (case, quotes, attribute order and spaces included), the tag is not used up yet (each planned tag counts once;
+every planned tag is optional on a page: a server need not require it), and it stands in its placement: a `head` tag before the first `</head` (followed by white space, `/` or `>`, ASCII case folded),
+a `bodyEnd` tag after it. A tag planned only for another page is therefore `script_not_allowed`. The addresses these tags load (`data-src` of a consent-gated tag, else `src`) are in `scripts`,
+in page order. Without a plan the page may hold no script of the site's own list. The uploader of a built page can thus neither drop a consent gate or an `integrity` hash, nor change the category
+or the banner text, nor put a script on a page the owner left out. An absolute `https` address is accepted only inside such a tag: the second argument (theme and pack scripts) still refuses one
+with `invalid_script_address`.
+
+**Forms.** `<form>` needs `method="post"` (exactly, lower case) and an `action` that is a path of this server (one `/`, not `//`, no backslash or white space) **that is in `plan.forms`**: the `action` of
+each form of the bundle and `<actionsPath>/<id>` of each action that is enabled and has a `flowId` (none with `site.flows === false`). Anything else is `markup_not_allowed`: another path of the server,
+another site's action, an action that is off. In a built page no element has `formaction`, `formenctype`, `formmethod`, `formtarget` or `formnovalidate`, and a `<form>` has no `enctype` and no `target`
+(the engine writes none of them). A block's output (`checkBlockMarkup`, the own blocks of themes and plugins) is scanned without a plan: it is only checked for the shape of the action and for the
+attributes above; a template may not write `enctype` or `formnovalidate` either (`forbidden_attribute`).
 
 ## Site scripts
 
@@ -866,7 +878,7 @@ returns `[{ address, body, entryId }]` (address without `basePath`; the engine's
 every `/assets/site.<hash>.js` of an uploaded version that is not in that list or in `engineScripts`. The tags come after the theme's and the packs' script tags,
 in list order, in the `<head>` (`head`) or just before `</body>` (`bodyEnd`), on the pages the filter selects (the 404 page counts as a page without an id: `all` and `except`
 apply). `BuildResult.scriptHosts` is the sorted list of the hosts of the enabled scripts (their `src` and what each preset talks to); a server adds them to its `script-src`,
-`connect-src` and `img-src`. Every built page with a site script is checked with `checkBuiltScripts` and the site's addresses.
+`connect-src` and `img-src`. Every built page is checked with `checkBuiltScripts` and the plan of the page (see "The script form of a built page"); a **server that accepts a built page from a client** must check it with `siteBuiltPlan` of the same bundle, never with a list of addresses.
 
 **Consent**: a script with a `consent` category is written as `<script type="text/plain" data-qs-consent="<category>" data-src="<address>" …>` (a browser does not run it), and the
 engine's consent file (**fixed**: `engineScripts.consent` has its address, SHA-256 and body; it is linked with `defer` last at the end of the body, and the banner texts are the `data-qs-text`, `data-qs-accept` and `data-qs-reject` attributes of that tag) is added only on pages that have such a script. It shows a banner (texts:
@@ -929,8 +941,8 @@ attribute, `a`, `p`, `label`, `button` and the other elements that restrict thei
 **Themes and export.** A theme's pages may carry `{ type: 'action', placeholder: '<name>' }` (a disabled button until the owner binds an action); an action id in a theme package is `action_in_theme`.
 `placeholderActionLinks(document, actions)` returns a copy of a document in which every action link is a placeholder named after its action: what an export uses, so it carries no action.
 
-**The check of a built page** (`checkBuiltScripts`): every `<form>` needs `method="post"` and an `action` that is a path of this server (one `/`, not `//`, no backslash or white space), and a `formaction`
-the same; a form to another site is `markup_not_allowed`. Vectors: `vectors/site-actions/{validation,links,build}.json` and the `A1:` cases of `site-theme/script-forms.json` and `template-check.json`.
+**The check of a built page** (`checkBuiltScripts`): every `<form>` needs `method="post"` and an `action` that is a form or action route of this site (`plan.forms`, see "The script form of a built page"), and
+no element has a `formaction`; a form to another site is `markup_not_allowed`. Vectors: `vectors/site-actions/{validation,links,build}.json` and the `A1:` cases of `site-theme/script-forms.json` and `template-check.json`.
 
 ### Bundled themes (Node only)
 
@@ -999,10 +1011,10 @@ belongs to the Console.
   link is its address, a page link is `/p/<pageId>`; markdown is the identity); `css.json` `[{ name, css, baseDir, files, errors, output? }]`
   (a `url()` to a package file becomes `/built/<path>`; errors compared as sets of codes); `script-forms.json`
   `[{ name, html, allowed, ok, code? }]`: which `<script>` forms a server must accept and which refuse.
-  `script-forms.json` cases may carry `site` (the addresses of the site's own list, the third argument of `checkBuiltScripts`).
+  `script-forms.json` cases may carry `plan` (`{ head, bodyEnd, forms }`, the third argument of `checkBuiltScripts`; the `M1:` and `M2:` cases are the plan rules).
   `vectors/site-scripts/validation.json` `[{ name, scripts, pageIds?, errors: [{ path, code }] }]` (`validateSiteScripts`, compare in order); `presets.json` `{ presets, cases: [{ id, values, hosts, parts }] }`
   (the catalogue with the templates, `engineScripts`, what each preset writes for its example values: `parts` are `{ kind: 'external', src, attributes }` or `{ kind: 'code', code }`); `build.json` `[{ name, bundle, scriptHosts,
-  scriptFiles: [{ path, sha256 }], pages: [{ path, html }] }]` (a build must write exactly these script files and pages, byte for byte).
+  scriptFiles: [{ path, sha256 }], pages: [{ path, html }], plans: { <page id>: { head, bodyEnd, forms } } }]` (a build must write exactly these script files and pages, byte for byte, and `siteBuiltPlan` must give these plans; every page must pass `checkBuiltScripts` with its plan).
   `block-markup.json` `[{ name, html, ok }]`: `checkBlockMarkup(html)` (the output of an own block, wrapper included) is null exactly when `ok`: the read of a block's output with the tree rules of the HTML parser.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
