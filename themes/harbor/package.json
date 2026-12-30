@@ -1,0 +1,12 @@
+{
+  "name": "@qodalis/site-theme-harbor",
+  "version": "3.1.1",
+  "description": "Harbor: a calm, roomy, photo-led theme for services and local businesses. Part of the Qodalis site builder.",
+  "keywords": [
+    "qodalis-site-theme"
+  ],
+  "qodalis": {
+    "kind": "site-theme"
+  },
+  "license": "MIT"
+}

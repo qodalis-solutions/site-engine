@@ -1,0 +1,599 @@
+{
+  "api": 1,
+  "id": "harbor",
+  "name": "Harbor",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A calm, roomy, photo-led theme for services and local businesses: a practice, a studio, a charter, a consultancy. Fonts: Fraunces (headings) and Hanken Grotesk (text), SIL Open Font License 1.1, self-hosted from @fontsource-variable.",
+  "license": "MIT",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#fbfaf6",
+      "surface": "#f1ece0",
+      "text": "#14202e",
+      "muted": "#505e6b",
+      "primary": "#17456f",
+      "primaryText": "#ffffff",
+      "border": "#e0d9c8"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#0d1620",
+      "surface": "#132130",
+      "text": "#e9eef3",
+      "muted": "#9eafbf",
+      "primary": "#7fb4e6",
+      "primaryText": "#07131f",
+      "border": "#243648"
+    },
+    "fontBody": "humanist",
+    "fontHeading": "classic",
+    "scale": "regular",
+    "radius": 14,
+    "containerWidth": 1180,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "sm",
+    "density": "airy",
+    "headingWeight": 500,
+    "palette": [
+      {
+        "id": "anchor",
+        "name": "Anchor",
+        "light": "#17456f",
+        "dark": "#7fb4e6"
+      },
+      {
+        "id": "deep",
+        "name": "Deep water",
+        "light": "#0e2a47",
+        "dark": "#bcd7f0"
+      },
+      {
+        "id": "sea-glass",
+        "name": "Sea glass",
+        "light": "#3f7f86",
+        "dark": "#7cc3c8"
+      },
+      {
+        "id": "sand",
+        "name": "Sand",
+        "light": "#efe7d6",
+        "dark": "#2b2a25"
+      },
+      {
+        "id": "mist",
+        "name": "Mist",
+        "light": "#e4ecf1",
+        "dark": "#1a2b3a"
+      },
+      {
+        "id": "buoy",
+        "name": "Buoy",
+        "light": "#b8512c",
+        "dark": "#ef9569"
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#14202e",
+        "dark": "#e9eef3"
+      },
+      {
+        "id": "stone",
+        "name": "Stone",
+        "light": "#8a8577",
+        "dark": "#8d98a3"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "harbor-blue",
+      "name": "Harbor blue",
+      "tokens": {}
+    },
+    {
+      "id": "pine",
+      "name": "Pine",
+      "tokens": {
+        "colors": {
+          "background": "#fbfbf6",
+          "surface": "#eceee1",
+          "text": "#15221b",
+          "muted": "#506058",
+          "primary": "#1f5a47",
+          "primaryText": "#ffffff",
+          "border": "#dde1d0"
+        },
+        "darkColors": {
+          "background": "#0d1511",
+          "surface": "#14201a",
+          "text": "#e8efe9",
+          "muted": "#a0b2a7",
+          "primary": "#86cfaa",
+          "primaryText": "#06150d",
+          "border": "#24342b"
+        },
+        "palette": [
+          {
+            "id": "anchor",
+            "name": "Anchor",
+            "light": "#1f5a47",
+            "dark": "#86cfaa"
+          },
+          {
+            "id": "deep",
+            "name": "Deep water",
+            "light": "#123a2d",
+            "dark": "#c3e6d3"
+          },
+          {
+            "id": "sea-glass",
+            "name": "Sea glass",
+            "light": "#5d8a6a",
+            "dark": "#8cc7a0"
+          },
+          {
+            "id": "sand",
+            "name": "Sand",
+            "light": "#ece8d6",
+            "dark": "#27291f"
+          },
+          {
+            "id": "mist",
+            "name": "Mist",
+            "light": "#e6ede6",
+            "dark": "#18251e"
+          },
+          {
+            "id": "buoy",
+            "name": "Buoy",
+            "light": "#b4572a",
+            "dark": "#ee9a6a"
+          },
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#15221b",
+            "dark": "#e8efe9"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#8b8872",
+            "dark": "#939c8f"
+          }
+        ]
+      }
+    },
+    {
+      "id": "terracotta",
+      "name": "Terracotta",
+      "tokens": {
+        "colors": {
+          "background": "#fdf9f4",
+          "surface": "#f4e9dc",
+          "text": "#2a1d16",
+          "muted": "#645247",
+          "primary": "#9c4325",
+          "primaryText": "#ffffff",
+          "border": "#e8d8c6"
+        },
+        "darkColors": {
+          "background": "#17110d",
+          "surface": "#221913",
+          "text": "#f3ebe3",
+          "muted": "#b8a898",
+          "primary": "#f0a07a",
+          "primaryText": "#1c0d06",
+          "border": "#3a2d24"
+        },
+        "palette": [
+          {
+            "id": "anchor",
+            "name": "Anchor",
+            "light": "#9c4325",
+            "dark": "#f0a07a"
+          },
+          {
+            "id": "deep",
+            "name": "Deep water",
+            "light": "#5e2412",
+            "dark": "#f3cdb9"
+          },
+          {
+            "id": "sea-glass",
+            "name": "Sea glass",
+            "light": "#5f8588",
+            "dark": "#86bfc2"
+          },
+          {
+            "id": "sand",
+            "name": "Sand",
+            "light": "#f1e3d2",
+            "dark": "#2e2620"
+          },
+          {
+            "id": "mist",
+            "name": "Mist",
+            "light": "#f2e8df",
+            "dark": "#2a211b"
+          },
+          {
+            "id": "buoy",
+            "name": "Buoy",
+            "light": "#1f5a78",
+            "dark": "#7db7da"
+          },
+          {
+            "id": "ink",
+            "name": "Ink",
+            "light": "#2a1d16",
+            "dark": "#f3ebe3"
+          },
+          {
+            "id": "stone",
+            "name": "Stone",
+            "light": "#92806f",
+            "dark": "#a08f80"
+          }
+        ]
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Fraunces",
+      "file": "fonts/fraunces.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "family": "Fraunces",
+      "file": "fonts/fraunces-italic.woff2",
+      "weight": "100 900",
+      "style": "italic"
+    },
+    {
+      "family": "Hanken Grotesk",
+      "file": "fonts/hanken-grotesk.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/harbor.css"
+  ],
+  "js": [
+    "js/harbor.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "centre",
+        "name": "Centred with horizon",
+        "className": "hb-hero-centre"
+      },
+      {
+        "id": "split",
+        "name": "Split with arch photo",
+        "className": "hb-hero-split"
+      },
+      {
+        "id": "photo",
+        "name": "Full photo with overlay",
+        "className": "hb-hero-photo"
+      }
+    ],
+    "cards": [
+      {
+        "id": "plain",
+        "name": "Plain",
+        "className": "hb-cards-plain"
+      },
+      {
+        "id": "outlined",
+        "name": "Outlined",
+        "className": "hb-cards-outlined"
+      },
+      {
+        "id": "elevated",
+        "name": "Elevated",
+        "className": "hb-cards-elevated"
+      },
+      {
+        "id": "arch",
+        "name": "Arch photos",
+        "className": "hb-cards-arch"
+      }
+    ],
+    "features": [
+      {
+        "id": "rows",
+        "name": "Numbered rows",
+        "className": "hb-features-rows"
+      },
+      {
+        "id": "tiles",
+        "name": "Sand tiles",
+        "className": "hb-features-tiles"
+      },
+      {
+        "id": "outlined",
+        "name": "Outlined",
+        "className": "hb-features-outlined"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "card",
+        "name": "Quote cards",
+        "className": "hb-quote-card"
+      },
+      {
+        "id": "pull",
+        "name": "Large pull quote",
+        "className": "hb-quote-pull"
+      }
+    ],
+    "quote": [
+      {
+        "id": "card",
+        "name": "Quote card",
+        "className": "hb-quote-card"
+      },
+      {
+        "id": "pull",
+        "name": "Large pull quote",
+        "className": "hb-quote-pull"
+      }
+    ],
+    "cta": [
+      {
+        "id": "band",
+        "name": "Full-width band",
+        "className": "hb-cta-band"
+      },
+      {
+        "id": "boxed",
+        "name": "Boxed",
+        "className": "hb-cta-boxed"
+      }
+    ],
+    "stats": [
+      {
+        "id": "inline",
+        "name": "Inline with rules",
+        "className": "hb-stats-inline"
+      },
+      {
+        "id": "tiles",
+        "name": "Tiles",
+        "className": "hb-stats-tiles"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "grid",
+        "name": "Grid with a lead image",
+        "className": "hb-gallery-grid"
+      },
+      {
+        "id": "masonry",
+        "name": "Masonry",
+        "className": "hb-gallery-masonry"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "nav",
+        "name": "Header button",
+        "className": "hb-nav-cta"
+      }
+    ],
+    "container": [
+      {
+        "id": "centred-header",
+        "name": "Centred header",
+        "className": "hb-header-centered"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "harbor:hours",
+      "name": "Opening hours",
+      "category": "Harbor",
+      "icon": "clock",
+      "description": "An opening-hours strip. With scripts it marks today and says whether you are open now.",
+      "template": "blocks/hours.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 80,
+          "default": "Opening hours"
+        },
+        {
+          "name": "note",
+          "label": "Note",
+          "type": "markdown"
+        },
+        {
+          "name": "timezone",
+          "label": "Time zone (for \"open now\")",
+          "type": "string",
+          "maxLength": 64
+        },
+        {
+          "name": "rows",
+          "label": "Days and hours",
+          "type": "list",
+          "maxItems": 10,
+          "itemLabel": "label",
+          "itemFields": [
+            {
+              "name": "label",
+              "label": "Day (as shown)",
+              "type": "string",
+              "required": true,
+              "maxLength": 40
+            },
+            {
+              "name": "days",
+              "label": "Days it applies to",
+              "type": "select",
+              "default": "weekdays",
+              "options": [
+                {
+                  "value": "weekdays",
+                  "label": "Monday to Friday"
+                },
+                {
+                  "value": "weekend",
+                  "label": "Saturday and Sunday"
+                },
+                {
+                  "value": "daily",
+                  "label": "Every day"
+                },
+                {
+                  "value": "mon",
+                  "label": "Monday"
+                },
+                {
+                  "value": "tue",
+                  "label": "Tuesday"
+                },
+                {
+                  "value": "wed",
+                  "label": "Wednesday"
+                },
+                {
+                  "value": "thu",
+                  "label": "Thursday"
+                },
+                {
+                  "value": "fri",
+                  "label": "Friday"
+                },
+                {
+                  "value": "sat",
+                  "label": "Saturday"
+                },
+                {
+                  "value": "sun",
+                  "label": "Sunday"
+                }
+              ]
+            },
+            {
+              "name": "hours",
+              "label": "Hours (09:00 - 17:30) or Closed",
+              "type": "string",
+              "required": true,
+              "maxLength": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "harbor:compare",
+      "name": "Before and after",
+      "category": "Harbor",
+      "icon": "image",
+      "description": "Two images side by side that become a draggable slider.",
+      "template": "blocks/compare.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "name": "before",
+          "label": "Before image",
+          "type": "media",
+          "required": true
+        },
+        {
+          "name": "after",
+          "label": "After image",
+          "type": "media",
+          "required": true
+        },
+        {
+          "name": "beforeLabel",
+          "label": "Before label",
+          "type": "string",
+          "maxLength": 30,
+          "default": "Before"
+        },
+        {
+          "name": "afterLabel",
+          "label": "After label",
+          "type": "string",
+          "maxLength": 30,
+          "default": "After"
+        },
+        {
+          "name": "caption",
+          "label": "Caption",
+          "type": "string",
+          "maxLength": 240
+        },
+        {
+          "name": "hint",
+          "label": "Slider label for screen readers",
+          "type": "string",
+          "maxLength": 80,
+          "default": "Drag to compare"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-classic",
+    "header-centered",
+    "footer-columns",
+    "footer-minimal"
+  ],
+  "pages": [
+    "home",
+    "services",
+    "about",
+    "pricing",
+    "contact",
+    "journal"
+  ],
+  "sections": [
+    "hero-split",
+    "hero-centre",
+    "hero-photo",
+    "services-grid",
+    "process-steps",
+    "testimonial-pull",
+    "testimonial-cards",
+    "team",
+    "stats-band",
+    "faq",
+    "pricing-table",
+    "cta-band",
+    "cta-boxed",
+    "contact-strip",
+    "logo-row",
+    "gallery",
+    "hours-strip",
+    "before-after"
+  ],
+  "defaults": {
+    "header": "header-classic",
+    "footer": "footer-columns",
+    "home": "home"
+  }
+}
