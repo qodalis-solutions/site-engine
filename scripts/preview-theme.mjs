@@ -156,7 +156,8 @@ for (const [type, styles] of Object.entries(manifest.blockStyles ?? {})) {
             block.settings.style = style.id === 'boxed' ? 'card' : 'band';
         }
         sink.push(wrap([label(`${type}: ${style.name} (${style.className})`, '4')], 'none'));
-        const topLevel = type === 'hero' || type === 'cta';
+        // a section is a top-level block: it cannot sit inside another section
+        const topLevel = type === 'hero' || type === 'cta' || type === 'section';
         sink.push(topLevel ? block : wrap([block], 'medium', 'none'));
     }
 }
