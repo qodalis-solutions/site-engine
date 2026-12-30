@@ -1,0 +1,14 @@
+<div class="hb-compare" data-hb-reveal>
+    {{#if title}}<h2 class="hb-compare-title">{{title}}</h2>{{/if}}
+    <div class="hb-compare-body" data-hb-compare data-hb-label="{{hint}}">
+        <figure class="hb-compare-fig hb-compare-before">
+            <img src="{{media before}}" alt="{{media before "alt"}}" loading="lazy" decoding="async">
+            <figcaption>{{beforeLabel}}</figcaption>
+        </figure>
+        <figure class="hb-compare-fig hb-compare-after">
+            <img src="{{media after}}" alt="{{media after "alt"}}" loading="lazy" decoding="async">
+            <figcaption>{{afterLabel}}</figcaption>
+        </figure>
+    </div>
+    {{#if caption}}<p class="hb-compare-caption">{{caption}}</p>{{/if}}
+</div>

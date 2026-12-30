@@ -1,0 +1,13 @@
+<div class="hb-hours" data-hb-hours data-hb-zone="{{timezone}}" data-hb-reveal>
+    <div class="hb-hours-intro">
+        {{#if title}}<h2 class="hb-hours-title">{{title}}</h2>{{/if}}
+        <p class="hb-hours-status" data-hb-status hidden></p>
+        {{#if note}}<div class="hb-hours-note">{{md note}}</div>{{/if}}
+    </div>
+    {{#if rows}}
+    <ul class="hb-hours-list">
+        {{#each rows}}<li class="hb-hours-row" data-days="{{days}}" data-hours="{{hours}}"><span class="hb-hours-day">{{label}}</span><span class="hb-hours-time">{{hours}}</span></li>
+        {{/each}}
+    </ul>
+    {{/if}}
+</div>
