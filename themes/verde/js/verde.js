@@ -91,7 +91,7 @@
     function filters() {
         var seen = [];
         each(doc.querySelectorAll('.vd-service'), function (card) {
-            var grid = card.parentNode;
+            var grid = card.closest('.qs-grid-block') || card.parentNode;
             if (!grid || seen.indexOf(grid) > -1) { return; }
             seen.push(grid);
             var cards = grid.querySelectorAll('.vd-service');
@@ -109,7 +109,7 @@
                 each(bar.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-value') === value ? 'true' : 'false'); });
                 each(cards, function (c) {
                     var g = c.getAttribute('data-group');
-                    c.hidden = !(value === 'all' || g === 'all' || g === value);
+                    (c.closest('.qs-x-verde-service') || c).hidden = !(value === 'all' || g === 'all' || g === value);
                 });
             };
             ['all'].concat(groups).forEach(function (g) {
