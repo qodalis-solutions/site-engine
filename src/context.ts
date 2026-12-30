@@ -155,6 +155,11 @@ export class Reader {
         return typeof v === 'string' && v !== '';
     }
 
+    /** The raw value of a setting (an own property only). */
+    value(name: string): unknown {
+        return Object.prototype.hasOwnProperty.call(this.raw, name) ? this.raw[name] : undefined;
+    }
+
     str(name: string): string {
         const v = this.raw[name];
         return typeof v === 'string' ? v : '';
