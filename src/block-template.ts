@@ -24,7 +24,9 @@ export type TplNode =
     | { t: 'children'; line: number }
     | { t: 'index'; line: number }
     | { t: 'if'; name: string; ftype: FieldType; then: TplNode[]; else: TplNode[]; line: number }
-    | { t: 'each'; name: string; body: TplNode[]; line: number };
+    | { t: 'each'; name: string; body: TplNode[]; line: number }
+    /** Made by the compiler around an address built from template tags (its quoted value): the result is normalised when rendered. */
+    | { t: 'url'; body: TplNode[]; absolute: boolean; line: number };
 
 export interface CompiledTemplate {
     nodes: TplNode[];
@@ -51,7 +53,13 @@ const MAX_OUTPUT = 256 * 1024;
 const NAME = '[A-Za-z][A-Za-z0-9_]{0,63}';
 const ASSET_PATH = /^assets\/[a-z0-9._/-]{1,150}$/;
 const PH = '\uE100';
-const BAD_CHARS = /[\u0000-\u0008\u000b\u000e-\u001f\u007f\uE000\uE001\uE100]/;
+const CTRL = '\uE101';
+const BAD_CHARS = /[\u0000-\u0008\u000b\u000e-\u001f\u007f\uE000\uE001\uE100\uE101]/;
+const RE_IF = new RegExp(`^#if\\s+(${NAME})$`);
+const RE_EACH = new RegExp(`^#each\\s+(${NAME})$`);
+const RE_HELPER = new RegExp(`^(md|link|media)\\s+(${NAME})$`);
+const RE_ALT = new RegExp(`^media\\s+(${NAME})\\s+"alt"$`);
+const RE_NAME = new RegExp(`^${NAME}$`);
 
 // ---------------------------------------------------------------- parser
 
@@ -98,6 +106,7 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
             err('template_raw_output', 'Triple braces are not allowed: nothing is ever written without escaping.', start);
             const close = source.indexOf('}}', start + 3);
             pos = close === -1 ? source.length : close + 2;
+            line += countNewlines(source, start, pos);
             continue;
         }
         const end = source.indexOf('}}', start + 2);
@@ -106,7 +115,7 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
             break;
         }
         const inner = source.slice(start + 2, end);
-        const tagLine = lineAt(source, start);
+        const tagLine = line;
         line = tagLine + countNewlines(source, start, end + 2);
         pos = end + 2;
         if (inner.includes('{{')) {
@@ -119,7 +128,7 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
             push({ t: 'children', line: tagLine });
         } else if (body === '@index') {
             push({ t: 'index', line: tagLine });
-        } else if ((m = new RegExp(`^#if\\s+(${NAME})$`).exec(body))) {
+        } else if ((m = RE_IF.exec(body))) {
             const node: TplNode = { t: 'if', name: m[1], ftype: 'string', then: [], else: [], line: tagLine };
             push(node);
             if (stack.length > MAX_NESTING) {
@@ -127,7 +136,7 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
                 continue;
             }
             stack.push({ kind: 'if', list: node.then, node, inElse: false, open: tagLine });
-        } else if ((m = new RegExp(`^#each\\s+(${NAME})$`).exec(body))) {
+        } else if ((m = RE_EACH.exec(body))) {
             const node: TplNode = { t: 'each', name: m[1], body: [], line: tagLine };
             push(node);
             if (stack.length > MAX_NESTING || stack.filter((f) => f.kind === 'each').length >= MAX_EACH_NESTING) {
@@ -150,9 +159,9 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
             } else {
                 stack.pop();
             }
-        } else if ((m = new RegExp(`^(md|link|media)\\s+(${NAME})$`).exec(body))) {
+        } else if ((m = RE_HELPER.exec(body))) {
             push({ t: 'var', name: m[2], helper: m[1] as TplHelper, ftype: 'string', line: tagLine });
-        } else if ((m = new RegExp(`^media\\s+(${NAME})\\s+"alt"$`).exec(body))) {
+        } else if ((m = RE_ALT.exec(body))) {
             push({ t: 'var', name: m[1], helper: 'alt', ftype: 'media', line: tagLine });
         } else if ((m = /^asset\s+"([^"]*)"$/.exec(body))) {
             if (!ASSET_PATH.test(m[1]) || m[1].includes('..') || m[1].includes('//')) {
@@ -160,7 +169,7 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
             } else {
                 push({ t: 'asset', path: m[1], line: tagLine });
             }
-        } else if (new RegExp(`^${NAME}$`).test(body)) {
+        } else if (RE_NAME.test(body)) {
             push({ t: 'var', name: body, helper: 'text', ftype: 'string', line: tagLine });
         } else {
             err('template_syntax', `"{{${body.slice(0, 40)}}}" is not part of the template language.`, start);
@@ -192,7 +201,7 @@ function lineAt(s: string, pos: number): number {
 const PLAIN_TYPES: FieldType[] = ['string', 'text', 'markdown', 'number', 'select', 'anchor'];
 const MD_TYPES: FieldType[] = ['markdown', 'text', 'string'];
 
-function checkFields(nodes: TplNode[], fields: Field[], inEach: boolean, o: CompileOptions, out: { errors: TplIssue[]; assets: Set<string>; children: boolean }): void {
+function checkFields(nodes: TplNode[], fields: Field[], inEach: boolean, o: CompileOptions, out: { errors: TplIssue[]; assets: Set<string>; children: number }): void {
     const find = (name: string): Field | undefined => fields.find((f) => f.name === name);
     for (const node of nodes) {
         switch (node.t) {
@@ -218,8 +227,12 @@ function checkFields(nodes: TplNode[], fields: Field[], inEach: boolean, o: Comp
                     out.errors.push({ code: 'missing_file', message: `The package has no file ${node.path}.`, line: node.line });
                 }
                 break;
+            case 'url':
+                break;
             case 'children':
-                out.children = true;
+                if (++out.children > 1) {
+                    out.errors.push({ code: 'children_repeated', message: '{{children}} can be used once in a template: write it where the child blocks go.', line: node.line });
+                }
                 if (inEach) {
                     out.errors.push({ code: 'children_in_each', message: '{{children}} cannot be used inside {{#each}}.', line: node.line });
                 } else if (!o.container) {
@@ -266,13 +279,20 @@ const FORBIDDEN_ELEMENTS = new Set([
     // not in the list of the spec, but they switch the parser to a mode where the rules below do not hold, or load code
     'frame', 'frameset', 'applet', 'param', 'noscript', 'noembed', 'noframes', 'xmp', 'plaintext', 'listing', 'template', 'portal', 'fencedframe',
     'math', 'animate', 'animatemotion', 'animatetransform', 'set', 'foreignobject', 'html', 'head', 'body',
+    // foreign content (any case, any prefix): its parsing rules are not the ones of the checks below. Draw with an <img> and {{asset}}.
+    'svg',
 ]);
 const VOID_ELEMENTS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
-const OPTIONAL_END = new Set(['p', 'li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'option', 'optgroup', 'colgroup', 'caption', 'rt', 'rp', 'body', 'html']);
+const OPTIONAL_END = new Set(['p', 'li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'option', 'optgroup', 'colgroup', 'caption', 'rt', 'rp']);
+/** The elements whose content is text up to their end tag (the others, `script`, `style`, `xmp`, ..., are refused). */
 const RCDATA = new Set(['textarea', 'title']);
 const URL_ATTRIBUTES = new Set(['href', 'src', 'srcset', 'action', 'formaction', 'poster', 'data', 'cite', 'background', 'longdesc', 'ping', 'manifest', 'codebase', 'usemap', 'icon', 'dynsrc', 'lowsrc', 'xlink:href']);
-const FORBIDDEN_ATTRIBUTES = new Set(['style', 'srcdoc', 'formaction']);
+const FORBIDDEN_ATTRIBUTES = new Set(['style', 'srcdoc', 'formaction', 'form', 'formtarget', 'formmethod', 'formenctype', 'ping']);
 const DENIED_SCHEMES = new Set(['javascript', 'vbscript', 'livescript', 'mocha', 'data', 'blob', 'file', 'filesystem']);
+/** The schemes an address may carry, and only in the `href` of an `<a>`. */
+const LINK_SCHEMES = new Set(['http', 'https', 'mailto', 'tel']);
+const MAX_ELEMENT_DEPTH = 64;
+const REL_BLANK = ' rel="noopener noreferrer"';
 const ENTITIES: Record<string, string> = {
     amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', tab: '\t', newline: '\n', nbsp: '\u00a0', lpar: '(', rpar: ')', sol: '/', bsol: '\\', num: '#',
     semi: ';', comma: ',', period: '.', excl: '!', quest: '?', equals: '=', plus: '+', percnt: '%', lsqb: '[', rsqb: ']', lbrack: '[', rbrack: ']', lcub: '{', rcub: '}', lbrace: '{', rbrace: '}',
@@ -294,10 +314,28 @@ interface HtmlToken {
     selfClosing: boolean;
 }
 
+/** An address built from template tags: where its quoted value is (offsets of the characters inside the quotes). */
+interface UrlSpan {
+    start: number;
+    end: number;
+    absolute: boolean;
+}
+
+/** One pass, linear in the input. */
+const REFERENCE = /&#[xX]([0-9a-fA-F]+);?|&#([0-9]+);?|&([A-Za-z][A-Za-z0-9]*);?/g;
+
 /** The characters of an attribute value as a browser reads it: entities decoded, tabs and line breaks gone, leading control characters and spaces trimmed. */
-function normalizeUrl(raw: string): { value: string; unknownEntityBeforePath: boolean } {
+export function normalizeUrl(raw: string): { value: string; unknownEntityBeforePath: boolean } {
     let unknown = false;
-    const decoded = raw.replace(/&#[xX]([0-9a-fA-F]+);?|&#([0-9]+);?|&([A-Za-z][A-Za-z0-9]*);?/g, (m: string, hex?: string, dec?: string, named?: string, offset?: number) => {
+    let pathSeen = false;
+    let scanned = 0;
+    const decoded = raw.replace(REFERENCE, (m: string, hex?: string, dec?: string, named?: string, offset?: number) => {
+        const at = offset as number;
+        if (!pathSeen) {
+            // only the text since the last reference is new: the whole is looked at once
+            pathSeen = /[/?#]/.test(raw.slice(scanned, at));
+            scanned = at;
+        }
         if (hex !== undefined || dec !== undefined) {
             const cp = hex !== undefined ? parseInt(hex, 16) : parseInt(dec as string, 10);
             return cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) ? '\uFFFD' : String.fromCodePoint(cp);
@@ -306,8 +344,7 @@ function normalizeUrl(raw: string): { value: string; unknownEntityBeforePath: bo
         if (v !== undefined && ENTITIES[named as string] !== undefined) {
             return v;
         }
-        const before = raw.slice(0, offset);
-        if (!/[\/?#]/.test(before)) {
+        if (!pathSeen) {
             unknown = true;
         }
         return m;
@@ -315,22 +352,22 @@ function normalizeUrl(raw: string): { value: string; unknownEntityBeforePath: bo
     return { value: decoded.replace(/[\t\n\r]/g, '').replace(/^[\u0000-\u0020]+/, ''), unknownEntityBeforePath: unknown };
 }
 
-/** An address with no `{{ }}` in it: refuse the schemes that run script or read local files. */
+/** An address with no `{{ }}` in it: refuse the schemes that run script or read local files, and everything that loads from elsewhere. */
 function checkStaticUrl(tag: string, attr: string, raw: string): string | null {
     const { value, unknownEntityBeforePath } = normalizeUrl(raw);
     if (unknownEntityBeforePath) {
         return 'The address uses a character reference the checker cannot read before its path: write the address plainly.';
     }
+    if (/^[/\\]{2}/.test(value)) {
+        return 'An address that starts with // goes to another site: use a path of this site, or https://host/... in the href of a link.';
+    }
     const scheme = /^([A-Za-z][A-Za-z0-9+.-]*):/.exec(value);
     if (!scheme) {
-        if (tag === 'use' && !value.startsWith('#') && value !== '') {
-            return 'An SVG <use> may only point to an element of the same file (#id).';
-        }
         return null;
     }
     const name = scheme[1].toLowerCase();
     if (name === 'data') {
-        if ((tag === 'img' || tag === 'source' || tag === 'image') && /^data:image\/[a-z0-9.+-]+[;,]/i.test(value)) {
+        if (tag === 'img' && attr === 'src' && /^data:image\/[a-z0-9.+-]+[;,]/i.test(value)) {
             return null;
         }
         return 'A data: address is only allowed for an image (<img src>).';
@@ -338,10 +375,12 @@ function checkStaticUrl(tag: string, attr: string, raw: string): string | null {
     if (DENIED_SCHEMES.has(name)) {
         return `The ${name}: address scheme is not allowed.`;
     }
-    if (tag === 'use') {
-        return 'An SVG <use> may only point to an element of the same file (#id).';
+    if (!LINK_SCHEMES.has(name)) {
+        return `The ${name}: address scheme is not allowed.`;
     }
-    void attr;
+    if (tag !== 'a' || attr !== 'href') {
+        return `An address with ${name}: goes to another site and is only allowed in the href of a link (<a href>); images, scripts and media are files of the package.`;
+    }
     return null;
 }
 
@@ -350,15 +389,22 @@ const HAS_DELIMITER_FIRST = /^[^:]*?[/?#]/;
 
 interface HtmlResult {
     errors: TplIssue[];
-    warnings: TplIssue[];
     tokens: HtmlToken[];
+    spans: UrlSpan[];
+    /** The offsets (in the checked text) where an engine `rel` goes: right after the name of an element with `target="_blank"`. */
+    blanks: number[];
 }
 
-/** Checks the HTML around the template tags. `text` holds `PH` where a tag of the template stood. */
+/**
+ * Checks the HTML of one run of a template: the text of a template (or of one branch, or of the body of one `{{#each}}`), with
+ * `PH` where a value tag stood and `CTRL` where a `{{#if}}`/`{{#each}}` block stood. Every run starts and ends in element
+ * content, and its elements must close inside it.
+ */
 function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number): HtmlResult {
     const errors: TplIssue[] = [];
-    const warnings: TplIssue[] = [];
     const tokens: HtmlToken[] = [];
+    const spans: UrlSpan[] = [];
+    const blanks: number[] = [];
     const n = text.length;
     const phIndex = new Map<number, number>();
     {
@@ -374,29 +420,61 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
     };
     const isLetter = (c: string): boolean => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
     const isWs = (c: string): boolean => c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f';
+    const controlOutside = (at: number): void => err('control_tag_outside_content', '{{#if}}, {{#each}}, {{else}} and their ends can only stand in the content of an element, never inside a tag, an attribute, a comment or the text of <textarea> or <title>.', at);
+    const valueTagOutside = (name: string, at: number): void => err('html_tag_outside_content', `{{${name}}} writes HTML and can only stand in the content of an element, never inside a tag, an attribute or the text of <textarea> or <title>.`, at);
+    /** Whether a value tag may stand in an attribute value or in raw text (it writes escaped text only). */
+    const escapedOnly = (k: number): { ok: boolean; name: string } => {
+        const node = phs[k]?.node;
+        if (!node) {
+            return { ok: true, name: '' };
+        }
+        if (node.t === 'children') {
+            return { ok: false, name: 'children' };
+        }
+        if (node.t === 'var' && node.helper === 'md') {
+            return { ok: false, name: `md ${node.name}` };
+        }
+        return { ok: true, name: '' };
+    };
 
-    const checkAttribute = (tag: string, local: string, name: string, parts: Part[], at: number): void => {
+    const checkAttribute = (tag: string, local: string, name: string, parts: Part[], at: number): { span: boolean; blank: boolean } => {
+        const none = { span: false, blank: false };
         const lname = name.toLowerCase();
         if (!/^[A-Za-z_:][A-Za-z0-9_:.-]*$/.test(name)) {
             err('invalid_attribute', `"${name.slice(0, 30)}" is not a valid attribute name.`, at);
-            return;
+            return none;
         }
         if (lname.startsWith('on')) {
             err('event_handler_attribute', `The attribute ${name} is an event handler: attach behaviour with data-* attributes and a script of the theme.`, at);
-            return;
+            return none;
         }
         if (FORBIDDEN_ATTRIBUTES.has(lname)) {
             err(lname === 'style' ? 'style_attribute' : 'forbidden_attribute', `The attribute ${name} is not allowed${lname === 'style' ? ': use classes and the theme\'s stylesheet' : ''}.`, at);
-            return;
+            return none;
         }
         if (lname === 'data-block-id' || lname.startsWith('data-qs-')) {
             err('reserved_attribute', `${name} is written by the engine for the editor.`, at);
-            return;
-        }
-        if (!URL_ATTRIBUTES.has(lname) && !URL_ATTRIBUTES.has(lname.replace(/^[a-z]+:/, ''))) {
-            return;
+            return none;
         }
         const tags = parts.filter((p): p is { ph: number } => 'ph' in p);
+        for (const t of tags) {
+            const v = escapedOnly(t.ph);
+            if (!v.ok) {
+                valueTagOutside(v.name, at);
+                return none;
+            }
+        }
+        if (lname === 'target') {
+            const value = parts.map((p) => ('s' in p ? p.s : '\uE100')).join('');
+            if (value !== '_blank' && value !== '_self') {
+                err('invalid_target', 'target is "_blank" or "_self", written out: a link opens in this window or in a new one (the engine adds rel="noopener noreferrer").', at);
+                return none;
+            }
+            return { span: false, blank: value === '_blank' };
+        }
+        if (!URL_ATTRIBUTES.has(lname) && !URL_ATTRIBUTES.has(lname.replace(/^[a-z]+:/, ''))) {
+            return none;
+        }
         const isSrcset = lname === 'srcset';
         if (tags.length === 0) {
             const value = parts.map((p) => ('s' in p ? p.s : '')).join('');
@@ -405,46 +483,47 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                 const bad = checkStaticUrl(local, lname, c);
                 if (bad) {
                     err('unsafe_url', bad, at);
-                    return;
+                    return none;
                 }
             }
-            return;
+            return none;
         }
         if (isSrcset) {
             err('unsafe_url_template', 'A srcset cannot hold template tags.', at);
-            return;
+            return none;
         }
-        for (const t of tags) {
-            const node = phs[t.ph]?.node;
-            if (!node || !(node.t === 'var' || node.t === 'asset' || node.t === 'index')) {
-                err('url_control_tag', 'An address can hold {{field}}, {{link}}, {{media}}, {{asset}} and {{@index}} only: wrap the whole element in {{#if}} instead.', at);
-                return;
-            }
-        }
+        const absolute = local === 'a' && lname === 'href';
         const onlyTag = parts.length === 1 && 'ph' in parts[0] ? phs[parts[0].ph].node : null;
         if (onlyTag && ((onlyTag.t === 'var' && (onlyTag.helper === 'link' || onlyTag.helper === 'media')) || onlyTag.t === 'asset')) {
-            return;
+            return { span: true, blank: false };
         }
         const first = parts[0];
         if (!first || !('s' in first)) {
             err('unsafe_url_template', 'An address that starts with a value of a field could say javascript:. Start it with a fixed part (/path/, #, https://host/) or use {{link field}}.', at);
-            return;
+            return none;
         }
         const { value, unknownEntityBeforePath } = normalizeUrl(first.s);
         if (unknownEntityBeforePath || !(SAFE_START.test(value) || HAS_DELIMITER_FIRST.test(value))) {
             err('unsafe_url_template', 'An address that mixes fixed text and a field needs a fixed start that settles where it goes (/path/, #, ?, https://host/) or use {{link field}}.', at);
-            return;
+            return none;
         }
         const bad = checkStaticUrl(local, lname, first.s);
         if (bad) {
             err('unsafe_url', bad, at);
+            return none;
         }
+        void absolute;
+        return { span: true, blank: false };
     };
 
     /** Reads a start tag from the `<` at `i`; returns the index after it. */
     const readStartTag = (i: number): number => {
         let j = i + 1;
         while (j < n && !isWs(text[j]) && text[j] !== '/' && text[j] !== '>') {
+            if (text[j] === CTRL) {
+                controlOutside(j);
+                return n;
+            }
             if (text[j] === PH) {
                 err('template_tag_in_markup', 'A template tag cannot be part of an element name.', j);
                 return n;
@@ -456,12 +535,13 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             err('invalid_element', `"${name.slice(0, 30)}" is not a valid element name.`, i);
             return n;
         }
+        const nameEnd = j;
         const lower = name.toLowerCase();
         const local = lower.slice(lower.lastIndexOf(':') + 1);
         if (FORBIDDEN_ELEMENTS.has(lower) || FORBIDDEN_ELEMENTS.has(local)) {
-            err('forbidden_element', `The element <${lower}> is not allowed in a template.`, i);
+            err('forbidden_element', local === 'svg' || local === 'math' ? `The element <${lower}> is not allowed in a template: draw with an <img> and {{asset "assets/x.svg"}}.` : `The element <${lower}> is not allowed in a template.`, i);
         }
-        let selfClosing = false;
+        let blank = false;
         for (;;) {
             while (j < n && isWs(text[j])) {
                 j++;
@@ -476,12 +556,15 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             }
             if (c === '/') {
                 if (text[j + 1] === '>') {
-                    selfClosing = true;
                     j++;
                     break;
                 }
                 j++;
                 continue;
+            }
+            if (c === CTRL) {
+                controlOutside(j);
+                return n;
             }
             if (c === PH) {
                 err('template_tag_in_markup', 'A template tag can only be used in text and inside a quoted attribute value.', j);
@@ -490,6 +573,10 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             const nameStart = j;
             j++;
             while (j < n && !isWs(text[j]) && text[j] !== '/' && text[j] !== '>' && text[j] !== '=') {
+                if (text[j] === CTRL) {
+                    controlOutside(j);
+                    return n;
+                }
                 if (text[j] === PH) {
                     err('template_tag_in_markup', 'A template tag cannot be part of an attribute name.', j);
                     return n;
@@ -502,6 +589,8 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                 k++;
             }
             const parts: Part[] = [];
+            let valueStart = -1;
+            let valueEnd = -1;
             if (text[k] === '=') {
                 k++;
                 while (k < n && isWs(text[k])) {
@@ -510,8 +599,13 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                 const q = text[k];
                 if (q === '"' || q === "'") {
                     let m = k + 1;
+                    valueStart = m;
                     let buf = '';
                     while (m < n && text[m] !== q) {
+                        if (text[m] === CTRL) {
+                            controlOutside(m);
+                            return n;
+                        }
                         if (text[m] === PH) {
                             if (buf !== '') {
                                 parts.push({ s: buf });
@@ -527,6 +621,7 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                         err('unterminated_tag', `The attribute ${attrName.slice(0, 30)} of <${lower}> is never closed.`, i);
                         return n;
                     }
+                    valueEnd = m;
                     if (buf !== '') {
                         parts.push({ s: buf });
                     }
@@ -535,6 +630,10 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                     let m = k;
                     let buf = '';
                     while (m < n && !isWs(text[m]) && text[m] !== '>') {
+                        if (text[m] === CTRL) {
+                            controlOutside(m);
+                            return n;
+                        }
                         if (text[m] === PH) {
                             err('template_tag_in_markup', 'A template tag in an attribute value needs quotes around the value.', m);
                             return n;
@@ -548,11 +647,20 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             } else {
                 parts.push({ s: '' });
             }
-            checkAttribute(lower, local, attrName, parts, i);
+            const res = checkAttribute(lower, local, attrName, parts, i);
+            if (res.blank) {
+                blank = true;
+            }
+            if (res.span && valueStart !== -1) {
+                spans.push({ start: valueStart, end: valueEnd, absolute: local === 'a' && attrName.toLowerCase() === 'href' });
+            }
         }
-        tokens.push({ kind: 'open', name: lower, start: i, end: j + 1, gt: j, selfClosing });
+        if (blank) {
+            blanks.push(nameEnd);
+        }
+        tokens.push({ kind: 'open', name: lower, start: i, end: j + 1, gt: j, selfClosing: false });
         let next = j + 1;
-        if (RCDATA.has(lower) && !selfClosing) {
+        if (RCDATA.has(lower)) {
             const re = new RegExp(`</${lower}(?=[\\s/>])`, 'ig');
             re.lastIndex = next;
             const close = re.exec(text);
@@ -560,8 +668,20 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                 err('unclosed_element', `<${lower}> is never closed: everything after it would become its text.`, i);
                 return n;
             }
-            for (let p = text.indexOf('<' + PH, next); p !== -1 && p < close.index; p = text.indexOf('<' + PH, p + 1)) {
-                err('template_tag_in_markup', 'A template tag cannot directly follow a < .', p);
+            let markup = false;
+            for (let p = next; p < close.index; p++) {
+                const ch = text[p];
+                if (ch === '<' && !markup) {
+                    markup = true;
+                    err('rcdata_markup', `The text of <${lower}> holds no "<": write &lt; (an element would be read as text there, and the checks cannot see it).`, p);
+                } else if (ch === CTRL) {
+                    controlOutside(p);
+                } else if (ch === PH) {
+                    const v = escapedOnly(phIndex.get(p) ?? -1);
+                    if (!v.ok) {
+                        valueTagOutside(v.name, p);
+                    }
+                }
             }
             next = close.index;
         }
@@ -586,9 +706,13 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             }
             let j = i + 2;
             while (j < n && !isWs(text[j]) && text[j] !== '>' && text[j] !== '/') {
-                if (text[j] === PH) {
-                    err('template_tag_in_markup', 'A template tag cannot be part of an element name.', j);
-                    return { errors, warnings, tokens };
+                if (text[j] === PH || text[j] === CTRL) {
+                    if (text[j] === CTRL) {
+                        controlOutside(j);
+                    } else {
+                        err('template_tag_in_markup', 'A template tag cannot be part of an element name.', j);
+                    }
+                    return { errors, tokens, spans, blanks };
                 }
                 j++;
             }
@@ -607,29 +731,46 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
         } else if (c === '!' || c === '?') {
             err('template_markup_declaration', 'Comments, <!doctype>, <![CDATA[ and <? are not allowed in a template.', i);
             i += 2;
-        } else if (c === PH) {
-            err('template_tag_in_markup', 'A template tag cannot directly follow a < : it could make an element out of a value.', i);
+        } else if (c === PH || c === CTRL) {
+            if (c === CTRL) {
+                controlOutside(i + 1);
+            } else {
+                err('template_tag_in_markup', 'A template tag cannot directly follow a < : it could make an element out of a value.', i);
+            }
             i += 1;
         } else {
             i++;
         }
     }
 
-    // the elements must close in order; a `<textarea>` or `<title>` that is not closed was already refused
+    // the elements must close in order, inside this run: every element opened here is closed here, and nothing opened outside is closed
     const stack: HtmlToken[] = [];
     for (const t of tokens) {
         if (t.kind === 'open') {
-            if (!VOID_ELEMENTS.has(t.name) && !t.selfClosing) {
-                stack.push(t);
+            if (VOID_ELEMENTS.has(t.name)) {
+                continue;
             }
-        } else if (!VOID_ELEMENTS.has(t.name)) {
-            const at = stack.map((s) => s.name).lastIndexOf(t.name);
+            if (stack.length >= MAX_ELEMENT_DEPTH) {
+                err('template_too_deep', `Elements nest at most ${MAX_ELEMENT_DEPTH} levels.`, t.start);
+                break;
+            }
+            stack.push(t);
+        } else if (VOID_ELEMENTS.has(t.name)) {
+            err('unbalanced_element', `</${t.name}> closes nothing: <${t.name}> has no end tag.`, t.start);
+        } else {
+            let at = -1;
+            for (let s = stack.length - 1; s >= 0; s--) {
+                if (stack[s].name === t.name) {
+                    at = s;
+                    break;
+                }
+            }
             if (at === -1) {
-                warnings.push({ code: 'unbalanced_element', message: `</${t.name}> closes nothing in this template.`, line: lineOf(t.start) });
+                err('unbalanced_element', `</${t.name}> closes nothing that was opened in the same part of the template (the whole template, or one {{#if}} branch, or one {{#each}} body).`, t.start);
             } else {
                 for (const skipped of stack.splice(at).slice(1)) {
                     if (!OPTIONAL_END.has(skipped.name)) {
-                        warnings.push({ code: 'unbalanced_element', message: `<${skipped.name}> is not closed before </${t.name}>.`, line: lineOf(skipped.start) });
+                        err('unbalanced_element', `<${skipped.name}> is not closed before </${t.name}>.`, skipped.start);
                     }
                 }
             }
@@ -637,18 +778,37 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
     }
     for (const left of stack) {
         if (!OPTIONAL_END.has(left.name)) {
-            warnings.push({ code: 'unbalanced_element', message: `<${left.name}> is never closed.`, line: lineOf(left.start) });
+            err('unbalanced_element', `<${left.name}> is never closed in the same part of the template (the whole template, or one {{#if}} branch, or one {{#each}} body).`, left.start);
         }
     }
-    return { errors, warnings, tokens };
+    return { errors, tokens, spans, blanks };
 }
 
 // ---------------------------------------------------------------- compile
 
 interface Seg {
     start: number;
+    idx: number;
     node: Extract<TplNode, { t: 'text' }> | null;
     line: number;
+}
+
+type Op = { at: number } & ({ k: 'marker'; field: string; gt: number } | { k: 'rel' } | { k: 'url'; span: UrlSpan });
+
+type TextNode = Extract<TplNode, { t: 'text' }>;
+
+/** Splits a text node at `p`; markers go with their characters (a marker at `p` goes to the right half). */
+function cut(node: TextNode, p: number): [TextNode, TextNode] {
+    const left: TextNode = { t: 'text', text: node.text.slice(0, p), line: node.line };
+    const right: TextNode = { t: 'text', text: node.text.slice(p), line: node.line };
+    for (const m of node.markers ?? []) {
+        if (m.at < p) {
+            (left.markers ??= []).push(m);
+        } else {
+            (right.markers ??= []).push({ at: m.at - p, field: m.field });
+        }
+    }
+    return [left, right];
 }
 
 /** Parses, checks (fields and HTML) and prepares a template. `template` is null when there are errors. */
@@ -666,98 +826,141 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
     const parsed = parseTemplate(source);
     const errors = [...parsed.errors];
     const warnings: TplIssue[] = [];
-    const out = { errors, assets: new Set<string>(), children: false };
+    const out = { errors, assets: new Set<string>(), children: 0 };
     checkFields(parsed.nodes, o.fields, false, o, out);
 
-    // flatten: text as it is, every template tag as one private character, then check the HTML around them
-    let text = '';
-    const phs: Ph[] = [];
-    const segs: Seg[] = [];
     const fieldOf = (name: string): Field | undefined => o.fields.find((f) => f.name === name);
-    const phLines: number[] = [];
-    const walk = (nodes: TplNode[], inEach: boolean): void => {
-        for (const node of nodes) {
+    const later: Array<() => void> = [];
+    const checkRun = (nodes: TplNode[], inEach: boolean): void => {
+        // flatten: text as it is, every value tag as one private character, every block as another; the blocks are checked as runs of their own
+        let text = '';
+        const phs: Ph[] = [];
+        const segs: Seg[] = [];
+        nodes.forEach((node, idx) => {
             if (node.t === 'text') {
-                segs.push({ start: text.length, node, line: node.line });
+                segs.push({ start: text.length, idx, node, line: node.line });
                 text += node.text;
             } else {
-                segs.push({ start: text.length, node: null, line: node.line });
-                phs.push({ node, inEach });
-                phLines.push(node.line);
-                text += PH;
-                if (node.t === 'if') {
-                    walk(node.then, inEach);
-                    if (node.else.length > 0) {
-                        segs.push({ start: text.length, node: null, line: node.line });
-                        phs.push({ node: { t: 'text', text: '', line: node.line }, inEach });
-                        text += PH;
-                        walk(node.else, inEach);
-                    }
-                    segs.push({ start: text.length, node: null, line: node.line });
-                    phs.push({ node: { t: 'text', text: '', line: node.line }, inEach });
-                    text += PH;
-                } else if (node.t === 'each') {
-                    walk(node.body, true);
-                    segs.push({ start: text.length, node: null, line: node.line });
-                    phs.push({ node: { t: 'text', text: '', line: node.line }, inEach: true });
+                segs.push({ start: text.length, idx, node: null, line: node.line });
+                if (node.t === 'if' || node.t === 'each') {
+                    text += CTRL;
+                } else {
+                    phs.push({ node, inEach });
                     text += PH;
                 }
             }
-        }
-    };
-    walk(parsed.nodes, false);
-    const lineOf = (offset: number): number => {
-        let lo = 0;
-        let hi = segs.length - 1;
-        while (lo < hi) {
-            const mid = (lo + hi + 1) >> 1;
-            if (segs[mid].start <= offset) {
-                lo = mid;
-            } else {
-                hi = mid - 1;
+        });
+        const segAt = (offset: number): Seg => {
+            let lo = 0;
+            let hi = segs.length - 1;
+            while (lo < hi) {
+                const mid = (lo + hi + 1) >> 1;
+                if (segs[mid].start <= offset) {
+                    lo = mid;
+                } else {
+                    hi = mid - 1;
+                }
             }
-        }
-        const seg = segs[lo];
-        if (!seg) {
-            return 1;
-        }
-        return seg.node ? seg.line + countNewlines(text, seg.start, Math.min(offset, seg.start + seg.node.text.length)) : seg.line;
-    };
-    if (errors.length === 0 || errors.every((e) => e.code !== 'template_syntax' && e.code !== 'template_unbalanced' && e.code !== 'template_raw_output')) {
+            return segs[lo];
+        };
+        const lineOf = (offset: number): number => {
+            const seg = segs.length > 0 ? segAt(offset) : null;
+            if (!seg) {
+                return 1;
+            }
+            return seg.node ? seg.line + countNewlines(text, seg.start, Math.min(offset, seg.start + seg.node.text.length)) : seg.line;
+        };
         const html = checkHtml(text, phs, lineOf);
         errors.push(...html.errors);
-        warnings.push(...html.warnings);
-        // the editor's marker on an element whose only content is one {{field}} of a string or text field
         if (html.errors.length === 0) {
-            const phAt = (p: number): number => {
+            const ops: Op[] = [];
+            const phAt = new Map<number, number>();
+            {
                 let k = 0;
-                for (let q = text.indexOf(PH); q !== -1 && q < p; q = text.indexOf(PH, q + 1)) {
-                    k++;
+                for (let p = text.indexOf(PH); p !== -1; p = text.indexOf(PH, p + 1)) {
+                    phAt.set(p, k++);
                 }
-                return k;
-            };
-            html.tokens.forEach((t, idx) => {
-                const next = html.tokens[idx + 1];
-                if (t.kind !== 'open' || t.selfClosing || VOID_ELEMENTS.has(t.name) || text[t.end] !== PH || !next || next.kind !== 'close' || next.name !== t.name || next.start !== t.end + 1) {
-                    return;
-                }
-                const ph = phs[phAt(t.end)];
-                const node = ph?.node;
-                if (!node || node.t !== 'var' || node.helper !== 'text' || ph.inEach || !['string', 'text'].includes(fieldOf(node.name)?.type ?? '')) {
-                    return;
-                }
-                const seg = [...segs].reverse().find((s) => s.node && s.start <= t.gt);
-                if (seg?.node) {
-                    (seg.node.markers ??= []).push({ at: t.gt - seg.start, field: node.name });
-                }
-            });
+            }
+            // the editor's marker on an element whose only content is one {{field}} of a string or text field
+            if (!inEach) {
+                html.tokens.forEach((t, idx) => {
+                    const next = html.tokens[idx + 1];
+                    if (t.kind !== 'open' || VOID_ELEMENTS.has(t.name) || text[t.end] !== PH || !next || next.kind !== 'close' || next.name !== t.name || next.start !== t.end + 1) {
+                        return;
+                    }
+                    const ph = phs[phAt.get(t.end) ?? -1];
+                    const node = ph?.node;
+                    if (!node || node.t !== 'var' || node.helper !== 'text' || !['string', 'text'].includes(fieldOf(node.name)?.type ?? '')) {
+                        return;
+                    }
+                    ops.push({ at: t.gt, k: 'marker', field: node.name, gt: t.gt });
+                });
+            }
+            for (const at of html.blanks) {
+                ops.push({ at, k: 'rel' });
+            }
+            for (const span of html.spans) {
+                ops.push({ at: span.end, k: 'url', span });
+            }
+            if (ops.length > 0) {
+                later.push(() => {
+                    ops.sort((a, b) => b.at - a.at);
+                    for (const op of ops) {
+                        if (op.k === 'marker') {
+                            let s = segAt(op.gt);
+                            while (!s.node && s.idx > 0) {
+                                s = segs[segs.indexOf(s) - 1];
+                            }
+                            const node = nodes[s.idx];
+                            if (node.t === 'text') {
+                                (node.markers ??= []).push({ at: op.gt - s.start, field: op.field });
+                            }
+                        } else if (op.k === 'rel') {
+                            const s = segAt(op.at);
+                            const node = nodes[s.idx] as TextNode;
+                            const p = op.at - s.start;
+                            node.text = node.text.slice(0, p) + REL_BLANK + node.text.slice(p);
+                            for (const m of node.markers ?? []) {
+                                if (m.at >= p) {
+                                    m.at += REL_BLANK.length;
+                                }
+                            }
+                        } else {
+                            const a = segAt(op.span.start - 1);
+                            const b = segAt(op.span.end);
+                            const A = nodes[a.idx] as TextNode;
+                            const B = nodes[b.idx] as TextNode;
+                            const [b1, b2] = cut(B, op.span.end - b.start);
+                            const [a1, a2] = cut(A, op.span.start - a.start);
+                            const body: TplNode[] = [a2, ...nodes.slice(a.idx + 1, b.idx), b1].filter((x) => x.t !== 'text' || x.text !== '');
+                            const wrapped: TplNode = { t: 'url', body, absolute: op.span.absolute, line: A.line };
+                            nodes.splice(a.idx, b.idx - a.idx + 1, ...[a1, wrapped, b2].filter((x) => x.t !== 'text' || x.text !== ''));
+                        }
+                    }
+                });
+            }
         }
+        for (const node of nodes) {
+            if (node.t === 'if') {
+                checkRun(node.then, inEach);
+                checkRun(node.else, inEach);
+            } else if (node.t === 'each') {
+                checkRun(node.body, true);
+            }
+        }
+    };
+    if (errors.every((e) => e.code !== 'template_syntax' && e.code !== 'template_unbalanced' && e.code !== 'template_raw_output')) {
+        checkRun(parsed.nodes, false);
     }
-    if (o.container && !out.children && errors.length === 0) {
+    if (o.container && out.children === 0 && errors.length === 0) {
         warnings.push({ code: 'children_unused', message: 'The block is a container but the template has no {{children}}: its child blocks are never shown.', line: 1 });
     }
     errors.sort((a, b) => a.line - b.line);
-    return errors.length > 0 ? { template: null, errors, warnings } : { template: { nodes: parsed.nodes, usesChildren: out.children, assets: [...out.assets].sort() }, errors, warnings };
+    if (errors.length > 0) {
+        return { template: null, errors: errors.slice(0, 50), warnings };
+    }
+    later.forEach((f) => f());
+    return { template: { nodes: parsed.nodes, usesChildren: out.children > 0, assets: [...out.assets].sort() }, errors, warnings };
 }
 
 // ---------------------------------------------------------------- renderer
@@ -770,19 +973,58 @@ export interface TemplateEnv {
     /** The built address of a package file, or null when it has none. */
     asset(path: string): string | null;
     children(): string;
+    /** Called when an address built from a template was replaced by `#`. */
+    warn?(message: string): void;
+}
+
+/** The work all the templates of one build or preview may do together: nodes visited and bytes written. */
+export interface RenderBudget {
+    nodes: number;
+    bytes: number;
+}
+export const MAX_SITE_NODES = 2_000_000;
+export const MAX_SITE_BYTES = 32 * 1024 * 1024;
+export const newRenderBudget = (): RenderBudget => ({ nodes: 0, bytes: 0 });
+
+/** A template went over a limit of the render: the caller names the block and fails the build. */
+export class TemplateLimitError extends Error {
+    constructor(
+        readonly code: 'template_output_limit' | 'template_iteration_limit' | 'site_render_limit',
+        message: string,
+    ) {
+        super(message);
+        this.name = 'TemplateLimitError';
+    }
 }
 
 interface RenderState {
     iterations: number;
+    /** Bytes the template wrote itself (the output of `{{children}}` is the children's, not counted here). */
     size: number;
-    full: boolean;
+    budget: RenderBudget;
 }
 
-/** Renders a compiled template with the settings of a block. Everything written from a setting is escaped. */
-export function renderTemplate(t: CompiledTemplate, reader: Reader, env: TemplateEnv): string {
-    const st: RenderState = { iterations: 0, size: 0, full: false };
-    const html = renderNodes(t.nodes, reader, env, st, null, true);
-    return st.full ? '' : html;
+/**
+ * Renders a compiled template with the settings of a block. Everything written from a setting is escaped. Throws a
+ * `TemplateLimitError` when a limit is passed (a template's own output 256 KB, 2000 rows of `{{#each}}`, or the `budget` of
+ * the site): the output is never cut and never silently empty.
+ */
+export function renderTemplate(t: CompiledTemplate, reader: Reader, env: TemplateEnv, budget: RenderBudget = newRenderBudget()): string {
+    const st: RenderState = { iterations: 0, size: 0, budget };
+    return renderNodes(t.nodes, reader, env, st, null, true);
+}
+
+const ADDRESS_SCHEME = /^([A-Za-z][A-Za-z0-9+.-]*):/;
+
+/** An address built from template tags, after substitution: it may not go to another site unless it is the href of a link. */
+function safeAddress(value: string, absolute: boolean, env: TemplateEnv): string {
+    const v = normalizeUrl(value).value;
+    const scheme = ADDRESS_SCHEME.exec(v);
+    if (/^[/\\]{2}/.test(v) || (scheme && !(absolute && LINK_SCHEMES.has(scheme[1].toLowerCase())))) {
+        env.warn?.(`url_replaced: an address built from a field ("${v.slice(0, 40)}") would go to another site and was replaced by #`);
+        return '#';
+    }
+    return value;
 }
 
 function truthy(r: Reader, name: string, ftype: FieldType, env: TemplateEnv): boolean {
@@ -807,9 +1049,20 @@ function truthy(r: Reader, name: string, ftype: FieldType, env: TemplateEnv): bo
 
 function renderNodes(nodes: TplNode[], r: Reader, env: TemplateEnv, st: RenderState, index: number | null, top: boolean): string {
     let out = '';
+    const own = (piece: string): void => {
+        out += piece;
+        st.size += piece.length;
+        st.budget.bytes += piece.length;
+        if (st.size > MAX_OUTPUT) {
+            throw new TemplateLimitError('template_output_limit', `the template writes more than ${MAX_OUTPUT / 1024} KB itself`);
+        }
+        if (st.budget.bytes > MAX_SITE_BYTES) {
+            throw new TemplateLimitError('site_render_limit', `the templates of the site wrote more than ${MAX_SITE_BYTES / (1024 * 1024)} MB`);
+        }
+    };
     for (const node of nodes) {
-        if (st.full) {
-            return '';
+        if (++st.budget.nodes > MAX_SITE_NODES) {
+            throw new TemplateLimitError('site_render_limit', `the templates of the site visited more than ${MAX_SITE_NODES} parts`);
         }
         switch (node.t) {
             case 'text': {
@@ -824,23 +1077,30 @@ function renderNodes(nodes: TplNode[], r: Reader, env: TemplateEnv, st: RenderSt
                         }
                     }
                 }
-                out += text;
+                own(text);
                 break;
             }
             case 'var':
-                out += renderVar(node, r, env);
+                own(renderVar(node, r, env));
                 break;
             case 'asset': {
                 const address = env.asset(node.path);
-                out += address === null ? '' : esc(address);
+                own(address === null ? '' : esc(address));
                 break;
             }
             case 'children':
                 out += env.children();
                 break;
             case 'index':
-                out += String(index ?? 0);
+                own(String(index ?? 0));
                 break;
+            case 'url': {
+                const inner = renderNodes(node.body, r, env, st, index, top);
+                const safe = safeAddress(inner, node.absolute, env);
+                // the pieces were counted when they were written
+                out += safe;
+                break;
+            }
             case 'if':
                 out += renderNodes(truthy(r, node.name, node.ftype, env) ? node.then : node.else, r, env, st, index, top);
                 break;
@@ -848,18 +1108,12 @@ function renderNodes(nodes: TplNode[], r: Reader, env: TemplateEnv, st: RenderSt
                 const rows = r.list(node.name);
                 for (let i = 0; i < rows.length; i++) {
                     if (++st.iterations > MAX_ITERATIONS) {
-                        st.full = true;
-                        return '';
+                        throw new TemplateLimitError('template_iteration_limit', `the template renders more than ${MAX_ITERATIONS} rows of its lists`);
                     }
                     out += renderNodes(node.body, rows[i], env, st, i, false);
                 }
                 break;
             }
-        }
-        st.size = Math.max(st.size, out.length);
-        if (st.size > MAX_OUTPUT) {
-            st.full = true;
-            return '';
         }
     }
     return out;

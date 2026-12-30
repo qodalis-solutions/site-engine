@@ -110,15 +110,16 @@ describe('HTML rules', () => {
         }
     });
     it('a template tag only goes in text or in a quoted attribute value', () => {
-        expect(codes('<p>{{title}}</p><a title="{{title}}" class="x {{#if on}}y{{/if}}">z</a>')).toEqual([]);
+        expect(codes('<p>{{title}}</p><a title="{{title}}" class="x {{title}}">z</a>{{#if on}}<b>y</b>{{/if}}')).toEqual([]);
+        expect(codes('<a class="x {{#if on}}y{{/if}}">z</a>')).toContain('control_tag_outside_content');
         expect(codes('<a title={{title}}>x</a>')).toContain('template_tag_in_markup');
         expect(codes('<a {{title}}>x</a>')).toContain('template_tag_in_markup');
         expect(codes('<a data-{{title}}="x">x</a>')).toContain('template_tag_in_markup');
-        expect(codes('<a title="x" {{#if on}}hidden{{/if}}>x</a>')).toContain('template_tag_in_markup');
+        expect(codes('<a title="x" {{#if on}}hidden{{/if}}>x</a>')).toContain('control_tag_outside_content');
         expect(codes('<a title="x"{{title}}>x</a>')).toContain('template_tag_in_markup');
         expect(codes('< {{title}}>')).toEqual([]);
         expect(codes('<{{title}}')).toContain('template_tag_in_markup');
-        expect(codes('<textarea><{{title}}</textarea>')).toContain('template_tag_in_markup');
+        expect(codes('<textarea><{{title}}</textarea>')).toContain('rcdata_markup');
         expect(codes('<a title="{{title}}>x</a>')).toContain('unterminated_tag');
         expect(codes('<a title="x')).toContain('unterminated_tag');
         expect(codes('<textarea>x')).toContain('unclosed_element');
@@ -136,20 +137,19 @@ describe('HTML rules', () => {
         }
         expect(codes('<img src="data:image/png;base64,AAAA" alt="">')).toEqual([]);
         expect(codes('<img src="data:image/svg+xml,%3Csvg%3E" alt="">')).toEqual([]);
-        expect(codes('<svg><a href="javascript:alert(1)"><text>x</text></a></svg>')).toContain('unsafe_url');
-        expect(codes('<svg><use href="#a"/></svg>')).toEqual([]);
-        expect(codes('<svg><use href="https://x.y/z.svg#a"/></svg>')).toContain('unsafe_url');
+        expect(codes('<svg><a href="javascript:alert(1)"><text>x</text></a></svg>')).toContain('forbidden_element');
         expect(codes('<img srcset="a.png 1x, javascript:x 2x" alt="">')).toContain('unsafe_url');
         expect(codes('<img srcset="{{title}}" alt="">')).toContain('unsafe_url_template');
         // plain values cannot be an address, helpers and fixed starts can
         expect(codes('<a href="{{title}}">x</a>')).toContain('unsafe_url_template');
-        expect(codes('<a href="{{md body}}">x</a>')).toContain('unsafe_url_template');
+        expect(codes('<a href="{{md body}}">x</a>')).toContain('html_tag_outside_content');
         expect(codes('<a href="{{title}}/x">x</a>')).toContain('unsafe_url_template');
         expect(codes('<a href="ja{{title}}">x</a>')).toContain('unsafe_url_template');
-        expect(codes('<a href="{{#if on}}/a{{/if}}">x</a>')).toContain('url_control_tag');
-        expect(codes('<a href="{{children}}">x</a>')).toContain('url_control_tag');
+        expect(codes('<a href="{{#if on}}/a{{/if}}">x</a>')).toContain('control_tag_outside_content');
+        expect(codes('<a href="{{children}}">x</a>', true)).toContain('html_tag_outside_content');
         expect(codes('<a href="{{link cta}}">x</a><img src="{{media image}}" alt="{{media image "alt"}}"><img src="{{asset "assets/x.svg"}}" alt=""><a href="/p/{{title}}">x</a><a href="#{{title}}">x</a><a href="?q={{title}}">x</a><a href="https://x.y/{{title}}">x</a><a href="mailto:{{title}}">x</a>')).toEqual([]);
-        expect(codes('<a href="//{{title}}">x</a>')).toEqual([]);
+        expect(codes('<a href="//{{title}}">x</a>')).toContain('unsafe_url');
+        expect(codes('<a href="/{{title}}">x</a>')).toEqual([]);
     });
     it('reserved attributes and odd names', () => {
         expect(codes('<div data-block-id="x"></div>')).toContain('reserved_attribute');
@@ -164,11 +164,14 @@ describe('HTML rules', () => {
         expect(codes('<p>a</p x>')).toContain('invalid_end_tag');
         expect(codes('<a$b>')).toContain('invalid_element');
     });
-    it('is tolerant: unbalanced elements are warnings', () => {
-        const c = compileTemplate('<div><span>a</div></p>', { fields, container: false });
-        expect(c.errors).toEqual([]);
-        expect(c.warnings.length).toBeGreaterThan(0);
-        expect(compileTemplate('<ul><li>a<li>b</ul><br><img src="a.png" alt="">', { fields, container: false }).warnings).toEqual([]);
+    it('unbalanced elements are errors; optional end tags are fine', () => {
+        expect(codes('<div><span>a</div></p>')).toContain('unbalanced_element');
+        expect(codes('</div>')).toContain('unbalanced_element');
+        expect(codes('<div>')).toContain('unbalanced_element');
+        expect(codes('<div/>')).toContain('unbalanced_element');
+        expect(codes('<b><i>x</b></i>')).toContain('unbalanced_element');
+        expect(codes('<br></br>')).toContain('unbalanced_element');
+        expect(codes('<ul><li>a<li>b</ul><br><img src="a.png" alt="">')).toEqual([]);
     });
     it('size limits', () => {
         expect(codes('a'.repeat(70 * 1024))).toContain('template_too_large');
@@ -211,8 +214,8 @@ describe('renderer', () => {
         const row = { b: Array.from({ length: 100 }, () => ({ c: Array.from({ length: 100 }, () => ({ v: 'x'.repeat(200) })) })) };
         const c = compileTemplate('{{#each a}}{{#each b}}{{#each c}}{{v}}{{/each}}{{/each}}{{/each}}', { fields: nested, container: false });
         expect(c.errors).toEqual([]);
-        const out = renderTemplate(c.template!, new Reader({ a: Array.from({ length: 100 }, () => row) }, nested), env);
-        expect(out.length).toBeLessThanOrEqual(256 * 1024);
+        // never cut and never silently empty: a limit is an error
+        expect(() => renderTemplate(c.template!, new Reader({ a: Array.from({ length: 100 }, () => row) }, nested), env)).toThrow(/limit|more than/);
     });
     it('adds the editor markers only in the preview, to an element whose only content is one field', () => {
         const src = '<h2>{{title}}</h2><p>{{title}} more</p><p>{{note}}</p><p>{{md body}}</p><p>{{count}}</p><br>{{#each items}}<b>{{label}}</b>{{/each}}<span class="x" >{{title}}</span>';

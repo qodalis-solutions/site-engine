@@ -152,7 +152,7 @@ export function packageCases(): PackageCase[] {
         c('template: comment', [tpl('<!-- x --><p>{{title}}</p>')], [e(CALLOUT, 'template_markup_declaration')]),
         c('template: asset that is not in the package', [tpl('<img src="{{asset "assets/none.svg"}}" alt="">')], [e(CALLOUT, 'missing_file')]),
         c('template: a tag inside an element name', [tpl('<{{title}}>x</{{title}}>')], [e(CALLOUT, 'template_tag_in_markup'), e(CALLOUT, 'template_markup_declaration')]),
-        c('template: unbalanced elements are a warning', [tpl('<div><span>{{title}}</div>{{children}}')], [], [e(CALLOUT, 'unbalanced_element')]),
+        c('template: unbalanced elements are an error', [tpl('<div><span>{{title}}</div>{{children}}')], [e(CALLOUT, 'unbalanced_element')]),
         // stylesheets
         c('css: @import', [text('css/theme.css', '@import url(other.css);')], [e('css/theme.css', 'css_import'), e('css/theme.css', 'css_url_external')]),
         c('css: @import written with an escape', [text('css/theme.css', '@\\69mport "x";')], [e('css/theme.css', 'css_import')]),
@@ -250,10 +250,10 @@ export function templateCheckCases(): TemplateCheckCase[] {
         c('base, meta and link', '<base href="/"><meta charset="x"><link rel="stylesheet" href="/x">', [['forbidden_element', 1], ['forbidden_element', 1], ['forbidden_element', 1]]),
         c('form', '<form action="/x"><input></form>', [['forbidden_element', 1]]),
         c('html, head and body', '<body class="x"></body>', [['forbidden_element', 1]]),
-        c('math and svg animation', '<math></math><svg><animate attributeName="href" to="javascript:alert(1)"/></svg>', [['forbidden_element', 1], ['forbidden_element', 1]]),
+        c('math, svg and svg animation', '<math></math><svg></svg><animate attributeName="href" to="javascript:alert(1)"></animate>', [['forbidden_element', 1], ['forbidden_element', 1], ['forbidden_element', 1]]),
         c('onclick', '<div onclick="x()">x</div>', [['event_handler_attribute', 1]]),
         c('onerror after a slash', '<img src="a.png"/onerror=alert(1)>', [['event_handler_attribute', 1]]),
-        c('onload without a value', '<body onload>', [['forbidden_element', 1], ['event_handler_attribute', 1]]),
+        c('onload without a value', '<div onload>x</div>', [['event_handler_attribute', 1]]),
         c('style attribute', '<div style="color:red">x</div>', [['style_attribute', 1]]),
         c('srcdoc', '<div srcdoc="x">x</div>', [['forbidden_attribute', 1]]),
         c('javascript address', '<a href="javascript:alert(1)">x</a>', [['unsafe_url', 1]]),
@@ -265,7 +265,7 @@ export function templateCheckCases(): TemplateCheckCase[] {
         c('field as the whole address', '<a href="{{title}}">x</a>', [['unsafe_url_template', 1]]),
         c('field after a fixed path', '<a href="/p/{{title}}">x</a><a href="#{{title}}">x</a><a href="https://example.com/?q={{title}}">x</a>'),
         c('field after text that is not a path', '<a href="ja{{title}}">x</a>', [['unsafe_url_template', 1]]),
-        c('control tag in an address', '<a href="{{#if on}}/a{{/if}}">x</a>', [['url_control_tag', 1]]),
+        c('control tag in an address', '<a href="{{#if on}}/a{{/if}}">x</a>', [['control_tag_outside_content', 1]]),
         c('tag as an element name', '<{{title}}>x</{{title}}>', [['template_tag_in_markup', 1], ['template_markup_declaration', 1]]),
         c('tag as an attribute name', '<div {{title}}>x</div>', [['template_tag_in_markup', 1]]),
         c('tag in an unquoted value', '<div title={{title}}>x</div>', [['template_tag_in_markup', 1]]),
@@ -275,8 +275,8 @@ export function templateCheckCases(): TemplateCheckCase[] {
         c('doctype and cdata', '<!doctype html><![CDATA[x]]>', [['template_markup_declaration', 1], ['template_markup_declaration', 1]]),
         c('attribute written by the engine', '<div data-block-id="x" data-qs-field="y">x</div>', [['reserved_attribute', 1], ['reserved_attribute', 1]]),
         c('control character', '<p>a\u0000b</p>', [['invalid_character', 1]]),
-        c('textarea that never ends', '<textarea>x', [['unclosed_element', 1]], ['unbalanced_element']),
-        c('elements that do not match', '<div><span>x</div>', [], ['unbalanced_element']),
+        c('textarea that never ends', '<textarea>x', [['unclosed_element', 1], ['unbalanced_element', 1]]),
+        c('elements that do not match', '<div><span>x</div>', [['unbalanced_element', 1]]),
     ];
 }
 

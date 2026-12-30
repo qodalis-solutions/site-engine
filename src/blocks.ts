@@ -13,7 +13,7 @@ import { menuHtml } from './menu';
 import { styleClasses } from './styles';
 import { isObject, utf8Length } from './util';
 import { validateDocument } from './validate';
-import { renderTemplate } from './block-template';
+import { TemplateLimitError, renderTemplate } from './block-template';
 import type { TemplateEnv } from './block-template';
 import { OWN_TYPE } from './theme-blocks';
 import type { OwnRuntime } from './theme-view';
@@ -141,8 +141,18 @@ function ownRenderer(own: OwnRuntime): Renderer {
                 return address;
             },
             children: () => renderChildren(node, ctx, depth, false),
+            warn: (message) => warn(ctx, node.id, message),
         };
-        return open('div', node, ctx, nested, []) + renderTemplate(own.template, r, env) + '</div>';
+        let inner: string;
+        try {
+            inner = renderTemplate(own.template, r, env, ctx.view.budget);
+        } catch (e) {
+            if (e instanceof TemplateLimitError) {
+                throw new Error(`${e.code}: the block ${node.type} (${node.id}) cannot be rendered: ${e.message}`);
+            }
+            throw e;
+        }
+        return open('div', node, ctx, nested, []) + inner + '</div>';
     };
 }
 

@@ -1,5 +1,5 @@
-import { compileTemplate } from './block-template';
-import type { CompiledTemplate } from './block-template';
+import { compileTemplate, newRenderBudget } from './block-template';
+import type { CompiledTemplate, RenderBudget } from './block-template';
 import { cssQuote, processCss } from './css-check';
 import { cssUrl, esc } from './html';
 import { sha256Hex } from './sha256';
@@ -87,6 +87,8 @@ export class ThemeView {
     readonly own = new Map<string, OwnRuntime>();
     /** Problems found while preparing the theme and packs; the build adds them to its warnings. */
     readonly warnings: string[] = [];
+    /** The work the templates of the whole build or preview may do together (see `renderTemplate`). */
+    readonly budget: RenderBudget = newRenderBudget();
     readonly packs = new Map<string, Owner>();
     readonly theme: Owner | null;
     readonly themeVersion: string | null;

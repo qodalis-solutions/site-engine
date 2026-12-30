@@ -1234,15 +1234,14 @@
       ]
     },
     {
-      "name": "template: unbalanced elements are a warning",
+      "name": "template: unbalanced elements are an error",
       "changes": [
         {
           "path": "blocks/callout.html",
           "text": "<div><span>{{title}}</div>{{children}}"
         }
       ],
-      "errors": [],
-      "warnings": [
+      "errors": [
         {
           "path": "blocks/callout.html",
           "code": "unbalanced_element"

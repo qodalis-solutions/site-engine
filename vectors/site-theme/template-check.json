@@ -2387,7 +2387,7 @@
     "warnings": []
   },
   {
-    "name": "math and svg animation",
+    "name": "math, svg and svg animation",
     "fields": [
       {
         "name": "title",
@@ -2459,11 +2459,15 @@
       }
     ],
     "container": false,
-    "template": "<math></math><svg><animate attributeName=\"href\" to=\"javascript:alert(1)\"/></svg>",
+    "template": "<math></math><svg></svg><animate attributeName=\"href\" to=\"javascript:alert(1)\"></animate>",
     "files": [
       "assets/x.svg"
     ],
     "errors": [
+      {
+        "code": "forbidden_element",
+        "line": 1
+      },
       {
         "code": "forbidden_element",
         "line": 1
@@ -2718,15 +2722,11 @@
       }
     ],
     "container": false,
-    "template": "<body onload>",
+    "template": "<div onload>x</div>",
     "files": [
       "assets/x.svg"
     ],
     "errors": [
-      {
-        "code": "forbidden_element",
-        "line": 1
-      },
       {
         "code": "event_handler_attribute",
         "line": 1
@@ -3738,7 +3738,7 @@
     ],
     "errors": [
       {
-        "code": "url_control_tag",
+        "code": "control_tag_outside_content",
         "line": 1
       }
     ],
@@ -4602,11 +4602,13 @@
       {
         "code": "unclosed_element",
         "line": 1
+      },
+      {
+        "code": "unbalanced_element",
+        "line": 1
       }
     ],
-    "warnings": [
-      "unbalanced_element"
-    ]
+    "warnings": []
   },
   {
     "name": "elements that do not match",
@@ -4685,9 +4687,12 @@
     "files": [
       "assets/x.svg"
     ],
-    "errors": [],
-    "warnings": [
-      "unbalanced_element"
-    ]
+    "errors": [
+      {
+        "code": "unbalanced_element",
+        "line": 1
+      }
+    ],
+    "warnings": []
   }
 ]
