@@ -493,7 +493,7 @@ export function buildSite(input: SiteBundle): BuildResult {
     files.push(...view.files());
     warnings.push(...view.warnings);
 
-    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)] };
+    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)], scriptHosts: [] };
 }
 
 export interface PreviewOptions {

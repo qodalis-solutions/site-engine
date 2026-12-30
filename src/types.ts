@@ -342,6 +342,39 @@ export interface BundlePage {
     footer?: string;
 }
 
+export type ConsentCategory = 'analytics' | 'marketing' | 'preferences';
+
+/** A script the site's owner added: analytics, a tag manager, a widget, their own code. Trusted as the owner is; see "Site scripts" in the README. */
+export interface SiteScript {
+    /** `[A-Za-z0-9_-]{1,32}`, unique in the list. */
+    id: string;
+    /** The label in the list, 1 to 80 characters. */
+    name: string;
+    /** Off keeps the entry without sending it. */
+    enabled: boolean;
+    kind: 'preset' | 'external' | 'code';
+    /** `kind: 'preset'`: the id of an entry of `siteScriptPresets` and the values it asks for. */
+    preset?: string;
+    values?: Record<string, string>;
+    /** `kind: 'external'`: an absolute `https` address, and the attributes `async`, `defer`, `type` (`module`), `crossorigin`, `integrity` and `data-*`. */
+    src?: string;
+    attributes?: Record<string, string | true>;
+    /** `kind: 'code'`: JavaScript, at most 64 KB. It is written to a file, never inline. */
+    code?: string;
+    placement: 'head' | 'bodyEnd';
+    /** `all`, only the listed pages, or all pages except the listed ones (page ids). */
+    pages: 'all' | { only: string[] } | { except: string[] };
+    /** `none`, or the category the visitor must accept first. */
+    consent: 'none' | ConsentCategory;
+}
+
+/** The texts of the consent banner (present only when a script has a consent category); a missing text is the default in the site's language. */
+export interface SiteConsentTexts {
+    text?: string;
+    accept?: string;
+    reject?: string;
+}
+
 export interface SiteBundle {
     engine: 1;
     site: {
@@ -367,6 +400,10 @@ export interface SiteBundle {
         header?: string | null;
         /** The id of the footer part pages use by default; null or absent: the built-in footer (the footer menu and text). */
         footer?: string | null;
+        /** The scripts the owner added (at most 20), in the order they are written. */
+        scripts?: SiteScript[];
+        /** The banner texts for the scripts that need consent. */
+        consent?: SiteConsentTexts;
     };
     /** The pages to render. */
     pages: BundlePage[];
@@ -397,6 +434,8 @@ export interface BuildResult {
     files: SiteFile[];
     routes: Array<{ pageId: string; path: string }>;
     warnings: string[];
+    /** The outside hosts the site's scripts use (their `src`, and what each preset talks to), sorted: a server that sends a Content-Security-Policy adds them to `script-src`, `connect-src` and `img-src`. */
+    scriptHosts: string[];
 }
 
 export interface PageTemplate {

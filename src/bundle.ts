@@ -1,6 +1,7 @@
 import { resolveTheme } from './theme';
 import { pathProblem } from './theme-package';
 import type { BlockPack, BundleForm, BundleMedia, BundlePage, BundlePart, BundleTheme, CollectionInfo, MenuItem, SiteBundle, ThemeFont } from './types';
+import { usableSiteScripts } from './site-scripts';
 import { isObject, sortedKeys } from './util';
 
 export const BASE_PATH = /^(\/[a-z0-9][a-z0-9-]{0,62}){0,3}$/;
@@ -109,6 +110,17 @@ function preparePacks(v: unknown, themeId: string | undefined, warnings: string[
                 files: prepareFiles(p.files),
                 ...(Array.isArray(p.publicRoutes) ? { publicRoutes: p.publicRoutes.filter((r): r is string => typeof r === 'string' && /^\/[A-Za-z0-9._~/-]{0,200}$/.test(r)).slice(0, 8) } : {}),
             });
+        }
+    }
+    return out;
+}
+
+function consentTexts(c: Record<string, unknown>): { text?: string; accept?: string; reject?: string } {
+    const out: { text?: string; accept?: string; reject?: string } = {};
+    for (const k of ['text', 'accept', 'reject'] as const) {
+        const v = own(c, k);
+        if (typeof v === 'string' && v.trim() !== '') {
+            out[k] = [...v].slice(0, k === 'text' ? 400 : 40).join('').replace(/[\u0000-\u001f\u007f]/g, ' ');
         }
     }
     return out;
@@ -252,6 +264,8 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
         }
     }
 
+    const siteScripts = usableSiteScripts(own(site, 'scripts'));
+    warnings.push(...siteScripts.problems);
     const theme = prepareTheme(own(input, 'theme'), warnings);
     const packs = preparePacks(own(input, 'packs'), theme?.id, warnings);
     return {
@@ -276,6 +290,8 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
                 homePageId: str(site, 'homePageId'),
                 header: idOrNull(site, 'header'),
                 footer: idOrNull(site, 'footer'),
+                ...(siteScripts.scripts.length > 0 ? { scripts: siteScripts.scripts } : {}),
+                ...(isObject(own(site, 'consent')) ? { consent: consentTexts(own(site, 'consent') as Record<string, unknown>) } : {}),
             },
             pages,
             menus,
