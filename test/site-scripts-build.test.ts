@@ -175,7 +175,7 @@ describe('site scripts: never in a preview', () => {
         for (const html of [renderPreview(b, 'P1'), renderPreviewDocument(b, 'P1', { assets: (r) => `https://cdn.example/${r.path}` }).html, renderPreviewBlock(b, 'P1', 'h')]) {
             expect(html).not.toContain('widget.example.com');
             expect(html).not.toContain('cc.example.com');
-            expect(html).not.toContain('qs-consent');
+            expect(html).not.toContain('data-qs-consent');
             expect(html).not.toContain('/assets/site.');
         }
         expect(renderPreviewDocument(b, 'P1').sandbox).toBe('');

@@ -888,6 +888,11 @@ engine's consent file (**fixed**: `engineScripts.consent` has its address, SHA-2
 scripts of the accepted categories into real scripts; an element with `data-qs-consent-open` shows the banner again. It uses no `innerHTML` and no `eval`. Without a categorised
 script there is no banner and no file.
 
+The banner is built with class names only (no `style` attribute, so a `style-src 'self'` policy holds); its look is in the engine's base stylesheet, in `:where()` rules a theme may restyle
+(it uses the theme's tokens, so dark mode follows; it is hidden in print and its entrance animation is off with `prefers-reduced-motion`). Classes: `qs-consent` (the card, `role="dialog"`,
+`aria-live="polite"`, `aria-label` = the text), `qs-consent-text`, `qs-consent-actions`, `qs-consent-accept` (primary) and `qs-consent-reject` (secondary). Focus moves to the accept button only
+when `data-qs-consent-open` opened the banner; Escape does nothing.
+
 **Previews** (`renderPreview`, `renderPreviewDocument`, `renderPreviewBlock`) never include site scripts.
 
 Presets are the vendors' documented loaders as of December 2026; **Meta Pixel, Hotjar and Clarity** use the vendors' standard minified loader and track only the page view, **Matomo** the

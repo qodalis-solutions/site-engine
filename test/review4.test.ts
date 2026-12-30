@@ -254,13 +254,14 @@ describe('L3: what validation accepts, the build writes', () => {
 });
 
 /** Runs the consent file against a fake page with these categorised scripts; returns the storage, the labels of the buttons shown and the categories run. */
-async function consentRun(siteAttr: string | null, press: string | null, stored: Record<string, string> = {}, cats: string[] = ['analytics']): Promise<{ storage: Record<string, string>; shown: string[]; ran: string[] }> {
+async function consentRun(siteAttr: string | null, press: string | null, stored: Record<string, string> = {}, cats: string[] = ['analytics']): Promise<{ storage: Record<string, string>; shown: string[]; ran: string[]; banner: Record<string, unknown> | null }> {
     const { CONSENT_SCRIPT_BODY } = await import('../src/site-scripts');
     const storage: Record<string, string> = { ...stored };
     const buttons: Record<string, () => void> = {};
     const ran: string[] = [];
+    let banner: Record<string, unknown> | null = null;
     const el = (): Record<string, unknown> => {
-        const e: Record<string, unknown> = { style: {}, attributes: [], setAttribute: () => {}, appendChild: () => {}, addEventListener: (_t: string, f: () => void) => { buttons[String(e.textContent)] = f; } };
+        const e: Record<string, unknown> = { style: {}, attributes: [], attrs: {} as Record<string, string>, children: [] as unknown[], focused: false, focus() { e.focused = true; }, setAttribute(n: string, v: string) { (e.attrs as Record<string, string>)[n] = v; }, appendChild(c: unknown) { (e.children as unknown[]).push(c); return c; }, addEventListener: (_t: string, f: () => void) => { buttons[String(e.textContent)] = f; } };
         return e;
     };
     const attrs: Record<string, string | null> = { 'data-qs-text': 'T', 'data-qs-accept': 'Yes', 'data-qs-reject': 'No', 'data-qs-site': siteAttr };
@@ -278,18 +279,20 @@ async function consentRun(siteAttr: string | null, press: string | null, stored:
                 Object.defineProperty(e, 'src', { set: (v: string) => { ran.push(v.slice(1, -3)); } });
                 e.setAttribute = () => {};
             }
+            e.tag = tag;
             return e;
         },
         addEventListener: () => {},
-        body: { appendChild: () => {} },
+        body: { appendChild: (b: unknown) => { banner = b as Record<string, unknown>; } },
     };
     const localStorage = { getItem: (k: string) => storage[k] ?? null, setItem: (k: string, v: string) => { storage[k] = v; } };
     new Function('document', 'localStorage', CONSENT_SCRIPT_BODY)(document, localStorage);
     const shown = Object.keys(buttons);
+    const shownBanner = banner;
     if (press !== null) {
         buttons[press]?.();
     }
-    return { storage, shown, ran };
+    return { storage, shown, ran, banner: shownBanner };
 }
 
 describe('L5: the consent choice is kept per site', () => {
@@ -311,6 +314,40 @@ describe('L5: the consent choice is kept per site', () => {
     it('the site id is escaped in the tag', () => {
         const tag = siteScriptTags(bundle([ext({ consent: 'analytics' })], { id: 'a"b' }).site, 'P1').bodyEnd.find((t) => t.includes('data-qs-text='))!;
         expect(tag).toContain('data-qs-site="a&quot;b"');
+    });
+});
+
+describe('the consent banner is built with class names only', () => {
+    const kids = (e: Record<string, unknown>): Record<string, unknown>[] => e.children as Record<string, unknown>[];
+    it('classes, role and label; no style, no inline style', async () => {
+        const { banner } = await consentRun('s', null);
+        const box = banner!;
+        expect(box.className).toBe('qs-consent');
+        expect(box.attrs).toEqual({ role: 'dialog', 'aria-live': 'polite', 'aria-label': 'T' });
+        const [text, actions] = kids(box);
+        expect(text.className).toBe('qs-consent-text');
+        expect(text.textContent).toBe('T');
+        expect(actions.className).toBe('qs-consent-actions');
+        const [yes, no] = kids(actions);
+        expect([yes.className, yes.textContent, yes.type]).toEqual(['qs-consent-accept', 'Yes', 'button']);
+        expect([no.className, no.textContent, no.type]).toEqual(['qs-consent-reject', 'No', 'button']);
+        const all = [box, text, actions, yes, no];
+        for (const e of all) {
+            expect(Object.keys(e.style as object)).toEqual([]);
+            expect((e.attrs as Record<string, string>).style).toBeUndefined();
+        }
+        expect(yes.focused).toBe(false);
+    });
+    it('the script source has no style at all', async () => {
+        const { CONSENT_SCRIPT_BODY } = await import('../src/site-scripts');
+        expect(CONSENT_SCRIPT_BODY).not.toMatch(/\.style|cssText|style=|<style/);
+    });
+    it('the base stylesheet styles it with :where, the theme tokens, reduced motion and print', async () => {
+        const css = (await import('node:fs')).readFileSync(new URL('../src/css.ts', import.meta.url), 'utf8');
+        for (const rule of [':where(.qs-consent){position:fixed', ':where(.qs-consent-text)', ':where(.qs-consent-actions)', ':where(.qs-consent-accept', ':where(.qs-consent-reject', 'var(--qs-surface)', 'var(--qs-border)', 'var(--qs-btn-bg)', 'width:min(720px', '.qs-skip,.qs-consent{display:none}']) {
+            expect(css).toContain(rule);
+        }
+        expect(css).toMatch(/prefers-reduced-motion:reduce\)\{:where\(\.qs-consent\)\{animation:none/);
     });
 });
 

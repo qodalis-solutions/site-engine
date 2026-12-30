@@ -99,7 +99,18 @@ a:hover{text-decoration-thickness:2px}
 @media(min-width:641px) and (max-width:1024px){.qs-hide-tablet{display:none!important}}
 @media(min-width:1025px){.qs-hide-desktop{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.qs-header,.qs-footer,.qs-skip{display:none}}
+@media print{.qs-header,.qs-footer,.qs-skip,.qs-consent{display:none}}
+:where(.qs-consent){position:fixed;z-index:2147483000;left:50%;bottom:1rem;transform:translateX(-50%);box-sizing:border-box;width:min(720px,calc(100% - 2rem));display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;padding:1rem 1.25rem;background:var(--qs-surface);color:var(--qs-text);border:1px solid var(--qs-border);border-radius:calc(var(--qs-radius)*1.4);box-shadow:var(--qs-shadow-lg,var(--qs-shadow));font-family:var(--qs-font-body);font-size:.925rem;line-height:1.5;animation:qs-consent-in .25s ease-out}
+:where(.qs-consent-text){flex:1 1 20rem;margin:0}
+:where(.qs-consent-actions){display:flex;flex-wrap:wrap;gap:.5rem}
+:where(.qs-consent-accept,.qs-consent-reject){padding:.55rem 1.1rem;border:2px solid transparent;border-radius:var(--qs-btn-radius,var(--qs-radius));font:inherit;font-weight:600;line-height:1.2;cursor:pointer}
+:where(.qs-consent-accept){background:var(--qs-btn-bg);color:var(--qs-btn-fg);border-color:var(--qs-btn-border)}
+:where(.qs-consent-accept:hover){background:var(--qs-btn-hover-bg);color:var(--qs-btn-hover-fg);border-color:var(--qs-btn-hover-border)}
+:where(.qs-consent-reject){background:transparent;color:var(--qs-text);border-color:var(--qs-border)}
+:where(.qs-consent-reject:hover){color:var(--qs-primary);border-color:var(--qs-primary)}
+@keyframes qs-consent-in{from{opacity:0;transform:translate(-50%,.75rem)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:640px){:where(.qs-consent){flex-direction:column;align-items:stretch;bottom:.5rem}:where(.qs-consent-actions){flex-direction:column}:where(.qs-consent-accept,.qs-consent-reject){width:100%}}
+@media(prefers-reduced-motion:reduce){:where(.qs-consent){animation:none}}
 `;
 
 const BLOCKS: Record<string, string> = {
