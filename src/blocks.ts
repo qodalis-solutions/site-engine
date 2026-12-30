@@ -16,7 +16,7 @@ import { validateDocument } from './validate';
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
 
 /** Block types whose class is not `qs-<type>` (a clash with another class, or camel case). */
-const TYPE_CLASS: Record<string, string> = { richText: 'rich-text', iconList: 'icon-list', grid: 'grid-block', quote: 'quote-block', menu: 'menu-block' };
+const TYPE_CLASS: Record<string, string> = { richText: 'rich-text', iconList: 'icon-list', container: 'container-block', grid: 'grid-block', quote: 'quote-block', menu: 'menu-block' };
 
 /** The class of the design (variant) of a block. */
 const vcls = (r: Reader): string => `qs-v-${r.sel('variant')}`;
@@ -200,6 +200,11 @@ const image: Renderer = (node, r, ctx, nested) => {
     );
 };
 
+/** The column count of a grid: the setting, but never more than the number of items (a lone item is not left in a half-empty row). */
+function cols(r: Reader, list: string): number {
+    return Math.max(1, Math.min(r.num('columns'), r.list(list).length));
+}
+
 const gallery: Renderer = (node, r, ctx, nested) => {
     let items = '';
     for (const it of r.list('images')) {
@@ -209,7 +214,7 @@ const gallery: Renderer = (node, r, ctx, nested) => {
             items += `<li><figure>${img}${cap ? `<figcaption${it.fa('caption')}>${esc(cap)}</figcaption>` : ''}</figure></li>`;
         }
     }
-    return open('div', node, ctx, nested, [vcls(r)]) + `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></div>`;
+    return open('div', node, ctx, nested, [vcls(r)]) + `<ul class="qs-grid qs-g${cols(r, 'images')}">${items}</ul></div>`;
 };
 
 function parseVideo(url: string): string | null {
@@ -276,7 +281,7 @@ const cards: Renderer = (node, r, ctx, nested) => {
     return (
         open('section', node, ctx, nested, [`qs-cards-${r.sel('style')}`, vcls(r)]) +
         sectionHead(r.str('title'), '', r.fa('title')) +
-        `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`
+        `<ul class="qs-grid qs-g${cols(r, 'items')}">${items}</ul></section>`
     );
 };
 
@@ -296,7 +301,7 @@ const features: Renderer = (node, r, ctx, nested) => {
     return (
         open('section', node, ctx, nested, [vcls(r)]) +
         sectionHead(r.str('title'), r.str('text'), r.fa('title'), r.fa('text')) +
-        `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`
+        `<ul class="qs-grid qs-g${cols(r, 'items')}">${items}</ul></section>`
     );
 };
 
@@ -378,7 +383,7 @@ const testimonials: Renderer = (node, r, ctx, nested) => {
     return (
         open('section', node, ctx, nested, [vcls(r)]) +
         sectionHead(r.str('title'), '', r.fa('title')) +
-        `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`
+        `<ul class="qs-grid qs-g${cols(r, 'items')}">${items}</ul></section>`
     );
 };
 
@@ -411,7 +416,7 @@ const stats: Renderer = (node, r, ctx, nested) => {
             `<dt class="qs-stat-label"${it.fa('label')}>${esc(it.str('label'))}</dt>` +
             `<dd class="qs-stat-value"${it.fa('value')}>${esc(it.str('value'))}</dd></div>`;
     }
-    return open('section', node, ctx, nested, [vcls(r)]) + `<dl class="qs-grid qs-g${r.num('columns')}">${items}</dl></section>`;
+    return open('section', node, ctx, nested, [vcls(r)]) + `<dl class="qs-grid qs-g${cols(r, 'items')}">${items}</dl></section>`;
 };
 
 const heading: Renderer = (node, r, ctx, nested) => {
@@ -570,7 +575,7 @@ const team: Renderer = (node, r, ctx, nested) => {
             (text ? `<div class="qs-member-text"${it.fa('text')}>${textHtml(text)}</div>` : '') +
             '</li>';
     }
-    return open('section', node, ctx, nested, [vcls(r)]) + sectionHead(r.str('title'), '', r.fa('title')) + `<ul class="qs-grid qs-g${r.num('columns')}">${items}</ul></section>`;
+    return open('section', node, ctx, nested, [vcls(r)]) + sectionHead(r.str('title'), '', r.fa('title')) + `<ul class="qs-grid qs-g${cols(r, 'items')}">${items}</ul></section>`;
 };
 
 const banner: Renderer = (node, r, ctx, nested) => {

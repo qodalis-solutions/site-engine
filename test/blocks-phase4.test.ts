@@ -101,7 +101,7 @@ describe('variants', () => {
 describe('containers', () => {
     it('container and grid hold children, with classes for their settings', () => {
         const out = html(one(block('c', 'container', { direction: 'row', align: 'center', justify: 'between' }, [block('r', 'richText', { body: 'Inside' })])));
-        expect(out).toMatch(/class="qs-b qs-container qs-dir-row qs-ai-center qs-jc-between qs-wrap qs-top"/);
+        expect(out).toMatch(/class="qs-b qs-container-block qs-dir-row qs-ai-center qs-jc-between qs-wrap qs-top"/);
         expect(out).toContain('Inside');
         const g = html(one(block('g', 'grid', { columns: '4', columnsTablet: '3', columnsMobile: '2' }, [block('r', 'richText', { body: 'Cell' })])));
         expect(g).toMatch(/qs-grid-block qs-gc-4 qs-gt-3 qs-gm-2/);
@@ -220,5 +220,26 @@ describe('the other designs keep old documents as they were', () => {
     it('the markup of an old document differs only by the design class', () => {
         const old = html(one(block('f', 'features', { items: [{ icon: 'bolt', title: 'Fast' }] })));
         expect(old.replace(' qs-v-grid', '')).not.toContain('qs-v-');
+    });
+});
+
+describe('every block root class has a rule in the stylesheet', () => {
+    it('the class of each block root in the all-blocks page is styled', async () => {
+        const { buildSite } = await import('../src');
+        const { renderBundles } = await import('../scripts/fixtures');
+        const out = buildSite(renderBundles()['all-blocks']);
+        const html = out.files.find((f) => f.path === '/')!.content;
+        const css = out.files.find((f) => f.path.endsWith('.css'))!.content;
+        const missing = new Set<string>();
+        for (const m of html.matchAll(/class="qs-b (qs-[a-z0-9-]+)/g)) {
+            if (!css.includes(`.${m[1]}`)) {
+                missing.add(m[1]);
+            }
+        }
+        // these blocks style their inner elements (.qs-feature, .qs-plan ...), not the root
+        for (const ok of ['qs-features', 'qs-icon-list', 'qs-logos', 'qs-pricing', 'qs-team', 'qs-testimonials']) {
+            missing.delete(ok);
+        }
+        expect([...missing].sort()).toEqual([]);
     });
 });

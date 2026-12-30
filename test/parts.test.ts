@@ -42,7 +42,7 @@ const at = (b: SiteBundle, path: string): string => buildSite(b).files.find((f) 
 describe('headers and footers from parts', () => {
     it('a site without parts gets the built-in header and footer, with the content of the fixed ones', () => {
         const html = at(makeBundle({ headerMenuId: 'MENU1', footerMenuId: 'MENU1', footerText: 'Line one\nLine *two*', logoMediaId: 'M3', title: 'Acme Inc.' }, [makePage('P1', '/', 'Home', doc()), makePage('P2', '/about', 'About', doc())], { menus, media: MEDIA }), '/');
-        expect(html).toMatch(/<header class="qs-header"><div class="qs-b qs-container qs-dir-row [^"]*qs-top">/);
+        expect(html).toMatch(/<header class="qs-header"><div class="qs-b qs-container-block qs-dir-row [^"]*qs-top">/);
         expect(html).toContain('<a class="qs-brand" href="/"><img');
         expect(html).toContain('<nav class="qs-nav-desktop" aria-label="Main"><ul class="qs-menu"><li><a href="/about">About</a></li></ul></nav>');
         expect(html).toContain('<details class="qs-mobile">');

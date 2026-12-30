@@ -89,6 +89,7 @@ a:hover{text-decoration-thickness:2px}
 .qs-prose th{background:var(--qs-surface)}
 .qs-prose hr{margin:2em 0;border:0;border-top:1px solid var(--qs-border)}
 .qs-grid{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none}
+.qs-grid.qs-g1{max-width:32rem;margin-inline:auto}
 .qs-sec-head{max-width:46rem;margin:0 auto 2rem;text-align:center}
 .qs-sec-head>:last-child,.qs-sec-text>:last-child{margin-bottom:0}
 .qs-sec-text{color:var(--qs-muted)}
@@ -229,7 +230,8 @@ const BLOCKS: Record<string, string> = {
 .qs-card-title a:hover{color:var(--qs-primary)}
 .qs-card-text{color:var(--qs-muted)}
 .qs-card-text>:last-child{margin-bottom:0}
-.qs-card-link{margin:.75rem 0 0;font-weight:600}
+.qs-card-body{display:flex;flex:1;flex-direction:column}
+.qs-card-link{margin:auto 0 0;padding-top:.75rem;font-weight:600}
 .qs-v-horizontal .qs-grid{grid-template-columns:minmax(0,1fr)}
 @media(min-width:641px){.qs-v-horizontal .qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qs-v-horizontal .qs-card{flex-direction:row}
@@ -273,7 +275,6 @@ const BLOCKS: Record<string, string> = {
 .qs-v-minimal .qs-actions{justify-content:flex-start}
 `,
     pricing: `.qs-plans{align-items:stretch}
-.qs-plans.qs-g1{max-width:26rem;margin-inline:auto}
 .qs-plan{display:flex;flex-direction:column;padding:1.75rem;border:1px solid var(--qs-border);border-radius:calc(var(--qs-radius)*1.5);background:var(--qs-bg)}
 .qs-plan-hl{border-color:var(--qs-primary);box-shadow:0 0 0 2px var(--qs-primary),var(--qs-shadow)}
 .qs-plan-name{margin-bottom:.25em;font-size:1.1rem}

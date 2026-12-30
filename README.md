@@ -526,7 +526,9 @@ and a background image is a rule with the media address.
 
 ## Looking at it: the gallery
 
-`npx tsx scripts/look.ts <outDir>` writes, for every theme preset, `<preset>-designs.html` (every block in every design, with styles), `<preset>-landing.html` (the `landing` template with a header menu, a footer menu and a footer text) and `<preset>-parts.html` (a header part, a footer part and a shared part), all with `renderPreview`, plus an `index.html` linking them.
+`npx tsx scripts/look.ts <outDir>` writes, for every theme preset, three pages with `renderPreview` and the pictures they use (generated SVG files in `<outDir>/look-media/`, made relative to the page; `loading="lazy"` is dropped so full-page screenshots show every picture): `<preset>-showcase.html` (one long marketing page of a fictional product, composed with the new blocks: header part, banner, hero, logos, features, steps, stats, tabs, pricing, testimonials, faq, cta and a footer part with menu and social links), `<preset>-landing.html` (the `landing` template with the built-in header menu and footer) and `<preset>-designs.html` (every block in every design with realistic content, each preceded by a label naming block and variant), plus an `index.html`. The content is in `scripts/look-content.ts`.
+
+**Columns never exceed the items.** In `cards`, `features`, `testimonials`, `team`, `stats` and `gallery` the column count is the setting but at most the number of items, and a single item is centred (max width 32 rem), so a lone testimonial or card does not leave half a row empty.
 
 ## Preview hooks
 
