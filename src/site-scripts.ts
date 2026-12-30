@@ -257,9 +257,33 @@ function buildConsentScript(): string {
 export const CONSENT_SCRIPT_BODY: string = buildConsentScript();
 export const CONSENT_SCRIPT_ADDRESS = `/assets/site.${sha256Hex(CONSENT_SCRIPT_BODY).slice(0, 20)}.js`;
 
+/**
+ * The engine's forms script (written only on pages that have a button that starts a flow): sends the small form in place with `fetch`,
+ * asks `data-qs-confirm` first, adds the seconds since the page opened as `_t` (a time check for the server), shows the answer's
+ * message in a `span` beside the form (the server's `message`, else `data-qs-ok` / `data-qs-fail`) and follows `redirect` when it is a
+ * path of this site. Without `fetch` the form posts the usual way. No `innerHTML`, no `eval`.
+ */
+export const FORMS_SCRIPT_BODY =
+    `(function(){var T=Date.now();` +
+    `function show(f,t,ok){var o=f.nextSibling;if(o&&o.className==='qs-action-msg')o.parentNode.removeChild(o);if(!t)return;` +
+    `var m=document.createElement('span');m.className='qs-action-msg';m.setAttribute('role',ok?'status':'alert');m.textContent=t;m.style.marginLeft='.75rem';f.parentNode.insertBefore(m,f.nextSibling)}` +
+    `function stamp(f,ms){var i=f.querySelector('input[name="_t"]');if(!i){i=document.createElement('input');i.type='hidden';i.name='_t';f.appendChild(i)}i.value=String(ms)}` +
+    `document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.classList||!f.classList.contains('qs-action'))return;` +
+    `var q=f.getAttribute('data-qs-confirm');if(q&&!window.confirm(q)){e.preventDefault();return}` +
+    `stamp(f,Date.now()-T);if(!window.fetch||!window.FormData)return;e.preventDefault();` +
+    `var b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;` +
+    `fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},credentials:'omit'})` +
+    `.then(function(r){return r.json().catch(function(){return{ok:r.ok}})})` +
+    `.then(function(j){j=j||{};if(typeof j.redirect==='string'&&/^\/(?![\/\\])/.test(j.redirect)){location.assign(j.redirect);return}` +
+    `show(f,typeof j.message==='string'&&j.message?j.message:f.getAttribute(j.ok?'data-qs-ok':'data-qs-fail'),j.ok===true)})` +
+    `.catch(function(){show(f,f.getAttribute('data-qs-fail'),false)})` +
+    `.then(function(){if(b)b.disabled=false})},true)})();\n`;
+export const FORMS_SCRIPT_ADDRESS = `/assets/site.${sha256Hex(FORMS_SCRIPT_BODY).slice(0, 20)}.js`;
+
 /** The scripts the engine itself may write (for the catalogue): a server accepts exactly these files besides the site's own. */
 export const engineScripts = {
     consent: { address: CONSENT_SCRIPT_ADDRESS, sha256: sha256Hex(CONSENT_SCRIPT_BODY), body: CONSENT_SCRIPT_BODY },
+    forms: { address: FORMS_SCRIPT_ADDRESS, sha256: sha256Hex(FORMS_SCRIPT_BODY), body: FORMS_SCRIPT_BODY },
 };
 
 export interface SiteScriptFile {
@@ -371,6 +395,7 @@ export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: str
     if (anyCategory) {
         addresses.add(consentAddress);
     }
+    addresses.add(basePath + FORMS_SCRIPT_ADDRESS);
     const files = new Map<string, { path: string; contentType: string; content: string }>();
     for (const f of siteScriptFiles({ scripts })) {
         files.set(f.address, { path: f.address, contentType: 'text/javascript', content: f.body });

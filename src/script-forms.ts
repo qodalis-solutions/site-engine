@@ -233,6 +233,10 @@ function checkAddress(value: string, tag: string, attr: string): void {
     }
 }
 
+/** The action of a form: a path of the server that serves the site (the site's own routes), never another site. */
+const FORM_ACTION_TEXT = /^\/(?![\/\\])[^\s\u0000-\u001f\u007f\\]*$/;
+const FORM_ACTION = { test: (v: string): boolean => !/&(?!(?:amp|lt|gt|quot|apos|#39);)/.test(v) && FORM_ACTION_TEXT.test(decodeBasic(v)) };
+
 /** The only frames the engine writes (the `video` block): the privacy-friendly embed of YouTube or the player of Vimeo, by id. */
 const EMBED = /^https:\/\/(?:www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}|player\.vimeo\.com\/video\/[0-9]{1,12})$/;
 
@@ -281,6 +285,15 @@ function checkTag(tag: StartTag): void {
         }
     }
     const get = (name: string): string | null | undefined => tag.attributes.find((a) => a.name === name)?.value;
+    if (tag.name === 'form') {
+        const action = get('action');
+        if (typeof action !== 'string' || !FORM_ACTION.test(action) || lower(get('method') ?? '') !== 'post') {
+            throw new Refusal('markup_not_allowed', 'A <form> must have method="post" and an action that is a path of this server (one leading /, no backslash, no white space).');
+        }
+    }
+    if (tag.attributes.some((a) => a.name === 'formaction') && !FORM_ACTION.test(get('formaction') ?? '')) {
+        throw new Refusal('markup_not_allowed', 'formaction must be a path of this server.');
+    }
     if (tag.name === 'meta' && tag.attributes.some((a) => a.name === 'http-equiv')) {
         throw new Refusal('markup_not_allowed', '<meta http-equiv> is not allowed in a built page.');
     }

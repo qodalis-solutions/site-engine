@@ -15,7 +15,8 @@ import { sha256Hex } from './sha256';
 import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
 import { HASH_LENGTH, ThemeView } from './theme-view';
-import { planSiteScripts } from './site-scripts';
+import { usableSiteActions } from './site-actions';
+import { FORMS_SCRIPT_ADDRESS, FORMS_SCRIPT_BODY, planSiteScripts } from './site-scripts';
 import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
 import { scanBuilt } from './script-forms';
@@ -251,6 +252,7 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         captured: null,
         partId: null,
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
+        actionsById: new Map(usableSiteActions(bundle.site.actions).actions.map((a) => [a.id, a])),
         defs: new Map(view.catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
         styleUsed: new Set(),
@@ -446,9 +448,14 @@ export function buildSite(input: SiteBundle): BuildResult {
         }
     }
 
+    let formsUsed = false;
     const pageFile = (r: Rendered, path: string): string => {
         let content = r.html(head(r));
         const end = plan.tags(r.page.id, 'bodyEnd');
+        if (content.includes('<form class="qs-action" ')) {
+            formsUsed = true;
+            end.unshift(`<script src="${basePath}${FORMS_SCRIPT_ADDRESS}" defer></script>`);
+        }
         if (end.length > 0) {
             const at = content.lastIndexOf('</body>');
             content = content.slice(0, at) + end.join('\n') + '\n' + content.slice(at);
@@ -498,6 +505,9 @@ export function buildSite(input: SiteBundle): BuildResult {
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
     files.push(...packFiles, ...plan.files);
+    if (formsUsed) {
+        files.push({ path: FORMS_SCRIPT_ADDRESS, contentType: 'text/javascript', content: FORMS_SCRIPT_BODY });
+    }
     files.push(...view.files());
     warnings.push(...view.warnings);
 

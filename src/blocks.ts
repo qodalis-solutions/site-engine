@@ -1,4 +1,6 @@
 import { catalog, MAX_DEPTH, MAX_PAGE_BYTES, MAX_RENDERED_BLOCKS } from './catalog';
+import { actionButton } from './action-button';
+import { actionLink } from './site-actions';
 import { Reader, firstCheckOfPart, hasBlockType, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
@@ -55,6 +57,9 @@ function open(
 function button(ctx: RenderCtx, blockId: string, label: string, link: LinkValue | null, kind: 'primary' | 'secondary' | 'link', attr = ''): string {
     if (!label || !link) {
         return '';
+    }
+    if (link.type === 'action') {
+        return actionButton(ctx, blockId, label, link, kind, attr);
     }
     const c = `qs-btn qs-btn-${kind}`;
     const resolved = resolveLink(ctx, link);
@@ -134,6 +139,14 @@ function ownRenderer(own: OwnRuntime): Renderer {
                 return m && url ? { url, alt: typeof m.alt === 'string' ? m.alt : '' } : null;
             },
             markdown: (text) => renderMarkdown(text, ctx.basePath),
+            button: (value) => {
+                const t = value && value.type === 'action' ? actionLink(value) : null;
+                if (!t) {
+                    return '';
+                }
+                const a = 'actionId' in t ? ctx.actionsById.get(t.actionId) : undefined;
+                return actionButton(ctx, node.id, a ? a.name : 'placeholder' in t ? t.placeholder : '', t, 'primary');
+            },
             asset: (path) => {
                 const address = ctx.view.assetUrl(own.owner, path);
                 if (address === null) {
