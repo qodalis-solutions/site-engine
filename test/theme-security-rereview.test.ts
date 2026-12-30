@@ -143,3 +143,44 @@ describe('R3: the render budget is per page, with one large ceiling for the whol
         expect(MAX_PAGE_NODES).toBe(2_000_000);
     });
 });
+
+describe('R4: references are decoded before every address check, and srcset is split the way the HTML algorithm does', () => {
+    const img = (srcset: string): string => `<img srcset="${srcset}" alt="">`;
+    const refused = [
+        '/a.png 1x&#44;https://evil.example/x.png 2x',
+        '/a.png 1x&comma;https://evil.example/x.png 2x',
+        '/a.png 1x&#x2c;https://evil.example/x.png 2x',
+        '/a.png 1x&#x2C;https://evil.example/x.png 2x',
+        '/a.png 1x&#44https://evil.example/x.png 2x',
+        '/a.png&Tab;1x&comma;https://evil.example/x.png 2x',
+        '/a.png&NewLine;1x&comma;https://evil.example/x.png 2x',
+        '/a.png&#9;1x&#44;&#10;https://evil.example/x.png 2x',
+        '/a.png 1x&comma;//evil.example/x.png 2x',
+        '/a.png 1x&comma;https&colon;&sol;&sol;evil.example/x.png 2x',
+        '/a.png 1x&comma;&sol;&sol;evil.example/x.png 2x',
+        'https&colon;//evil.example/x.png',
+        '&sol;&sol;evil.example/x.png',
+        '/a.png 1x, https://evil.example/x.png 2x',
+        '/a.png 1x,\thttps://evil.example/x.png 2x',
+        '/a.png (1x, 2x),https://evil.example/x.png',
+        'data&colon;text/html,x',
+        'javascript&colon;alert(1)',
+        '/a.png &unknownref;https://evil.example/x.png',
+    ];
+    for (const value of refused) {
+        it(`refuses srcset="${value.replace(/\t|\n/g, ' ')}"`, () => {
+            expect(codes(img(value))).toContain('unsafe_url');
+        });
+    }
+    // a comma with no white space after it belongs to the address (HTML algorithm): this one is one path of the site
+    it('still accepts a plain srcset of the site', () => {
+        for (const v of ['/a.png 1x, /b.png 2x', '/a.png', '/a.png 480w,/b.png 800w', '/a.png 1x,', ' /a.png 1x ,/b.png 2x', '/a.png?x=1&amp;y=2 1x', '/a.png,https://evil.example/x.png']) {
+            expect(codes(img(v)), v).toEqual([]);
+        }
+    });
+    it('the other address attributes decode first too', () => {
+        for (const src of ['<img src="&#104;ttps&colon;&sol;&sol;evil.example/x.png" alt="">', '<a href="java&Tab;script&colon;alert(1)">x</a>', '<a href="&#x6a;avascript&#58;alert(1)">x</a>', '<img src="&#47;&#47;evil.example/x.png" alt="">', '<img src="&sol;&bsol;evil.example/x.png" alt="">']) {
+            expect(codes(src), src).toContain('unsafe_url');
+        }
+    });
+});

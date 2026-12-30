@@ -293,8 +293,9 @@ const DENIED_SCHEMES = new Set(['javascript', 'vbscript', 'livescript', 'mocha',
 const LINK_SCHEMES = new Set(['http', 'https', 'mailto', 'tel']);
 const MAX_ELEMENT_DEPTH = 64;
 const REL_BLANK = ' rel="noopener noreferrer"';
+/** The named character references the checker reads (the names are case sensitive, as in HTML); any other name is "unknown". */
 const ENTITIES: Record<string, string> = {
-    amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", colon: ':', tab: '\t', newline: '\n', nbsp: '\u00a0', lpar: '(', rpar: ')', sol: '/', bsol: '\\', num: '#',
+    amp: '&', AMP: '&', lt: '<', LT: '<', gt: '>', GT: '>', quot: '"', QUOT: '"', apos: "'", colon: ':', Tab: '\t', NewLine: '\n', nbsp: '\u00a0', lpar: '(', rpar: ')', sol: '/', bsol: '\\', num: '#',
     semi: ';', comma: ',', period: '.', excl: '!', quest: '?', equals: '=', plus: '+', percnt: '%', lsqb: '[', rsqb: ']', lbrack: '[', rbrack: ']', lcub: '{', rcub: '}', lbrace: '{', rbrace: '}',
 };
 
@@ -324,12 +325,17 @@ interface UrlSpan {
 /** One pass, linear in the input. */
 const REFERENCE = /&#[xX]([0-9a-fA-F]+);?|&#([0-9]+);?|&([A-Za-z][A-Za-z0-9]*);?/g;
 
-/** The characters of an attribute value as a browser reads it: entities decoded, tabs and line breaks gone, leading control characters and spaces trimmed. */
-export function normalizeUrl(raw: string): { value: string; unknownEntityBeforePath: boolean } {
+/**
+ * The characters of an attribute value as a browser reads it, step one: character references decoded, named (`&comma;`, `&Tab;`) and
+ * numeric (`&#44;`, `&#x2c;`), with or without the `;`. `unknown` is set when a named reference is not in the table (it could
+ * stand for anything), `unknownBeforePath` when that happens before the first `/`, `?` or `#`.
+ */
+export function decodeReferences(raw: string): { value: string; unknown: boolean; unknownBeforePath: boolean } {
     let unknown = false;
+    let unknownBeforePath = false;
     let pathSeen = false;
     let scanned = 0;
-    const decoded = raw.replace(REFERENCE, (m: string, hex?: string, dec?: string, named?: string, offset?: number) => {
+    const value = raw.replace(REFERENCE, (m: string, hex?: string, dec?: string, named?: string, offset?: number) => {
         const at = offset as number;
         if (!pathSeen) {
             // only the text since the last reference is new: the whole is looked at once
@@ -340,21 +346,76 @@ export function normalizeUrl(raw: string): { value: string; unknownEntityBeforeP
             const cp = hex !== undefined ? parseInt(hex, 16) : parseInt(dec as string, 10);
             return cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff) ? '\uFFFD' : String.fromCodePoint(cp);
         }
-        const v = ENTITIES[(named as string).toLowerCase()];
-        if (v !== undefined && ENTITIES[named as string] !== undefined) {
+        const v = Object.prototype.hasOwnProperty.call(ENTITIES, named as string) ? ENTITIES[named as string] : undefined;
+        if (v !== undefined) {
             return v;
         }
+        unknown = true;
         if (!pathSeen) {
-            unknown = true;
+            unknownBeforePath = true;
         }
         return m;
     });
-    return { value: decoded.replace(/[\t\n\r]/g, '').replace(/^[\u0000-\u0020]+/, ''), unknownEntityBeforePath: unknown };
+    return { value, unknown, unknownBeforePath };
+}
+
+/** The characters of an attribute value as a browser reads it: references decoded, tabs and line breaks gone, leading control characters and spaces trimmed. */
+export function normalizeUrl(raw: string): { value: string; unknownEntityBeforePath: boolean } {
+    const d = decodeReferences(raw);
+    return { value: stripUrl(d.value), unknownEntityBeforePath: d.unknownBeforePath };
+}
+
+const stripUrl = (decoded: string): string => decoded.replace(/[\t\n\r]/g, '').replace(/^[\u0000-\u0020]+/, '');
+
+/**
+ * The addresses of a `srcset` value, read the way the HTML algorithm reads it (white space and commas separate; a candidate is its
+ * address and its descriptors, which end at a comma outside parentheses). The value must be decoded already.
+ */
+export function srcsetUrls(value: string): string[] {
+    const isWs = (c: string): boolean => c === ' ' || c === '\t' || c === '\n' || c === '\f' || c === '\r';
+    const urls: string[] = [];
+    const n = value.length;
+    let i = 0;
+    while (i < n) {
+        while (i < n && (isWs(value[i]) || value[i] === ',')) {
+            i++;
+        }
+        if (i >= n) {
+            break;
+        }
+        const start = i;
+        while (i < n && !isWs(value[i])) {
+            i++;
+        }
+        const url = value.slice(start, i);
+        if (url.endsWith(',')) {
+            urls.push(url.replace(/,+$/, ''));
+            continue;
+        }
+        urls.push(url);
+        let depth = 0;
+        while (i < n) {
+            const c = value[i++];
+            if (c === '(') {
+                depth++;
+            } else if (c === ')' && depth > 0) {
+                depth--;
+            } else if (c === ',' && depth === 0) {
+                break;
+            }
+        }
+    }
+    return urls;
 }
 
 /** An address with no `{{ }}` in it: refuse the schemes that run script or read local files, and everything that loads from elsewhere. */
 function checkStaticUrl(tag: string, attr: string, raw: string): string | null {
     const { value, unknownEntityBeforePath } = normalizeUrl(raw);
+    return checkDecodedUrl(tag, attr, value, unknownEntityBeforePath);
+}
+
+/** The same check for a value that has been through `decodeReferences` once already (a part of a `srcset`). */
+function checkDecodedUrl(tag: string, attr: string, value: string, unknownEntityBeforePath: boolean): string | null {
     if (unknownEntityBeforePath) {
         return 'The address uses a character reference the checker cannot read before its path: write the address plainly.';
     }
@@ -478,13 +539,25 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
         const isSrcset = lname === 'srcset';
         if (tags.length === 0) {
             const value = parts.map((p) => ('s' in p ? p.s : '')).join('');
-            const candidates = isSrcset ? value.split(',').map((c) => c.trim().split(/\s+/)[0] ?? '') : [value];
-            for (const c of candidates) {
-                const bad = checkStaticUrl(local, lname, c);
-                if (bad) {
-                    err('unsafe_url', bad, at);
+            if (isSrcset) {
+                // decode the whole value first (a reference may be a comma or a space), then split it as the browser does
+                const decoded = decodeReferences(value);
+                if (decoded.unknown) {
+                    err('unsafe_url', 'A srcset uses a character reference the checker cannot read: write the value plainly.', at);
                     return none;
                 }
+                for (const url of srcsetUrls(decoded.value)) {
+                    const bad = checkDecodedUrl(local, lname, stripUrl(url), false);
+                    if (bad) {
+                        err('unsafe_url', bad, at);
+                        return none;
+                    }
+                }
+                return none;
+            }
+            const bad = checkStaticUrl(local, lname, value);
+            if (bad) {
+                err('unsafe_url', bad, at);
             }
             return none;
         }

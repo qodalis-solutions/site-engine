@@ -288,6 +288,22 @@ export function templateCheckCases(): TemplateCheckCase[] {
         c('R1: a < before a space or a digit', '<p>1 < 2</p><p>1<2</p>', [['bare_less_than', 1], ['bare_less_than', 1]]),
         c('R1: a literal less-than sign written as an entity', '<p>1 &lt; 2 &gt; 0 > -1</p>'),
         c('R1: an entity cut by a value', '<p>&{{title}}</p>', [['entity_split', 1]]),
+        // R4: references are decoded before every address check, and a srcset is split as the HTML algorithm does
+        ...[
+            ['&#44;', '/a.png 1x&#44;https://evil.example/x.png 2x'],
+            ['&comma;', '/a.png 1x&comma;https://evil.example/x.png 2x'],
+            ['&#x2c;', '/a.png 1x&#x2c;https://evil.example/x.png 2x'],
+            ['&#44 without a semicolon', '/a.png 1x&#44https://evil.example/x.png 2x'],
+            ['&Tab; and &comma;', '/a.png&Tab;1x&comma;https://evil.example/x.png 2x'],
+            ['&NewLine; and &comma;', '/a.png&NewLine;1x&comma;https://evil.example/x.png 2x'],
+            ['&sol;&sol;', '/a.png 1x&comma;&sol;&sol;evil.example/x.png 2x'],
+            ['&colon; and &sol;', '/a.png 1x&comma;https&colon;&sol;&sol;evil.example/x.png 2x'],
+            ['a raw comma and a space', '/a.png 1x, https://evil.example/x.png 2x'],
+            ['a reference that is not known', '/a.png &unknownref;https://evil.example/x.png'],
+        ].map(([name, value]) => c(`R4: srcset with ${name}`, `<img srcset="${value}" alt="">`, [['unsafe_url', 1]])),
+        c('R4: a srcset of the site', '<img srcset="/a.png 1x, /b.png 2x" alt=""><img srcset="/a.png 480w,/b.png 800w" alt=""><img srcset="/a.png?x=1&amp;y=2 1x" alt="">'),
+        c('R4: a comma with no white space after it is part of the address', '<img srcset="/a.png,https://evil.example/x.png" alt="">'),
+        c('R4: src decoded before the check', '<img src="&#104;ttps&colon;&sol;&sol;evil.example/x.png" alt=""><img src="&sol;&bsol;evil.example/x.png" alt="">', [['unsafe_url', 1], ['unsafe_url', 1]]),
         c('R1: an entity cut at the end of a branch', '<p>{{#if on}}&#{{/if}}60;</p>', [['entity_split', 1]]),
     ];
 }
