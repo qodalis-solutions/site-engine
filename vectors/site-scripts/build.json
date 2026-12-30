@@ -157,7 +157,7 @@
           "<script src=\"https://widget.example.com/w.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>",
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>",
           "<script src=\"/site/assets/site.1f206b11c23e28cc250d.js\"></script>"
         ],
         "forms": []
@@ -167,7 +167,7 @@
           "<script src=\"https://widget.example.com/w.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>",
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>",
           "<script src=\"/site/assets/site.1f206b11c23e28cc250d.js\"></script>"
         ],
         "forms": []
@@ -329,7 +329,7 @@
           "<script src=\"/site/assets/site.63c2d7000b75acca728b.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>"
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>"
         ],
         "forms": []
       },
@@ -339,7 +339,7 @@
           "<script src=\"/site/assets/site.63c2d7000b75acca728b.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>"
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>"
         ],
         "forms": []
       }
@@ -517,7 +517,7 @@
           "<script src=\"https://b.example.com/b.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>"
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>"
         ],
         "forms": []
       },
@@ -526,7 +526,7 @@
           "<script src=\"https://a.example.com/a.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>"
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>"
         ],
         "forms": []
       }
@@ -697,7 +697,7 @@
           "<script type=\"text/plain\" data-qs-consent=\"analytics\" data-src=\"https://widget.example.com/w.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>",
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>",
           "<script type=\"text/plain\" data-qs-consent=\"marketing\" data-src=\"/site/assets/site.1f206b11c23e28cc250d.js\"></script>",
           "<script src=\"/site/assets/site.5c2db714cbd85a6fdf30.js\" defer data-qs-text=\"Diese Website verwendet Skripte, die Cookies setzen oder Besuche messen. Akzeptieren Sie diese?\" data-qs-accept=\"Ja\" data-qs-reject=\"Ablehnen\"></script>"
         ],
@@ -708,7 +708,7 @@
           "<script type=\"text/plain\" data-qs-consent=\"analytics\" data-src=\"https://widget.example.com/w.js\"></script>"
         ],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>",
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>",
           "<script type=\"text/plain\" data-qs-consent=\"marketing\" data-src=\"/site/assets/site.1f206b11c23e28cc250d.js\"></script>",
           "<script src=\"/site/assets/site.5c2db714cbd85a6fdf30.js\" defer data-qs-text=\"Diese Website verwendet Skripte, die Cookies setzen oder Besuche messen. Akzeptieren Sie diese?\" data-qs-accept=\"Ja\" data-qs-reject=\"Ablehnen\"></script>"
         ],
@@ -844,14 +844,14 @@
       "P1": {
         "head": [],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>"
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>"
         ],
         "forms": []
       },
       "P2": {
         "head": [],
         "bodyEnd": [
-          "<script src=\"/site/assets/site.6292a19b4081aa12ff76.js\" defer></script>"
+          "<script src=\"/site/assets/site.48d54f0bf7d20d021723.js\" defer></script>"
         ],
         "forms": []
       }

@@ -157,3 +157,56 @@ describe('M2: a form of a built page posts only to the site\'s own form or actio
         }
     });
 });
+
+/** Runs the engine's forms script against a fake page: returns what `location.assign` and `fetch` got after one submit. */
+async function pressWith(answer: unknown, opts: { origin?: string; actionAttr?: string; shadowAction?: boolean } = {}): Promise<{ assigned: string[]; fetched: string[]; message: string }> {
+    const { FORMS_SCRIPT_BODY } = await import('../src/site-scripts');
+    const origin = opts.origin ?? 'https://site.example';
+    const assigned: string[] = [];
+    const fetched: string[] = [];
+    let handler: ((e: unknown) => void) | undefined;
+    let message = '';
+    const form: Record<string, unknown> = {
+        classList: { contains: (c: string) => c === 'qs-action' },
+        getAttribute: (n: string) => (n === 'action' ? (opts.actionAttr ?? '/api/qd/site/public/sites/S1/actions/a1') : null),
+        querySelector: () => ({ disabled: false }),
+        nextSibling: null,
+        parentNode: { insertBefore: (el: { textContent: string }) => { message = el.textContent; } },
+    };
+    // a control named `action` takes over `form.action` in a browser
+    form.action = opts.shadowAction ? { tagName: 'INPUT' } : opts.actionAttr ?? '/api/qd/site/public/sites/S1/actions/a1';
+    const document = { addEventListener: (_t: string, h: (e: unknown) => void) => { handler = h; }, createElement: () => ({ style: {}, setAttribute: () => {} }) };
+    const fetchFn = (url: unknown): Promise<unknown> => {
+        fetched.push(String(url));
+        return Promise.resolve({ ok: true, json: () => Promise.resolve(answer) });
+    };
+    const location = { origin, assign: (u: string) => assigned.push(u) };
+    new Function('document', 'window', 'location', 'fetch', 'FormData', 'URL', 'Date', FORMS_SCRIPT_BODY)(document, { confirm: () => true, fetch: fetchFn, FormData: class {} }, location, fetchFn, class {}, URL, Date);
+    handler!({ target: form, preventDefault: () => {} });
+    await new Promise((r) => setTimeout(r, 5));
+    return { assigned, fetched, message };
+}
+
+describe('L1: the redirect of the forms script stays on this origin', () => {
+    it('follows a path of the site', async () => {
+        expect((await pressWith({ ok: true, redirect: '/thanks' })).assigned).toEqual(['https://site.example/thanks']);
+        expect((await pressWith({ ok: true, redirect: '/a/b?x=1#y' })).assigned).toEqual(['https://site.example/a/b?x=1#y']);
+        expect((await pressWith({ ok: true, redirect: '/' })).assigned).toEqual(['https://site.example/']);
+    });
+    it('refuses what a URL parser turns into another origin, and anything with a control character', async () => {
+        for (const bad of ['/\t/evil.example', '/\n/evil.example', '/\r\\evil.example', '//evil.example', '/\\evil.example', '/ /evil.example', '/\u00a0/evil.example', '/a\tb', '/a\u0000b', '/a\u007fb', 'https://evil.example/', 'javascript:alert(1)', 'x', '', 5, null]) {
+            const r = await pressWith({ ok: true, redirect: bad, message: 'shown' });
+            expect(r.assigned, JSON.stringify(bad)).toEqual([]);
+            expect(r.message, JSON.stringify(bad)).toBe('shown');
+        }
+    });
+});
+
+describe('the engine scripts are valid JavaScript', () => {
+    it('the consent file and the forms file parse (the forms file had a regular expression that the template string had broken)', async () => {
+        const { engineScripts } = await import('../src');
+        for (const [name, s] of Object.entries(engineScripts)) {
+            expect(() => new Function(s.body), name).not.toThrow();
+        }
+    });
+});

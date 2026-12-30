@@ -268,13 +268,15 @@ export const FORMS_SCRIPT_BODY =
     `function show(f,t,ok){var o=f.nextSibling;if(o&&o.className==='qs-action-msg')o.parentNode.removeChild(o);if(!t)return;` +
     `var m=document.createElement('span');m.className='qs-action-msg';m.setAttribute('role',ok?'status':'alert');m.textContent=t;m.style.marginLeft='.75rem';f.parentNode.insertBefore(m,f.nextSibling)}` +
     `function stamp(f,ms){var i=f.querySelector('input[name="_t"]');if(!i){i=document.createElement('input');i.type='hidden';i.name='_t';f.appendChild(i)}i.value=String(ms)}` +
+    `function go(r){if(typeof r!=='string'||!/^\\/(?![\\/\\\\\\s\\u0000-\\u001f\\u007f])/.test(r)||/[\\u0000-\\u001f\\u007f]/.test(r))return false;` +
+    `var u;try{u=new URL(r,location.origin)}catch(x){return false}if(u.origin!==location.origin)return false;location.assign(u.href);return true}` +
     `document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.classList||!f.classList.contains('qs-action'))return;` +
     `var q=f.getAttribute('data-qs-confirm');if(q&&!window.confirm(q)){e.preventDefault();return}` +
     `stamp(f,Date.now()-T);if(!window.fetch||!window.FormData)return;e.preventDefault();` +
     `var b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;` +
     `fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},credentials:'omit'})` +
     `.then(function(r){return r.json().catch(function(){return{ok:r.ok}})})` +
-    `.then(function(j){j=j||{};if(typeof j.redirect==='string'&&/^\/(?![\/\\])/.test(j.redirect)){location.assign(j.redirect);return}` +
+    `.then(function(j){j=j||{};if(go(j.redirect))return;` +
     `show(f,typeof j.message==='string'&&j.message?j.message:f.getAttribute(j.ok?'data-qs-ok':'data-qs-fail'),j.ok===true)})` +
     `.catch(function(){show(f,f.getAttribute('data-qs-fail'),false)})` +
     `.then(function(){if(b)b.disabled=false})},true)})();\n`;
