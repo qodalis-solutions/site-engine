@@ -203,7 +203,7 @@ address is then checked for length: more than 2000 code points → `too_long` at
 invalid and too long is just `invalid_link`; exactly 2000 is fine). Any other `type`, **a missing or `null` one
 included** → `invalid_type` at `.type`.
 
-**Numbers.** A JSON number only (a numeric string like `"5"`, a boolean or `null`-less non-number is `invalid_type`;
+**Numbers.** A JSON number only (a numeric string like `"5"` or a boolean is `invalid_type`;
 `''` is absent). There is no integer rule: `2.5` is valid unless `min`/`max` say otherwise. A huge finite value such as
 `1e300` is compared like any other (`out_of_range` above `max`). Non-finite values (`1e999`, `NaN`) cannot be written
 in JSON and are not pinned; treat a number that overflows to infinity as `invalid_type`.
