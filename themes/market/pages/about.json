@@ -54,6 +54,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/studio-wheel.svg",
+                  "imageAlt": "A potter at work: a pot on a wheel, shelves of finished jugs",
                   "caption": "The studio on Alder Row: the wheel, the kiln shelf and the finished jugs.",
                   "width": "wide",
                   "rounded": true
@@ -234,38 +235,47 @@
               "images": [
                 {
                   "image": "assets/hero-shelf.svg",
+                  "imageAlt": "A shelf of handmade homeware: mug, candle, vase, bowl and plates",
                   "caption": "The autumn shelf in the studio"
                 },
                 {
                   "image": "assets/mug-clay.svg",
+                  "imageAlt": "A tomato-red glazed mug with a yellow band",
                   "caption": "A tomato-red mug"
                 },
                 {
                   "image": "assets/bowl-sage.svg",
+                  "imageAlt": "A teal speckled bowl holding two lemons and a tomato",
                   "caption": "A teal speckle bowl"
                 },
                 {
                   "image": "assets/throw-stripe.svg",
+                  "imageAlt": "A stack of three folded striped wool throws",
                   "caption": "Folded striped throws"
                 },
                 {
                   "image": "assets/candle-amber.svg",
+                  "imageAlt": "Two hand-poured candles in glass jars, one lit",
                   "caption": "Two candles in jars"
                 },
                 {
                   "image": "assets/vase-bud.svg",
+                  "imageAlt": "A cobalt vase with yellow and red flowers",
                   "caption": "A cobalt bud vase"
                 },
                 {
                   "image": "assets/plates-set.svg",
+                  "imageAlt": "Three stoneware plates in tomato, teal and cream",
                   "caption": "Three stoneware plates"
                 },
                 {
                   "image": "assets/cushion-block.svg",
+                  "imageAlt": "A teal printed cushion with a cream pattern",
                   "caption": "A block-print cushion"
                 },
                 {
                   "image": "assets/towels-hung.svg",
+                  "imageAlt": "Three striped linen tea towels hanging from a rail",
                   "caption": "Linen tea towels"
                 }
               ]

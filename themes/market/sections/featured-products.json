@@ -76,6 +76,7 @@
               "type": "market:product",
               "settings": {
                 "image": "assets/mug-clay.svg",
+                "imageAlt": "A tomato-red glazed mug with a yellow band",
                 "tint": "peach",
                 "name": "Hand-thrown mug",
                 "note": "Stoneware, 320 ml, glazed inside and out.",
@@ -107,6 +108,7 @@
               "type": "market:product",
               "settings": {
                 "image": "assets/bowl-sage.svg",
+                "imageAlt": "A teal speckled bowl holding two lemons and a tomato",
                 "tint": "sage",
                 "name": "Speckle bowl",
                 "note": "Deep enough for soup, pretty enough for lemons.",
@@ -139,6 +141,7 @@
               "type": "market:product",
               "settings": {
                 "image": "assets/throw-stripe.svg",
+                "imageAlt": "A stack of three folded striped wool throws",
                 "tint": "butter",
                 "name": "Striped wool throw",
                 "note": "Lambswool from a mill two valleys away. Woven in five weeks.",
@@ -170,6 +173,7 @@
               "type": "market:product",
               "settings": {
                 "image": "assets/candle-amber.svg",
+                "imageAlt": "Two hand-poured candles in glass jars, one lit",
                 "tint": "blush",
                 "name": "Small-batch candle",
                 "note": "Soy wax in a re-usable glass jar. Burns for about 40 hours.",

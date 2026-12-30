@@ -11,6 +11,7 @@
         "title": "Small-batch things for a lived-in home",
         "text": "Tilde Goods is a two-person studio making ceramics, wool throws and candles by hand. Everything on these pages is in the workshop right now. Ask us about any of it.",
         "image": "assets/hero-shelf.svg",
+        "imageAlt": "A shelf of handmade homeware: mug, candle, vase, bowl and plates",
         "primaryLabel": "Shop the collection",
         "primaryLink": {
           "type": "page",

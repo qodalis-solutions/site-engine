@@ -25,6 +25,7 @@
                 "title": "Ceramics",
                 "text": "Mugs, bowls, plates and vases, thrown and glazed in the studio.",
                 "image": "assets/mug-clay.svg",
+                "imageAlt": "A tomato-red glazed mug with a yellow band",
                 "linkLabel": "Shop ceramics",
                 "link": {
                   "type": "page",
@@ -35,6 +36,7 @@
                 "title": "Textiles",
                 "text": "Wool throws, block-print cushions and linen tea towels.",
                 "image": "assets/throw-stripe.svg",
+                "imageAlt": "A stack of three folded striped wool throws",
                 "linkLabel": "Shop textiles",
                 "link": {
                   "type": "page",
@@ -45,6 +47,7 @@
                 "title": "Candles",
                 "text": "Soy wax poured by hand in jars you can keep and refill.",
                 "image": "assets/candle-amber.svg",
+                "imageAlt": "Two hand-poured candles in glass jars, one lit",
                 "linkLabel": "Shop candles",
                 "link": {
                   "type": "page",
@@ -55,6 +58,7 @@
                 "title": "Gifts",
                 "text": "Pairs, sets and small things that wrap well. We will tie the twine.",
                 "image": "assets/parcel-twine.svg",
+                "imageAlt": "A wrapped parcel tied with twine and a small tag",
                 "linkLabel": "Shop gifts",
                 "link": {
                   "type": "page",

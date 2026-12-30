@@ -11,6 +11,7 @@
         "title": "The shelf is full of mugs, bowls and candles",
         "text": "A new batch comes out of the kiln every second Thursday. This autumn: deep-glazed mugs, speckle bowls and a candle that smells of fig wood.",
         "image": "assets/hero-shelf.svg",
+        "imageAlt": "A shelf of handmade homeware: mug, candle, vase, bowl and plates",
         "primaryLabel": "Browse the autumn shelf",
         "primaryLink": {
           "type": "page",

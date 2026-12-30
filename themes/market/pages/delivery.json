@@ -105,6 +105,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/parcel-twine.svg",
+                  "imageAlt": "A wrapped parcel tied with twine and a small tag",
                   "caption": "Every parcel is wrapped in recycled card and tied with paper twine.",
                   "width": "wide",
                   "rounded": true

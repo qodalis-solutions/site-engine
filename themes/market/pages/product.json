@@ -62,6 +62,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/mug-clay.svg",
+                  "imageAlt": "A tomato-red glazed mug with a yellow band",
                   "caption": "Tomato glaze with a sun-yellow band, 9 cm tall.",
                   "width": "wide",
                   "rounded": true
@@ -213,6 +214,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/bowl-sage.svg",
+                  "imageAlt": "A teal speckled bowl holding two lemons and a tomato",
                   "tint": "sage",
                   "name": "Speckle bowl",
                   "note": "Deep enough for soup, pretty enough for lemons.",
@@ -245,6 +247,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/plates-set.svg",
+                  "imageAlt": "Three stoneware plates in tomato, teal and cream",
                   "tint": "lilac",
                   "name": "Dinner plates, set of 3",
                   "note": "Stoneware, 26 cm, stackable. Oven and dishwasher safe.",
@@ -276,6 +279,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/candle-amber.svg",
+                  "imageAlt": "Two hand-poured candles in glass jars, one lit",
                   "tint": "blush",
                   "name": "Small-batch candle",
                   "note": "Soy wax in a re-usable glass jar. Burns for about 40 hours.",
@@ -306,6 +310,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/towels-hung.svg",
+                  "imageAlt": "Three striped linen tea towels hanging from a rail",
                   "tint": "sage",
                   "name": "Linen tea towels, pair",
                   "note": "Washed linen that gets softer every time.",

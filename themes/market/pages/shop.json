@@ -105,6 +105,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/mug-clay.svg",
+                  "imageAlt": "A tomato-red glazed mug with a yellow band",
                   "tint": "peach",
                   "name": "Hand-thrown mug",
                   "note": "Stoneware, 320 ml, glazed inside and out.",
@@ -136,6 +137,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/bowl-sage.svg",
+                  "imageAlt": "A teal speckled bowl holding two lemons and a tomato",
                   "tint": "sage",
                   "name": "Speckle bowl",
                   "note": "Deep enough for soup, pretty enough for lemons.",
@@ -168,6 +170,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/plates-set.svg",
+                  "imageAlt": "Three stoneware plates in tomato, teal and cream",
                   "tint": "lilac",
                   "name": "Dinner plates, set of 3",
                   "note": "Stoneware, 26 cm, stackable. Oven and dishwasher safe.",
@@ -199,6 +202,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/vase-bud.svg",
+                  "imageAlt": "A cobalt vase with yellow and red flowers",
                   "tint": "sky",
                   "name": "Cobalt bud vase",
                   "note": "One stem, three stems, or a handful of dried grass.",
@@ -257,6 +261,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/throw-stripe.svg",
+                  "imageAlt": "A stack of three folded striped wool throws",
                   "tint": "butter",
                   "name": "Striped wool throw",
                   "note": "Lambswool from a mill two valleys away. Woven in five weeks.",
@@ -288,6 +293,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/cushion-block.svg",
+                  "imageAlt": "A teal printed cushion with a cream pattern",
                   "tint": "peach",
                   "name": "Block-print cushion",
                   "note": "Cotton cover printed by hand, feather inner included.",
@@ -318,6 +324,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/towels-hung.svg",
+                  "imageAlt": "Three striped linen tea towels hanging from a rail",
                   "tint": "sage",
                   "name": "Linen tea towels, pair",
                   "note": "Washed linen that gets softer every time.",
@@ -381,6 +388,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/candle-amber.svg",
+                  "imageAlt": "Two hand-poured candles in glass jars, one lit",
                   "tint": "blush",
                   "name": "Small-batch candle",
                   "note": "Soy wax in a re-usable glass jar. Burns for about 40 hours.",
@@ -411,6 +419,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/parcel-twine.svg",
+                  "imageAlt": "A wrapped parcel tied with twine and a small tag",
                   "tint": "sky",
                   "name": "Gift box, the whole table",
                   "note": "Four mugs, four bowls, a candle and a tea towel, tied with twine.",
@@ -428,6 +437,7 @@
                 "type": "market:product",
                 "settings": {
                   "image": "assets/candle-amber.svg",
+                  "imageAlt": "Two hand-poured candles in glass jars, one lit",
                   "tint": "blush",
                   "name": "Candle refill",
                   "note": "Bring your jar and leave with a full one.",
