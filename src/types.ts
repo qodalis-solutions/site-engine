@@ -13,6 +13,8 @@ export interface BlockNode {
     hideOn?: Array<'mobile' | 'tablet' | 'desktop'>;
     /** Enumerated styles: `base` for every width, `tablet` (1024 px and below) and `mobile` (640 px and below) override it key by key. */
     style?: BlockStyle;
+    /** A block style id of the site's theme (`blockStyles`): its class goes on the block's root. An id the theme does not have is ignored. */
+    variant?: string;
     /** Only for container blocks. */
     children?: BlockNode[];
 }
@@ -122,6 +124,15 @@ export interface BlockDefinition {
     itemPageOnly?: boolean;
     /** The style keys the block takes (the Console shows only these controls; the validator refuses others with `unknown_style`). */
     styles?: string[];
+    /** The block styles the theme gives this block (`BlockNode.variant` is one of their ids). Absent: none. */
+    variants?: ThemeBlockStyle[];
+    /** Own blocks of a theme or a plugin: where the block comes from, and its group name in the palette (the manifest's `category`). */
+    source?: { kind: 'theme' | 'pack'; id: string };
+    group?: string;
+    icon?: string;
+    description?: string;
+    /** Own blocks: the block keeps data in the visitor's browser (cookies, `localStorage`); see `ThemeBlock.needsStorage`. */
+    needsStorage?: boolean;
 }
 
 /** One style key of the catalogue: what values it takes. */
@@ -364,13 +375,19 @@ export interface SiteBundle {
     parts?: BundlePart[];
     /** The collections the site may use, by id (`<source>/<collection>`), with their public fields. */
     collections?: Record<string, CollectionInfo>;
+    /** The theme the site was built with (its CSS, scripts, own blocks, block styles, files). Absent: the built-in theme `base`. */
+    theme?: BundleTheme;
+    /** The block packs of server plugins whose blocks the site may use. Absent: none. */
+    packs?: BlockPack[];
 }
 
 export interface SiteFile {
     /** URL path below the site's base: '/about', '/404', '/sitemap.xml', '/assets/site.<hash>.css'. */
     path: string;
     contentType: string;
+    /** The text of the file; with `encoding: 'base64'` the bytes of a binary file (an image or a font of a theme) as base64. */
     content: string;
+    encoding?: 'base64';
     status?: 404;
 }
 
@@ -385,4 +402,110 @@ export interface PageTemplate {
     name: string;
     description: string;
     document: PageDocument;
+}
+
+/** A block style of a theme: choosing it puts `className` on the root element of the block. */
+export interface ThemeBlockStyle {
+    /** `[a-z][a-z0-9-]{0,31}`. */
+    id: string;
+    name: string;
+    /** One to four class names, separated by one space. */
+    className: string;
+}
+
+export interface ThemeScheme {
+    id: string;
+    name: string;
+    tokens: Partial<ThemeTokens>;
+}
+
+export interface ThemeFont {
+    family: string;
+    /** `fonts/<name>.woff2`. */
+    file: string;
+    /** `400` or a range `300 700`. */
+    weight: string;
+    style: 'normal' | 'italic';
+}
+
+/** An own block type of a theme or of a block pack. */
+export interface ThemeBlock {
+    /** `<theme id>:<name>` (`<plugin id>:<name>` in a pack), so it can never collide with the catalogue. */
+    type: string;
+    name: string;
+    category: string;
+    icon?: string;
+    description?: string;
+    /** `blocks/<name>.html`. */
+    template: string;
+    /** The catalogue's own field types. */
+    fields: Field[];
+    /** Takes child blocks (`{{children}}`). */
+    container?: boolean;
+    /** Packs: the block keeps data in the visitor's browser (cookies, `localStorage`), which a sandboxed page cannot do. */
+    needsStorage?: boolean;
+}
+
+export interface ThemeManifest {
+    /** The `siteThemeApi` this theme is written for; a server refuses a higher number. */
+    api: 1;
+    /** `[a-z][a-z0-9-]{1,39}`, not `base`. */
+    id: string;
+    name: string;
+    version: string;
+    author: string;
+    description: string;
+    license?: string;
+    homepage?: string;
+    demo?: string;
+    /** The range of `@qodalis/site-engine` versions the theme was made for. */
+    engine: string;
+    tokens: ThemeTokens;
+    schemes?: ThemeScheme[];
+    fonts?: ThemeFont[];
+    css?: string[];
+    js?: string[];
+    blockStyles?: Record<string, ThemeBlockStyle[]>;
+    blocks?: ThemeBlock[];
+    parts?: string[];
+    pages?: string[];
+    sections?: string[];
+    defaults?: { header?: string; footer?: string; home?: string };
+}
+
+/** One file of a package, held in memory. Text files may be strings or UTF-8 bytes. */
+export interface PackageFile {
+    path: string;
+    content: Uint8Array | string;
+}
+
+/** What a plugin registers with the site plugin to add blocks (`site.blocks`): the format of a theme's own blocks without the look. */
+export interface BlockPack {
+    /** The plugin id: `[a-z][a-z0-9-]{1,39}`. */
+    id: string;
+    name: string;
+    blocks: ThemeBlock[];
+    /** Paths of stylesheets in `files`. */
+    css?: string[];
+    /** Paths of scripts in `files`. */
+    js?: string[];
+    /** The templates (`blocks/<name>.html`) and the assets the CSS and templates refer to. */
+    files: PackageFile[];
+    /** Public routes the pack's scripts call (`/api/qd/store/public/`); servers put them in `connect-src`. */
+    publicRoutes?: string[];
+}
+
+/** The theme of a site, as the engine builds with it. */
+export interface BundleTheme {
+    id: string;
+    version: string;
+    /** The contents of the stylesheets in order; their `url()` are relative to the package folder `css/`. */
+    css: string[];
+    /** The scripts in order. */
+    js: Array<{ path: string; content: string }>;
+    /** Package files the build may need: the templates (`blocks/<name>.html`), images and fonts. */
+    files: PackageFile[];
+    blocks: ThemeBlock[];
+    blockStyles: Record<string, ThemeBlockStyle[]>;
+    fonts?: ThemeFont[];
 }
