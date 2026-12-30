@@ -1,5 +1,5 @@
 import { safeAssetUrl } from './html';
-import { bgiClass, styleCss } from './styles';
+import { bgiClass, ON_DARK, ON_PRIMARY, styleCss } from './styles';
 import { compileTheme } from './theme';
 import type { BundleMedia, ThemeTokens } from './types';
 
@@ -64,14 +64,8 @@ a:hover{text-decoration-thickness:2px}
 .qs-btn-primary:hover{background:var(--qs-btn-hover-bg);color:var(--qs-btn-hover-fg);border-color:var(--qs-btn-hover-border)}
 .qs-btn-secondary{background:transparent;color:var(--qs-text);border-color:var(--qs-border)}
 .qs-btn-secondary:hover{color:var(--qs-primary);border-color:var(--qs-primary)}
-.qs-on-primary{color:var(--qs-primary-text)}
-.qs-on-primary a:not(.qs-btn){color:inherit}
-.qs-on-primary .qs-btn-primary{background:var(--qs-primary-text);color:var(--qs-primary);border-color:var(--qs-primary-text)}
-.qs-on-primary .qs-btn-primary:hover{background:transparent;color:var(--qs-primary-text)}
-.qs-on-primary .qs-btn-secondary,.qs-on-dark .qs-btn-secondary{color:inherit;border-color:currentColor}
-.qs-on-primary :focus-visible{outline-color:var(--qs-primary-text)}
-.qs-on-dark{color:#fff}
-.qs-on-dark :focus-visible{outline-color:#fff}
+.qs-on-primary{color:var(--qs-primary-text);${ON_PRIMARY}}
+.qs-on-dark{color:#fff;${ON_DARK}}
 .qs-top{padding-inline:max(var(--qs-gutter),calc((100% - var(--qs-container))/2));padding-block:var(--qs-b-y,var(--qs-y-md))}
 .qs-nested{padding:0}
 .qs-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
@@ -107,7 +101,7 @@ a:hover{text-decoration-thickness:2px}
 const BLOCKS: Record<string, string> = {
     section: `.qs-section{position:relative}
 .qs-bg-surface{background:var(--qs-surface)}
-.qs-bg-primary{background:var(--qs-primary)}
+.qs-bg-primary{background:var(--qs-brand);color:var(--qs-primary-text);${ON_PRIMARY}}
 .qs-pad-none{padding-block:0}
 .qs-pad-small{padding-block:var(--qs-y-sm)}
 .qs-pad-medium{padding-block:var(--qs-y-lg)}
@@ -260,7 +254,7 @@ const BLOCKS: Record<string, string> = {
 `,
     cta: `.qs-cta{--qs-b-y:var(--qs-y-md)}
 .qs-cta-inner{max-width:46rem;margin-inline:auto;text-align:center}
-.qs-cta-band{--qs-b-y:var(--qs-y-lg);background:var(--qs-primary)}
+.qs-cta-band{--qs-b-y:var(--qs-y-lg);background:var(--qs-brand)}
 .qs-cta-card .qs-cta-inner{max-width:52rem;padding:clamp(1.5rem,5vw,3rem);border:1px solid var(--qs-border);border-radius:calc(var(--qs-radius)*1.6);background:var(--qs-surface);box-shadow:var(--qs-shadow)}
 .qs-cta-text{margin-top:.5rem;opacity:.92}
 .qs-cta-card .qs-cta-text{color:var(--qs-muted);opacity:1}
@@ -480,7 +474,7 @@ const BLOCKS: Record<string, string> = {
 .qs-bn-info{background:var(--qs-primary-soft);color:var(--qs-text)}
 .qs-bn-success{background:#e3f4ea;color:#14412a}
 .qs-bn-warning{background:#fdf0d4;color:#5a3a00}
-.qs-bn-primary{background:var(--qs-primary)}
+.qs-bn-primary{background:var(--qs-brand)}
 .qs-bn-link{font-weight:700;color:inherit}
 @media(prefers-color-scheme:dark){.qs-bn-success{background:#16352a;color:#c9efd8}.qs-bn-warning{background:#3a2c0d;color:#f6dfa8}}
 `,

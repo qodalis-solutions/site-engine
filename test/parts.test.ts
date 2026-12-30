@@ -240,3 +240,21 @@ describe('ids and limits (review fixes)', () => {
         expect(out.warnings.join('\n')).toContain('nested too deep');
     });
 });
+
+describe('the 404 page', () => {
+    it('collects the block types and style classes of its header and footer like any page', () => {
+        const hd: BundlePart = { id: 'HD', kind: 'header', document: doc({ ...block('soc', 'social', { items: [{ network: 'github', link: url('https://github.com/x') }] }), style: { base: { background: 'dark', paddingTop: 'xl' } } } as never) };
+        const b = withParts([makePage('P1', '/', 'Home', doc(), { layout: 'landing' })], { header: 'HD', footer: null }, [hd]);
+        const css = buildSite(b).files.find((f) => f.path.endsWith('.css'))!.content;
+        expect(css).toContain('.qs-soc');
+        expect(css).toContain('.qs-bg-dark');
+        expect(css).toContain('.qs-pt-xl');
+        expect(buildSite(b).files.find((f) => f.path === '/404')!.content).toContain('qs-social');
+    });
+    it('the built-in header of a site whose pages are all landing pages is styled on the 404', () => {
+        const b = makeBundle({ headerMenuId: 'MENU1' }, [makePage('P1', '/', 'Home', doc(), { layout: 'landing' })], { menus });
+        const css = buildSite(b).files.find((f) => f.path.endsWith('.css'))!.content;
+        expect(css).toContain('.qs-container-block');
+        expect(css).toContain('.qs-menu-block');
+    });
+});

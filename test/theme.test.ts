@@ -159,7 +159,7 @@ describe('the new tokens', () => {
     });
     it('write palette colours for light and dark, with a readable text colour', () => {
         const css = compileTheme({ ...defaultTheme, palette: [{ id: 'brand', name: 'Brand', light: '#fff1e6', dark: '#3a1a08' }] });
-        expect(css).toMatch(/--qs-pal-brand: #fff1e6;\n\s+--qs-pal-brand-on: #111111;/);
+        expect(css).toMatch(/--qs-pal-brand: #fff1e6;\n\s+--qs-pal-brand-on: #000000;/);
         expect(css).toMatch(/--qs-pal-brand: #3a1a08;\n\s+--qs-pal-brand-on: #ffffff;/);
     });
     it('write density, heading weight, shadows and the pill radius', () => {
@@ -241,5 +241,52 @@ describe('scheme', () => {
         expect(compileTheme({ ...defaultTheme, scheme: 'auto' })).toContain('prefers-color-scheme: dark');
         expect(compileTheme({ ...defaultTheme, scheme: 'auto', darkMode: 'off' })).not.toContain('prefers-color-scheme');
         expect(compileTheme({ ...defaultTheme, scheme: 'bogus' as never })).toContain('prefers-color-scheme: dark');
+    });
+});
+
+describe('contrast on coloured backgrounds', () => {
+    const vars = (block: string): Record<string, string> => Object.fromEntries([...block.matchAll(/--qs-([a-z0-9-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+    const sets = (css: string): Array<[string, Record<string, string>]> => {
+        const root = /:root \{([\s\S]*?)\n\}/.exec(css)![1];
+        const dark = /prefers-color-scheme: dark\) \{\s*:root \{([\s\S]*?)\n\s*\}/.exec(css);
+        return dark ? [['light', vars(root)], ['dark', { ...vars(root), ...vars(dark[1]) }]] : [['light', vars(root)]];
+    };
+    const PALETTE = [
+        { id: 'a', name: 'A', light: '#b3400a', dark: '#ff9a5c' },
+        { id: 'b', name: 'B', light: '#777777', dark: '#767676' },
+        { id: 'c', name: 'C', light: '#2e8b57', dark: '#8fd9b0' },
+        { id: 'd', name: 'D', light: '#ffd400', dark: '#5c4b00' },
+        { id: 'e', name: 'E', light: '#7a7a7a', dark: '#757575' },
+    ];
+    for (const preset of themePresets) {
+        it(`${preset.id}: text on primary, gradient, dark and palette backgrounds passes AA in every colour set`, () => {
+            const css = compileTheme({ ...preset.theme, palette: PALETTE });
+            for (const [mode, v] of sets(css)) {
+                const label = `${preset.id} ${mode}`;
+                // primary and gradient: text, muted, links and border are all --qs-primary-text
+                expect(contrastRatio(v['primary-text'], v['brand']), `${label} primary`).toBeGreaterThanOrEqual(4.5);
+                expect(contrastRatio(v['primary-text'], v['brand-hover']), `${label} gradient end`).toBeGreaterThanOrEqual(4.5);
+                // dark: #fff and the muted #d5dae6
+                expect(contrastRatio('#ffffff', v['dark']), `${label} dark text`).toBeGreaterThanOrEqual(4.5);
+                expect(contrastRatio('#d5dae6', v['dark']), `${label} dark muted`).toBeGreaterThanOrEqual(4.5);
+                for (const p of PALETTE) {
+                    expect(contrastRatio(v[`pal-${p.id}-on`], v[`pal-${p.id}`]), `${label} palette ${p.id}`).toBeGreaterThanOrEqual(4.5);
+                }
+            }
+        });
+    }
+    it('a coloured background redefines the text, muted, accent, border and button colours for what is inside', async () => {
+        const { styleCss } = await import('../src/styles');
+        void styleCss;
+        const { buildSite } = await import('../src');
+        const { makeBundle, makePage, doc, block } = await import('../scripts/fixtures');
+        const mk = (style: Record<string, unknown>) => ({ ...block('a', 'richText', { body: 'x' }), style });
+        const b = makeBundle({ theme: { ...defaultTheme, palette: [PALETTE[0]] } }, [makePage('P1', '/', 'Home', doc(mk({ base: { background: 'primary' }, tablet: { background: 'palette:a' }, mobile: { background: 'dark' } }) as never))]);
+        const sheet = buildSite(b).files.find((f) => f.path.endsWith('.css'))!.content;
+        for (const re of [/\.qs-bg-primary\{[^}]*--qs-muted:var\(--qs-primary-text\)/, /qs-t\\:bg-palette-a\{[^}]*--qs-muted:var\(--qs-pal-a-on\)/, /qs-m\\:bg-dark\{[^}]*--qs-muted:#d5dae6/]) {
+            expect(sheet).toMatch(re);
+        }
+        // the background itself uses --qs-brand, which is never redefined
+        expect(sheet).toMatch(/background:var\(--qs-brand\)/);
     });
 });

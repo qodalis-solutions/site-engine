@@ -166,11 +166,23 @@ export function styleClasses(node: BlockNode, allowed: readonly string[]): Style
     if (d) classes.push('qs-hide-desktop');
     if (t) classes.push('qs-hide-tablet');
     if (m) classes.push('qs-hide-mobile');
-    const bg = eff.base && own(eff.base, 'background') && allowed.includes('background') ? eff.base.background : undefined;
-    if (bg === 'primary' || bg === 'gradient') classes.push('qs-on-primary');
-    if (bg === 'dark') classes.push('qs-on-dark');
     return { classes, media, palette };
 }
+
+/**
+ * What changes inside a block with a coloured background, so every text in it keeps its contrast: the text, muted, accent and
+ * border colours and the button colours are redefined for the block and everything in it. The background itself uses
+ * `--qs-brand` (the theme's primary, never redefined) so the redefinition does not reach back into it.
+ */
+export const ON_PRIMARY =
+    '--qs-text:var(--qs-primary-text);--qs-muted:var(--qs-primary-text);--qs-primary:var(--qs-primary-text);--qs-border:var(--qs-primary-text);--qs-primary-soft:rgba(127,127,127,.2);' +
+    '--qs-btn-bg:var(--qs-primary-text);--qs-btn-fg:var(--qs-brand);--qs-btn-border:var(--qs-primary-text);--qs-btn-hover-bg:transparent;--qs-btn-hover-fg:var(--qs-primary-text);--qs-btn-hover-border:var(--qs-primary-text)';
+export const ON_DARK =
+    '--qs-text:#fff;--qs-muted:#d5dae6;--qs-primary:#fff;--qs-border:rgba(255,255,255,.35);--qs-primary-soft:rgba(127,127,127,.25);' +
+    '--qs-btn-bg:#fff;--qs-btn-fg:#101420;--qs-btn-border:#fff;--qs-btn-hover-bg:transparent;--qs-btn-hover-fg:#fff;--qs-btn-hover-border:#fff';
+const onPalette = (id: string): string =>
+    `--qs-text:var(--qs-pal-${id}-on);--qs-muted:var(--qs-pal-${id}-on);--qs-primary:var(--qs-pal-${id}-on);--qs-border:var(--qs-pal-${id}-on);--qs-primary-soft:rgba(127,127,127,.2);` +
+    `--qs-btn-bg:var(--qs-pal-${id}-on);--qs-btn-fg:var(--qs-pal-${id});--qs-btn-border:var(--qs-pal-${id}-on);--qs-btn-hover-bg:transparent;--qs-btn-hover-fg:var(--qs-pal-${id}-on);--qs-btn-hover-border:var(--qs-pal-${id}-on)`;
 
 const SP: Record<string, string> = {
     none: '0',
@@ -186,9 +198,9 @@ const COLOR_BG: Record<string, string> = {
     default: 'background:var(--qs-bg)',
     surface: 'background:var(--qs-surface)',
     muted: 'background:var(--qs-bg-muted)',
-    primary: 'background:var(--qs-primary);color:var(--qs-primary-text)',
-    dark: 'background:var(--qs-dark);color:#fff',
-    gradient: 'background:linear-gradient(135deg,var(--qs-primary),var(--qs-primary-hover));color:var(--qs-primary-text)',
+    primary: `background:var(--qs-brand);color:var(--qs-primary-text);${ON_PRIMARY}`,
+    dark: `background:var(--qs-dark);color:#fff;${ON_DARK}`,
+    gradient: `background:linear-gradient(135deg,var(--qs-brand),var(--qs-brand-hover));color:var(--qs-primary-text);${ON_PRIMARY}`,
 };
 const COLOR_TEXT: Record<string, string> = {
     default: 'color:var(--qs-text)',
@@ -231,7 +243,7 @@ function declarations(key: string, value: string, top: boolean): string | null {
         case 'align':
             return `text-align:${value}`;
         case 'background':
-            return value.startsWith('palette-') ? `background:var(--qs-pal-${value.slice(8)});color:var(--qs-pal-${value.slice(8)}-on)` : COLOR_BG[value] ?? null;
+            return value.startsWith('palette-') ? `background:var(--qs-pal-${value.slice(8)});color:var(--qs-pal-${value.slice(8)}-on);${onPalette(value.slice(8))}` : COLOR_BG[value] ?? null;
         case 'textColor':
             return value.startsWith('palette-') ? `color:var(--qs-pal-${value.slice(8)})` : COLOR_TEXT[value] ?? null;
         case 'borderColor':

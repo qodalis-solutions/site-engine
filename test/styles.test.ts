@@ -25,7 +25,7 @@ describe('style classes', () => {
         expect(sheet).toContain('.qs-b.qs-pt-lg{padding-top:var(--qs-s-lg)}');
         expect(sheet).toMatch(/@media\(max-width:1024px\)\{\n\.qs-b\.qs-t\\:pt-md\{padding-top:var\(--qs-s-md\)\}\n\}/);
         expect(sheet).toMatch(/@media\(max-width:640px\)\{[^}]*\.qs-b\.qs-m\\:mb-xs\{margin-bottom:var\(--qs-s-xs\)\}/);
-        expect(sheet).toContain('.qs-b.qs-m\\:bg-primary{background:var(--qs-primary);color:var(--qs-primary-text)}');
+        expect(sheet).toContain('.qs-b.qs-m\\:bg-primary{background:var(--qs-brand);color:var(--qs-primary-text);--qs-text:var(--qs-primary-text);');
         expect(sheet).not.toContain('.qs-pb-');
         expect(sheet).not.toContain('qs-sh-');
         expect(sheet.indexOf('.qs-b.qs-pt-lg')).toBeLessThan(sheet.indexOf('max-width:1024px){\n.qs-b.qs-t'));
@@ -70,7 +70,7 @@ describe('style classes', () => {
     it('write palette colours as classes that read the theme variables', () => {
         const b = one(styled(block('a', 'richText', { body: 'x' }), { base: { background: 'palette:brand-2', textColor: 'palette:ink' } }));
         expect(page(b)).toContain('qs-bg-palette-brand-2');
-        expect(css(b)).toContain('.qs-b.qs-bg-palette-brand-2{background:var(--qs-pal-brand-2);color:var(--qs-pal-brand-2-on)}');
+        expect(css(b)).toContain('.qs-b.qs-bg-palette-brand-2{background:var(--qs-pal-brand-2);color:var(--qs-pal-brand-2-on);--qs-text:var(--qs-pal-brand-2-on);');
         expect(css(b)).toContain('.qs-b.qs-tc-palette-ink{color:var(--qs-pal-ink)}');
     });
 

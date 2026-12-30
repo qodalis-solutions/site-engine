@@ -307,16 +307,15 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
         '<main id="main" class="qs-main"><section class="qs-b qs-notfound qs-top">' +
         '<h1>Page not found</h1><p>The page you are looking for does not exist or has moved.</p>' +
         `<p><a class="qs-btn qs-btn-primary" href="${esc(homeHref)}">Back to the home page</a></p></section></main>`;
+    // the header and footer are rendered now, so the block types and style classes they use reach the stylesheet like any page's
+    const header = chromeHtml(ctx, 'header');
+    const footer = chromeHtml(ctx, 'footer');
     return {
         page,
-        used: new Set(),
-        styles: { used: new Set(), media: new Set() },
+        used: ctx.usedTypes,
+        styles: { used: ctx.styleUsed, media: ctx.styleMedia },
         html: (stylesheet) =>
-            finalizeHtml(
-                headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, raw(ctx, stylesheet)) +
-                    bodyHtml('qs-page-default', chromeHtml(ctx, 'header'), main, chromeHtml(ctx, 'footer')),
-                ctx,
-            ),
+            finalizeHtml(headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, raw(ctx, stylesheet)) + bodyHtml('qs-page-default', header, main, footer), ctx),
     };
 }
 
@@ -369,7 +368,7 @@ export function buildSite(input: SiteBundle): BuildResult {
 
     const used = new Set<string>();
     const styles: StyleBag = { used: new Set(), media: new Set() };
-    rendered.forEach((r) => {
+    [...rendered, notFound].forEach((r) => {
         r.used.forEach((t) => used.add(t));
         r.styles.used.forEach((c) => styles.used.add(c));
         r.styles.media.forEach((m) => styles.media.add(m));

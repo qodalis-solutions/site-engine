@@ -486,7 +486,7 @@ function fieldBorder(muted: string, text: string, bg: string): string {
 
 /** Black or white, whichever reads better on `bg`. */
 function onColor(bg: string): string {
-    return contrastRatio('#ffffff', bg) >= contrastRatio('#111111', bg) ? '#ffffff' : '#111111';
+    return contrastRatio('#ffffff', bg) >= contrastRatio('#000000', bg) ? '#ffffff' : '#000000';
 }
 
 function paletteVars(p: Palette, buttons: 'solid' | 'outline' | 'pill', indent: string, extra: PaletteColor[], dark: boolean): string {
@@ -507,6 +507,8 @@ function paletteVars(p: Palette, buttons: 'solid' | 'outline' | 'pill', indent: 
         ['--qs-text', text],
         ['--qs-muted', muted],
         ['--qs-primary', primary],
+        ['--qs-brand', primary],
+        ['--qs-brand-hover', hover],
         ['--qs-primary-text', primaryText],
         ['--qs-border', border],
         ['--qs-primary-soft', soft],
