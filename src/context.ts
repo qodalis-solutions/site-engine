@@ -1,0 +1,166 @@
+import { DEFAULT_MAX_ITEMS } from './catalog';
+import { esc, safeAssetUrl } from './html';
+import { isExternalUrl, isValidUrl } from './links';
+import type { BlockDefinition, BundleForm, BundleMedia, BundlePage, Field, LinkValue, SiteBundle } from './types';
+import { isObject } from './util';
+
+export interface RenderCtx {
+    bundle: SiteBundle;
+    page: BundlePage;
+    preview: boolean;
+    warnings: string[];
+    pagesById: Map<string, BundlePage>;
+    formsById: Map<string, BundleForm>;
+    defs: Map<string, BlockDefinition>;
+    usedTypes: Set<string>;
+    basePath: string;
+    /** `true` until the first content image of the page is rendered. */
+    firstImage: boolean;
+    /** The block that carries the page's h1 (the first hero with a title), if any. */
+    h1Block: string | null;
+}
+
+export function warn(ctx: RenderCtx, blockId: string | null, message: string): void {
+    ctx.warnings.push(`Page ${ctx.page.path}${blockId ? `, block ${blockId}` : ''}: ${message}`);
+}
+
+/** Reads settings leniently: wrong types give the field's default, never an error. */
+export class Reader {
+    constructor(
+        private readonly raw: Record<string, unknown>,
+        private readonly fields: Field[],
+    ) {}
+
+    private field(name: string): Field | undefined {
+        return this.fields.find((f) => f.name === name);
+    }
+
+    str(name: string): string {
+        const v = this.raw[name];
+        return typeof v === 'string' ? v : '';
+    }
+
+    sel(name: string): string {
+        const f = this.field(name);
+        const v = this.raw[name];
+        const values = (f?.options ?? []).map((o) => o.value);
+        if (typeof v === 'string' && values.includes(v)) {
+            return v;
+        }
+        return typeof f?.default === 'string' ? f.default : (values[0] ?? '');
+    }
+
+    num(name: string): number {
+        return parseInt(this.sel(name), 10);
+    }
+
+    bool(name: string): boolean {
+        const v = this.raw[name];
+        if (typeof v === 'boolean') {
+            return v;
+        }
+        return this.field(name)?.default === true;
+    }
+
+    link(name: string): LinkValue | null {
+        return toLink(this.raw[name]);
+    }
+
+    list(name: string): Reader[] {
+        const f = this.field(name);
+        const v = this.raw[name];
+        if (!f || !Array.isArray(v)) {
+            return [];
+        }
+        return v
+            .filter(isObject)
+            .slice(0, f.maxItems ?? DEFAULT_MAX_ITEMS)
+            .map((item) => new Reader(item, f.itemFields ?? []));
+    }
+}
+
+export function toLink(v: unknown): LinkValue | null {
+    if (!isObject(v)) {
+        return null;
+    }
+    if (v.type === 'page' && typeof v.pageId === 'string' && v.pageId !== '') {
+        return { type: 'page', pageId: v.pageId };
+    }
+    if (v.type === 'url' && typeof v.url === 'string' && isValidUrl(v.url)) {
+        return { type: 'url', url: v.url };
+    }
+    return null;
+}
+
+export interface ResolvedLink {
+    href: string;
+    external: boolean;
+    pageId?: string;
+}
+
+export function pageHref(basePath: string, path: string): string {
+    return path === '/' ? basePath || '/' : basePath + path;
+}
+
+/** The address of a link, or null when it cannot be resolved (a page that is not in the bundle). */
+export function resolveLink(ctx: RenderCtx, link: LinkValue | null): ResolvedLink | null {
+    if (!link) {
+        return null;
+    }
+    if (link.type === 'page') {
+        const page = ctx.pagesById.get(link.pageId);
+        return page ? { href: pageHref(ctx.basePath, page.path), external: false, pageId: page.id } : null;
+    }
+    const url = link.url;
+    if (url.charAt(0) === '/') {
+        return { href: ctx.basePath + url, external: false };
+    }
+    return { href: url, external: isExternalUrl(url) };
+}
+
+export function linkAttrs(r: ResolvedLink, newTab = false): string {
+    let a = ` href="${esc(r.href)}"`;
+    if (newTab) {
+        a += ' target="_blank"';
+    }
+    if (r.external || newTab) {
+        a += ' rel="noopener"';
+    }
+    return a;
+}
+
+export interface ImageOptions {
+    alt?: string;
+    className?: string;
+    /** The header logo: eager, and not counted as the first image of the page. */
+    logo?: boolean;
+}
+
+/** `<img>` for a media id, or null (with a warning) when the media is missing or not an image. */
+export function imageHtml(ctx: RenderCtx, blockId: string | null, mediaId: string, o: ImageOptions = {}): string | null {
+    const m: BundleMedia | undefined = mediaId ? ctx.bundle.media[mediaId] : undefined;
+    const src = m ? safeAssetUrl(m.url) : null;
+    if (!m || !src || !/^image\//i.test(m.contentType || 'image/')) {
+        warn(ctx, blockId, `media ${mediaId || '(none)'} is missing or is not an image`);
+        return null;
+    }
+    const first = o.logo !== true && ctx.firstImage;
+    if (o.logo !== true) {
+        ctx.firstImage = false;
+    }
+    const alt = o.alt ?? m.alt ?? '';
+    let h = `<img${o.className ? ` class="${o.className}"` : ''} src="${esc(src)}" alt="${esc(alt)}"`;
+    if (typeof m.width === 'number' && m.width > 0) {
+        h += ` width="${Math.round(m.width)}"`;
+    }
+    if (typeof m.height === 'number' && m.height > 0) {
+        h += ` height="${Math.round(m.height)}"`;
+    }
+    if (first) {
+        h += ' loading="eager" fetchpriority="high"';
+    } else {
+        h += o.logo ? ' loading="eager"' : ' loading="lazy"';
+    }
+    h += ' decoding="async">';
+    return h;
+}
