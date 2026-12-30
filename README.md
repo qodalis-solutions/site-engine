@@ -814,7 +814,7 @@ Case folding is ASCII only in every check (`A-Z` to `a-z`, nothing else). The sa
 
 ### The script form of a built page
 
-`checkBuiltScripts(html, allowedAddresses): { ok, code?, message?, scripts }` is the check a server that cannot render runs on the HTML it stores. It is **one
+`checkBuiltScripts(html, allowedAddresses, siteScriptAddresses?): { ok, code?, message?, scripts }` is the check a server that cannot render runs on the HTML it stores. It is **one
 left-to-right pass over the characters**, the same in every language; the specification is the comment at the top of `src/script-forms.ts` and the cases are
 `vectors/site-theme/script-forms.json` (60+). In short: ASCII case folding only; a tag starts at `<` followed by an ASCII letter; the start tag is read the way a
 browser reads it (name, attributes with quoted or unquoted values, `/`), and anything it cannot read is `markup_not_allowed`; **nothing is skipped** (comments, raw text,
@@ -826,6 +826,54 @@ with `as=script`; `javascript:`, `vbscript:` and `data:` (a `data:image/` addres
 dynsrc lowsrc xlink:href attributionsrc imagesrcset profile archive classid` after decoding character references and removing every character up to U+0020 and U+007F. The result does not depend on the order of the
 allowed addresses. An allowed address is `<basePath>/assets/theme.<16-64 hex>.js` or `<basePath>/assets/pack.<id>.<16-64 hex>.js` (else `invalid_script_address`).
 Codes: `script_not_allowed`, `markup_not_allowed`, `invalid_script_address`.
+
+The third argument is the list of the **site's own scripts** (see "Site scripts"): their addresses may be absolute `https` addresses or `<basePath>/assets/site.<20 hex>.js`.
+It is the only place an absolute address is accepted: the second argument (theme and pack scripts) still refuses one with `invalid_script_address`. Two more forms are
+then allowed, and only with an address of that list: `<script src="A" [async] [defer] [type="module"] [crossorigin] [integrity] [data-*]></script>` and, for a script that
+needs consent, `<script type="text/plain" data-qs-consent="analytics|marketing|preferences" data-src="A" …></script>` (no `src`). The attributes are the ones of
+`siteScriptAttributeProblem`; `data-qs-*` belongs to the engine, so a site cannot set it.
+
+## Site scripts
+
+The owner of a site can add analytics and similar scripts. They are trusted as the owner is (a script has the whole page), so they are kept apart from the theme and the
+blocks: **`bundle.site.scripts`** is a list of at most 20 entries `{ id, name, enabled, kind, placement, pages, consent, … }`:
+
+| field | |
+|---|---|
+| `kind` | `preset` (`preset` + `values`), `external` (`src`, `attributes`) or `code` (`code`, at most 64 KB) |
+| `src` | an absolute `https` address (host with a dot, no credentials, no white space, quote or angle bracket, at most 2000 characters) |
+| `attributes` | `async`, `defer` (no value), `type: 'module'`, `crossorigin` (`anonymous`, `use-credentials`), `integrity` (sha256/384/512), `data-*` (not `data-qs-*`) |
+| `placement` | `head` or `bodyEnd` |
+| `pages` | `'all'`, `{ only: [pageId] }` or `{ except: [pageId] }` |
+| `consent` | `none`, or `analytics`, `marketing`, `preferences` |
+
+`validateSiteScripts(scripts, { pageIds? })` returns `{ path, code, message }[]` (`path` like `scripts[2].values.measurementId`); codes: `invalid_type`, `too_many_scripts`,
+`invalid_script`, `invalid_script_id`, `duplicate_script_id`, `invalid_script_name`, `invalid_placement`, `invalid_consent`, `invalid_pages`, `unknown_page`, `invalid_kind`,
+`unexpected_field`, `unknown_preset`, `unknown_preset_value`, `missing_preset_value`, `invalid_preset_value`, `invalid_src`, `invalid_script_attribute`, `invalid_integrity`,
+`invalid_code`, `code_too_large`. A host should run it when it saves the list. The build itself is lenient: an invalid entry is skipped with the warning
+`site_script_invalid: scripts[i] is skipped (<code>)`.
+
+**`siteScriptPresets`** (catalogue): `{ id, label, description, values: [{ name, label, pattern, example, required, default? }], hosts, hostFrom?, suggestedConsent }` for Google
+Analytics 4 (`ga4`), Google Tag Manager (`gtm`), Plausible, Matomo, Umami, Fathom, Microsoft Clarity (`clarity`), Meta Pixel (`meta-pixel`), Hotjar and Cloudflare Web Analytics
+(`cloudflare`). Every value must match its `pattern` (whole value), which is what makes it safe to write into the vendor's snippet. `hostFrom` names the value that is an `https` address
+whose host is added to the hosts (a self-hosted Matomo or Umami).
+
+**Rendering** (`buildSite`): a built page never holds an inline script. An `external` script is a `<script src>`; `code` and the inline part of a preset are written to
+`/assets/site.<sha256 first 20 hex>.js` (the same content is one file) and loaded with `<script src>`. The tags come after the theme's and the packs' script tags,
+in list order, in the `<head>` (`head`) or just before `</body>` (`bodyEnd`), on the pages the filter selects (the 404 page counts as a page without an id: `all` and `except`
+apply). `BuildResult.scriptHosts` is the sorted list of the hosts of the enabled scripts (their `src` and what each preset talks to); a server adds them to its `script-src`,
+`connect-src` and `img-src`. Every built page with a site script is checked with `checkBuiltScripts` and the site's addresses.
+
+**Consent**: a script with a `consent` category is written as `<script type="text/plain" data-qs-consent="<category>" data-src="<address>" …>` (a browser does not run it), and the
+engine's consent file (`/assets/site.<hash>.js`, linked with `defer` last at the end of the body) is added only on pages that have such a script. It shows a banner (texts:
+`bundle.site.consent` `{ text, accept, reject }`, else the default of the site's language, 11 languages), keeps the choice in `localStorage` (`qs-consent`), and on consent turns the
+scripts of the accepted categories into real scripts; an element with `data-qs-consent-open` shows the banner again. It uses no `innerHTML` and no `eval`. Without a categorised
+script there is no banner and no file.
+
+**Previews** (`renderPreview`, `renderPreviewDocument`, `renderPreviewBlock`) never include site scripts.
+
+Presets are the vendors' documented loaders as of December 2026; **Meta Pixel, Hotjar and Clarity** use the vendors' standard minified loader and track only the page view, **Matomo** the
+standard async loader (`trackPageView`, `enableLinkTracking`), and GTM omits the `<noscript>` iframe (not allowed in a built page). Vectors: `vectors/site-scripts/{validation,presets,build}.json`.
 
 ### Bundled themes (Node only)
 
@@ -891,6 +939,10 @@ belongs to the Console.
   link is its address, a page link is `/p/<pageId>`; markdown is the identity); `css.json` `[{ name, css, baseDir, files, errors, output? }]`
   (a `url()` to a package file becomes `/built/<path>`; errors compared as sets of codes); `script-forms.json`
   `[{ name, html, allowed, ok, code? }]`: which `<script>` forms a server must accept and which refuse.
+  `script-forms.json` cases may carry `site` (the addresses of the site's own list, the third argument of `checkBuiltScripts`).
+  `vectors/site-scripts/validation.json` `[{ name, scripts, pageIds?, errors: [{ path, code }] }]` (`validateSiteScripts`, compare in order); `presets.json` `{ presets, cases: [{ id, values, hosts, parts }] }`
+  (the catalogue, and what each preset writes for its example values: `parts` are `{ kind: 'external', src, attributes }` or `{ kind: 'code', code }`); `build.json` `[{ name, bundle, scriptHosts,
+  scriptFiles: [{ path, sha256 }], pages: [{ path, html }] }]` (a build must write exactly these script files and pages, byte for byte).
   `block-markup.json` `[{ name, html, ok }]`: `checkBlockMarkup(html)` (the output of an own block, wrapper included) is null exactly when `ok`: the read of a block's output with the tree rules of the HTML parser.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
