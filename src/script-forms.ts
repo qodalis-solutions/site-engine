@@ -32,6 +32,8 @@
  *
  * The result does not depend on the order of `allowed`.
  */
+import { isSiteScriptSrc, siteScriptAttributeProblem } from './site-scripts';
+
 const ADDRESS = /^(?:\/[a-z0-9][a-z0-9-]{0,62}){0,3}\/assets\/(?:theme|pack\.[a-z][a-z0-9-]{1,39})\.[0-9a-f]{16,64}\.js$/;
 
 export interface ScriptCheck {
@@ -290,17 +292,74 @@ function checkTag(tag: StartTag): void {
     }
 }
 
+/** The relative address of a script the site's own list wrote (`code` and the inline parts of presets, the consent file). */
+const SITE_ADDRESS = /^(?:\/[a-z0-9][a-z0-9-]{0,62}){0,3}\/assets\/site\.[0-9a-f]{20}\.js$/;
+const CONSENT_CATEGORIES = new Set(['analytics', 'marketing', 'preferences']);
+
+/** A value as the engine wrote it: the five basic references decoded. */
+function decodeBasic(v: string): string {
+    return v.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_m, n: string) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" })[n] as string);
+}
+
+/**
+ * The two forms of a script of the site's own list (rule 8): `<script src="S" [attributes]></script>` where S is one of the site's
+ * addresses, and `<script type="text/plain" data-qs-consent="analytics|marketing|preferences" data-src="S" [attributes]></script>`
+ * (which a browser does not run). The attributes are `async`, `defer` (no value), `type="module"` (first form), `crossorigin`,
+ * `integrity` and `data-*` but not `data-qs-*`; none twice; `</script>` right after the tag. Returns S, or null.
+ */
+function siteScriptForm(tag: StartTag, html: string, site: Set<string>): string | null {
+    if (tag.slash || lower(html.slice(tag.end, tag.end + 9)) !== '</script>') {
+        return null;
+    }
+    const names = new Set<string>();
+    let src: string | null = null;
+    let consent = false;
+    let plain = false;
+    let target: string | null = null;
+    for (const a of tag.attributes) {
+        if (names.has(a.name)) {
+            return null;
+        }
+        names.add(a.name);
+        const v = a.value === null ? '' : decodeBasic(a.value);
+        if (a.name === 'src') {
+            src = v;
+        } else if (a.name === 'data-src') {
+            target = v;
+        } else if (a.name === 'data-qs-consent') {
+            if (!CONSENT_CATEGORIES.has(v)) {
+                return null;
+            }
+            consent = true;
+        } else if (a.name === 'type' && v === 'text/plain') {
+            plain = true;
+        } else if (siteScriptAttributeProblem(a.name, a.name === 'async' || a.name === 'defer' ? (a.value === null ? true : v) : v) !== null) {
+            return null;
+        }
+    }
+    if (consent) {
+        return plain && src === null && target !== null && site.has(target) ? target : null;
+    }
+    return !plain && target === null && src !== null && site.has(src) ? src : null;
+}
+
 /** `allowed`: the addresses of the scripts of the version (`/site/assets/theme.0123456789abcdef0123.js`). */
-export function checkBuiltScripts(html: string, allowed: Iterable<string>): ScriptCheck {
-    return scanBuilt(html, allowed, true);
+export function checkBuiltScripts(html: string, allowed: Iterable<string>, siteScripts: Iterable<string> = []): ScriptCheck {
+    return scanBuilt(html, allowed, true, siteScripts);
 }
 
 /** The same scan; `strictAddresses` false lets the allowed addresses be any (a preview's, given by its host). */
-export function scanBuilt(html: string, allowed: Iterable<string>, strictAddresses: boolean): ScriptCheck {
+export function scanBuilt(html: string, allowed: Iterable<string>, strictAddresses: boolean, siteScripts: Iterable<string> = []): ScriptCheck {
     const addresses = new Set(allowed);
     for (const a of addresses) {
         if (strictAddresses && !ADDRESS.test(a)) {
             return { ok: false, code: 'invalid_script_address', message: `${a} is not the address of a theme or pack script.`, scripts: [] };
+        }
+    }
+    const site = new Set(siteScripts);
+    for (const a of site) {
+        if (!SITE_ADDRESS.test(a) && !isSiteScriptSrc(a)) {
+            return { ok: false, code: 'invalid_script_address', message: `${a} is not the address of a site script.`, scripts: [] };
         }
     }
     const scripts: string[] = [];
@@ -311,7 +370,10 @@ export function scanBuilt(html: string, allowed: Iterable<string>, strictAddress
             if (isLetter(c)) {
                 const tag = readStartTag(html, i);
                 checkTag(tag);
-                if (tag.name === 'script') {
+                if (tag.name === 'script' && site.size > 0 && siteScriptForm(tag, html, site) !== null) {
+                    scripts.push(siteScriptForm(tag, html, site) as string);
+                    i = html.indexOf('<', tag.end + 9);
+                } else if (tag.name === 'script') {
                     const src = tag.attributes.filter((a) => a.name === 'src');
                     const defer = tag.attributes.filter((a) => a.name === 'defer');
                     const ok =

@@ -1,5 +1,6 @@
-import { presetValueOk, siteScriptPresets } from './site-script-presets';
-import type { SiteScript, ValidationError } from './types';
+import { presetHosts, presetValueOk, renderPreset, siteScriptPresets } from './site-script-presets';
+import { sha256Hex } from './sha256';
+import type { ConsentCategory, SiteConsentTexts, SiteScript, ValidationError } from './types';
 import { isObject } from './util';
 
 export const MAX_SITE_SCRIPTS = 20;
@@ -194,4 +195,152 @@ export function usableSiteScripts(scripts: unknown): { scripts: SiteScript[]; pr
         problems.push(`site_script_invalid: only the first ${MAX_SITE_SCRIPTS} scripts are used`);
     }
     return { scripts: out, problems };
+}
+
+// ---------------------------------------------------------------- build
+
+
+const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const CONSENT_TEXTS: Record<string, { text: string; accept: string; reject: string }> = {
+    en: { text: 'This site uses scripts that set cookies or measure visits. Do you accept them?', accept: 'Accept', reject: 'Reject' },
+    de: { text: 'Diese Website verwendet Skripte, die Cookies setzen oder Besuche messen. Akzeptieren Sie diese?', accept: 'Akzeptieren', reject: 'Ablehnen' },
+    es: { text: 'Este sitio usa scripts que guardan cookies o miden las visitas. ¿Los aceptas?', accept: 'Aceptar', reject: 'Rechazar' },
+    fr: { text: 'Ce site utilise des scripts qui déposent des cookies ou mesurent les visites. Les acceptez-vous ?', accept: 'Accepter', reject: 'Refuser' },
+    it: { text: 'Questo sito usa script che salvano cookie o misurano le visite. Li accetti?', accept: 'Accetta', reject: 'Rifiuta' },
+    ja: { text: 'このサイトは、Cookie を設定したり訪問数を計測したりするスクリプトを使用します。許可しますか？', accept: '許可する', reject: '拒否する' },
+    ko: { text: '이 사이트는 쿠키를 저장하거나 방문을 측정하는 스크립트를 사용합니다. 허용하시겠습니까?', accept: '허용', reject: '거부' },
+    pt: { text: 'Este site usa scripts que guardam cookies ou medem as visitas. Aceita-os?', accept: 'Aceitar', reject: 'Recusar' },
+    ro: { text: 'Acest site folosește scripturi care salvează cookie-uri sau măsoară vizitele. Le accepți?', accept: 'Accept', reject: 'Refuz' },
+    ru: { text: 'Этот сайт использует скрипты, которые сохраняют cookie или измеряют посещения. Вы согласны?', accept: 'Принять', reject: 'Отклонить' },
+    zh: { text: '本网站使用会设置 Cookie 或统计访问的脚本。您是否接受？', accept: '接受', reject: '拒绝' },
+};
+
+/** The banner texts: the site's own, else the default of its language. */
+export function consentTexts(language: string, own: SiteConsentTexts | undefined): { text: string; accept: string; reject: string } {
+    const primary = String(language ?? '').split('-')[0].toLowerCase();
+    const d = Object.prototype.hasOwnProperty.call(CONSENT_TEXTS, primary) ? CONSENT_TEXTS[primary] : CONSENT_TEXTS.en;
+    return { text: own?.text || d.text, accept: own?.accept || d.accept, reject: own?.reject || d.reject };
+}
+
+/**
+ * The engine's consent script (only written when a script has a category): shows a banner with the texts, remembers the choice in
+ * `localStorage` (`qs-consent`), and runs the `<script type="text/plain" data-qs-consent>` of the accepted categories by making a
+ * real script of each. An element with `data-qs-consent-open` opens the banner again. No `innerHTML`, no `eval`.
+ */
+export function consentScript(categories: string[], texts: { text: string; accept: string; reject: string }): string {
+    const config = JSON.stringify({ c: categories, t: texts.text, a: texts.accept, r: texts.reject });
+    return (
+        `(function(){var C=${config},K='qs-consent';` +
+        `function read(){try{var v=JSON.parse(localStorage.getItem(K));return v&&v.v===1&&Array.isArray(v.c)?v.c:null}catch(e){return null}}` +
+        `function save(c){try{localStorage.setItem(K,JSON.stringify({v:1,c:c}))}catch(e){}}` +
+        `function run(c){var l=document.querySelectorAll('script[type="text/plain"][data-qs-consent]');` +
+        `for(var i=0;i<l.length;i++){var o=l[i];if(c.indexOf(o.getAttribute('data-qs-consent'))<0||o.getAttribute('data-qs-done'))continue;o.setAttribute('data-qs-done','1');` +
+        `var n=document.createElement('script');for(var j=0;j<o.attributes.length;j++){var a=o.attributes[j].name;` +
+        `if(a==='type'||a==='data-qs-consent'||a==='data-src'||a==='data-qs-done'||a==='data-type')continue;n.setAttribute(a,o.attributes[j].value)}` +
+        `var t=o.getAttribute('data-type');if(t)n.type=t;n.src=o.getAttribute('data-src');o.parentNode.insertBefore(n,o.nextSibling)}}` +
+        `var box=null;function close(){if(box&&box.parentNode)box.parentNode.removeChild(box);box=null}` +
+        `function choose(c){save(c);run(c);close()}` +
+        `function btn(label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;` +
+        `b.style.cssText='font:inherit;padding:.5em 1.1em;margin:0 .4em .4em 0;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer';b.addEventListener('click',fn);return b}` +
+        `function open(){if(box)return;box=document.createElement('div');box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');` +
+        `box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;padding:1em 1.25em;background:#fff;color:#111;border-top:1px solid #888;font:16px/1.4 system-ui,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.2)';` +
+        `var p=document.createElement('p');p.style.cssText='margin:0 0 .75em';p.textContent=C.t;box.appendChild(p);` +
+        `box.appendChild(btn(C.a,function(){choose(C.c)}));box.appendChild(btn(C.r,function(){choose([])}));document.body.appendChild(box)}` +
+        `document.addEventListener('click',function(e){var t=e.target;while(t&&t.nodeType===1){if(t.hasAttribute('data-qs-consent-open')){e.preventDefault();open();return}t=t.parentNode}});` +
+        `var s=read();if(s){run(s)}else{open()}})();\n`
+    );
+}
+
+export interface SitePlan {
+    /** The files of the site's scripts: `/assets/site.<hash20>.js`. */
+    files: Array<{ path: string; contentType: string; content: string }>;
+    /** The outside hosts, sorted. */
+    hosts: string[];
+    /** Every address a page may link (the `allowed` of `checkBuiltScripts` for the site's list). */
+    addresses: string[];
+    /** The `<script>` tags a page gets at a placement, in list order; for the consent file, last at `bodyEnd`. */
+    tags(pageId: string, placement: 'head' | 'bodyEnd'): string[];
+}
+
+function attrText(attrs: Record<string, string | true> | undefined, skipType: boolean): string {
+    let out = '';
+    for (const [k, v] of Object.entries(attrs ?? {})) {
+        if (skipType && k === 'type') {
+            out += ` data-type="${esc(String(v))}"`;
+        } else {
+            out += v === true || v === '' ? ` ${k}` : ` ${k}="${esc(v)}"`;
+        }
+    }
+    return out;
+}
+
+/** What the site's scripts write: files, tags per page and placement, hosts. `basePath` is the site's. */
+export function planSiteScripts(scripts: SiteScript[] | undefined, basePath: string, language: string, consent: SiteConsentTexts | undefined): SitePlan {
+    const files = new Map<string, { path: string; contentType: string; content: string }>();
+    const hosts = new Set<string>();
+    const addresses = new Set<string>();
+    const fileFor = (content: string): string => {
+        const path = `/assets/site.${sha256Hex(content).slice(0, 20)}.js`;
+        files.set(path, { path, contentType: 'text/javascript', content });
+        addresses.add(basePath + path);
+        return basePath + path;
+    };
+    type Entry = { script: SiteScript; tag: string };
+    const entries: Entry[] = [];
+    const categories = new Set<ConsentCategory>();
+    for (const script of (scripts ?? []).filter((s) => s.enabled)) {
+        const parts: Array<{ address: string; attributes?: Record<string, string | true> }> = [];
+        const addPart = (p: { kind: 'external'; src: string; attributes: Record<string, string | true> } | { kind: 'code'; code: string }): void => {
+            if (p.kind === 'external') {
+                addresses.add(p.src);
+                hosts.add(new URL(p.src).host);
+                parts.push({ address: p.src, attributes: p.attributes });
+            } else {
+                parts.push({ address: fileFor(p.code) });
+            }
+        };
+        if (script.kind === 'external') {
+            addPart({ kind: 'external', src: script.src as string, attributes: script.attributes ?? {} });
+        } else if (script.kind === 'code') {
+            addPart({ kind: 'code', code: script.code as string });
+        } else {
+            for (const p of renderPreset(script.preset as string, script.values ?? {})) {
+                addPart(p);
+            }
+            for (const h of presetHosts(script.preset as string, script.values ?? {})) {
+                hosts.add(h);
+            }
+        }
+        for (const part of parts) {
+            const categorised = script.consent !== 'none';
+            if (categorised) {
+                categories.add(script.consent as ConsentCategory);
+            }
+            entries.push({
+                script,
+                tag: categorised
+                    ? `<script type="text/plain" data-qs-consent="${script.consent}" data-src="${esc(part.address)}"${attrText(part.attributes, true)}></script>`
+                    : `<script src="${esc(part.address)}"${attrText(part.attributes, false)}></script>`,
+            });
+        }
+    }
+    let consentAddress: string | null = null;
+    if (categories.size > 0) {
+        consentAddress = fileFor(consentScript([...categories].sort(), consentTexts(language, consent)));
+    }
+    const applies = (s: SiteScript, pageId: string): boolean => (s.pages === 'all' ? true : 'only' in s.pages ? s.pages.only.includes(pageId) : !s.pages.except.includes(pageId));
+    return {
+        files: [...files.values()].sort((a, b) => (a.path < b.path ? -1 : 1)),
+        hosts: [...hosts].sort(),
+        addresses: [...addresses].sort(),
+        tags(pageId, placement) {
+            const mine = entries.filter((e) => e.script.placement === placement && applies(e.script, pageId));
+            const out = mine.map((e) => e.tag);
+            if (placement === 'bodyEnd' && consentAddress !== null && entries.some((e) => e.script.consent !== 'none' && applies(e.script, pageId))) {
+                out.push(`<script src="${esc(consentAddress)}" defer></script>`);
+            }
+            return out;
+        },
+    };
 }

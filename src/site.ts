@@ -15,6 +15,7 @@ import { sha256Hex } from './sha256';
 import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
 import { HASH_LENGTH, ThemeView } from './theme-view';
+import { planSiteScripts } from './site-scripts';
 import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
 import { scanBuilt } from './script-forms';
@@ -43,11 +44,11 @@ interface Rendered {
 }
 
 /** Defence in depth: a page of a site with a theme or packs is scanned once more, whole, when it is written. */
-function assertPageSafe(view: ThemeView, label: string, html: string, allowed: string[], strict: boolean): void {
-    if (!view.hasThemeOrPacks) {
+function assertPageSafe(view: ThemeView, label: string, html: string, allowed: string[], strict: boolean, siteAddresses: string[] = []): void {
+    if (!view.hasThemeOrPacks && siteAddresses.length === 0) {
         return;
     }
-    const r = scanBuilt(html, allowed, strict);
+    const r = scanBuilt(html, allowed, strict, siteAddresses);
     if (!r.ok) {
         throw new Error(`built_page_unsafe: the page ${label} holds markup that is not safe to publish (${r.code}: ${r.message})`);
     }
@@ -430,9 +431,11 @@ export function buildSite(input: SiteBundle): BuildResult {
         }
     }
     // the scripts of the theme go on every page, those of a pack only on the pages that use one of its blocks
+    // the scripts of the site's own list come after those of the theme and the packs, each at its placement
+    const plan = planSiteScripts(bundle.site.scripts, basePath, bundle.site.language, bundle.site.consent);
     const head = (r: Rendered): string => {
         const usedPacks = view.packsUsed(r.used);
-        return [link, ...[...usedPacks].sort().flatMap((id) => packLinks.get(id) ?? []), ...view.scriptTags(usedPacks)].join('\n');
+        return [link, ...[...usedPacks].sort().flatMap((id) => packLinks.get(id) ?? []), ...view.scriptTags(usedPacks), ...plan.tags(r.page.id, 'head')].join('\n');
     };
     if (bundle.theme && bundle.theme.js.length > 0) {
         for (const type of used) {
@@ -444,8 +447,13 @@ export function buildSite(input: SiteBundle): BuildResult {
     }
 
     const pageFile = (r: Rendered, path: string): string => {
-        const content = r.html(head(r));
-        assertPageSafe(view, path, content, view.scriptAddresses(view.packsUsed(r.used)), true);
+        let content = r.html(head(r));
+        const end = plan.tags(r.page.id, 'bodyEnd');
+        if (end.length > 0) {
+            const at = content.lastIndexOf('</body>');
+            content = content.slice(0, at) + end.join('\n') + '\n' + content.slice(at);
+        }
+        assertPageSafe(view, path, content, view.scriptAddresses(view.packsUsed(r.used)), true, plan.addresses);
         return content;
     };
     const files: SiteFile[] = rendered.map((r) => {
@@ -489,11 +497,11 @@ export function buildSite(input: SiteBundle): BuildResult {
     }
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
-    files.push(...packFiles);
+    files.push(...packFiles, ...plan.files);
     files.push(...view.files());
     warnings.push(...view.warnings);
 
-    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)], scriptHosts: [] };
+    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)], scriptHosts: plan.hosts };
 }
 
 export interface PreviewOptions {
