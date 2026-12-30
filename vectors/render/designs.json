@@ -988,12 +988,12 @@
     }
   },
   "files": {
-    "/": "8cd272f0b62d902e92a6e7f54e09f38e40b3e4d4ac12fe97eb42f8d3843d642a",
-    "/docs": "264d51f92c423faf66a3d1445286f6c7b198e837889b254f789cc62f580ebc9f",
-    "/docs/guide": "5b7535d4174b4b4f748f8cb53b4bf7c38bb7aa43900d97bb895b4904ab854df0",
-    "/404": "d9bc5fa86b2b879c90be82adb3ced9e3abd71d98ca448e15fa0c607001ef6bc0",
+    "/": "335f89486a7fd767e803575055981b0b3ec8b9a2696f3adc0587b2d59f432dff",
+    "/docs": "3920a42f83598e5a24a590ff80c446422d121be6dd530b9cd6e3b7090ddc80b2",
+    "/docs/guide": "de7cead65fbae295df2a4b1121235826dcfe3b38c3deb9f97a0bb39ff13195fb",
+    "/404": "f7a9dbacae5e05751afeef38a26fec0356b88b2e8b76b089da9b34d7d82520a8",
     "/sitemap.xml": "679528a04a74fe3c7ffcf64a2f338c9e296021655a33529f265cb8e70857bf2f",
     "/robots.txt": "316d29a60270c66b7555f0e80fcb9a039458be20c576cfe3c6cd73b5d68a67a2",
-    "/assets/site.cbcde5d7cb6c.css": "cbcde5d7cb6cf79d0a6b38c1ce3a8d1f7df8358c2cd8a6e1f07b52078f055e6c"
+    "/assets/site.701e4350a6b7.css": "701e4350a6b7232b24f989ad09d6b0f06e253a732d18b4e2c0e6ae2f8878613e"
   }
 }
