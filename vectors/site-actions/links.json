@@ -25,6 +25,68 @@
     "errors": []
   },
   {
+    "name": "a value from the row",
+    "link": {
+      "type": "action",
+      "actionId": "a1",
+      "values": {
+        "product_id": {
+          "from": "row",
+          "field": "id"
+        }
+      }
+    },
+    "actionIds": [
+      "a1"
+    ],
+    "errors": []
+  },
+  {
+    "name": "a value from the row with an extra key",
+    "link": {
+      "type": "action",
+      "actionId": "a1",
+      "values": {
+        "product_id": {
+          "from": "row",
+          "field": "id",
+          "x": 1
+        }
+      }
+    },
+    "actionIds": [
+      "a1"
+    ],
+    "errors": [
+      {
+        "path": "blocks[0].settings.primaryLink.values",
+        "code": "invalid_link"
+      }
+    ]
+  },
+  {
+    "name": "a value from something else",
+    "link": {
+      "type": "action",
+      "actionId": "a1",
+      "values": {
+        "product_id": {
+          "from": "cookie",
+          "field": "id"
+        }
+      }
+    },
+    "actionIds": [
+      "a1"
+    ],
+    "errors": [
+      {
+        "path": "blocks[0].settings.primaryLink.values",
+        "code": "invalid_link"
+      }
+    ]
+  },
+  {
     "name": "an action that is not in the site",
     "link": {
       "type": "action",

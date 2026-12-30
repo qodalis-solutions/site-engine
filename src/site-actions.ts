@@ -1,4 +1,4 @@
-import type { LinkValue, SiteAction, ValidationError } from './types';
+import type { LinkValue, RowValue, SiteAction, ValidationError } from './types';
 import { isObject } from './util';
 
 export const MAX_SITE_ACTIONS = 50;
@@ -146,18 +146,32 @@ export function usableSiteActions(actions: unknown): { actions: SiteAction[]; pr
     return { actions: out, problems };
 }
 
+const ROW_FIELD = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+
+/** Whether `x` is a good value for the action field `name`: text of at most 500 characters, or `{ from: 'row', field }` (nothing else in it). */
+export function actionValueOk(name: string, x: unknown): boolean {
+    if (!FIELD_NAME.test(name) || RESERVED_ACTION_FIELDS.includes(name)) {
+        return false;
+    }
+    if (typeof x === 'string') {
+        return x.length <= 500 && !CONTROL.test(x);
+    }
+    return isObject(x) && Object.keys(x).length === 2 && x.from === 'row' && typeof x.field === 'string' && ROW_FIELD.test(x.field);
+}
+
 /** The link as a value the engine reads, or null. */
 export function actionLink(v: unknown): Extract<LinkValue, { type: 'action' }> | null {
     if (!isObject(v) || v.type !== 'action') {
         return null;
     }
     if (typeof v.actionId === 'string' && ID.test(v.actionId)) {
-        const values: Record<string, string> = {};
+        const values: Record<string, string | RowValue> = {};
         if (isObject(v.values)) {
             for (const [k, x] of Object.entries(v.values)) {
-                if (FIELD_NAME.test(k) && !RESERVED_ACTION_FIELDS.includes(k) && typeof x === 'string' && x.length <= 500 && !CONTROL.test(x)) {
-                    values[k] = x;
+                if (!actionValueOk(k, x)) {
+                    continue;
                 }
+                Object.defineProperty(values, k, { value: isObject(x) ? { from: 'row', field: x.field } : x, enumerable: true, writable: true, configurable: true });
             }
         }
         return Object.keys(values).length > 0 ? { type: 'action', actionId: v.actionId, values } : { type: 'action', actionId: v.actionId };

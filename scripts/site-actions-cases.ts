@@ -6,7 +6,7 @@ import { validateSiteActions } from '../src/site-actions';
 import { validateDocument } from '../src/validate';
 import { catalog } from '../src/catalog';
 import type { SiteAction, SiteBundle } from '../src/types';
-import { block, doc, makeBundle, makePage } from './fixtures';
+import { block, doc, makeBundle, makePage, renderBundles } from './fixtures';
 
 const act = (over: Record<string, unknown> = {}): unknown => ({ id: 'a1', name: 'Request a callback', enabled: true, flowId: 'F1', success: { message: 'Thanks' }, failure: 'Try later', ...over });
 const link = (actionId = 'a1', values?: Record<string, string>): unknown => ({ type: 'action', actionId, ...(values ? { values } : {}) });
@@ -61,6 +61,9 @@ export function actionLinkCases(): ActionLinkCase[] {
     return [
         c('an action', link()),
         c('an action with values', link('a1', { product_id: '42' })),
+        c('a value from the row', { type: 'action', actionId: 'a1', values: { product_id: { from: 'row', field: 'id' } } }),
+        c('a value from the row with an extra key', { type: 'action', actionId: 'a1', values: { product_id: { from: 'row', field: 'id', x: 1 } } }, [['blocks[0].settings.primaryLink.values', 'invalid_link']]),
+        c('a value from something else', { type: 'action', actionId: 'a1', values: { product_id: { from: 'cookie', field: 'id' } } }, [['blocks[0].settings.primaryLink.values', 'invalid_link']]),
         c('an action that is not in the site', link('zz'), [['blocks[0].settings.primaryLink.actionId', 'unknown_action']]),
         c('an action link without id', { type: 'action' }, [['blocks[0].settings.primaryLink', 'invalid_link']]),
         c('an action link with an extra key', { type: 'action', actionId: 'a1', flow: 'x' }, [['blocks[0].settings.primaryLink', 'invalid_link']]),
@@ -100,5 +103,19 @@ export function actionsBuildCases(): ActionsBuildCase[] {
         run('no flows plugin', mk([act()], {}, { flows: false })),
         run('a base path and a route of the host', mk([act()], {}, { basePath: '/site', actionsPath: '/x/actions' })),
         run('a route that is not a path', mk([act()], {}, { actionsPath: '//evil.example/a' })),
+        run('values from the row: a list, a table and an item page', rowActionBundle()),
     ];
+}
+
+/** The `dynamic` fixture with a button on every row of the news list, one in the table of people and one on the item page; the action takes `product_id` (text) and `n` (number) from the row. */
+export function rowActionBundle(): SiteBundle {
+    const b = JSON.parse(JSON.stringify(renderBundles().dynamic)) as SiteBundle;
+    b.site.actions = [act({ fields: [{ name: 'product_id', type: 'text', maxLength: 40 }, { name: 'n', type: 'number', maxLength: 9 }, { name: 'x', type: 'text', maxLength: 5 }] }) as SiteAction];
+    const values = { product_id: { from: 'row', field: 'title' }, n: { from: 'row', field: 'views' }, x: { from: 'row', field: 'nope' } };
+    const findBlock = (id: string) => b.pages.flatMap((p) => (p.document as { blocks: Array<{ id: string; settings: Record<string, unknown> }> }).blocks).find((x) => x.id === id)!;
+    Object.assign(findBlock('news').settings, { rowActionLabel: 'Buy', rowAction: { type: 'action', actionId: 'a1', values } });
+    Object.assign(findBlock('who').settings, { rowActionLabel: 'Hire', rowAction: { type: 'action', actionId: 'a1', values: { product_id: { from: 'row', field: 'name' } } } });
+    const item = b.pages.find((p) => p.id === 'P2')!.document as { blocks: unknown[] };
+    item.blocks.push(block('buy', 'cta', { title: 'Buy', primaryLabel: 'Order', primaryLink: { type: 'action', actionId: 'a1', values: { product_id: { from: 'row', field: 'title' } } } }));
+    return b;
 }

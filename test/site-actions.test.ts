@@ -167,3 +167,25 @@ describe('site actions: own blocks and themes', () => {
         expect(typeof readThemePackage).toBe('function');
     });
 });
+
+describe('site actions: values from the row', () => {
+    it('a button on a list row, in a table and on an item page carries a token the data fill replaces', async () => {
+        const { rowActionBundle } = await import('../scripts/site-actions-cases');
+        const { fillTemplate } = await import('../src');
+        const out = buildSite(rowActionBundle());
+        const home = out.files.find((f) => f.path === '/')!.content;
+        expect(home).toMatch(/<form class="qs-action"[^>]*>(?:(?!<\/form>).)*name="product_id" value="\{\{title\}\}"/s);
+        expect(home).toContain('name="n" value="{{views}}"');
+        expect(home).not.toContain('name="x"');
+        expect(out.warnings.join('|')).toContain('action_row_field: a button of the action a1 takes x from "nope"');
+        expect(out.files.find((f) => f.path === '/people')!.content).toContain('name="product_id" value="{{name}}"');
+        expect(out.files.find((f) => f.path === '/blog/[key]')!.content).toContain('name="product_id" value="{{title}}"');
+        expect(typeof fillTemplate).toBe('function');
+    });
+    it('a field of the wrong type or a name that is not a field is refused', () => {
+        const b = bundle([action({ fields: [{ name: 'a', type: 'text', maxLength: 5 }] })], { primaryLink: { type: 'action', actionId: 'a1', values: { a: { from: 'row', field: 'title' } } } });
+        const out = buildSite(b);
+        expect(out.warnings.join('|')).toContain('action_row_field');
+        expect(out.files.find((f) => f.path === '/')!.content).not.toContain('name="a"');
+    });
+});

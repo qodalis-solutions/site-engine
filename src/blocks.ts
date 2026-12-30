@@ -940,6 +940,11 @@ const dataList: Renderer = (node, r, ctx, nested) => {
             href = token(ctx, f.name, 'url');
         }
     }
+    // a button on every row (an action whose values may come from the row)
+    const rowLink = r.link('rowAction');
+    ctx.rowInfo = info;
+    const rowBtn = rowLink && rowLink.type === 'action' && r.str('rowActionLabel') ? button(ctx, node.id, r.str('rowActionLabel'), rowLink, 'secondary', r.fa('rowActionLabel')) : '';
+    ctx.rowInfo = null;
     const aOpen = href ? `<a class="qs-dl-link" href="${href}">` : '';
     const aClose = href ? '</a>' : '';
 
@@ -964,9 +969,9 @@ const dataList: Renderer = (node, r, ctx, nested) => {
                 }
                 return `<td>${i === 0 && linkable ? aOpen + inner + aClose : inner}</td>`;
             })
-            .join('');
+            .join('') + (rowBtn ? `<td>${rowBtn}</td>` : '');
         body =
-            `<div class="qs-dl-scroll"><table class="qs-dl qs-dl-table"><thead><tr>${head}</tr></thead>` +
+            `<div class="qs-dl-scroll"><table class="qs-dl qs-dl-table"><thead><tr>${head}${rowBtn ? `<th scope="col"><span class="qs-sr">${esc(r.str('rowActionLabel'))}</span></th>` : ''}</tr></thead>` +
             `<tbody><!--qs:each--><tr>${cells}</tr><!--/qs:each--></tbody></table></div>`;
     } else {
         const media = image
@@ -975,7 +980,7 @@ const dataList: Renderer = (node, r, ctx, nested) => {
         const when = date ? ifField(date.name, `<p class="qs-dl-date">${token(ctx, date.name, 'date')}</p>`) : '';
         const summary = text ? ifField(text.name, `<div class="qs-dl-text">${dataValue(ctx, text)}</div>`) : '';
         const head = `<${itemTag} class="qs-dl-title">${aOpen}${dataValue(ctx, title as DataField)}${aClose}</${itemTag}>`;
-        body = `<ul class="qs-dl qs-dl-${layout}"><!--qs:each--><li class="qs-dl-item">${media}<div class="qs-dl-body">${when}${head}${summary}</div></li><!--/qs:each--></ul>`;
+        body = `<ul class="qs-dl qs-dl-${layout}"><!--qs:each--><li class="qs-dl-item">${media}<div class="qs-dl-body">${when}${head}${summary}${rowBtn}</div></li><!--/qs:each--></ul>`;
     }
 
     const filters = r.list('filters').map((f) => ({ field: f.str('field'), op: f.sel('op'), value: f.str('value') }));

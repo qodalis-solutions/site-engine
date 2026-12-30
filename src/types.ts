@@ -161,6 +161,9 @@ export interface Catalog {
     engineScripts?: Record<string, { address: string; sha256: string; body: string }>;
 }
 
+/** A value of an action link taken from the row of the data the button sits in (an item page, or a row of a `data-list`): the field's value when the page is filled. */
+export type RowValue = { from: 'row'; field: string };
+
 /**
  * Where a link goes. `action`: a button that starts something on the server ("Buttons that start a flow"): `actionId` is an entry of
  * `site.actions`, `values` the visitor-sendable values the action's `fields` allow. `placeholder` (no `actionId`) is a button a theme ships
@@ -169,7 +172,7 @@ export interface Catalog {
 export type LinkValue =
     | { type: 'page'; pageId: string }
     | { type: 'url'; url: string }
-    | { type: 'action'; actionId: string; values?: Record<string, string> }
+    | { type: 'action'; actionId: string; values?: Record<string, string | RowValue> }
     | { type: 'action'; placeholder: string };
 
 /** What the visitor of an action sees afterwards. */

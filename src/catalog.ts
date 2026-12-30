@@ -617,6 +617,8 @@ const blocks: BlockDefinition[] = [
             bool('paged', 'Split into pages'),
             str('heading', 'Heading', { tokens: false }),
             str('emptyText', 'Text when there are no rows', { maxLength: 200, tokens: false }),
+            str('rowActionLabel', 'Button on every row', { maxLength: 60, tokens: false }),
+            link('rowAction', 'Button on every row: link'),
         ],
     },
     {

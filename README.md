@@ -907,6 +907,11 @@ visitor without script), posts with `fetch` (`Accept: application/json`, no cred
 `redirect` only when it is a path of this site. Without the script the form posts the usual way (the server answers with a redirect) and **the confirmation question is not asked** (no inline script is
 allowed, so the engine cannot do better).
 
+**Values from a data row.** A value of an action link is text or `{ "from": "row", "field": "<field of the collection>" }`. Where the data is known (any button on an item page, and the
+button every `data-list` can write on its rows with `rowActionLabel` + `rowAction`) a row value is written as a hidden input holding the field's token (`value="{{title}}"`), which the data fill
+replaces and escapes like any token; only names in the action's `fields` are written, the field must be a `text` or `number` field of the data around the button (else the warning `action_row_field` and the input is
+left out), and the server applies the type and length limits on the press (the fill happens after the build, so the engine cannot).
+
 **Own blocks of a theme or a plugin.** `{{link f}}` of an action is empty and `{{#if f}}` is false for it (a link that cannot be an address); `{{button f}}` writes the form above for an action (its
 label is the action's `name`) and nothing for any other link. A theme writes `{{#if cta}}<a href="{{link cta}}">…</a>{{/if}}{{button cta}}`. `{{button f}}` stands in the content of an element, never in an
 attribute, `a`, `p`, `label`, `button` and the other elements that restrict their children (`button_in_restricted_element`).
@@ -974,7 +979,7 @@ belongs to the Console.
 - `warnings.json`: see "Parts". `theme.json` (46 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
 
 - `site-actions/validation.json` `[{ name, actions, pageIds?, errors: [{ path, code }] }]` (`validateSiteActions`); `links.json` `[{ name, link, actionIds, errors }]` (the link in the `primaryLink` of a `hero`, `validateDocument` with `refs.actionIds`);
-  `build.json` `[{ name, bundle, html, formsScript, warnings }]` (the page `/` byte for byte, whether the forms script file is written, and the warnings).
+  `build.json` `[{ name, bundle, html, formsScript, warnings }]` (one case has the buttons with row values: list, table, item page) (the page `/` byte for byte, whether the forms script file is written, and the warnings).
 - `site-theme/*.json` (from `scripts/site-theme-cases.ts`): `packages.json` `{ base: [{ path, text | base64 }], cases: [{ name, changes, errors, warnings? }] }`
   (the files of the example theme, and per case the changes to apply: a file with `text`/`base64` replaces or adds, `delete: true` removes,
   `append: true` adds even when the path exists; `errors` are `{ path, code }`, compared as sets; `warnings` only when present);

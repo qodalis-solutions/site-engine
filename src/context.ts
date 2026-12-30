@@ -60,6 +60,8 @@ export interface RenderCtx {
     rawIndex: Map<string, number>;
     /** The collection of the item page being rendered. */
     item: { id: string; info: CollectionInfo } | null;
+    /** The collection whose row a button being written belongs to (a row of a `data-list`); an item page uses `item`. */
+    rowInfo?: CollectionInfo | null;
 }
 
 /** A marker for a trusted fragment: the text is not escaped and is put in after the page is complete. */

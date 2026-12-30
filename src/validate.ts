@@ -1,4 +1,4 @@
-import { actionLink } from './site-actions';
+import { actionLink, actionValueOk } from './site-actions';
 import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableTooBig } from './table';
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES, MAX_SHARED_BLOCKS } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
@@ -569,8 +569,8 @@ function validateLink(ctx: Ctx, field: Field, value: unknown, path: string, bloc
             }
             if (value.values !== undefined) {
                 const v = value.values;
-                if (!isObject(v) || Object.keys(v).length > 10 || Object.entries(v).some(([k, x]) => !('values' in (actionLink({ type: 'action', actionId: 'a', values: { [k]: x } }) ?? {})))) {
-                    add(ctx, `${path}.values`, 'invalid_link', 'values are text for the names the action allows (at most 10, 500 characters each).', blockId);
+                if (!isObject(v) || Object.keys(v).length > 10 || Object.entries(v).some(([k, x]) => !actionValueOk(k, x))) {
+                    add(ctx, `${path}.values`, 'invalid_link', 'values are text (500 characters) or { from: "row", field } for the names the action allows (at most 10).', blockId);
                 }
             }
         } else if (typeof value.placeholder === 'string' && keys.every((k) => k === 'type' || k === 'placeholder')) {

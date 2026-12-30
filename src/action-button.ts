@@ -1,6 +1,6 @@
 import { actionLink } from './site-actions';
 import { esc } from './html';
-import type { RenderCtx } from './context';
+import { token, type RenderCtx } from './context';
 import type { LinkValue, SiteAction } from './types';
 
 /** A route path the host serves: one leading `/`, no backslash, no white space or control character. */
@@ -44,12 +44,24 @@ export function actionButton(ctx: RenderCtx, blockId: string | null, label: stri
     if (!action.enabled || !action.flowId || base === null) {
         return disabled;
     }
-    const hidden = (action.fields ?? [])
-        .filter((f) => target.values && Object.prototype.hasOwnProperty.call(target.values, f.name))
-        .map((f) => ({ f, v: (target.values as Record<string, string>)[f.name] }))
-        .filter(({ f, v }) => [...v].length <= f.maxLength && (f.type === 'text' || /^-?\d{1,15}(?:\.\d{1,9})?$/.test(v)))
-        .map(({ f, v }) => `<input type="hidden" name="${esc(f.name)}" value="${esc(v)}">`)
-        .join('');
+    const info = ctx.rowInfo ?? ctx.item?.info ?? null;
+    let hidden = '';
+    for (const f of action.fields ?? []) {
+        const v = target.values && Object.prototype.hasOwnProperty.call(target.values, f.name) ? target.values[f.name] : undefined;
+        if (typeof v === 'string') {
+            if ([...v].length <= f.maxLength && (f.type === 'text' || /^-?\d{1,15}(?:\.\d{1,9})?$/.test(v))) {
+                hidden += `<input type="hidden" name="${esc(f.name)}" value="${esc(v)}">`;
+            }
+        } else if (v) {
+            // the value of a field of the current row: written as a token the data fill replaces (escaped there); the server applies the limits on the press
+            const col = info?.fields.find((c) => c.name === v.field);
+            if (!col || (col.type !== 'text' && col.type !== 'number')) {
+                ctx.warnings.push(`action_row_field: a button of the action ${action.id} takes ${f.name} from "${v.field}", which is not a text or number field of the data around the button: it is not sent`);
+            } else {
+                hidden += `<input type="hidden" name="${esc(f.name)}" value="${token(ctx, col.name)}">`;
+            }
+        }
+    }
     const confirm = action.confirm ? ` data-qs-confirm="${esc(action.confirm)}"` : '';
     const texts = ` data-qs-ok="${esc(successMessage(action))}" data-qs-fail="${esc(action.failure ?? '')}"`;
     return (
