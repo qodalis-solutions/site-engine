@@ -356,6 +356,83 @@ export function validationCases(): ValidationCase[] {
     add({ name: 'invalid_link: a url with DEL', document: doc(block('b1', 'image', { image: 'M1', link: url('https://example.org/a\u007fb') })), errors: [e('blocks[0].settings.link.url', 'invalid_link')] });
     add({ name: 'invalid_link: a leading space', document: doc(block('b1', 'image', { image: 'M1', link: url(' /a') })), errors: [e('blocks[0].settings.link.url', 'invalid_link')] });
 
+
+    // present-but-null, links, refs, numbers and entries that are not blocks (pinned edge cases)
+    const withKey = (b: BlockNode, key: string, v: unknown): BlockNode => ({ ...b, [key]: v } as unknown as BlockNode);
+    add({ name: 'null: hideOn null is present and invalid', document: doc(withKey(block('a', 'spacer'), 'hideOn', null)), errors: [e('blocks[0].hideOn', 'invalid_type')] });
+    add({ name: 'null: children null on a leaf is present and invalid (invalid_type, not not_container)', document: doc(withKey(block('a', 'spacer'), 'children', null)), errors: [e('blocks[0].children', 'invalid_type')] });
+    add({ name: 'null: children null on a container is present and invalid', document: doc(withKey(block('a', 'section'), 'children', null)), errors: [e('blocks[0].children', 'invalid_type')] });
+    add({ name: 'null: settings null', document: { version: 1, blocks: [{ id: 'a', type: 'spacer', settings: null }] }, errors: [e('blocks[0].settings', 'invalid_document')] });
+    add({ name: 'null: an unknown key may be null', document: doc(withKey(block('a', 'spacer'), 'extra', null)), errors: [] });
+
+    add(linkCase('link: a missing type is invalid_type at .type', { url: '/a' }, [e('blocks[0].settings.link.type', 'invalid_type')]));
+    add(linkCase('link: type null is invalid_type at .type', { type: null, url: '/a' }, [e('blocks[0].settings.link.type', 'invalid_type')]));
+    add(linkCase('link: a url link without a url is invalid_link at .url', { type: 'url' }, [e('blocks[0].settings.link.url', 'invalid_link')]));
+    add(linkCase('link: a page link with a numeric page id is invalid_link', { type: 'page', pageId: 5 }, [e('blocks[0].settings.link.pageId', 'invalid_link')]));
+    add(linkCase('link: invalid and over 2000 code points is only invalid_link', url('javascript:' + rep('a', 2100)), [e('blocks[0].settings.link.url', 'invalid_link')]));
+    add(linkCase('link: valid and over 2000 code points is too_long', url('/' + rep('a', 2000)), [e('blocks[0].settings.link.url', 'too_long')]));
+    add(linkCase('link: exactly 2000 code points is valid', url('/' + rep('a', 1999)), []));
+    add({
+        name: 'unknown_page: the path ends in .link.pageId, also in a list item',
+        document: doc(block('a', 'cards', { items: [{ title: 'x', link: page('P1') }, { title: 'y', link: page('P9') }] })),
+        refs: { mediaIds: [], formIds: [], pageIds: ['P1'] },
+        errors: [e('blocks[0].settings.items[1].link.pageId', 'unknown_page')],
+    });
+    add({
+        name: 'unknown_page is not reported for a page link that is invalid_link',
+        document: doc(block('a', 'image', { image: 'M1', link: { type: 'page', pageId: '' } })),
+        refs: { mediaIds: ['M1'], formIds: [], pageIds: [] },
+        errors: [e('blocks[0].settings.link.pageId', 'invalid_link')],
+    });
+
+    // refs with missing kinds: a missing kind is an empty list (every id of that kind is unknown)
+    const partial = (name: string, refs: unknown, errors: ValidationCase['errors']) =>
+        add({
+            name,
+            document: doc(block('a', 'image', { image: 'M1' }), block('b', 'form', { form: 'F1' }), block('c', 'image', { image: 'M1', link: page('P1') })),
+            refs: refs as ValidationCase['refs'],
+            errors,
+        });
+    partial('refs: only mediaIds, the form and page kinds are empty lists', { mediaIds: ['M1'] }, [e('blocks[1].settings.form', 'unknown_form'), e('blocks[2].settings.link.pageId', 'unknown_page')]);
+    partial('refs: only formIds and pageIds, media is an empty list', { formIds: ['F1'], pageIds: ['P1'] }, [e('blocks[0].settings.image', 'unknown_media'), e('blocks[2].settings.image', 'unknown_media')]);
+    partial('refs: an empty object is the same as three empty lists', {}, [e('blocks[0].settings.image', 'unknown_media'), e('blocks[1].settings.form', 'unknown_form'), e('blocks[2].settings.image', 'unknown_media'), e('blocks[2].settings.link.pageId', 'unknown_page')]);
+    partial('refs: all three kinds', { mediaIds: ['M1'], formIds: ['F1'], pageIds: ['P1'] }, []);
+
+    // entries that are not blocks
+    add({ name: 'entry: null in blocks', document: { version: 1, blocks: [null] }, errors: [e('blocks[0]', 'invalid_document')] });
+    add({ name: 'entry: a string in blocks', document: { version: 1, blocks: ['x'] }, errors: [e('blocks[0]', 'invalid_document')] });
+    add({ name: 'entry: a list in blocks', document: { version: 1, blocks: [[]] }, errors: [e('blocks[0]', 'invalid_document')] });
+    add({
+        name: 'entry: several, with valid blocks between them',
+        document: { version: 1, blocks: [null, block('a', 'spacer'), 5, block('b', 'spacer'), true] },
+        errors: [e('blocks[0]', 'invalid_document'), e('blocks[2]', 'invalid_document'), e('blocks[4]', 'invalid_document')],
+    });
+    add({
+        name: 'entry: null, string and list in the children of a container',
+        document: doc(block('a', 'section', {}, [null, 'x', [], block('b', 'spacer')] as unknown as BlockNode[])),
+        errors: [e('blocks[0].children[0]', 'invalid_document'), e('blocks[0].children[1]', 'invalid_document'), e('blocks[0].children[2]', 'invalid_document')],
+    });
+    add({
+        name: 'entry: children of a leaf are not looked at, only not_container is reported',
+        document: doc(block('a', 'spacer', {}, [null] as unknown as BlockNode[])),
+        errors: [e('blocks[0].children', 'not_container')],
+    });
+    add({
+        name: 'entry: an entry that is not a block counts toward the 300 blocks (300 blocks and a null)',
+        document: { version: 1, blocks: [...Array.from({ length: 300 }, (_, i) => block(`s${i}`, 'spacer')), null] },
+        errors: [e('blocks', 'too_many_blocks')],
+    });
+    add({
+        name: 'entry: nulls in children count too (a section and 300 nulls)',
+        document: doc(block('a', 'section', {}, Array.from({ length: 300 }, () => null) as unknown as BlockNode[])),
+        errors: [e('blocks', 'too_many_blocks')],
+    });
+    add({
+        name: 'entry: 299 blocks and one null is exactly 300 and is checked',
+        document: { version: 1, blocks: [...Array.from({ length: 299 }, (_, i) => block(`s${i}`, 'spacer')), null] },
+        errors: [e('blocks[299]', 'invalid_document')],
+    });
+
     // custom catalogue: number, required lists, maxLength, allowedChildren
     const c = (name: string, document: unknown, errors: ValidationCase['errors']) =>
         add({ name: `catalog: ${name}`, document, catalog: custom, errors });
@@ -365,6 +442,11 @@ export function validationCases(): ValidationCase[] {
     c('number above max', doc(leaf('a', { n: 11 })), [e('blocks[0].settings.n', 'out_of_range')]);
     c('number given text', doc(leaf('a', { n: '5' })), [e('blocks[0].settings.n', 'invalid_type')]);
     c('number given a boolean', doc(leaf('a', { n: true })), [e('blocks[0].settings.n', 'invalid_type')]);
+    c('number given a numeric string is invalid_type', doc(leaf('a', { n: '5' }), leaf('b', { free: '1' })), [e('blocks[0].settings.n', 'invalid_type'), e('blocks[1].settings.free', 'invalid_type')]);
+    c('number has no integer rule: 2.5 is valid', doc(leaf('a', { n: 2.5 })), []);
+    c('number: a huge finite value is out_of_range (max 10)', doc(leaf('a', { n: 1e300 })), [e('blocks[0].settings.n', 'out_of_range')]);
+    c('number: a huge finite value is valid without a max', doc(leaf('a', { free: 1e300 })), []);
+    c('number: the empty string is absent', doc(leaf('a', { n: '' })), []);
     c('number zero is a value, not absent', doc(leaf('a', { free: 0 })), []);
     c('required number missing', doc(block('a', 'leaf', { rows: [{ name: 'a' }] })), [e('blocks[0].settings.free', 'required')]);
     c('required list missing', doc(block('a', 'leaf', { free: 1 })), [e('blocks[0].settings.rows', 'required')]);

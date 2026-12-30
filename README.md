@@ -164,18 +164,18 @@ document; inside a link `...settings.link.url`, `...settings.link.pageId`, `...s
 
 In this order:
 
-1. Not an object → `invalid_document` at the block's path, nothing else for it.
+1. Not an object (`null`, a string, a number, a boolean, a list) → `invalid_document` at the block's path (`blocks[i]` or `...children[k]`), nothing else for it. Such an entry still counts as one of the 300 blocks. The children of a leaf are never looked at, so `[null]` there is only `not_container`.
 2. `id` not a string matching `^[A-Za-z0-9_-]{1,32}$` → `invalid_id` at `.id`. A valid id already used by an earlier
    block (document order, parents before children) → `duplicate_id` at `.id`. Invalid ids are not remembered.
 3. `type` not a string of the catalogue → `unknown_block` at `.type`, and **nothing else is checked for the block**
    (neither settings nor children).
 4. When the block is a child: not in the parent's `allowedChildren`, or, when the parent has none, the type is
    `section` → `child_not_allowed` at `.type` (the block is still validated).
-5. `hideOn` present: not an array → `invalid_type` at `.hideOn`; each entry not `mobile`, `tablet` or `desktop` →
+5. `hideOn` present (any value but a missing key, **`null` included**): not an array → `invalid_type` at `.hideOn`; each entry not `mobile`, `tablet` or `desktop` →
    `invalid_option` at `.hideOn[k]`.
 6. `settings` not an object → `invalid_document` at `.settings`. Else every field of the catalogue, in catalogue
    order, at `.settings.<name>`. Keys the catalogue does not define are ignored.
-7. `children` present: not an array → `invalid_type` at `.children`; empty → fine; non-empty and the block is not a
+7. `children` present (**`null` included**, on a leaf as well as on a container): not an array → `invalid_type` at `.children` (also on a leaf: `not_container` is only for a list); empty → fine; non-empty and the block is not a
    `container` → `not_container` at `.children` (children not checked); non-empty at depth 3 → `too_deep` at
    `.children` (children not checked); otherwise each child is validated as a block at depth + 1, path
    `.children[k]`.
@@ -195,10 +195,22 @@ In this order:
 | `link` | see below |
 | `list` | an array (else `invalid_type`) of at most `maxItems` items, default 24 (else `too_many_items`, items not checked); each item an object (else `invalid_type` at `[i]`) whose `itemFields` are checked in order at `[i].<name>` |
 
-**Links.** Not an object → `invalid_type`. `type: 'page'`: `pageId` must be a non-empty string (else `invalid_link`
-at `.pageId`); with `refs`, in `pageIds` (else `unknown_page`). `type: 'url'`: `url` must be a string that is a valid
-address (else `invalid_link` at `.url`), and at most 2000 code points (else `too_long` at `.url`). Any other
-`type` → `invalid_type` at `.type`.
+**Links.** Not an object → `invalid_type` at the link. Then by `type`: `'page'`: `pageId` must be a non-empty string
+(else `invalid_link` at `.pageId`); with `refs`, in `pageIds` (else `unknown_page`, path `<link path>.pageId`, e.g.
+`blocks[0].settings.items[1].link.pageId`; not reported when `pageId` is already `invalid_link`). `'url'`: `url`
+must be a string that is a valid address (else `invalid_link` at `.url`, also when it is missing); only a *valid*
+address is then checked for length: more than 2000 code points → `too_long` at `.url` (so an address that is both
+invalid and too long is just `invalid_link`; exactly 2000 is fine). Any other `type`, **a missing or `null` one
+included** → `invalid_type` at `.type`.
+
+**Numbers.** A JSON number only (a numeric string like `"5"`, a boolean or `null`-less non-number is `invalid_type`;
+`''` is absent). There is no integer rule: `2.5` is valid unless `min`/`max` say otherwise. A huge finite value such as
+`1e300` is compared like any other (`out_of_range` above `max`). Non-finite values (`1e999`, `NaN`) cannot be written
+in JSON and are not pinned; treat a number that overflows to infinity as `invalid_type`.
+
+**Refs.** `refs` switches the `unknown_*` checks on. A kind missing from a `refs` object (`mediaIds`, `formIds` or
+`pageIds` absent or `null`) is an **empty list**: every id of that kind is unknown. Only a missing `refs` skips the
+checks.
 
 A valid address (so `#` and `/` alone are valid; U+2028 and U+00A0 inside are fine) contains no character at or below U+0020 and no U+007F, and: starts with `#`; or starts with `/` and
 the next character is neither `/` nor `\`; or starts, in any letter case, with `http://`, `https://`, `mailto:` or
@@ -212,13 +224,20 @@ the next character is neither `/` nor `\`; or starts, in any letter case, with `
 
 ### Normalization (run it before validating)
 
-Servers run `normalizeDocument` first and validate its result. For every block of a catalogue type the `settings`
-keep only the keys of the catalogue's fields (list rows only the keys of `itemFields`; everything inside a value,
-for instance a link object, is kept as is); other keys of a block (`id`, `type`, `hideOn`, `children`, ...) are kept
-and `children` are normalized the same way; a block of an unknown type keeps its settings. Every string (values and
-keys) loses its NUL characters (U+0000), which happens before any check, so `"sma\u0000ll"` is the valid option
-`small`. The keys `__proto__`, `constructor` and `prototype` are never copied, at any level. Nothing else is
-changed: invalid values stay for the validator. `vectors/normalize.json` pins this.
+Servers run `normalizeDocument` first and validate its result. It has two steps, in this order:
+
+1. **Clean.** Every string (values, and every object key at every level, block `id` and `type` included) loses its
+   NUL characters (U+0000). A key is cleaned first and the cleaned key is then checked: `__proto__`, `constructor`
+   and `prototype` are never copied, at any level (so `"__pro\u0000to__"` is dropped too). Keys are repaired, not
+   dropped: `"ti\u0000tle"` is the key `title`; when two keys become equal the **later one in the input's key order
+   wins**. So `"sma\u0000ll"` is the valid option `small` and `"he\u0000ro"` is the block type `hero`.
+2. **Pick.** For every block of a catalogue type (decided by the cleaned `type`) the `settings` keep only the keys of
+   the catalogue's fields (list rows only the keys of `itemFields`; everything inside a value, for instance a link
+   object, is kept as is). Other keys of a block (`id`, `type`, `hideOn`, `children`, unknown ones) are kept, and
+   `children` are normalized the same way; a block of an unknown type keeps all its settings.
+
+Nothing else is changed: invalid values stay for the validator. `vectors/normalize.json` pins all of this
+(the order of keys in those files matters for the "later key wins" cases).
 
 ### Themes
 
@@ -232,7 +251,7 @@ changed: invalid values stay for the validator. `vectors/normalize.json` pins th
 
 `vectors/` is committed and shipped in the package.
 
-- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 160+ cases: every code, every
+- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 180+ cases: every code, every
   field type, containers and nesting, refs present and absent, valid documents (each template and one of every
   block). A case without `catalog` runs against `dist/catalog.json`; the few with `catalog` carry their own (to test
   `number`, required lists and `allowedChildren`, which the standard catalogue does not use). Compare `path` and
