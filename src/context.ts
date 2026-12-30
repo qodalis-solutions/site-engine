@@ -18,6 +18,11 @@ export interface RenderCtx {
     scopeCounter: number;
     /** Blocks rendered so far on this page (parts included), against `MAX_RENDERED_BLOCKS`. */
     rendered: number;
+    /** `header` or `footer` while the chrome of the page renders, else null: names its navigation landmarks. */
+    chrome: 'header' | 'footer' | null;
+    /** How often each navigation name has been used on this page; a repeat gets a number so landmarks stay distinct. */
+    navNames: Map<string, number>;
+    carousels: number;
     budgetWarned: boolean;
     /** How often each shared part has been used on this page. */
     sharedUses: Map<string, number>;

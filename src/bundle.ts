@@ -110,6 +110,7 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
     const menusIn = own(input, 'menus');
     const menus = (Array.isArray(menusIn) ? menusIn : []).filter(isObject).map((m) => ({
         id: str(m, 'id'),
+        ...(typeof own(m, 'name') === 'string' && own(m, 'name') !== '' ? { name: [...(own(m, 'name') as string)].slice(0, 80).join('') } : {}),
         items: (Array.isArray(own(m, 'items')) ? (own(m, 'items') as unknown[]) : []) as MenuItem[],
     }));
 

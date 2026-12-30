@@ -85,7 +85,9 @@ function builtinFooter(ctx: RenderCtx): BlockNode[] {
     const site = ctx.bundle.site;
     const text = typeof site.footerText === 'string' ? site.footerText.trim() : '';
     const before = ctx.warnings.length;
+    const names = new Map(ctx.navNames);
     const hasMenu = !!site.footerMenuId && menuHtml(ctx, site.footerMenuId, 'inline') !== '';
+    ctx.navNames = names;
     ctx.warnings.length = before;
     const children: BlockNode[] = [];
     const title = typeof site.title === 'string' ? site.title.trim() : '';
@@ -119,6 +121,7 @@ function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
     const savedScope = ctx.scope;
     const savedFirst = ctx.firstImage;
     ctx.scope = kind === 'header' ? 'h' : 'f';
+    ctx.chrome = kind;
     ctx.part = 'shared';
     ctx.partId = part ? part.id : null;
     ctx.firstImage = false;
@@ -127,6 +130,7 @@ function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
     ctx.scope = savedScope;
     ctx.part = null;
     ctx.partId = null;
+    ctx.chrome = null;
     ctx.builtin = false;
     ctx.firstImage = savedFirst;
     if (inner === '') {
@@ -207,6 +211,9 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         scope: '',
         scopeCounter: 0,
         rendered: 0,
+        chrome: null,
+        navNames: new Map(),
+        carousels: 0,
         budgetWarned: false,
         part: null,
         builtin: false,

@@ -8,8 +8,9 @@ import { siteTexts } from './i18n';
 import { renderMarkdown } from './markdown';
 import type { BlockDefinition, BlockNode, CollectionFieldType, CollectionInfo, FormField, LinkValue } from './types';
 import { isValidAnchor } from './links';
+import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableLines, tableTooBig } from './table';
 import { menuHtml } from './menu';
-import { DEFAULT_STYLES, styleClasses } from './styles';
+import { styleClasses } from './styles';
 import { isObject } from './util';
 import { validateDocument } from './validate';
 
@@ -29,7 +30,7 @@ function open(
     classes: Array<string | false | undefined>,
     anchor = '',
 ): string {
-    const use = styleClasses(node, ctx.defs.get(node.type)?.styles ?? DEFAULT_STYLES);
+    const use = styleClasses(node, ctx.defs.get(node.type)?.styles ?? []);
     use.classes.forEach((c) => ctx.styleUsed.add(c));
     use.media.forEach((m) => ctx.styleMedia.add(m));
     use.palette.forEach((p) => ctx.stylePalette.add(p));
@@ -495,10 +496,15 @@ const quote: Renderer = (node, r, ctx, nested) => {
 
 const table: Renderer = (node, r, ctx, nested) => {
     const caption = r.str('caption');
+    const body = r.str('body');
+    if (tableTooBig(body)) {
+        warn(ctx, node.id, `the table has more than ${MAX_TABLE_ROWS} rows or ${MAX_TABLE_COLUMNS} columns and is left out`);
+        return '';
+    }
     return (
         open('figure', node, ctx, nested, [r.bool('striped') && 'qs-tbl-striped', r.bool('stickyHeader') && 'qs-tbl-sticky']) +
         (caption ? `<figcaption class="qs-tbl-caption"${r.fa('caption')}>${esc(caption)}</figcaption>` : '') +
-        prose(ctx, r.str('body'), 'qs-tbl') +
+        prose(ctx, tableLines(body).join('\n'), 'qs-tbl') +
         '</figure>'
     );
 };
@@ -539,7 +545,7 @@ const carousel: Renderer = (node, r, ctx, nested) => {
             (t || text ? `<figcaption>${t ? `<strong class="qs-slide-title"${it.fa('title')}>${t}</strong>` : ''}${text ? `<span class="qs-slide-text"${it.fa('text')}>${esc(text)}</span>` : ''}</figcaption>` : '') +
             '</figure></li>';
     }
-    const label = esc(siteTexts(ctx.bundle.site.language).carousel);
+    const label = esc(`${siteTexts(ctx.bundle.site.language).carousel} ${++ctx.carousels}`);
     return (
         open('div', node, ctx, nested, [`qs-cv-${r.sel('perView')}`, `qs-as-${r.sel('aspect')}`]) +
         `<div class="qs-car" role="region" aria-roledescription="carousel" aria-label="${label}" tabindex="0"><ul class="qs-car-track">${slides}</ul></div></div>`
@@ -1020,7 +1026,7 @@ function missingText(def: BlockDefinition, r: Reader, added: string[]): string {
 /** Renders one block node (any input shape: invalid nodes are skipped with a warning). In preview mode a block that renders nothing gets a placeholder, so every block has an element with `data-block-id`. */
 export function renderBlock(node: unknown, ctx: RenderCtx, nested: boolean, depth: number): string {
     const html = renderBlockHtml(node, ctx, nested, depth);
-    if (ctx.capture && ctx.captured === null && isObject(node) && node.id === ctx.capture.id && ctx.partId === ctx.capture.partId) {
+    if (ctx.capture && ctx.captured === null && isObject(node) && node.id === ctx.capture.id && ctx.partId === ctx.capture.partId && !ctx.builtin) {
         ctx.captured = html;
     }
     return html;

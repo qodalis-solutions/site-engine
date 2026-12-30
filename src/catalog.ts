@@ -435,7 +435,7 @@ const blocks: BlockDefinition[] = [
         category: 'content',
         fields: [
             str('caption', 'Caption'),
-            md('body', 'Table (a Markdown table)', { required: true }),
+            md('body', 'Table (a Markdown table)', { required: true, table: true }),
             bool('striped', 'Striped rows'),
             bool('stickyHeader', 'Keep the header row visible'),
         ],

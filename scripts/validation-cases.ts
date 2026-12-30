@@ -226,6 +226,16 @@ export function validationCases(): ValidationCase[] {
     add({ name: 'too_many_shared: nested shared blocks count too, the error comes before the block errors', document: doc(block('c', 'container', {}, shared(21)), block('x', 'hero', {})), refs: sharedRefs, errors: [e('blocks', 'too_many_shared'), e('blocks[1].settings.title', 'required')] });
     add({ name: 'too_many_shared: 21 shared blocks in a part document (too_many_shared and shared_in_part)', document: doc(...shared(21)), refs: sharedRefs, page: { part: 'header' }, errors: [e('blocks', 'too_many_shared'), ...Array.from({ length: 21 }, (_, i) => e(`blocks[${i}].type`, 'shared_in_part'))] });
 
+    const tbl = (body: string, errors: ValidationCase['errors'], name: string) => add({ name: `table: ${name}`, document: doc(block('t', 'table', { body })), errors });
+    tbl('| a | b |\n|---|---|\n' + Array.from({ length: 100 }, (_, i) => `| ${i} | x |`).join('\n'), [], '100 rows are valid');
+    tbl('| a | b |\n|---|---|\n' + Array.from({ length: 101 }, (_, i) => `| ${i} | x |`).join('\n'), [e('blocks[0].settings.body', 'too_many_items')], '101 rows');
+    tbl(`|${Array.from({ length: 12 }, () => ' a ').join('|')}|\n|${Array.from({ length: 12 }, () => '---').join('|')}|\n|${Array.from({ length: 12 }, () => ' 1 ').join('|')}|`, [], '12 columns with outer pipes');
+    tbl(`${Array.from({ length: 13 }, () => 'a').join('|')}\n${Array.from({ length: 13 }, () => '-').join('|')}\n${Array.from({ length: 13 }, () => '1').join('|')}`, [e('blocks[0].settings.body', 'too_many_items')], '13 columns without outer pipes');
+    tbl(`${Array.from({ length: 12 }, () => 'a').join('|')}\n${Array.from({ length: 12 }, () => '-').join('|')}\n${Array.from({ length: 11 }, () => '1').join('|')}\\|1`, [], 'an escaped pipe is no cell border');
+    tbl('| a |\n|---|\nplain paragraph\n\n| 1 |', [], 'lines without a pipe are not rows');
+    add({ name: 'invalid_id: builtin- is reserved', document: doc(block('builtin-x', 'spacer'), block('Builtin-x', 'spacer'), block('builtin', 'spacer')), errors: [e('blocks[0].id', 'invalid_id')] });
+    add({ name: 'invalid_id: the reserved id is not remembered as used', document: doc(block('builtin-a', 'spacer'), block('builtin-a', 'spacer')), errors: [e('blocks[0].id', 'invalid_id'), e('blocks[1].id', 'invalid_id')] });
+
     // required
     add({ name: 'required: string missing', document: doc(block('a', 'hero')), errors: [e('blocks[0].settings.title', 'required')] });
     add({ name: 'required: empty string', document: doc(block('a', 'hero', { title: '' })), errors: [e('blocks[0].settings.title', 'required')] });
@@ -657,6 +667,7 @@ export function validationCases(): ValidationCase[] {
     // custom catalogue: number, required lists, maxLength, allowedChildren
     const c = (name: string, document: unknown, errors: ValidationCase['errors']) =>
         add({ name: `catalog: ${name}`, document, catalog: custom, errors });
+    c('a block of a catalogue without `styles` allows no style key at all', doc({ ...leaf('a', { n: 5 }), style: { base: { marginTop: 'lg' } } } as never), [e('blocks[0].style.base.marginTop', 'unknown_style')]);
     c('number in range', doc(leaf('a', { n: 5 })), []);
     c('number at the limits', doc(leaf('a', { n: 1 }), leaf('b', { n: 10 })), []);
     c('number below min', doc(leaf('a', { n: 0 })), [e('blocks[0].settings.n', 'out_of_range')]);

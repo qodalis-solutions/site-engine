@@ -1,3 +1,4 @@
+import { MAX_TABLE_COLUMNS, MAX_TABLE_ROWS, tableTooBig } from './table';
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES, MAX_SHARED_BLOCKS } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
 import { BREAKPOINTS, STYLE_SPEC, styleValueOk } from './styles';
@@ -161,14 +162,14 @@ function validateBlock(
         return;
     }
     let blockId: string | undefined;
-    if (typeof node.id === 'string' && ID_PATTERN.test(node.id)) {
+    if (typeof node.id === 'string' && ID_PATTERN.test(node.id) && !node.id.startsWith('builtin-')) {
         blockId = node.id;
         if (ctx.ids.has(node.id)) {
             add(ctx, `${path}.id`, 'duplicate_id', `The block id "${node.id}" is used twice.`, blockId);
         }
         ctx.ids.add(node.id);
     } else {
-        add(ctx, `${path}.id`, 'invalid_id', 'A block id has 1 to 32 characters of A-Z, a-z, 0-9, _ and -.');
+        add(ctx, `${path}.id`, 'invalid_id', 'A block id has 1 to 32 characters of A-Z, a-z, 0-9, _ and -, and does not start with "builtin-".');
     }
 
     const def = typeof node.type === 'string' ? ctx.catalog.get(node.type) : undefined;
@@ -250,7 +251,7 @@ function validateStyle(ctx: Ctx, style: unknown, path: string, def: BlockDefinit
         add(ctx, path, 'invalid_type', 'The style must be an object.', blockId);
         return;
     }
-    const allowed = def.styles ?? Object.keys(STYLE_SPEC);
+    const allowed = def.styles ?? [];
     for (const bp of Object.keys(style)) {
         if (!(BREAKPOINTS as readonly string[]).includes(bp)) {
             add(ctx, `${path}.${bp}`, 'unknown_style', 'A style has base, tablet and mobile.', blockId);
@@ -350,6 +351,9 @@ function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blo
             if (codePointLength(value) > max) {
                 add(ctx, path, 'too_long', `${field.label} has at most ${max} characters.`, blockId);
                 return;
+            }
+            if (field.table && tableTooBig(value)) {
+                add(ctx, path, 'too_many_items', `${field.label} has at most ${MAX_TABLE_ROWS} rows and ${MAX_TABLE_COLUMNS} columns.`, blockId);
             }
             return;
         }

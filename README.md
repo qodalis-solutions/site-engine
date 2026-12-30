@@ -122,6 +122,7 @@ Limits: 500 blocks in all (nested ones count), nesting depth 6 (a `section`, the
 |---|---|---|
 | blocks in a document | 500 | `too_many_blocks` |
 | nesting depth (a part's document counts from its own root: its first level is depth 1 wherever the `shared` block stands) | 6 | `too_deep` |
+| rows and columns of a `table` block (counted over the lines holding a `|`; over the limit: `too_many_items` at the body, and a build leaves the table out with a warning) | 100 rows, 12 columns | only the lines with a `|` are rendered |
 | `shared` blocks in one document | 20 | `too_many_shared` at `blocks` (the other errors are still reported) |
 | blocks rendered on one page, the blocks of its header, footer and shared parts included | 2000 | the rest is left out, one warning per page: `Page <path>: page_too_large: ...` (`vectors/warnings.json`) |
 
@@ -308,6 +309,7 @@ the order scheme, buttons, shadow, density, headingWeight, palette, fonts: `inva
 is given the media ids (not checked without it). A palette colour is used in styles as `palette:<id>` and is written as
 `--qs-pal-<id>` and `--qs-pal-<id>-on` (black or white, whichever reads better) in the light set and in the dark set.
 The presets `midnight` and `mono` have `scheme: 'dark'`, so they are dark for every visitor; every pair of presets differs in at least two non-colour tokens (tested).
+A custom catalogue block without `styles` allows no style key at all, in validation and in rendering.
 `vectors/theme.json` pins all of this (`{ name, theme, mediaIds?, errors }`).
 
 **Custom fonts** are written as `@font-face{font-family:"<family>";src:url("<media address>") format("woff2");font-display:swap}` at
@@ -539,6 +541,10 @@ and a background image is a rule with the media address.
 `npx tsx scripts/look.ts <outDir>` writes, for every theme preset, three pages with `renderPreview` and the pictures they use (generated SVG files in `<outDir>/look-media/`, made relative to the page; `loading="lazy"` is dropped so full-page screenshots show every picture): `<preset>-showcase.html` (one long marketing page of a fictional product, composed with the new blocks: header part, banner, hero, logos, features, steps, stats, tabs, pricing, testimonials, faq, cta and a footer part with menu and social links), `<preset>-landing.html` (the `landing` template with the built-in header menu and footer) and `<preset>-designs.html` (every block in every design with realistic content, each preceded by a label naming block and variant), plus an `index.html`. The content is in `scripts/look-content.ts`.
 
 **Columns never exceed the items.** In `cards`, `features`, `testimonials`, `team`, `stats` and `gallery` the column count is the setting but at most the number of items, and a single item is centred (max width 32 rem), so a lone testimonial or card does not leave half a row empty.
+
+**Parts of the bundle.** `bundle.parts` holds only `header`, `footer` and `shared` parts. Snippets and page templates are library items that the servers and the Console keep and never send to the engine (`validateParts` refuses any other kind with `invalid_option`, and `buildSite` skips it with a warning). Block ids starting with `builtin-` are reserved for the built-in header and footer: validation refuses them (`invalid_id`), and `renderPreviewBlock` without `partId` only returns a block of the page itself.
+
+**Navigation names.** Every `<nav>` of a page has its own accessible name: the header's menu is "Main", the footer's "Footer", other menu blocks are named by their menu (`menus[].name`, else its id); a name already used on the page gets a number (`Main 2`). Carousels are "Carousel 1", "Carousel 2" in the language of the site.
 
 **Element ids.** Tab sets write ids that no anchor and no other block can equal: `qs_t_<scope>_<block id>_<n>` and the radio group `qs_t_<scope>_<block id>_g`, where the scope is `p` (the page), `h` (header), `f` (footer) or `s<n>` (the n-th use of a shared part on the page). Anchors are `[a-z0-9-]` and never hold `_`. An author anchor inside a shared part is written on the first use only; later uses of the part on the same page leave it out.
 

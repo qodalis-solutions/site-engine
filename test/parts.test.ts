@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { partsCases } from '../scripts/parts-cases';
 import { partsVectorFile } from '../scripts/vector-files';
 import { block, doc, makeBundle, makePage, MEDIA, url } from '../scripts/fixtures';
-import { buildSite, catalog, renderPreview, validateChrome, validateDocument, validateParts } from '../src';
+import { buildSite, catalog, renderPreview, renderPreviewBlock, validateChrome, validateDocument, validateParts } from '../src';
 import type { BundlePart, SiteBundle } from '../src';
 import { assertSafeHtml } from './helpers';
 
@@ -256,5 +256,39 @@ describe('the 404 page', () => {
         const css = buildSite(b).files.find((f) => f.path.endsWith('.css'))!.content;
         expect(css).toContain('.qs-container-block');
         expect(css).toContain('.qs-menu-block');
+    });
+});
+
+describe('review fixes: landmarks, tables, reserved ids', () => {
+    const labels = (html: string) => [...html.matchAll(/<nav[^>]* aria-label="([^"]+)"/g)].map((m) => m[1]);
+    it('repeated navigation landmarks get distinct names; header is Main, footer is Footer', () => {
+        const page = doc(block('m1', 'menu', { menu: 'MENU1', layout: 'bar' }), block('m2', 'menu', { menu: 'MENU1', layout: 'bar' }), block('m3', 'menu', { menu: 'MENU1', layout: 'vertical' }), block('c1', 'carousel', { items: [{ image: 'M1' }] }), block('c2', 'carousel', { items: [{ image: 'M1' }] }));
+        const b = withParts([makePage('P1', '/', 'Home', page), makePage('P2', '/about', 'About', doc())], { header: null, footer: null, footerMenuId: 'MENU1' });
+        const html = at(b, '/');
+        const names = labels(html);
+        // header: Main (desktop and mobile of the one menu), the page's three menu blocks, the footer
+        expect(names.filter((n) => n === 'Main')).toHaveLength(2);
+        const distinctPerMenu = [...new Set(names)];
+        expect(distinctPerMenu).toEqual(expect.arrayContaining(['Main', 'MENU1', 'MENU1 2', 'MENU1 3', 'Footer']));
+        expect(html).toContain('aria-label="Carousel 1"');
+        expect(html).toContain('aria-label="Carousel 2"');
+    });
+    it('a menu is named by its name when it has one', () => {
+        const b = makeBundle({}, [makePage('P1', '/', 'Home', doc(block('m', 'menu', { menu: 'MENU1', layout: 'vertical' })))], { menus: [{ ...menus[0], name: 'Quick links' }, { id: 'X', items: [] }] });
+        b.menus[0].items = [{ label: 'Home', link: { type: 'page', pageId: 'P1' } }];
+        expect(at(b, '/')).toContain('aria-label="Quick links"');
+    });
+    it('a table over 100 rows or 12 columns is left out of the build with a warning; other lines of the body are ignored', () => {
+        const big = '| a | b |\n|---|---|\n' + Array.from({ length: 101 }, (_, i) => `| ${i} | x |`).join('\n');
+        const out = buildSite(makeBundle({}, [makePage('P1', '/', 'Home', doc(block('t', 'table', { body: big }), block('u', 'table', { body: '# Heading\n\n| a |\n|---|\n| 1 |\n\n<script>alert(1)</script>' })))]));
+        const html = out.files.find((f) => f.path === '/')!.content;
+        expect(html.match(/<table/g)).toHaveLength(1);
+        expect(html).not.toContain('>Heading<');
+        expect(html).not.toContain('<script');
+        expect(out.warnings.join('\n')).toContain('left out');
+    });
+    it('renderPreviewBlock never returns the built-in header or footer for a page block that has a builtin- id', () => {
+        const b = makeBundle({ headerMenuId: 'MENU1' }, [makePage('P1', '/', 'Home', doc(block('builtin-header-logo', 'heading', { text: 'Mine', level: '2' })))], { menus });
+        expect(renderPreviewBlock(b, 'P1', 'builtin-header-logo')).toContain('Mine');
     });
 });

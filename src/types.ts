@@ -91,6 +91,8 @@ export interface Field {
     requiredWhen?: { field: string; values: string[] };
     /** The field is kept for old documents and still works, but the Console should not offer it (a newer field replaces it). */
     deprecated?: boolean;
+    /** A `markdown` field that holds only a table: at most 100 rows and 12 columns (`too_many_items`), and only the lines with a `|` are rendered. */
+    table?: boolean;
 }
 
 export type CollectionFieldType = 'text' | 'longtext' | 'markdown' | 'number' | 'boolean' | 'date' | 'url' | 'image' | 'list';
@@ -340,7 +342,7 @@ export interface SiteBundle {
     };
     /** The pages to render. */
     pages: BundlePage[];
-    menus: Array<{ id: string; items: MenuItem[] }>;
+    menus: Array<{ id: string; name?: string; items: MenuItem[] }>;
     forms: BundleForm[];
     media: Record<string, BundleMedia>;
     /** Headers, footers and shared pieces; absent: none. */

@@ -182,7 +182,7 @@ describe('the new blocks', () => {
 
     it('carousel: a keyboard-focusable scroll region with scroll snap, no script', () => {
         const out = html(one(block('c', 'carousel', { items: [{ image: 'M1', title: 'One' }, { image: 'M2' }] })));
-        expect(out).toContain('role="region" aria-roledescription="carousel" aria-label="Carousel" tabindex="0"');
+        expect(out).toContain('role="region" aria-roledescription="carousel" aria-label="Carousel 1" tabindex="0"');
         expect(out.match(/<li class="qs-slide">/g)).toHaveLength(2);
         const sheet = buildSite(one(block('c', 'carousel', { items: [{ image: 'M1' }] }))).files.find((f) => f.contentType === 'text/css')!.content;
         expect(sheet).toContain('scroll-snap-type:x mandatory');

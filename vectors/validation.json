@@ -12651,6 +12651,169 @@
     ]
   },
   {
+    "name": "table: 100 rows are valid",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "t",
+          "type": "table",
+          "settings": {
+            "body": "| a | b |\n|---|---|\n| 0 | x |\n| 1 | x |\n| 2 | x |\n| 3 | x |\n| 4 | x |\n| 5 | x |\n| 6 | x |\n| 7 | x |\n| 8 | x |\n| 9 | x |\n| 10 | x |\n| 11 | x |\n| 12 | x |\n| 13 | x |\n| 14 | x |\n| 15 | x |\n| 16 | x |\n| 17 | x |\n| 18 | x |\n| 19 | x |\n| 20 | x |\n| 21 | x |\n| 22 | x |\n| 23 | x |\n| 24 | x |\n| 25 | x |\n| 26 | x |\n| 27 | x |\n| 28 | x |\n| 29 | x |\n| 30 | x |\n| 31 | x |\n| 32 | x |\n| 33 | x |\n| 34 | x |\n| 35 | x |\n| 36 | x |\n| 37 | x |\n| 38 | x |\n| 39 | x |\n| 40 | x |\n| 41 | x |\n| 42 | x |\n| 43 | x |\n| 44 | x |\n| 45 | x |\n| 46 | x |\n| 47 | x |\n| 48 | x |\n| 49 | x |\n| 50 | x |\n| 51 | x |\n| 52 | x |\n| 53 | x |\n| 54 | x |\n| 55 | x |\n| 56 | x |\n| 57 | x |\n| 58 | x |\n| 59 | x |\n| 60 | x |\n| 61 | x |\n| 62 | x |\n| 63 | x |\n| 64 | x |\n| 65 | x |\n| 66 | x |\n| 67 | x |\n| 68 | x |\n| 69 | x |\n| 70 | x |\n| 71 | x |\n| 72 | x |\n| 73 | x |\n| 74 | x |\n| 75 | x |\n| 76 | x |\n| 77 | x |\n| 78 | x |\n| 79 | x |\n| 80 | x |\n| 81 | x |\n| 82 | x |\n| 83 | x |\n| 84 | x |\n| 85 | x |\n| 86 | x |\n| 87 | x |\n| 88 | x |\n| 89 | x |\n| 90 | x |\n| 91 | x |\n| 92 | x |\n| 93 | x |\n| 94 | x |\n| 95 | x |\n| 96 | x |\n| 97 | x |\n| 98 | x |\n| 99 | x |"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "table: 101 rows",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "t",
+          "type": "table",
+          "settings": {
+            "body": "| a | b |\n|---|---|\n| 0 | x |\n| 1 | x |\n| 2 | x |\n| 3 | x |\n| 4 | x |\n| 5 | x |\n| 6 | x |\n| 7 | x |\n| 8 | x |\n| 9 | x |\n| 10 | x |\n| 11 | x |\n| 12 | x |\n| 13 | x |\n| 14 | x |\n| 15 | x |\n| 16 | x |\n| 17 | x |\n| 18 | x |\n| 19 | x |\n| 20 | x |\n| 21 | x |\n| 22 | x |\n| 23 | x |\n| 24 | x |\n| 25 | x |\n| 26 | x |\n| 27 | x |\n| 28 | x |\n| 29 | x |\n| 30 | x |\n| 31 | x |\n| 32 | x |\n| 33 | x |\n| 34 | x |\n| 35 | x |\n| 36 | x |\n| 37 | x |\n| 38 | x |\n| 39 | x |\n| 40 | x |\n| 41 | x |\n| 42 | x |\n| 43 | x |\n| 44 | x |\n| 45 | x |\n| 46 | x |\n| 47 | x |\n| 48 | x |\n| 49 | x |\n| 50 | x |\n| 51 | x |\n| 52 | x |\n| 53 | x |\n| 54 | x |\n| 55 | x |\n| 56 | x |\n| 57 | x |\n| 58 | x |\n| 59 | x |\n| 60 | x |\n| 61 | x |\n| 62 | x |\n| 63 | x |\n| 64 | x |\n| 65 | x |\n| 66 | x |\n| 67 | x |\n| 68 | x |\n| 69 | x |\n| 70 | x |\n| 71 | x |\n| 72 | x |\n| 73 | x |\n| 74 | x |\n| 75 | x |\n| 76 | x |\n| 77 | x |\n| 78 | x |\n| 79 | x |\n| 80 | x |\n| 81 | x |\n| 82 | x |\n| 83 | x |\n| 84 | x |\n| 85 | x |\n| 86 | x |\n| 87 | x |\n| 88 | x |\n| 89 | x |\n| 90 | x |\n| 91 | x |\n| 92 | x |\n| 93 | x |\n| 94 | x |\n| 95 | x |\n| 96 | x |\n| 97 | x |\n| 98 | x |\n| 99 | x |\n| 100 | x |"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.body",
+        "code": "too_many_items"
+      }
+    ]
+  },
+  {
+    "name": "table: 12 columns with outer pipes",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "t",
+          "type": "table",
+          "settings": {
+            "body": "| a | a | a | a | a | a | a | a | a | a | a | a |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "table: 13 columns without outer pipes",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "t",
+          "type": "table",
+          "settings": {
+            "body": "a|a|a|a|a|a|a|a|a|a|a|a|a\n-|-|-|-|-|-|-|-|-|-|-|-|-\n1|1|1|1|1|1|1|1|1|1|1|1|1"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.body",
+        "code": "too_many_items"
+      }
+    ]
+  },
+  {
+    "name": "table: an escaped pipe is no cell border",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "t",
+          "type": "table",
+          "settings": {
+            "body": "a|a|a|a|a|a|a|a|a|a|a|a\n-|-|-|-|-|-|-|-|-|-|-|-\n1|1|1|1|1|1|1|1|1|1|1\\|1"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "table: lines without a pipe are not rows",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "t",
+          "type": "table",
+          "settings": {
+            "body": "| a |\n|---|\nplain paragraph\n\n| 1 |"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "invalid_id: builtin- is reserved",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "builtin-x",
+          "type": "spacer",
+          "settings": {}
+        },
+        {
+          "id": "Builtin-x",
+          "type": "spacer",
+          "settings": {}
+        },
+        {
+          "id": "builtin",
+          "type": "spacer",
+          "settings": {}
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].id",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
+    "name": "invalid_id: the reserved id is not remembered as used",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "builtin-a",
+          "type": "spacer",
+          "settings": {}
+        },
+        {
+          "id": "builtin-a",
+          "type": "spacer",
+          "settings": {}
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].id",
+        "code": "invalid_id"
+      },
+      {
+        "path": "blocks[1].id",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
     "name": "required: string missing",
     "document": {
       "version": 1,
@@ -28602,6 +28765,117 @@
       {
         "path": "blocks[0].type",
         "code": "item_block_outside_item_page"
+      }
+    ]
+  },
+  {
+    "name": "catalog: a block of a catalogue without `styles` allows no style key at all",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "leaf",
+          "settings": {
+            "free": 1,
+            "rows": [
+              {
+                "name": "a"
+              }
+            ],
+            "n": 5
+          },
+          "style": {
+            "base": {
+              "marginTop": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "catalog": {
+      "version": 1,
+      "blocks": [
+        {
+          "type": "box",
+          "title": "Box",
+          "category": "layout",
+          "container": true,
+          "allowedChildren": [
+            "leaf"
+          ],
+          "fields": []
+        },
+        {
+          "type": "other",
+          "title": "Other",
+          "category": "content",
+          "fields": []
+        },
+        {
+          "type": "leaf",
+          "title": "Leaf",
+          "category": "content",
+          "fields": [
+            {
+              "name": "n",
+              "label": "N",
+              "type": "number",
+              "min": 1,
+              "max": 10
+            },
+            {
+              "name": "free",
+              "label": "Free number",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "rows",
+              "label": "Rows",
+              "type": "list",
+              "required": true,
+              "maxItems": 2,
+              "itemFields": [
+                {
+                  "name": "name",
+                  "label": "Name",
+                  "type": "string",
+                  "required": true
+                },
+                {
+                  "name": "qty",
+                  "label": "Qty",
+                  "type": "number",
+                  "min": 0
+                }
+              ]
+            },
+            {
+              "name": "short",
+              "label": "Short",
+              "type": "string",
+              "maxLength": 5
+            },
+            {
+              "name": "note",
+              "label": "Note",
+              "type": "text",
+              "maxLength": 10
+            },
+            {
+              "name": "flag",
+              "label": "Flag",
+              "type": "boolean"
+            }
+          ]
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.marginTop",
+        "code": "unknown_style"
       }
     ]
   },
