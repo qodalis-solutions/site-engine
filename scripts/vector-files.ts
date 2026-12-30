@@ -2,6 +2,8 @@
 import { buildSite } from '../src/site';
 import { sha256Hex } from '../src/sha256';
 import { renderBundles } from './fixtures';
+import { dateCases, markdownCases, numberCases, queryCases, segmentCases } from './data-cases';
+import { templateFiles } from './template-cases';
 import { normalizeCases } from './normalize-cases';
 import { validationCases } from './validation-cases';
 
@@ -24,4 +26,20 @@ export function renderVectorFiles(): Record<string, string> {
 
 export function normalizeVectorFile(): string {
     return JSON.stringify(normalizeCases(), null, 2) + '\n';
+}
+
+/** `{ 'data/query.json': text, ..., 'markdown-lite.json': text, 'template/<name>.json': text }` */
+export function dataVectorFiles(): Record<string, string> {
+    const json = (v: unknown): string => JSON.stringify(v, null, 2) + '\n';
+    const out: Record<string, string> = {
+        'data/query.json': json(queryCases()),
+        'data/numbers.json': json(numberCases()),
+        'data/dates.json': json(dateCases()),
+        'data/segments.json': json(segmentCases()),
+        'markdown-lite.json': json(markdownCases()),
+    };
+    for (const [name, cases] of Object.entries(templateFiles())) {
+        out[`template/${name}.json`] = json(cases);
+    }
+    return out;
 }
