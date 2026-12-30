@@ -1,0 +1,175 @@
+{
+  "name": "Pricing",
+  "description": "Three clear fee plans, a comparison table and common questions.",
+  "slug": "pricing",
+  "seo": {
+    "title": "Fees: Harbor Studio",
+    "description": "Fixed fees for a consult and for design, and a percentage for full service."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-41",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Fees",
+          "title": "No surprises, in the drawings or the invoices",
+          "text": "We quote a fixed fee for every stage and agree it in writing before we start."
+        }
+      },
+      {
+        "id": "section-43",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "pricing-42",
+            "type": "pricing",
+            "settings": {
+              "variant": "cards",
+              "title": "Clear fees, agreed before we start",
+              "text": "Every plan begins with a free first call. Prices exclude VAT and the costs of surveys and permits.",
+              "plans": [
+                {
+                  "name": "Consult",
+                  "price": "€480",
+                  "period": "one visit",
+                  "description": "A site visit, a written opinion and a rough budget.",
+                  "features": "Half-day on site\nWritten summary within a week\nRough cost range\nCredited against a design package",
+                  "buttonLabel": "Book a consult",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                },
+                {
+                  "name": "Design",
+                  "price": "from €6,500",
+                  "period": "per project",
+                  "description": "Concept to planning drawings for a house, an extension or an interior.",
+                  "features": "Three concept sketches and a model\nDeveloped plans and 3D views\nMaterials and joinery details\nPlanning application support",
+                  "buttonLabel": "Start a design",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": true
+                },
+                {
+                  "name": "Full service",
+                  "price": "9% of build cost",
+                  "period": "minimum €14,000",
+                  "description": "Everything in Design, then we stay until the keys are handed over.",
+                  "features": "Everything in Design\nTender and contractor selection\nWeekly site visits\nA review visit after twelve months",
+                  "buttonLabel": "Talk it through",
+                  "buttonLink": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "highlighted": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-45",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "table-44",
+            "type": "table",
+            "settings": {
+              "caption": "What each plan includes",
+              "body": "| | Consult | Design | Full service |\n|---|---|---|---|\n| Site visit | Yes | Yes | Yes |\n| Concept sketches and model | | Yes | Yes |\n| Developed plans and 3D views | | Yes | Yes |\n| Planning application | | Yes | Yes |\n| Tender and contractor selection | | | Yes |\n| Weekly site visits | | | Yes |\n| Review visit after one year | | | Yes |",
+              "striped": true,
+              "stickyHeader": false
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-47",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-46",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "About fees and contracts",
+              "items": [
+                {
+                  "question": "How early should we call you?",
+                  "answer": "Before you buy, if you can. A walk around a building with an architect often changes what you offer for it. Otherwise, as soon as you know roughly what you want."
+                },
+                {
+                  "question": "Do you work on small projects?",
+                  "answer": "Yes. A third of our work is a single room, a staircase or a shopfront. We use the same care for all of it."
+                },
+                {
+                  "question": "Can you manage the builders?",
+                  "answer": "We can. Many clients ask us to run the tender and visit the site every week. Others prefer to hire their own contractor and call us when a decision is needed."
+                },
+                {
+                  "question": "What happens if the budget changes?",
+                  "answer": "We say so early and we show you options: simplify, phase, or change a material. We never hide a number."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-49",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "none"
+        },
+        "children": [
+          {
+            "id": "cta-48",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Not sure which plan fits?",
+              "text": "Tell us about the project and we will suggest a starting point. No obligation.",
+              "primaryLabel": "Book a first call",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "See our services",
+              "secondaryLink": {
+                "type": "page",
+                "pageId": "services"
+              },
+              "style": "band"
+            },
+            "variant": "band"
+          }
+        ]
+      }
+    ]
+  }
+}

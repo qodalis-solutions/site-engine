@@ -1,0 +1,44 @@
+{
+  "name": "Process: four steps",
+  "category": "Process",
+  "blocks": [
+    {
+      "id": "section-99",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "steps-98",
+          "type": "steps",
+          "settings": {
+            "variant": "horizontal",
+            "title": "How a project unfolds",
+            "numbered": true,
+            "items": [
+              {
+                "title": "Listen",
+                "text": "A free first call and a visit to the site. We ask about how you live, then about budget and timing."
+              },
+              {
+                "title": "Sketch",
+                "text": "Three rough ideas, drawn by hand and shown as models, before anything is polished."
+              },
+              {
+                "title": "Refine",
+                "text": "One direction, developed with you: plans, materials, planning permission and a clear cost."
+              },
+              {
+                "title": "Build",
+                "text": "We stay on site with the builder until the last shelf is fitted, and visit once more a year later."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Call to action: band",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "cta-112",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Tell us about your space",
+        "text": "A first call is free and we answer every message within two working days.",
+        "primaryLabel": "Book a first call",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "See our services",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "services"
+        },
+        "style": "band"
+      },
+      "variant": "band"
+    }
+  ]
+}

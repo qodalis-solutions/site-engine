@@ -1,0 +1,47 @@
+{
+  "kind": "footer",
+  "name": "Minimal one-line footer",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-92",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "children": [
+          {
+            "id": "logo-89",
+            "type": "logo",
+            "settings": {
+              "text": "Harbor Studio",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "menu-90",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "center"
+            }
+          },
+          {
+            "id": "richText-91",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Harbor Studio",
+              "align": "left",
+              "width": "normal"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

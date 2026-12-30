@@ -1,0 +1,44 @@
+{
+  "name": "Stats: inline with rules",
+  "category": "Numbers",
+  "blocks": [
+    {
+      "id": "section-107",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "stats-106",
+          "type": "stats",
+          "settings": {
+            "variant": "row",
+            "columns": "4",
+            "items": [
+              {
+                "value": "14",
+                "label": "Years on the old quay"
+              },
+              {
+                "value": "112",
+                "label": "Homes and interiors completed"
+              },
+              {
+                "value": "9",
+                "label": "Regional design awards"
+              },
+              {
+                "value": "86%",
+                "label": "Of our clients come back"
+              }
+            ]
+          },
+          "variant": "inline"
+        }
+      ]
+    }
+  ]
+}

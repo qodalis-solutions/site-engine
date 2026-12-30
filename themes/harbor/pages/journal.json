@@ -1,0 +1,111 @@
+{
+  "name": "Journal",
+  "description": "A list of notes from the studio, written as plain cards.",
+  "slug": "journal",
+  "seo": {
+    "title": "Journal: Harbor Studio",
+    "description": "Notes on projects, materials and the places we build."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-60",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Journal",
+          "title": "Notes from the studio",
+          "text": "Short essays on projects, timber, light and the quay we work from."
+        }
+      },
+      {
+        "id": "section-62",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "cards-61",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "columns": "3",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Why we kept the old beams",
+                  "text": "Notes from the Salt Store, and what a 140-year-old oak frame taught us about modern joinery.",
+                  "image": "assets/interior-arches.svg",
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Eighteen months in a boatshed",
+                  "text": "A conversion diary: planning, cold mornings, and the day the first light came through the new roof.",
+                  "image": "assets/boatshed-after.svg"
+                },
+                {
+                  "title": "A short guide to winter light",
+                  "text": "How we place windows for low sun, and what it does to a kitchen table.",
+                  "image": "assets/light-detail.svg"
+                },
+                {
+                  "title": "Four quay houses, one afternoon",
+                  "text": "A walk down Quay Row, and the thinking behind the narrow gables.",
+                  "image": "assets/quay-houses.svg"
+                },
+                {
+                  "title": "The copper stair",
+                  "text": "Building a staircase that hides its supports, one weld at a time.",
+                  "image": "assets/staircase.svg"
+                },
+                {
+                  "title": "Timber that weathers well",
+                  "text": "Choosing cladding for a salty, windy shore, and what we would do differently.",
+                  "image": "assets/facade-timber.svg"
+                }
+              ]
+            },
+            "variant": "plain"
+          }
+        ]
+      },
+      {
+        "id": "section-64",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-63",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Want the next note in your inbox?",
+              "text": "We write about once a month. Send us a line and we will add you to the list.",
+              "primaryLabel": "Ask to be added",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "Back to the work",
+              "secondaryLink": {
+                "type": "page",
+                "pageId": "home"
+              },
+              "style": "card"
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

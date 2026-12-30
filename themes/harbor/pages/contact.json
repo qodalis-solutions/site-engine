@@ -1,0 +1,156 @@
+{
+  "name": "Contact",
+  "description": "The contact form, address, phone and opening hours.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact: Harbor Studio",
+    "description": "Write to the studio, call us, or visit on the old quay."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-50",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Contact",
+          "title": "Tell us about the space you have in mind",
+          "text": "A few lines and a photograph are plenty. We answer every message within two working days."
+        }
+      },
+      {
+        "id": "section-57",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-56",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "form-51",
+                "type": "form",
+                "settings": {
+                  "title": "Write to the studio",
+                  "text": "Tell us where the building is, what you would like to change and roughly when."
+                }
+              },
+              {
+                "id": "container-55",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-52",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Visit or call",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-53",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "pin",
+                          "text": "14 Quay Lane, Port Elden, PE1 4AB",
+                          "description": "Two minutes from the ferry steps"
+                        },
+                        {
+                          "icon": "phone",
+                          "text": "020 7946 0731",
+                          "description": "Weekdays, 09:00 to 17:30"
+                        },
+                        {
+                          "icon": "mail",
+                          "text": "hello@harborstudio.example",
+                          "description": "We reply within two working days"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "harborhour-54",
+                    "type": "harbor:hours",
+                    "settings": {
+                      "title": "Opening hours",
+                      "note": "Walk-ins are welcome on Saturday mornings. Outside these hours, [write to us](mailto:hello@harborstudio.example) and we will find a time.",
+                      "timezone": "Europe/Lisbon",
+                      "rows": [
+                        {
+                          "label": "Monday to Friday",
+                          "days": "weekdays",
+                          "hours": "09:00 - 17:30"
+                        },
+                        {
+                          "label": "Saturday",
+                          "days": "sat",
+                          "hours": "10:00 - 14:00"
+                        },
+                        {
+                          "label": "Sunday",
+                          "days": "sun",
+                          "hours": "Closed"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-59",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "faq-58",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Before you write",
+              "items": [
+                {
+                  "question": "Is the first call really free?",
+                  "answer": "Yes. It lasts about thirty minutes, and you never have to hire us afterwards."
+                },
+                {
+                  "question": "Can I send photographs?",
+                  "answer": "Please do. Attach them to your message, or send a link. The more we see, the better the first call."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

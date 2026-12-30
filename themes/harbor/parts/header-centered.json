@@ -1,0 +1,39 @@
+{
+  "kind": "header",
+  "name": "Centred header",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-71",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "center",
+          "wrap": false
+        },
+        "variant": "centred-header",
+        "children": [
+          {
+            "id": "logo-69",
+            "type": "logo",
+            "settings": {
+              "text": "Harbor Studio",
+              "size": "large"
+            }
+          },
+          {
+            "id": "menu-70",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

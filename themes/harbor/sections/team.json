@@ -1,0 +1,48 @@
+{
+  "name": "Team: four people",
+  "category": "Team",
+  "blocks": [
+    {
+      "id": "section-105",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "team-104",
+          "type": "team",
+          "settings": {
+            "variant": "cards",
+            "title": "The people at the long table",
+            "columns": "4",
+            "items": [
+              {
+                "name": "Ines Marlow",
+                "role": "Founder, architect",
+                "text": "Trained in the north, settled on the quay. Draws the first sketch of every project."
+              },
+              {
+                "name": "Tomas Aldren",
+                "role": "Partner, interiors",
+                "text": "Chooses the colours, the timber and the way the afternoon light lands."
+              },
+              {
+                "name": "Wren Castellan",
+                "role": "Technical architect",
+                "text": "Keeps every detail buildable and every builder on friendly terms."
+              },
+              {
+                "name": "Sofie Lindqvist",
+                "role": "Studio manager",
+                "text": "The first voice you hear when you call, and the last to leave the site."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

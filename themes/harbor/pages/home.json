@@ -1,0 +1,318 @@
+{
+  "name": "Home",
+  "description": "Hero with an arch photograph, numbers, services, work, process, before and after, a quote and opening hours.",
+  "slug": "/",
+  "seo": {
+    "title": "Harbor Studio: architecture and interiors",
+    "description": "An independent architecture and interiors studio on the old quay: houses, renovations and workplaces designed around light."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-1",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Architecture & interiors · Port Elden",
+          "title": "Rooms that feel like they were always meant to be there",
+          "text": "Harbor Studio designs homes, workplaces and harbour-side conversions for people who want calm, well-lit spaces and a building process that stays calm too.",
+          "image": "assets/hero-quay.svg",
+          "primaryLabel": "Start a conversation",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "See selected work",
+          "secondaryLink": {
+            "type": "url",
+            "url": "#work"
+          }
+        },
+        "variant": "split"
+      },
+      {
+        "id": "section-3",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-2",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "14",
+                  "label": "Years on the old quay"
+                },
+                {
+                  "value": "112",
+                  "label": "Homes and interiors completed"
+                },
+                {
+                  "value": "9",
+                  "label": "Regional design awards"
+                },
+                {
+                  "value": "86%",
+                  "label": "Of our clients come back"
+                }
+              ]
+            },
+            "variant": "inline"
+          }
+        ]
+      },
+      {
+        "id": "section-5",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "cards-4",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "Three ways we can help",
+              "text": "Start with a drawing or start with a room. Most projects begin with a conversation and a walk around the site.",
+              "columns": "3",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Architecture",
+                  "text": "New houses, extensions and small public buildings, drawn for their light, their view and the way people will really use them.",
+                  "image": "assets/facade-timber.svg",
+                  "linkLabel": "About our architecture",
+                  "link": {
+                    "type": "page",
+                    "pageId": "services"
+                  }
+                },
+                {
+                  "title": "Interiors",
+                  "text": "Layouts, joinery, colour and furniture chosen together, so a room feels finished the day you move in.",
+                  "image": "assets/interior-arches.svg",
+                  "linkLabel": "About our interiors",
+                  "link": {
+                    "type": "page",
+                    "pageId": "services"
+                  }
+                },
+                {
+                  "title": "Renovation",
+                  "text": "Careful work on old walls, sheds and shopfronts: repair what is good, replace what is not, and keep the character.",
+                  "image": "assets/staircase.svg",
+                  "linkLabel": "About renovation",
+                  "link": {
+                    "type": "page",
+                    "pageId": "services"
+                  }
+                }
+              ]
+            },
+            "variant": "arch"
+          }
+        ]
+      },
+      {
+        "id": "section-7",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large",
+          "anchor": "work"
+        },
+        "children": [
+          {
+            "id": "gallery-6",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "3",
+              "images": [
+                {
+                  "image": "assets/quay-houses.svg",
+                  "caption": "Quay Row, four narrow houses"
+                },
+                {
+                  "image": "assets/light-detail.svg",
+                  "caption": "Studio light, Harbour Lane"
+                },
+                {
+                  "image": "assets/staircase.svg",
+                  "caption": "The copper stair, Number 9"
+                },
+                {
+                  "image": "assets/facade-timber.svg",
+                  "caption": "Timber house on the north shore"
+                },
+                {
+                  "image": "assets/interior-arches.svg",
+                  "caption": "Arcade room, The Salt Store"
+                },
+                {
+                  "image": "assets/boatshed-after.svg",
+                  "caption": "Boatshed conversion"
+                }
+              ]
+            },
+            "variant": "masonry"
+          }
+        ]
+      },
+      {
+        "id": "section-9",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "steps-8",
+            "type": "steps",
+            "settings": {
+              "variant": "horizontal",
+              "title": "How a project unfolds",
+              "numbered": true,
+              "items": [
+                {
+                  "title": "Listen",
+                  "text": "A free first call and a visit to the site. We ask about how you live, then about budget and timing."
+                },
+                {
+                  "title": "Sketch",
+                  "text": "Three rough ideas, drawn by hand and shown as models, before anything is polished."
+                },
+                {
+                  "title": "Refine",
+                  "text": "One direction, developed with you: plans, materials, planning permission and a clear cost."
+                },
+                {
+                  "title": "Build",
+                  "text": "We stay on site with the builder until the last shelf is fitted, and visit once more a year later."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-11",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "harborcomp-10",
+            "type": "harbor:compare",
+            "settings": {
+              "title": "A boatshed, before and after",
+              "before": "assets/boatshed-before.svg",
+              "after": "assets/boatshed-after.svg",
+              "beforeLabel": "Before",
+              "afterLabel": "After",
+              "caption": "The 1950s boatshed on Slip Road, left as we found it and as it stands today. Drag the handle to compare.",
+              "hint": "Drag to compare the boatshed before and after"
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "quote-12",
+            "type": "quote",
+            "settings": {
+              "variant": "plain",
+              "text": "They listened for a whole morning before they drew a single line. The house they gave us is quieter, brighter and somehow more ours than anything we had imagined.",
+              "author": "Hannah and Oskar Vael",
+              "role": "Boatshed conversion, Slip Road"
+            },
+            "variant": "pull"
+          }
+        ]
+      },
+      {
+        "id": "section-15",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "harborhour-14",
+            "type": "harbor:hours",
+            "settings": {
+              "title": "Visit the studio",
+              "note": "Walk-ins are welcome on Saturday mornings. Outside these hours, [write to us](mailto:hello@harborstudio.example) and we will find a time.",
+              "timezone": "Europe/Lisbon",
+              "rows": [
+                {
+                  "label": "Monday to Friday",
+                  "days": "weekdays",
+                  "hours": "09:00 - 17:30"
+                },
+                {
+                  "label": "Saturday",
+                  "days": "sat",
+                  "hours": "10:00 - 14:00"
+                },
+                {
+                  "label": "Sunday",
+                  "days": "sun",
+                  "hours": "Closed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "cta-16",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Tell us about your space",
+          "text": "A first call is free and we answer every message within two working days.",
+          "primaryLabel": "Book a first call",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "See our services",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "services"
+          },
+          "style": "band"
+        },
+        "variant": "band"
+      }
+    ]
+  }
+}

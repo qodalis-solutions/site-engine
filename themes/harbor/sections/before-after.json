@@ -1,0 +1,30 @@
+{
+  "name": "Before and after slider",
+  "category": "Harbor",
+  "blocks": [
+    {
+      "id": "section-127",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "harborcomp-126",
+          "type": "harbor:compare",
+          "settings": {
+            "title": "A boatshed, before and after",
+            "before": "assets/boatshed-before.svg",
+            "after": "assets/boatshed-after.svg",
+            "beforeLabel": "Before",
+            "afterLabel": "After",
+            "caption": "The 1950s boatshed on Slip Road, left as we found it and as it stands today. Drag the handle to compare.",
+            "hint": "Drag to compare the boatshed before and after"
+          }
+        }
+      ]
+    }
+  ]
+}

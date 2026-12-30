@@ -1,0 +1,61 @@
+{
+  "name": "Services: three cards with photos",
+  "category": "Services",
+  "blocks": [
+    {
+      "id": "section-97",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "cards-96",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "Three ways we can help",
+            "text": "Start with a drawing or start with a room. Most projects begin with a conversation and a walk around the site.",
+            "columns": "3",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Architecture",
+                "text": "New houses, extensions and small public buildings, drawn for their light, their view and the way people will really use them.",
+                "image": "assets/facade-timber.svg",
+                "linkLabel": "About our architecture",
+                "link": {
+                  "type": "page",
+                  "pageId": "services"
+                }
+              },
+              {
+                "title": "Interiors",
+                "text": "Layouts, joinery, colour and furniture chosen together, so a room feels finished the day you move in.",
+                "image": "assets/interior-arches.svg",
+                "linkLabel": "About our interiors",
+                "link": {
+                  "type": "page",
+                  "pageId": "services"
+                }
+              },
+              {
+                "title": "Renovation",
+                "text": "Careful work on old walls, sheds and shopfronts: repair what is good, replace what is not, and keep the character.",
+                "image": "assets/staircase.svg",
+                "linkLabel": "About renovation",
+                "link": {
+                  "type": "page",
+                  "pageId": "services"
+                }
+              }
+            ]
+          },
+          "variant": "arch"
+        }
+      ]
+    }
+  ]
+}

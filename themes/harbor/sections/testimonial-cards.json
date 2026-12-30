@@ -1,0 +1,44 @@
+{
+  "name": "Testimonials: three quote cards",
+  "category": "Testimonials",
+  "blocks": [
+    {
+      "id": "section-103",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "testimonia-102",
+          "type": "testimonials",
+          "settings": {
+            "variant": "cards",
+            "title": "Kind words from the quay",
+            "columns": "3",
+            "items": [
+              {
+                "quote": "Calm, precise and funny. Our kitchen has been the best room in the house since the day it was finished.",
+                "name": "Maren Holt",
+                "role": "Kitchen and extension"
+              },
+              {
+                "quote": "They saved the old beams and still gave us a bright, modern floor plan. Every visit to the site felt unhurried.",
+                "name": "Idris Valle",
+                "role": "Warehouse flat"
+              },
+              {
+                "quote": "Our clients comment on the waiting room before they comment on us. That says everything.",
+                "name": "Dr. Petra Linde",
+                "role": "Dental practice fit-out"
+              }
+            ]
+          },
+          "variant": "card"
+        }
+      ]
+    }
+  ]
+}

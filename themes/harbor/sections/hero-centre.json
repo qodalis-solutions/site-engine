@@ -1,0 +1,27 @@
+{
+  "name": "Hero: centred with horizon",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-94",
+      "type": "hero",
+      "settings": {
+        "variant": "centered",
+        "eyebrow": "Independent studio since 2011",
+        "title": "Architecture with the patience of the tide",
+        "text": "We draw, renovate and furnish buildings on the water and behind it, one considered project at a time.",
+        "primaryLabel": "Book a first call",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "How we work",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "services"
+        }
+      },
+      "variant": "centre"
+    }
+  ]
+}

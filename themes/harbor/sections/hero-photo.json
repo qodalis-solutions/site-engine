@@ -1,0 +1,28 @@
+{
+  "name": "Hero: full photo",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-95",
+      "type": "hero",
+      "settings": {
+        "variant": "image-behind",
+        "eyebrow": "Boatshed conversion · Port Elden",
+        "title": "A working shed becomes a house full of light",
+        "text": "Eighteen months, one reclaimed timber frame and a roof that now follows the line of the quay.",
+        "image": "assets/boatshed-after.svg",
+        "primaryLabel": "Read the story",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "journal"
+        },
+        "secondaryLabel": "Start your own",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "photo"
+    }
+  ]
+}

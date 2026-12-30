@@ -1,0 +1,250 @@
+{
+  "name": "About",
+  "description": "The story, values, numbers, team and the people who trust the studio.",
+  "slug": "about",
+  "seo": {
+    "title": "About Harbor Studio",
+    "description": "A small independent studio of architects and interior designers on the old quay."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-26",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "About the studio",
+          "title": "A small team, a long table and a window on the water",
+          "text": "Harbor Studio began in 2011 in a rented net loft. We are still here, still small on purpose, and still drawing the first sketch by hand."
+        }
+      },
+      {
+        "id": "section-30",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-29",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "image-27",
+                "type": "image",
+                "settings": {
+                  "image": "assets/interior-arches.svg",
+                  "caption": "The arcade room at The Salt Store, one of our first conversions.",
+                  "width": "wide",
+                  "rounded": true
+                }
+              },
+              {
+                "id": "richText-28",
+                "type": "richText",
+                "settings": {
+                  "body": "## We design for the long run\n\nWe started with one loft and one commission: a friend's kitchen. Today the studio is eight people, and the principle has not changed: spend more time listening than drawing, and draw only what can be built well.\n\nWe work with a handful of local builders and joiners we trust, and we turn down projects we cannot give our full attention. That is why most of our work arrives by recommendation.\n\nAs a result, our clients tend to come back: for the extension, then the garden room, then the shop downstairs.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-32",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "features-31",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "What we care about",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "heart",
+                  "title": "Calm over clever",
+                  "text": "A good building lowers the noise. We skip the gesture and keep the light."
+                },
+                {
+                  "icon": "leaf",
+                  "title": "Use what is here",
+                  "text": "Reuse before replace. Local timber, local stone, local hands."
+                },
+                {
+                  "icon": "shield",
+                  "title": "Honest numbers",
+                  "text": "Costs and programmes are shared from day one and updated every month."
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "section-34",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-33",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "14",
+                  "label": "Years on the old quay"
+                },
+                {
+                  "value": "112",
+                  "label": "Homes and interiors completed"
+                },
+                {
+                  "value": "9",
+                  "label": "Regional design awards"
+                },
+                {
+                  "value": "86%",
+                  "label": "Of our clients come back"
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "section-36",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "team-35",
+            "type": "team",
+            "settings": {
+              "variant": "cards",
+              "title": "The people at the long table",
+              "columns": "4",
+              "items": [
+                {
+                  "name": "Ines Marlow",
+                  "role": "Founder, architect",
+                  "text": "Trained in the north, settled on the quay. Draws the first sketch of every project."
+                },
+                {
+                  "name": "Tomas Aldren",
+                  "role": "Partner, interiors",
+                  "text": "Chooses the colours, the timber and the way the afternoon light lands."
+                },
+                {
+                  "name": "Wren Castellan",
+                  "role": "Technical architect",
+                  "text": "Keeps every detail buildable and every builder on friendly terms."
+                },
+                {
+                  "name": "Sofie Lindqvist",
+                  "role": "Studio manager",
+                  "text": "The first voice you hear when you call, and the last to leave the site."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-38",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "logos-37",
+            "type": "logos",
+            "settings": {
+              "variant": "row",
+              "title": "Trusted by the people who work with us",
+              "grayscale": true,
+              "items": [
+                {
+                  "image": "assets/mark-1.svg"
+                },
+                {
+                  "image": "assets/mark-2.svg"
+                },
+                {
+                  "image": "assets/mark-3.svg"
+                },
+                {
+                  "image": "assets/mark-4.svg"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-40",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-39",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Come and see the studio",
+              "text": "We are open on weekdays and Saturday mornings. Bring a photograph of your building and a cup of tea is on us.",
+              "primaryLabel": "Write to the studio",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "Call 020 7946 0731",
+              "secondaryLink": {
+                "type": "url",
+                "url": "tel:+442079460731"
+              },
+              "style": "card"
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

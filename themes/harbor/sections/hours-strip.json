@@ -1,0 +1,43 @@
+{
+  "name": "Opening hours strip",
+  "category": "Harbor",
+  "blocks": [
+    {
+      "id": "section-125",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "harborhour-124",
+          "type": "harbor:hours",
+          "settings": {
+            "title": "Visit the studio",
+            "note": "Walk-ins are welcome on Saturday mornings. Outside these hours, [write to us](mailto:hello@harborstudio.example) and we will find a time.",
+            "timezone": "Europe/Lisbon",
+            "rows": [
+              {
+                "label": "Monday to Friday",
+                "days": "weekdays",
+                "hours": "09:00 - 17:30"
+              },
+              {
+                "label": "Saturday",
+                "days": "sat",
+                "hours": "10:00 - 14:00"
+              },
+              {
+                "label": "Sunday",
+                "days": "sun",
+                "hours": "Closed"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Call to action: boxed",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "section-114",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "cta-113",
+          "type": "cta",
+          "settings": {
+            "variant": "centered",
+            "title": "Have a building in mind?",
+            "text": "Send us a few lines and a photograph. We will tell you honestly whether we are the right studio.",
+            "primaryLabel": "Write to the studio",
+            "primaryLink": {
+              "type": "page",
+              "pageId": "contact"
+            },
+            "secondaryLabel": "Call 020 7946 0731",
+            "secondaryLink": {
+              "type": "url",
+              "url": "tel:+442079460731"
+            },
+            "style": "card"
+          },
+          "variant": "boxed"
+        }
+      ]
+    }
+  ]
+}

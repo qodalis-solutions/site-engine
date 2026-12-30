@@ -1,0 +1,185 @@
+{
+  "name": "Services",
+  "description": "What the studio does, how a project runs, and the questions people ask.",
+  "slug": "services",
+  "seo": {
+    "title": "Services: Harbor Studio",
+    "description": "Architecture, interiors and renovation, from first sketch to the last shelf."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-17",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Services",
+          "title": "Design for the way you live, and the building you have",
+          "text": "Architecture, interiors and renovation, handled by one small team so nothing is lost between the drawing and the site."
+        }
+      },
+      {
+        "id": "section-19",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "features-18",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "What we do",
+              "text": "Six kinds of work, all of them started the same way: by listening.",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "home",
+                  "title": "New houses",
+                  "text": "Single homes and small groups, drawn around the plot, the weather and the people who will live there."
+                },
+                {
+                  "icon": "sparkle",
+                  "title": "Interiors",
+                  "text": "Space planning, colour, lighting and furniture, delivered as one calm scheme."
+                },
+                {
+                  "icon": "settings",
+                  "title": "Renovation",
+                  "text": "Honest repair and clever reuse of old walls, roofs and floors."
+                },
+                {
+                  "icon": "users",
+                  "title": "Workplaces",
+                  "text": "Studios, surgeries and shops that people enjoy coming to every day."
+                },
+                {
+                  "icon": "leaf",
+                  "title": "Low-energy upgrades",
+                  "text": "Insulation, windows and heating that suit the building rather than fight it."
+                },
+                {
+                  "icon": "key",
+                  "title": "Permits and approvals",
+                  "text": "Planning applications written plainly, with drawings the officers can follow."
+                }
+              ]
+            },
+            "variant": "rows"
+          }
+        ]
+      },
+      {
+        "id": "section-21",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "steps-20",
+            "type": "steps",
+            "settings": {
+              "variant": "horizontal",
+              "title": "From first call to the keys",
+              "numbered": true,
+              "items": [
+                {
+                  "title": "Listen",
+                  "text": "A free first call and a visit to the site. We ask about how you live, then about budget and timing."
+                },
+                {
+                  "title": "Sketch",
+                  "text": "Three rough ideas, drawn by hand and shown as models, before anything is polished."
+                },
+                {
+                  "title": "Refine",
+                  "text": "One direction, developed with you: plans, materials, planning permission and a clear cost."
+                },
+                {
+                  "title": "Build",
+                  "text": "We stay on site with the builder until the last shelf is fitted, and visit once more a year later."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-23",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "faq-22",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "Questions we hear often",
+              "items": [
+                {
+                  "question": "How early should we call you?",
+                  "answer": "Before you buy, if you can. A walk around a building with an architect often changes what you offer for it. Otherwise, as soon as you know roughly what you want."
+                },
+                {
+                  "question": "Do you work on small projects?",
+                  "answer": "Yes. A third of our work is a single room, a staircase or a shopfront. We use the same care for all of it."
+                },
+                {
+                  "question": "Can you manage the builders?",
+                  "answer": "We can. Many clients ask us to run the tender and visit the site every week. Others prefer to hire their own contractor and call us when a decision is needed."
+                },
+                {
+                  "question": "What happens if the budget changes?",
+                  "answer": "We say so early and we show you options: simplify, phase, or change a material. We never hide a number."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-25",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-24",
+            "type": "cta",
+            "settings": {
+              "variant": "centered",
+              "title": "Have a building in mind?",
+              "text": "Send us a few lines and a photograph. We will tell you honestly whether we are the right studio.",
+              "primaryLabel": "Write to the studio",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "Call 020 7946 0731",
+              "secondaryLink": {
+                "type": "url",
+                "url": "tel:+442079460731"
+              },
+              "style": "card"
+            },
+            "variant": "boxed"
+          }
+        ]
+      }
+    ]
+  }
+}

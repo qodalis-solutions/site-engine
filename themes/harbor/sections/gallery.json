@@ -1,0 +1,52 @@
+{
+  "name": "Gallery: masonry",
+  "category": "Gallery",
+  "blocks": [
+    {
+      "id": "section-123",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "gallery-122",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "3",
+            "images": [
+              {
+                "image": "assets/quay-houses.svg",
+                "caption": "Quay Row, four narrow houses"
+              },
+              {
+                "image": "assets/light-detail.svg",
+                "caption": "Studio light, Harbour Lane"
+              },
+              {
+                "image": "assets/staircase.svg",
+                "caption": "The copper stair, Number 9"
+              },
+              {
+                "image": "assets/facade-timber.svg",
+                "caption": "Timber house on the north shore"
+              },
+              {
+                "image": "assets/interior-arches.svg",
+                "caption": "Arcade room, The Salt Store"
+              },
+              {
+                "image": "assets/boatshed-after.svg",
+                "caption": "Boatshed conversion"
+              }
+            ]
+          },
+          "variant": "masonry"
+        }
+      ]
+    }
+  ]
+}

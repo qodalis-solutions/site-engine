@@ -1,0 +1,28 @@
+{
+  "name": "Hero: split with arch photo",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-93",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Architecture & interiors · Port Elden",
+        "title": "Rooms that feel like they were always meant to be there",
+        "text": "Harbor Studio designs homes, workplaces and harbour-side conversions for people who want calm, well-lit spaces and a building process that stays calm too.",
+        "image": "assets/hero-quay.svg",
+        "primaryLabel": "Start a conversation",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "See selected work",
+        "secondaryLink": {
+          "type": "url",
+          "url": "#work"
+        }
+      },
+      "variant": "split"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Testimonial: large pull quote",
+  "category": "Testimonials",
+  "blocks": [
+    {
+      "id": "section-101",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "quote-100",
+          "type": "quote",
+          "settings": {
+            "variant": "plain",
+            "text": "They listened for a whole morning before they drew a single line. The house they gave us is quieter, brighter and somehow more ours than anything we had imagined.",
+            "author": "Hannah and Oskar Vael",
+            "role": "Boatshed conversion, Slip Road"
+          },
+          "variant": "pull"
+        }
+      ]
+    }
+  ]
+}

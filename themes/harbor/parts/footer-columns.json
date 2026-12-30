@@ -1,0 +1,216 @@
+{
+  "kind": "footer",
+  "name": "Columns with contact and hours",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "columns-84",
+        "type": "columns",
+        "settings": {
+          "count": "4",
+          "gap": "large",
+          "align": "top",
+          "stackOn": "tablet"
+        },
+        "children": [
+          {
+            "id": "container-74",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "logo-72",
+                "type": "logo",
+                "settings": {
+                  "text": "Harbor Studio",
+                  "size": "medium"
+                }
+              },
+              {
+                "id": "richText-73",
+                "type": "richText",
+                "settings": {
+                  "body": "An independent architecture and interiors studio on the old quay. Houses, renovations and workplaces, designed around light.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-77",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-75",
+                "type": "heading",
+                "settings": {
+                  "text": "Studio",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "menu-76",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "vertical",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-80",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-78",
+                "type": "heading",
+                "settings": {
+                  "text": "Contact",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "richText-79",
+                "type": "richText",
+                "settings": {
+                  "body": "14 Quay Lane  \nPort Elden, PE1 4AB\n\n[020 7946 0731](tel:+442079460731)  \n[hello@harborstudio.example](mailto:hello@harborstudio.example)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-83",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-81",
+                "type": "heading",
+                "settings": {
+                  "text": "Hours",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "harborhour-82",
+                "type": "harbor:hours",
+                "settings": {
+                  "title": "",
+                  "note": "",
+                  "timezone": "Europe/Lisbon",
+                  "rows": [
+                    {
+                      "label": "Mon to Fri",
+                      "days": "weekdays",
+                      "hours": "09:00 - 17:30"
+                    },
+                    {
+                      "label": "Saturday",
+                      "days": "sat",
+                      "hours": "10:00 - 14:00"
+                    },
+                    {
+                      "label": "Sunday",
+                      "days": "sun",
+                      "hours": "Closed"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "divider-85",
+        "type": "divider",
+        "settings": {
+          "style": "line",
+          "label": ""
+        }
+      },
+      {
+        "id": "container-88",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "children": [
+          {
+            "id": "richText-86",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Harbor Studio. All rights reserved.",
+              "align": "left",
+              "width": "normal"
+            }
+          },
+          {
+            "id": "social-87",
+            "type": "social",
+            "settings": {
+              "align": "right",
+              "items": [
+                {
+                  "network": "instagram",
+                  "link": {
+                    "type": "url",
+                    "url": "https://example.com/harborstudio/instagram"
+                  }
+                },
+                {
+                  "network": "linkedin",
+                  "link": {
+                    "type": "url",
+                    "url": "https://example.com/harborstudio/linkedin"
+                  }
+                },
+                {
+                  "network": "email",
+                  "link": {
+                    "type": "url",
+                    "url": "mailto:hello@harborstudio.example"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

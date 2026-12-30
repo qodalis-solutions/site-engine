@@ -1,0 +1,67 @@
+{
+  "name": "Pricing: three plans",
+  "category": "Pricing",
+  "blocks": [
+    {
+      "id": "section-111",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "pricing-110",
+          "type": "pricing",
+          "settings": {
+            "variant": "cards",
+            "title": "Clear fees, agreed before we start",
+            "text": "Every plan begins with a free first call. Prices exclude VAT and the costs of surveys and permits.",
+            "plans": [
+              {
+                "name": "Consult",
+                "price": "€480",
+                "period": "one visit",
+                "description": "A site visit, a written opinion and a rough budget.",
+                "features": "Half-day on site\nWritten summary within a week\nRough cost range\nCredited against a design package",
+                "buttonLabel": "Book a consult",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "Design",
+                "price": "from €6,500",
+                "period": "per project",
+                "description": "Concept to planning drawings for a house, an extension or an interior.",
+                "features": "Three concept sketches and a model\nDeveloped plans and 3D views\nMaterials and joinery details\nPlanning application support",
+                "buttonLabel": "Start a design",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Full service",
+                "price": "9% of build cost",
+                "period": "minimum €14,000",
+                "description": "Everything in Design, then we stay until the keys are handed over.",
+                "features": "Everything in Design\nTender and contractor selection\nWeekly site visits\nA review visit after twelve months",
+                "buttonLabel": "Talk it through",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

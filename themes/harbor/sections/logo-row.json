@@ -1,0 +1,40 @@
+{
+  "name": "Logo row",
+  "category": "Social proof",
+  "blocks": [
+    {
+      "id": "section-121",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "logos-120",
+          "type": "logos",
+          "settings": {
+            "variant": "row",
+            "title": "Trusted by the people who work with us",
+            "grayscale": true,
+            "items": [
+              {
+                "image": "assets/mark-1.svg"
+              },
+              {
+                "image": "assets/mark-2.svg"
+              },
+              {
+                "image": "assets/mark-3.svg"
+              },
+              {
+                "image": "assets/mark-4.svg"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
