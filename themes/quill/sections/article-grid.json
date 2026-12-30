@@ -34,6 +34,7 @@
                 "title": "Dunes, in three tones",
                 "text": "A photographer walks the same ridge for a year and learns to see less.",
                 "image": "assets/dunes-three-tones.svg",
+                "imageAlt": "Dunes in three tones",
                 "link": {
                   "type": "page",
                   "pageId": "journal"
@@ -44,6 +45,7 @@
                 "title": "The lake before anyone is awake",
                 "text": "Notes on early light, cold hands and the discipline of arriving first.",
                 "image": "assets/lake-morning.svg",
+                "imageAlt": "A lake at first light",
                 "link": {
                   "type": "page",
                   "pageId": "journal"
@@ -54,6 +56,7 @@
                 "title": "Pressing leaves",
                 "text": "A botanist’s habit, and why a flat thing can hold a whole afternoon.",
                 "image": "assets/pressed-leaves.svg",
+                "imageAlt": "Pressed leaves",
                 "link": {
                   "type": "page",
                   "pageId": "journal"

@@ -34,6 +34,7 @@
                 "title": "The patient plane",
                 "text": "A hand plane cannot be hurried. Three winters at a borrowed bench taught me what that costs, and what it pays back.",
                 "image": "assets/bench-tools.svg",
+                "imageAlt": "Tools on a bench",
                 "link": {
                   "type": "page",
                   "pageId": "article"

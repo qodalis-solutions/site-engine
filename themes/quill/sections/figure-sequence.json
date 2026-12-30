@@ -20,14 +20,17 @@
             "images": [
               {
                 "image": "assets/lake-morning.svg",
+                "imageAlt": "A lake at first light",
                 "caption": "First light over the lake, taken before the village woke."
               },
               {
                 "image": "assets/dunes-three-tones.svg",
+                "imageAlt": "Dunes in three tones",
                 "caption": "The same ridge in December, three tones and a low sun."
               },
               {
                 "image": "assets/horizon-red-sun.svg",
+                "imageAlt": "Horizon with a red sun",
                 "caption": "Where the day ends: a red disc and four bands of grey."
               }
             ]

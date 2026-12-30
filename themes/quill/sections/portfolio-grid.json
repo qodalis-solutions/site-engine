@@ -30,34 +30,42 @@
             "images": [
               {
                 "image": "assets/still-life-bowl.svg",
+                "imageAlt": "Pears in a bowl",
                 "caption": "Pears, a bowl, window light. Oil study, 2025."
               },
               {
                 "image": "assets/bench-tools.svg",
+                "imageAlt": "Tools on a bench",
                 "caption": "The bench, in use. Photograph, 2026."
               },
               {
                 "image": "assets/window-light.svg",
+                "imageAlt": "Window light",
                 "caption": "Morning in the studio. Photograph, 2025."
               },
               {
                 "image": "assets/arches-shadow.svg",
+                "imageAlt": "Arches and shadow",
                 "caption": "Arches at four o’clock. Photograph, 2024."
               },
               {
                 "image": "assets/lake-morning.svg",
+                "imageAlt": "A lake at first light",
                 "caption": "Lake, first light. Photograph, 2026."
               },
               {
                 "image": "assets/paper-folds.svg",
+                "imageAlt": "Folded paper",
                 "caption": "Folds. Paper study, 2025."
               },
               {
                 "image": "assets/pressed-leaves.svg",
+                "imageAlt": "Pressed leaves",
                 "caption": "Pressed leaves. Collage, 2024."
               },
               {
                 "image": "assets/horizon-red-sun.svg",
+                "imageAlt": "Horizon with a red sun",
                 "caption": "Red sun. Screenprint, 2026."
               }
             ]

@@ -27,6 +27,7 @@
               "type": "image",
               "settings": {
                 "image": "assets/portrait-ines.svg",
+                "imageAlt": "Ines Calloway, founder and editor",
                 "caption": "",
                 "width": "normal",
                 "rounded": false

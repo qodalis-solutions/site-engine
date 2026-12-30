@@ -62,6 +62,7 @@
                   "title": "The patient plane",
                   "text": "A hand plane cannot be hurried. Three winters at a borrowed bench taught me what that costs, and what it pays back.",
                   "image": "assets/bench-tools.svg",
+                  "imageAlt": "Tools on a bench",
                   "link": {
                     "type": "page",
                     "pageId": "article"
@@ -212,6 +213,7 @@
                   "title": "Dunes, in three tones",
                   "text": "A photographer walks the same ridge for a year and learns to see less.",
                   "image": "assets/dunes-three-tones.svg",
+                  "imageAlt": "Dunes in three tones",
                   "link": {
                     "type": "page",
                     "pageId": "journal"
@@ -222,6 +224,7 @@
                   "title": "The lake before anyone is awake",
                   "text": "Notes on early light, cold hands and the discipline of arriving first.",
                   "image": "assets/lake-morning.svg",
+                  "imageAlt": "A lake at first light",
                   "link": {
                     "type": "page",
                     "pageId": "journal"
@@ -232,6 +235,7 @@
                   "title": "Pressing leaves",
                   "text": "A botanist’s habit, and why a flat thing can hold a whole afternoon.",
                   "image": "assets/pressed-leaves.svg",
+                  "imageAlt": "Pressed leaves",
                   "link": {
                     "type": "page",
                     "pageId": "journal"
@@ -288,18 +292,22 @@
               "images": [
                 {
                   "image": "assets/still-life-bowl.svg",
+                  "imageAlt": "Pears in a bowl",
                   "caption": "Pears, a bowl, window light."
                 },
                 {
                   "image": "assets/window-light.svg",
+                  "imageAlt": "Window light",
                   "caption": "Morning in the studio."
                 },
                 {
                   "image": "assets/arches-shadow.svg",
+                  "imageAlt": "Arches and shadow",
                   "caption": "Arches at four o’clock."
                 },
                 {
                   "image": "assets/paper-folds.svg",
+                  "imageAlt": "Folded paper",
                   "caption": "Folds, a paper study."
                 }
               ]

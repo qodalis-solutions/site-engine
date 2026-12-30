@@ -55,6 +55,7 @@
                     "type": "image",
                     "settings": {
                       "image": "assets/portrait-ines.svg",
+                      "imageAlt": "Ines Calloway, founder and editor",
                       "caption": "Ines Calloway, founder and editor.",
                       "width": "normal",
                       "rounded": false
@@ -152,18 +153,21 @@
                   "name": "Ines Calloway",
                   "role": "Founder and editor",
                   "image": "assets/portrait-ines.svg",
+                  "imageAlt": "Ines Calloway, founder and editor",
                   "text": "Builds chairs, edits everything."
                 },
                 {
                   "name": "Tobias Renfrew",
                   "role": "Photographs and prints",
                   "image": "assets/arches-shadow.svg",
+                  "imageAlt": "Arches and shadow",
                   "text": "Makes the studies you see here."
                 },
                 {
                   "name": "Odile Marchetti",
                   "role": "Copy and corrections",
                   "image": "assets/paper-folds.svg",
+                  "imageAlt": "Folded paper",
                   "text": "Reads every word aloud."
                 }
               ]
