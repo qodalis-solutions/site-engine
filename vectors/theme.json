@@ -165,6 +165,176 @@
     ]
   },
   {
+    "name": "scheme: every option",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "scheme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "name": "scheme: light and auto",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "scheme": "light"
+    },
+    "errors": []
+  },
+  {
+    "name": "scheme: an unknown option",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "scheme": "night"
+    },
+    "errors": [
+      {
+        "path": "scheme",
+        "code": "invalid_option"
+      }
+    ]
+  },
+  {
+    "name": "scheme: not text",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "scheme": true
+    },
+    "errors": [
+      {
+        "path": "scheme",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "scheme: null is absent",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "scheme": null
+    },
+    "errors": []
+  },
+  {
     "name": "buttons: an unknown option",
     "theme": {
       "colors": {
@@ -1734,7 +1904,7 @@
     ]
   },
   {
-    "name": "order: the required tokens, then buttons, shadow, density, headingWeight, palette, fonts",
+    "name": "order: the required tokens, then scheme, buttons, shadow, density, headingWeight, palette, fonts",
     "theme": {
       "colors": {
         "background": "#ffffff",
@@ -1761,6 +1931,7 @@
       "radius": 99,
       "containerWidth": 1120,
       "buttonStyle": "solid",
+      "scheme": "x",
       "buttons": "x",
       "shadow": "x",
       "density": "x",
@@ -1772,6 +1943,10 @@
       {
         "path": "radius",
         "code": "out_of_range"
+      },
+      {
+        "path": "scheme",
+        "code": "invalid_option"
       },
       {
         "path": "buttons",

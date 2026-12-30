@@ -41,7 +41,7 @@ const html = renderPreview(bundle, pageId);               // one document, style
 | `normalizeDocument(doc, catalog)` | Copy without settings keys the catalogue does not define (also inside list rows) and without NUL characters. Applies nothing else. |
 | `validateDocument(doc, catalog, refs?)` | `ValidationError[]`: `{ path, blockId?, code, message }`. `refs` (`{ mediaIds, formIds, pageIds }`, arrays or sets) switches on the `unknown_*` checks. |
 | `validateTheme(tokens)` | `ValidationError[]` for `ThemeTokens`. |
-| `compileTheme(tokens)` | The `:root` custom properties (and the `prefers-color-scheme: dark` set when `darkMode` is `auto`) as CSS. |
+| `compileTheme(tokens)` | The `:root` custom properties (and the `prefers-color-scheme: dark` set when `scheme` and `darkMode` are `auto`) as CSS; with `scheme: 'dark'` `darkColors` is the only set and `color-scheme` is `dark`. |
 | `contrastRatio(a, b)` | WCAG contrast ratio of two `#rgb` / `#rrggbb` colors (1 for an invalid color). |
 | `buildSite(bundle)` | `{ files: SiteFile[]; routes; warnings }`. Throws an `Error` for an unusable bundle (see below). |
 | `renderPreview(bundle, pageId)` | One HTML document for the page. Every block has an element with `data-block-id`: a block that renders nothing in a build (a missing form or image, an unknown type) shows a small placeholder saying what is missing ("Form: choose a form"). Throws when the page is not in the bundle. |
@@ -283,6 +283,7 @@ Nothing else is changed: invalid values stay for the validator. `vectors/normali
 
 | token | values | default |
 |---|---|---|
+| `scheme` | `auto` (follow the visitor's `prefers-color-scheme` as `darkMode` says), `light` (always `colors`), `dark` (always `darkColors`, whatever the visitor's setting) | `auto` |
 | `buttons` | `solid`, `outline`, `pill` | `buttonStyle` |
 | `shadow` | `none`, `sm`, `md`, `lg` (elevation of cards and panels) | `md` |
 | `density` | `compact`, `normal`, `airy` (vertical rhythm: x0.75, x1, x1.3) | `normal` |
@@ -291,11 +292,12 @@ Nothing else is changed: invalid values stay for the validator. `vectors/normali
 | `fonts.custom` | up to 4 `{ id, family, media, weight? }`; id as above, family `[A-Za-z0-9 ._-]{1,40}`, `media` a `font/woff2` media id, weight 100..900 (default 400) | none |
 
 `fontBody` and `fontHeading` may also be `custom:<id>` of a font in `fonts.custom`. Errors come after `buttonStyle`, in
-the order buttons, shadow, density, headingWeight, palette, fonts: `invalid_type` / `invalid_option` as above,
+the order scheme, buttons, shadow, density, headingWeight, palette, fonts: `invalid_type` / `invalid_option` as above,
 `too_many_items` at `palette` or `fonts.custom`, `invalid_id` and `duplicate_id` at `<entry>.id`, `required`, `too_long`
 (palette name, media longer than 64), `unknown_media` at `fonts.custom[i].media` when `validateTheme(tokens, { mediaIds })`
 is given the media ids (not checked without it). A palette colour is used in styles as `palette:<id>` and is written as
 `--qs-pal-<id>` and `--qs-pal-<id>-on` (black or white, whichever reads better) in the light set and in the dark set.
+The presets `midnight` and `mono` have `scheme: 'dark'`, so they are dark for every visitor; every pair of presets differs in at least two non-colour tokens (tested).
 `vectors/theme.json` pins all of this (`{ name, theme, mediaIds?, errors }`).
 
 **Custom fonts** are written as `@font-face{font-family:"<family>";src:url("<media address>") format("woff2");font-display:swap}` at
@@ -524,8 +526,7 @@ and a background image is a rule with the media address.
 
 ## Looking at it: the gallery
 
-`npx tsx scripts/gallery.ts [outDir]` writes one HTML file per theme preset (default `gallery/`, git-ignored) plus an `index.html`.
-Each file is a `renderPreview` of a page with every block in every variant, the header and footer, in that preset.
+`npx tsx scripts/look.ts <outDir>` writes, for every theme preset, `<preset>-designs.html` (every block in every design, with styles), `<preset>-landing.html` (the `landing` template with a header menu, a footer menu and a footer text) and `<preset>-parts.html` (a header part, a footer part and a shared part), all with `renderPreview`, plus an `index.html` linking them.
 
 ## Preview hooks
 
@@ -575,6 +576,11 @@ longer than 64 → `too_long`, not a part → `unknown_part`, a part of another 
 `[A-Za-z0-9_-]{1,64}`, `duplicate_id`, `invalid_option` for a kind). `vectors/parts.json` pins `validateChrome` and `validateParts`
 (`fn`: `page`, `site` or `parts`).
 
+**Build warnings of parts.** A shared part that holds a `form` and is used more than once on a page warns (does not fail)
+`Page <path>, block <id>: repeated_form_part: ...` at the second use, once per page: the form's message anchor is the block id and
+repeats. `vectors/warnings.json` (`[{ name, bundle, warnings }]`) pins `buildSite(bundle).warnings` for it and for the fallback of an unknown part.
+A part's own document is validated once per build (or preview call), however often it is used.
+
 ## Vectors
 
 `vectors/` is committed and shipped in the package.
@@ -600,7 +606,7 @@ longer than 64 → `too_long`, not a part → `unknown_part`, a part of another 
 - `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for the bundles
   (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`, and `dynamic`:
   the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`; and, from Phase 4, `designs`: every variant, styles with tablet/mobile overrides, `hideOn` in normalized form, palette colours and a dark-preset theme with custom tokens; `parts`: a header part, a footer part, a shared part used twice, a page with `header: 'none'`, a landing page and a theme with `buttons: 'outline'`).
-- `theme.json` (37 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
+- `warnings.json`: see "Parts". `theme.json` (41 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk

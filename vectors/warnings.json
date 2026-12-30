@@ -1,0 +1,1189 @@
+[
+  {
+    "name": "a shared part with a form used once: no warning",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": [
+        {
+          "id": "FP",
+          "kind": "shared",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "f",
+                "type": "container",
+                "settings": {},
+                "children": [
+                  {
+                    "id": "fb",
+                    "type": "form",
+                    "settings": {
+                      "form": "F1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "warnings": []
+  },
+  {
+    "name": "a shared part with a form used twice on a page: repeated_form_part, once, at the second use",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              },
+              {
+                "id": "b",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              },
+              {
+                "id": "c",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": [
+        {
+          "id": "FP",
+          "kind": "shared",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "f",
+                "type": "container",
+                "settings": {},
+                "children": [
+                  {
+                    "id": "fb",
+                    "type": "form",
+                    "settings": {
+                      "form": "F1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "warnings": [
+      "Page /, block b: repeated_form_part: the shared part FP holds a form and is used more than once on this page; the message anchors of the form repeat"
+    ]
+  },
+  {
+    "name": "the same on two pages: one warning for each page",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              },
+              {
+                "id": "b",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        },
+        {
+          "id": "P2",
+          "path": "/two",
+          "title": "Two",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              },
+              {
+                "id": "b",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": [
+        {
+          "id": "FP",
+          "kind": "shared",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "f",
+                "type": "container",
+                "settings": {},
+                "children": [
+                  {
+                    "id": "fb",
+                    "type": "form",
+                    "settings": {
+                      "form": "F1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "warnings": [
+      "Page /, block b: repeated_form_part: the shared part FP holds a form and is used more than once on this page; the message anchors of the form repeat",
+      "Page /two, block b: repeated_form_part: the shared part FP holds a form and is used more than once on this page; the message anchors of the form repeat"
+    ]
+  },
+  {
+    "name": "a shared part without a form used twice: no warning",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "PP"
+                }
+              },
+              {
+                "id": "b",
+                "type": "shared",
+                "settings": {
+                  "part": "PP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": [
+        {
+          "id": "PP",
+          "kind": "shared",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "r",
+                "type": "richText",
+                "settings": {
+                  "body": "Hi"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "warnings": []
+  },
+  {
+    "name": "a form in a shared part used on two pages, once each: no warning",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        },
+        {
+          "id": "P2",
+          "path": "/two",
+          "title": "Two",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "a",
+                "type": "shared",
+                "settings": {
+                  "part": "FP"
+                }
+              }
+            ]
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": [
+        {
+          "id": "FP",
+          "kind": "shared",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "f",
+                "type": "container",
+                "settings": {},
+                "children": [
+                  {
+                    "id": "fb",
+                    "type": "form",
+                    "settings": {
+                      "form": "F1"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "warnings": []
+  },
+  {
+    "name": "an unknown header part falls back to the built-in one",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": []
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z",
+          "header": "NOPE"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": []
+    },
+    "warnings": [
+      "The header \"NOPE\" is not a header part of the site: the built-in header is used"
+    ]
+  },
+  {
+    "name": "a part of the wrong kind as a footer",
+    "bundle": {
+      "engine": 1,
+      "site": {
+        "id": "S1",
+        "name": "Acme",
+        "language": "en",
+        "baseUrl": "https://example.com",
+        "basePath": "",
+        "title": "Acme Inc.",
+        "description": "We make everything.",
+        "logoMediaId": null,
+        "faviconMediaId": null,
+        "headerMenuId": null,
+        "footerMenuId": null,
+        "footerText": "",
+        "indexable": true,
+        "theme": {
+          "colors": {
+            "background": "#ffffff",
+            "surface": "#f6f7f9",
+            "text": "#14171f",
+            "muted": "#5b6472",
+            "primary": "#2f5bea",
+            "primaryText": "#ffffff",
+            "border": "#e3e6ec"
+          },
+          "darkMode": "auto",
+          "darkColors": {
+            "background": "#0f1218",
+            "surface": "#171b24",
+            "text": "#eceff5",
+            "muted": "#9aa4b5",
+            "primary": "#7b9bff",
+            "primaryText": "#0b1020",
+            "border": "#272d3a"
+          },
+          "fontBody": "system-sans",
+          "fontHeading": "system-sans",
+          "scale": "regular",
+          "radius": 10,
+          "containerWidth": 1120,
+          "buttonStyle": "solid"
+        },
+        "homePageId": "P1"
+      },
+      "pages": [
+        {
+          "id": "P1",
+          "path": "/",
+          "title": "Home",
+          "layout": "default",
+          "document": {
+            "version": 1,
+            "blocks": []
+          },
+          "seo": {
+            "title": "",
+            "description": "",
+            "ogImageMediaId": null,
+            "canonicalUrl": "",
+            "noindex": false
+          },
+          "inSitemap": true,
+          "updatedAt": "2026-12-30T10:00:00Z",
+          "footer": "PP"
+        }
+      ],
+      "menus": [],
+      "forms": [
+        {
+          "id": "F1",
+          "action": "/api/qd/site/public/forms/F1",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true,
+              "maxLength": 100,
+              "placeholder": "Ana Pop"
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "label": "Topic",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Sales",
+                "Support",
+                "Other"
+              ],
+              "placeholder": "Choose one"
+            },
+            {
+              "name": "message",
+              "label": "Message",
+              "type": "textarea",
+              "required": true,
+              "maxLength": 2000
+            },
+            {
+              "name": "newsletter",
+              "label": "Send me the newsletter",
+              "type": "checkbox",
+              "required": false
+            }
+          ],
+          "submitLabel": "Send",
+          "successMessage": "Thank you, we will answer soon.",
+          "errorMessage": "Something went wrong. Please try again.",
+          "consentLabel": "I agree that you store my message."
+        }
+      ],
+      "media": {},
+      "parts": [
+        {
+          "id": "PP",
+          "kind": "shared",
+          "document": {
+            "version": 1,
+            "blocks": [
+              {
+                "id": "r",
+                "type": "richText",
+                "settings": {
+                  "body": "Hi"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "warnings": [
+      "The footer \"PP\" is not a footer part of the site: the built-in footer is used"
+    ]
+  }
+]

@@ -1,5 +1,5 @@
-import { MAX_DEPTH } from './catalog';
-import { Reader, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
+import { catalog, MAX_DEPTH } from './catalog';
+import { Reader, firstCheckOfPart, hasBlockType, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
 import { collectionInfo, markerJson } from './dynamic';
@@ -12,7 +12,6 @@ import { menuHtml } from './menu';
 import { DEFAULT_STYLES, styleClasses } from './styles';
 import { isObject } from './util';
 import { validateDocument } from './validate';
-import { catalog } from './catalog';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
 
@@ -689,11 +688,15 @@ const shared: Renderer = (node, r, ctx, nested, depth) => {
     ctx.part = null;
     ctx.partId = savedPartId;
     ctx.scope = saved;
-    for (const e of validateDocument(part.document, catalog, undefined, { part: 'shared' })) {
-        const m = `Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`;
-        if (!ctx.warnings.includes(m)) {
-            ctx.warnings.push(m);
+    if (firstCheckOfPart(ctx, part.id)) {
+        for (const e of validateDocument(part.document, catalog, undefined, { part: 'shared' })) {
+            ctx.warnings.push(`Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
         }
+    }
+    const uses = (ctx.sharedUses.get(part.id) ?? 0) + 1;
+    ctx.sharedUses.set(part.id, uses);
+    if (uses === 2 && hasBlockType(part.document.blocks, 'form')) {
+        warn(ctx, node.id, `repeated_form_part: the shared part ${part.id} holds a form and is used more than once on this page; the message anchors of the form repeat`);
     }
     const head = open('div', node, ctx, nested, []);
     return (ctx.preview ? head.replace('>', ` data-qs-part="${esc(part.id)}">`) : head) + inner + '</div>';

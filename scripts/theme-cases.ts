@@ -23,6 +23,11 @@ export function themeCases(): ThemeCase[] {
     add('every optional token', t({ buttons: 'pill', shadow: 'lg', density: 'airy', headingWeight: 800, palette: [color], fonts: { custom: [font] }, fontHeading: 'custom:serif-1' }), [], ['F1']);
     add('null and empty optional tokens are absent', t({ buttons: null, shadow: '', density: null, headingWeight: null, palette: null, fonts: null }), []);
     add('the theme is not an object', 'dark', [e('', 'invalid_document')]);
+    add('scheme: every option', t({ scheme: 'dark' }), []);
+    add('scheme: light and auto', t({ scheme: 'light' }), []);
+    add('scheme: an unknown option', t({ scheme: 'night' }), [e('scheme', 'invalid_option')]);
+    add('scheme: not text', t({ scheme: true }), [e('scheme', 'invalid_type')]);
+    add('scheme: null is absent', t({ scheme: null }), []);
     add('buttons: an unknown option', t({ buttons: 'round' }), [e('buttons', 'invalid_option')]);
     add('buttons: not text', t({ buttons: 3 }), [e('buttons', 'invalid_type')]);
     add('shadow: an unknown option', t({ shadow: 'xl' }), [e('shadow', 'invalid_option')]);
@@ -54,6 +59,6 @@ export function themeCases(): ThemeCase[] {
     add('fontBody: a custom font that is not defined', t({ fontBody: 'custom:nope' }), [e('fontBody', 'invalid_option')]);
     add('fontHeading: custom:<id> with a bad id', t({ fontHeading: 'custom:A', fonts: { custom: [font] } }), [e('fontHeading', 'invalid_option')]);
     add('fontBody: not text', t({ fontBody: 5 }), [e('fontBody', 'invalid_type')]);
-    add('order: the required tokens, then buttons, shadow, density, headingWeight, palette, fonts', t({ radius: 99, buttons: 'x', shadow: 'x', density: 'x', headingWeight: 1, palette: 1, fonts: 1 }), [e('radius', 'out_of_range'), e('buttons', 'invalid_option'), e('shadow', 'invalid_option'), e('density', 'invalid_option'), e('headingWeight', 'invalid_option'), e('palette', 'invalid_type'), e('fonts', 'invalid_type')]);
+    add('order: the required tokens, then scheme, buttons, shadow, density, headingWeight, palette, fonts', t({ radius: 99, scheme: 'x', buttons: 'x', shadow: 'x', density: 'x', headingWeight: 1, palette: 1, fonts: 1 }), [e('radius', 'out_of_range'), e('scheme', 'invalid_option'), e('buttons', 'invalid_option'), e('shadow', 'invalid_option'), e('density', 'invalid_option'), e('headingWeight', 'invalid_option'), e('palette', 'invalid_type'), e('fonts', 'invalid_type')]);
     return cases;
 }

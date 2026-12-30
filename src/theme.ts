@@ -23,7 +23,8 @@ export const FONT_STACKS: Record<FontKey, string> = {
     classic: 'Charter,"Bitstream Charter","Sitka Text",Cambria,serif',
 };
 
-export const BUTTONS = ['solid', 'outline', 'pill'] as const;
+const SCHEMES = ['auto', 'light', 'dark'] as const;
+const BUTTONS = ['solid', 'outline', 'pill'] as const;
 export const SHADOWS = ['none', 'sm', 'md', 'lg'] as const;
 export const DENSITIES = ['compact', 'normal', 'airy'] as const;
 export const HEADING_WEIGHTS = [400, 500, 600, 700, 800] as const;
@@ -116,6 +117,7 @@ export function validateTheme(tokens: unknown, refs?: { mediaIds: Iterable<strin
     numberField(errors, tokens, 'radius', 0, 24);
     numberField(errors, tokens, 'containerWidth', 960, 1440);
     enumField(errors, tokens, 'buttonStyle', ['solid', 'outline']);
+    optionalEnum(errors, tokens, 'scheme', SCHEMES);
     optionalEnum(errors, tokens, 'buttons', BUTTONS);
     optionalEnum(errors, tokens, 'shadow', SHADOWS);
     optionalEnum(errors, tokens, 'density', DENSITIES);
@@ -378,7 +380,8 @@ function resolveOption<T extends string>(value: unknown, key: string, options: r
 }
 
 /** The theme with every token present: the optional ones at their defaults. */
-export interface ResolvedTheme extends Required<Omit<ThemeTokens, 'fonts' | 'palette' | 'buttons'>> {
+export interface ResolvedTheme extends Required<Omit<ThemeTokens, 'fonts' | 'palette' | 'buttons' | 'scheme'>> {
+    scheme: 'auto' | 'light' | 'dark';
     buttons: 'solid' | 'outline' | 'pill';
     palette: PaletteColor[];
     fonts: { custom: CustomFont[] };
@@ -457,6 +460,7 @@ export function resolveTheme(tokens: unknown): ResolvedTheme {
         radius: resolveNumber(t, 'radius', 0, 24, d.radius),
         containerWidth: resolveNumber(t, 'containerWidth', 960, 1440, d.containerWidth),
         buttonStyle,
+        scheme: resolveOption(t, 'scheme', SCHEMES, 'auto'),
         buttons: resolveOption(t, 'buttons', BUTTONS, buttonStyle),
         shadow: resolveOption(t, 'shadow', SHADOWS, 'md'),
         density: resolveOption(t, 'density', DENSITIES, 'normal'),
@@ -548,7 +552,7 @@ function fontValue(key: string, custom: CustomFont[]): string {
 
 /**
  * The theme as CSS: `@font-face` rules for custom fonts, `:root` custom properties, and a `prefers-color-scheme: dark`
- * block when `darkMode` is `auto`. Missing or invalid tokens fall back, one by one, to `defaultTheme` (see
+ * block when `scheme` is `auto` and `darkMode` is `auto`; `scheme` `dark` writes `darkColors` as the `:root` set, `light` only the light one. Missing or invalid tokens fall back, one by one, to `defaultTheme` (see
  * `resolveTheme`). `mediaUrls` maps media ids to their addresses (a custom font whose media has none is left out and
  * the family falls back to the system stack).
  */
@@ -557,7 +561,8 @@ export function compileTheme(tokens: ThemeTokens, mediaUrls: Record<string, stri
     const sc = SCALE_VALUES[t.scale];
     const radius = t.radius;
     const width = t.containerWidth;
-    const auto = t.darkMode === 'auto';
+    const forceDark = t.scheme === 'dark';
+    const auto = t.scheme === 'auto' && t.darkMode === 'auto';
     const shadows = SHADOW_VALUES[t.shadow];
     const faces = t.fonts.custom.filter((f) => Object.prototype.hasOwnProperty.call(mediaUrls, f.media));
     let css = '';
@@ -569,7 +574,7 @@ export function compileTheme(tokens: ThemeTokens, mediaUrls: Record<string, stri
     const body = fontValue(usable.fontBody, usable.fonts.custom);
     const heading = fontValue(usable.fontHeading, usable.fonts.custom);
     css += ':root {\n';
-    css += paletteVars(t.colors, t.buttons, '  ', t.palette, false) + '\n';
+    css += paletteVars(forceDark ? t.darkColors : t.colors, t.buttons, '  ', t.palette, forceDark) + '\n';
     css += `  --qs-font-body: ${body};\n`;
     css += `  --qs-font-heading: ${heading};\n`;
     css += `  --qs-fs: ${sc.fs};\n`;
@@ -583,7 +588,7 @@ export function compileTheme(tokens: ThemeTokens, mediaUrls: Record<string, stri
     css += `  --qs-shadow-lg: ${shadows[2]};\n`;
     css += `  --qs-cw: ${num(width)}px;\n`;
     css += '  --qs-container: var(--qs-cw);\n';
-    css += `  color-scheme: ${auto ? 'light dark' : 'light'};\n`;
+    css += `  color-scheme: ${auto ? 'light dark' : forceDark ? 'dark' : 'light'};\n`;
     css += '}\n';
     if (auto) {
         css += '@media (prefers-color-scheme: dark) {\n  :root {\n';

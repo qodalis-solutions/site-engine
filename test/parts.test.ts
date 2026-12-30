@@ -162,3 +162,24 @@ describe('preview of parts', () => {
         expect(html).not.toContain('data-block-id');
     });
 });
+
+describe('vectors/warnings.json', () => {
+    const file = join(__dirname, '..', 'vectors', 'warnings.json');
+    it('is up to date (run `npm run vectors`)', async () => {
+        const { warningsVectorFile } = await import('../scripts/vector-files');
+        expect(readFileSync(file, 'utf8')).toBe(warningsVectorFile());
+    });
+    for (const c of JSON.parse(readFileSync(file, 'utf8')) as Array<{ name: string; bundle: SiteBundle; warnings: string[] }>) {
+        it(c.name, () => {
+            expect(buildSite(c.bundle).warnings).toEqual(c.warnings);
+        });
+    }
+});
+
+describe('parts are validated once per build', () => {
+    it('a part with an error warns once however often it is used', () => {
+        const bad: BundlePart = { id: 'BAD', kind: 'shared', document: doc(block('x', 'richText', { body: 'ok' }), block('x', 'richText', { body: 'dup' })) };
+        const b = withParts([makePage('P1', '/', 'Home', doc(block('s1', 'shared', { part: 'BAD' }), block('s2', 'shared', { part: 'BAD' }))), makePage('P2', '/b', 'B', doc(block('s3', 'shared', { part: 'BAD' })))], {}, [bad]);
+        expect(buildSite(b).warnings.filter((w) => w.startsWith('Part BAD:'))).toHaveLength(1);
+    });
+});

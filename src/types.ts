@@ -214,6 +214,8 @@ export interface ThemeTokens {
     /** 960..1440 px. */
     containerWidth: number;
     buttonStyle: 'solid' | 'outline';
+    /** `auto` (default): follow the visitor's `prefers-color-scheme` as `darkMode` says; `light`: always the light colours; `dark`: always `darkColors`. */
+    scheme?: 'auto' | 'light' | 'dark';
     /** Absent: `buttonStyle`. */
     buttons?: 'solid' | 'outline' | 'pill';
     /** Elevation of cards and panels; default `md`. */

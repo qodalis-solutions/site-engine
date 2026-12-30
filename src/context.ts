@@ -16,6 +16,8 @@ export interface RenderCtx {
     /** A prefix for the element ids a block writes (tabs): '' on the page, another one inside a part, so a part used twice never repeats an id. */
     scope: string;
     scopeCounter: number;
+    /** How often each shared part has been used on this page. */
+    sharedUses: Map<string, number>;
     /** Preview only: capture the HTML of the block with this id (and in this part: null = on the page itself). */
     capture: { id: string; partId: string | null } | null;
     captured: string | null;
@@ -68,6 +70,30 @@ export function finalizeHtml(html: string, ctx: RenderCtx): string {
         throw new Error(`site-engine: an internal placeholder survived in the output of page ${ctx.page.path}`);
     }
     return out;
+}
+
+const checkedParts = new WeakMap<string[], Set<string>>();
+
+/** True the first time a part is asked about in a build (the warnings array is the build's): a part's document is validated once per build or preview call, not on every use. */
+export function firstCheckOfPart(ctx: RenderCtx, partId: string): boolean {
+    let seen = checkedParts.get(ctx.warnings);
+    if (!seen) {
+        seen = new Set();
+        checkedParts.set(ctx.warnings, seen);
+    }
+    if (seen.has(partId)) {
+        return false;
+    }
+    seen.add(partId);
+    return true;
+}
+
+/** Whether a document holds a block of this type, at any depth. */
+export function hasBlockType(blocks: unknown, type: string, depth = 0): boolean {
+    if (!Array.isArray(blocks) || depth > 12) {
+        return false;
+    }
+    return blocks.some((b) => isObject(b) && (b.type === type || hasBlockType(b.children, type, depth + 1)));
 }
 
 export function warn(ctx: RenderCtx, blockId: string | null, message: string): void {

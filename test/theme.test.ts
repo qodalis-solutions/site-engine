@@ -203,14 +203,43 @@ describe('presets differ in more than colour', () => {
         const seen = new Set(themePresets.map(strip));
         expect(seen.size).toBe(themePresets.length);
     });
-    it('at least two presets are dark for every visitor', () => {
-        const dark = themePresets.filter((p) => p.theme.darkMode === 'off' && p.theme.colors?.background === p.theme.darkColors?.background);
+    it('every pair of presets differs in at least two non-colour tokens', () => {
+        const keys = ['fontBody', 'fontHeading', 'scale', 'radius', 'containerWidth', 'buttonStyle', 'buttons', 'shadow', 'density', 'headingWeight'] as const;
+        for (let i = 0; i < themePresets.length; i++) {
+            for (let j = i + 1; j < themePresets.length; j++) {
+                const a = themePresets[i].theme;
+                const b = themePresets[j].theme;
+                const diff = keys.filter((k) => a[k] !== b[k]);
+                expect(diff.length, `${themePresets[i].id} / ${themePresets[j].id}`).toBeGreaterThanOrEqual(2);
+            }
+        }
+    });
+    it('at least two presets have scheme dark (midnight is one) and are dark under both prefers-color-scheme values', () => {
+        const dark = themePresets.filter((p) => p.theme.scheme === 'dark');
         expect(dark.length).toBeGreaterThanOrEqual(2);
         expect(dark.map((p) => p.id)).toContain('midnight');
+        for (const p of dark) {
+            const css = compileTheme(p.theme);
+            expect(css, p.id).not.toContain('prefers-color-scheme');
+            expect(css, p.id).toContain('color-scheme: dark;');
+            expect(css, p.id).toContain(`--qs-bg: ${p.theme.darkColors.background}`);
+        }
     });
     it('radius, buttons, shadow, density and heading weight each take at least 3 different values', () => {
         for (const k of ['radius', 'buttons', 'shadow', 'density', 'headingWeight'] as const) {
             expect(new Set(themePresets.map((p) => p.theme[k])).size, k).toBeGreaterThanOrEqual(3);
         }
+    });
+});
+
+describe('scheme', () => {
+    it('light never writes the dark set, dark writes it as the only set, auto follows darkMode', () => {
+        expect(compileTheme({ ...defaultTheme, scheme: 'light' })).not.toContain('prefers-color-scheme');
+        const dark = compileTheme({ ...defaultTheme, scheme: 'dark' });
+        expect(dark).toContain(`--qs-bg: ${defaultTheme.darkColors.background}`);
+        expect(dark).not.toContain(defaultTheme.colors.background);
+        expect(compileTheme({ ...defaultTheme, scheme: 'auto' })).toContain('prefers-color-scheme: dark');
+        expect(compileTheme({ ...defaultTheme, scheme: 'auto', darkMode: 'off' })).not.toContain('prefers-color-scheme');
+        expect(compileTheme({ ...defaultTheme, scheme: 'bogus' as never })).toContain('prefers-color-scheme: dark');
     });
 });

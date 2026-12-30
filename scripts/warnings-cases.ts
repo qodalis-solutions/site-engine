@@ -1,0 +1,31 @@
+// The cases of vectors/warnings.json: `buildSite(bundle).warnings` must equal `warnings` (exact strings, in order).
+// Only the warnings that name a rule of the parts are pinned here: the others are free text.
+import { block, doc, makeBundle, makePage, FORM } from './fixtures';
+import { buildSite } from '../src';
+import type { BundlePart, SiteBundle } from '../src';
+
+export interface WarningsCase {
+    name: string;
+    bundle: SiteBundle;
+    warnings: string[];
+}
+
+const form: BundlePart = { id: 'FP', kind: 'shared', document: doc(block('f', 'container', {}, [block('fb', 'form', { form: FORM.id })])) };
+const plain: BundlePart = { id: 'PP', kind: 'shared', document: doc(block('r', 'richText', { body: 'Hi' })) };
+
+export function warningsCases(): WarningsCase[] {
+    const mk = (name: string, parts: BundlePart[], pages: ReturnType<typeof makePage>[], site: Partial<SiteBundle['site']> = {}): WarningsCase => {
+        const bundle = makeBundle(site, pages, { parts, forms: [FORM] });
+        return { name, bundle, warnings: buildSite(bundle).warnings };
+    };
+    const use = (id: string, part: string) => block(id, 'shared', { part });
+    return [
+        mk('a shared part with a form used once: no warning', [form], [makePage('P1', '/', 'Home', doc(use('a', 'FP')))]),
+        mk('a shared part with a form used twice on a page: repeated_form_part, once, at the second use', [form], [makePage('P1', '/', 'Home', doc(use('a', 'FP'), use('b', 'FP'), use('c', 'FP')))]),
+        mk('the same on two pages: one warning for each page', [form], [makePage('P1', '/', 'Home', doc(use('a', 'FP'), use('b', 'FP'))), makePage('P2', '/two', 'Two', doc(use('a', 'FP'), use('b', 'FP')))]),
+        mk('a shared part without a form used twice: no warning', [plain], [makePage('P1', '/', 'Home', doc(use('a', 'PP'), use('b', 'PP')))]),
+        mk('a form in a shared part used on two pages, once each: no warning', [form], [makePage('P1', '/', 'Home', doc(use('a', 'FP'))), makePage('P2', '/two', 'Two', doc(use('a', 'FP')))]),
+        mk('an unknown header part falls back to the built-in one', [], [makePage('P1', '/', 'Home', doc(), { header: 'NOPE' })]),
+        mk('a part of the wrong kind as a footer', [plain], [makePage('P1', '/', 'Home', doc(), { footer: 'PP' })]),
+    ];
+}

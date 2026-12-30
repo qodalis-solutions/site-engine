@@ -1,6 +1,6 @@
 import type { ThemeTokens } from './types';
 
-/** A ready-made theme: every preset is a complete, valid `ThemeTokens` that meets WCAG AA contrast (4.5:1) for text, muted text, links and button text in light and dark mode. */
+/** A ready-made theme: every preset is a complete, valid `ThemeTokens` that meets WCAG AA contrast (4.5:1) for text, muted text, links and button text in the colours it shows (both sets, also when `scheme` is `dark`). */
 export interface ThemePreset {
     id: string;
     name: string;
@@ -24,14 +24,10 @@ function make(
     light: Colors,
     dark: Colors,
     o: Pick<ThemeTokens, 'fontBody' | 'fontHeading' | 'scale' | 'radius' | 'containerWidth' | 'buttonStyle'> &
-        Required<Pick<ThemeTokens, 'buttons' | 'shadow' | 'density' | 'headingWeight'>>,
+        Required<Pick<ThemeTokens, 'buttons' | 'shadow' | 'density' | 'headingWeight'>> & { scheme?: 'auto' | 'light' | 'dark' },
 ): ThemeTokens {
-    return { colors: pal(light), darkMode: 'auto', darkColors: pal(dark), ...o, palette: [], fonts: { custom: [] } };
-}
-
-/** A preset that is dark for every visitor: its light colours are its dark ones and `darkMode` is off. */
-function makeDark(dark: Colors, o: Parameters<typeof make>[2]): ThemeTokens {
-    return { ...make(dark, dark, o), darkMode: 'off' };
+    const { scheme = 'auto', ...rest } = o;
+    return { colors: pal(light), darkMode: 'auto', darkColors: pal(dark), scheme, ...rest, palette: [], fonts: { custom: [] } };
 }
 
 export const themePresets: ThemePreset[] = [
@@ -68,10 +64,11 @@ export const themePresets: ThemePreset[] = [
     {
         id: 'midnight',
         name: 'Midnight',
-        description: 'A dark-first look with a violet accent for developer tools and products.',
-        theme: makeDark(
+        description: 'A dark look for every visitor with a violet accent for developer tools and products.',
+        theme: make(
+            { bg: '#ffffff', surface: '#f3f2fb', text: '#17142b', muted: '#575374', primary: '#5b3fd6', primaryText: '#ffffff', border: '#e1def2' },
             { bg: '#0b0a14', surface: '#14122a', text: '#ecebf8', muted: '#a09cc4', primary: '#9d8cff', primaryText: '#0e0a26', border: '#26234a' },
-            { fontBody: 'system-sans', fontHeading: 'geometric', scale: 'regular', radius: 12, containerWidth: 1200, buttonStyle: 'solid', buttons: 'solid', shadow: 'lg', density: 'normal', headingWeight: 800 },
+            { fontBody: 'system-sans', fontHeading: 'geometric', scale: 'regular', radius: 12, containerWidth: 1200, buttonStyle: 'solid', buttons: 'solid', shadow: 'lg', density: 'normal', scheme: 'dark', headingWeight: 800 },
         ),
     },
     {
@@ -87,10 +84,11 @@ export const themePresets: ThemePreset[] = [
     {
         id: 'mono',
         name: 'Mono',
-        description: 'Black on black-and-white, a monospaced voice with sharp corners: portfolios and technical docs.',
-        theme: makeDark(
+        description: 'A black page with white type, a monospaced voice with sharp corners: portfolios and technical docs.',
+        theme: make(
+            { bg: '#ffffff', surface: '#f4f4f4', text: '#0a0a0a', muted: '#555555', primary: '#111111', primaryText: '#ffffff', border: '#dcdcdc' },
             { bg: '#0a0a0a', surface: '#161616', text: '#f5f5f5', muted: '#a6a6a6', primary: '#f5f5f5', primaryText: '#0a0a0a', border: '#2c2c2c' },
-            { fontBody: 'system-mono', fontHeading: 'system-mono', scale: 'compact', radius: 0, containerWidth: 1040, buttonStyle: 'outline', buttons: 'outline', shadow: 'none', density: 'compact', headingWeight: 700 },
+            { fontBody: 'system-mono', fontHeading: 'system-mono', scale: 'compact', radius: 0, containerWidth: 1040, buttonStyle: 'outline', buttons: 'outline', shadow: 'none', density: 'compact', scheme: 'dark', headingWeight: 700 },
         ),
     },
     {

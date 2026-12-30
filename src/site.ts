@@ -1,6 +1,6 @@
 import { catalog } from './catalog';
 import { findH1Block, renderBlock } from './blocks';
-import { itemParent, joinKey, pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
+import { firstCheckOfPart, itemParent, joinKey, pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
 import type { RenderCtx } from './context';
 import { prepareBundle } from './bundle';
 import { buildCss } from './css';
@@ -117,9 +117,9 @@ function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
     }
     const part = 'part' in choice ? choice.part : null;
     const blocks = part ? (part.document.blocks as BlockNode[]) : kind === 'header' ? builtinHeader(ctx) : builtinFooter(ctx);
-    if (part) {
+    if (part && firstCheckOfPart(ctx, part.id)) {
         for (const e of validateDocument(part.document, catalog, undefined, { part: part.kind })) {
-            warnOnce(ctx, `Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
+            ctx.warnings.push(`Part ${part.id}: ${e.path || '(document)'}: ${e.code}: ${e.message}`);
         }
     }
     const savedScope = ctx.scope;
@@ -214,6 +214,7 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         scopeCounter: 0,
         part: null,
         builtin: false,
+        sharedUses: new Map(),
         capture: null,
         captured: null,
         partId: null,
