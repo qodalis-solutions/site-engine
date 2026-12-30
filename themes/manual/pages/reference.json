@@ -1,0 +1,321 @@
+{
+  "name": "CLI reference",
+  "description": "Tables, options and code: every command, option, exit code and configuration key.",
+  "slug": "reference",
+  "seo": {
+    "title": "Tern CLI reference",
+    "description": "Every command, option, exit code and configuration key of Tern 4.2."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b28",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "b27",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "docs",
+            "children": [
+              {
+                "id": "b22",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "nav",
+                "children": [
+                  {
+                    "id": "b20",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Tern handbook · 4.2**",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "navtitle"
+                  },
+                  {
+                    "id": "b21",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    },
+                    "variant": "side"
+                  }
+                ]
+              },
+              {
+                "id": "b24",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "main",
+                "children": [
+                  {
+                    "id": "b23",
+                    "type": "breadcrumbs",
+                    "settings": {
+                      "separator": "chevron",
+                      "showHome": true
+                    },
+                    "variant": "docs"
+                  },
+                  {
+                    "id": "b1",
+                    "type": "hero",
+                    "settings": {
+                      "variant": "minimal",
+                      "eyebrow": "Reference · 4.2",
+                      "title": "CLI reference",
+                      "text": "Every command, option, exit code and configuration key. Use the page outline on the right to jump."
+                    },
+                    "variant": "pagehead"
+                  },
+                  {
+                    "id": "b2",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Commands",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "commands"
+                    }
+                  },
+                  {
+                    "id": "b3",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Tern has seven commands. Each takes `--help`, and all of them read the same options and the same configuration file.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b4",
+                    "type": "table",
+                    "settings": {
+                      "caption": "The seven commands of Tern 4.2",
+                      "body": "| Command | What it does | Example |\n| --- | --- | --- |\n| `tern init` | Create a vault and its keys | `tern init --vault ./vault` |\n| `tern backup` | Copy files into a new snapshot | `tern backup ~/Documents` |\n| `tern snapshots` | List snapshots in the vault | `tern snapshots --last 10` |\n| `tern restore` | Write a snapshot or a path back to disk | `tern restore latest --target ./out` |\n| `tern forget` | Remove snapshots by a retention rule | `tern forget --keep-daily 14` |\n| `tern check` | Verify chunks and indexes | `tern check --read-data` |\n| `tern mount` | Browse snapshots as a read-only folder | `tern mount ~/tern` |",
+                      "striped": false,
+                      "stickyHeader": false
+                    },
+                    "variant": "spec"
+                  },
+                  {
+                    "id": "b5",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Options",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "options"
+                    }
+                  },
+                  {
+                    "id": "b6",
+                    "type": "richText",
+                    "settings": {
+                      "body": "These options are shared by `backup`, `restore`, `forget` and `check`.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b7",
+                    "type": "table",
+                    "settings": {
+                      "caption": "Shared options",
+                      "body": "| Option | Default | What it does |\n| --- | --- | --- |\n| `--vault` | `$TERN_VAULT` | Where the vault lives: `s3:region/bucket`, `sftp:host/path` or a folder |\n| `--tag` | none | Label a snapshot; repeat for several tags |\n| `--exclude` | none | Glob of paths to skip; repeat for several |\n| `--one-file-system` | off | Do not cross mount points |\n| `--compression` | `auto` | `auto`, `fast`, `max` or `off` |\n| `--limit-upload` | unlimited | Cap bandwidth, for example `20MiB` per second |\n| `--dry-run` | off | Show what would change and write nothing |",
+                      "striped": false,
+                      "stickyHeader": false
+                    },
+                    "variant": "spec"
+                  },
+                  {
+                    "id": "b8",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "note",
+                      "title": "Order of precedence",
+                      "text": "A flag beats an environment variable, which beats the configuration file, which beats the default."
+                    }
+                  },
+                  {
+                    "id": "b9",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Exit codes",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "exit-codes"
+                    }
+                  },
+                  {
+                    "id": "b10",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Scripts should test the exit code, not the text of a message.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "type": "table",
+                    "settings": {
+                      "caption": "Exit codes",
+                      "body": "| Code | Meaning | What to do |\n| --- | --- | --- |\n| 0 | Everything finished | Nothing |\n| 1 | Some files could not be read | Check the warnings; the snapshot was still created |\n| 2 | Wrong usage | Run the command with `--help` |\n| 3 | The vault is locked or the passphrase is wrong | Unlock it, or run `tern unlock` after a crash |\n| 4 | The vault is damaged | Run `tern check --read-data` |\n| 10 | The network failed after all retries | Run it again; progress is kept |",
+                      "striped": true,
+                      "stickyHeader": false
+                    },
+                    "variant": "compare"
+                  },
+                  {
+                    "id": "b12",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "warning",
+                      "title": "Code 1 is not a failure",
+                      "text": "A snapshot was created, but some files were skipped. Alert on it if you must have every file, ignore it if a cache folder is always busy."
+                    }
+                  },
+                  {
+                    "id": "b13",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Configuration file",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "config"
+                    }
+                  },
+                  {
+                    "id": "b14",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Tern reads `tern.toml` from the current folder, then from `~/.config/tern/`. A minimal file:\n\n```toml\nvault = \"s3:eu-north-1/acme-backups\"\nexclude = [\"**/node_modules\", \"**/.cache\"]\n\n[keep]\ndaily = 14\nweekly = 8\n```",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b15",
+                    "type": "table",
+                    "settings": {
+                      "caption": "Configuration keys",
+                      "body": "| Key | Type | Meaning |\n| --- | --- | --- |\n| `vault` | string | Same as `--vault` |\n| `keep.daily` | number | Daily snapshots to keep |\n| `keep.weekly` | number | Weekly snapshots to keep |\n| `exclude` | list | Globs to skip in every backup |\n| `upload.limit` | string | Bandwidth cap such as `20MiB` |",
+                      "striped": false,
+                      "stickyHeader": false
+                    },
+                    "variant": "spec"
+                  },
+                  {
+                    "id": "b16",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Browsing with mount",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "mount"
+                    }
+                  },
+                  {
+                    "id": "b17",
+                    "type": "richText",
+                    "settings": {
+                      "body": "`tern mount` opens a snapshot browser in the terminal. These keys work inside it.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b18",
+                    "type": "table",
+                    "settings": {
+                      "caption": "Keys in the snapshot browser",
+                      "body": "| Key | Action |\n| --- | --- |\n| `Up` and `Down` | Move between entries |\n| `Enter` | Open a folder |\n| `Backspace` | Go up one level |\n| `/` | Filter the current folder |\n| `Ctrl+C` | Quit and unmount |",
+                      "striped": false,
+                      "stickyHeader": false
+                    },
+                    "variant": "compare"
+                  },
+                  {
+                    "id": "b19",
+                    "type": "buttons",
+                    "settings": {
+                      "items": [
+                        {
+                          "label": "Previous: Getting started",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "style": "secondary"
+                        },
+                        {
+                          "label": "Next: Guides",
+                          "link": {
+                            "type": "page",
+                            "pageId": "guides"
+                          },
+                          "style": "secondary"
+                        }
+                      ],
+                      "align": "left"
+                    },
+                    "variant": "prevnext"
+                  }
+                ]
+              },
+              {
+                "id": "b26",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "aside",
+                "children": [
+                  {
+                    "id": "b25",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**On this page**\n\n- [Commands](#commands)\n- [Options](#options)\n- [Exit codes](#exit-codes)\n- [Configuration file](#config)\n- [Browsing with mount](#mount)",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "toc"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

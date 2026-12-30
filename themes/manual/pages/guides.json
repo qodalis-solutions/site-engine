@@ -1,0 +1,416 @@
+{
+  "name": "Guides",
+  "description": "An index of articles by topic, with two concept diagrams.",
+  "slug": "guides",
+  "seo": {
+    "title": "Tern guides",
+    "description": "Articles about backing up, restoring, scheduling and securing a Tern vault."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b23",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "b22",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "docs",
+            "children": [
+              {
+                "id": "b17",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "nav",
+                "children": [
+                  {
+                    "id": "b15",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Tern handbook · 4.2**",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "navtitle"
+                  },
+                  {
+                    "id": "b16",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    },
+                    "variant": "side"
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "main",
+                "children": [
+                  {
+                    "id": "b18",
+                    "type": "breadcrumbs",
+                    "settings": {
+                      "separator": "chevron",
+                      "showHome": true
+                    },
+                    "variant": "docs"
+                  },
+                  {
+                    "id": "b1",
+                    "type": "hero",
+                    "settings": {
+                      "variant": "minimal",
+                      "eyebrow": "Guides · 38 articles",
+                      "title": "Guides",
+                      "text": "Task-based articles, grouped by what you are trying to do. Each says how long it takes."
+                    },
+                    "variant": "pagehead"
+                  },
+                  {
+                    "id": "b2",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Backups",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "backups"
+                    }
+                  },
+                  {
+                    "id": "b3",
+                    "type": "cards",
+                    "settings": {
+                      "variant": "horizontal",
+                      "title": "",
+                      "columns": "2",
+                      "style": "plain",
+                      "items": [
+                        {
+                          "title": "Back up a laptop that is often offline",
+                          "text": "Resume interrupted runs and avoid duplicate work · 5 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Exclude caches, build folders and large media",
+                          "text": "Write exclude rules that stay readable · 4 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Back up a database safely",
+                          "text": "Dump first, then copy the dump · 8 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Move a vault to a new bucket",
+                          "text": "Copy snapshots without re-reading the source · 7 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        }
+                      ]
+                    },
+                    "variant": "articles"
+                  },
+                  {
+                    "id": "b4",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Restoring",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "restoring"
+                    }
+                  },
+                  {
+                    "id": "b5",
+                    "type": "cards",
+                    "settings": {
+                      "variant": "horizontal",
+                      "title": "",
+                      "columns": "2",
+                      "style": "plain",
+                      "items": [
+                        {
+                          "title": "Restore a single file from last Tuesday",
+                          "text": "Find the snapshot, then restore one path · 3 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Rebuild a machine from nothing",
+                          "text": "The order that gets a server back fastest · 12 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Test restores automatically",
+                          "text": "A weekly job that fails loudly · 6 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        }
+                      ]
+                    },
+                    "variant": "articles"
+                  },
+                  {
+                    "id": "b6",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Schedules and retention",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "retention"
+                    }
+                  },
+                  {
+                    "id": "b7",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Retention rules say how many snapshots of each age to keep. Older snapshots are merged into sparser tiers, as in the picture below.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b8",
+                    "type": "image",
+                    "settings": {
+                      "image": "assets/diagram-retention.svg",
+                      "caption": "Hourly, daily, weekly and monthly tiers get sparser the further back they go.",
+                      "width": "normal",
+                      "rounded": false
+                    },
+                    "variant": "diagram"
+                  },
+                  {
+                    "id": "b9",
+                    "type": "cards",
+                    "settings": {
+                      "variant": "horizontal",
+                      "title": "",
+                      "columns": "2",
+                      "style": "plain",
+                      "items": [
+                        {
+                          "title": "Keep 14 daily and 8 weekly snapshots",
+                          "text": "The default recipe, explained · 5 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Run backups from systemd, launchd or Task Scheduler",
+                          "text": "One command installs the timer · 4 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        }
+                      ]
+                    },
+                    "variant": "articles"
+                  },
+                  {
+                    "id": "b10",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Security",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "security"
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "type": "cards",
+                    "settings": {
+                      "variant": "horizontal",
+                      "title": "",
+                      "columns": "2",
+                      "style": "plain",
+                      "items": [
+                        {
+                          "title": "What Tern can and cannot see",
+                          "text": "Keys, metadata and the threat model · 9 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Rotate the passphrase without re-uploading",
+                          "text": "Add a new key, then remove the old one · 5 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        },
+                        {
+                          "title": "Give a colleague restore-only access",
+                          "text": "Read-only keys in practice · 6 min",
+                          "link": {
+                            "type": "page",
+                            "pageId": "getting-started"
+                          },
+                          "linkLabel": ""
+                        }
+                      ]
+                    },
+                    "variant": "articles"
+                  },
+                  {
+                    "id": "b12",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Concepts",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "concepts"
+                    }
+                  },
+                  {
+                    "id": "b13",
+                    "type": "features",
+                    "settings": {
+                      "variant": "list",
+                      "title": "",
+                      "text": "",
+                      "columns": "2",
+                      "items": [
+                        {
+                          "icon": "lock",
+                          "title": "Vault",
+                          "text": "The encrypted repository holding all snapshots and indexes."
+                        },
+                        {
+                          "icon": "clock",
+                          "title": "Snapshot",
+                          "text": "A point-in-time view of the folders you backed up."
+                        },
+                        {
+                          "icon": "chart",
+                          "title": "Chunk",
+                          "text": "A piece of a file, about 1 MiB, stored once however often it appears."
+                        },
+                        {
+                          "icon": "key",
+                          "title": "Key",
+                          "text": "Derived from your passphrase; several keys can open one vault."
+                        }
+                      ]
+                    },
+                    "variant": "rows"
+                  },
+                  {
+                    "id": "b14",
+                    "type": "buttons",
+                    "settings": {
+                      "items": [
+                        {
+                          "label": "Previous: CLI reference",
+                          "link": {
+                            "type": "page",
+                            "pageId": "reference"
+                          },
+                          "style": "secondary"
+                        },
+                        {
+                          "label": "Next: Troubleshooting",
+                          "link": {
+                            "type": "page",
+                            "pageId": "troubleshooting"
+                          },
+                          "style": "secondary"
+                        }
+                      ],
+                      "align": "left"
+                    },
+                    "variant": "prevnext"
+                  }
+                ]
+              },
+              {
+                "id": "b21",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "aside",
+                "children": [
+                  {
+                    "id": "b20",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**On this page**\n\n- [Backups](#backups)\n- [Restoring](#restoring)\n- [Schedules and retention](#retention)\n- [Security](#security)\n- [Concepts](#concepts)",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "toc"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

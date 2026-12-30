@@ -1,0 +1,389 @@
+{
+  "name": "Getting started",
+  "description": "A long guide: install, create a vault, back up, restore and schedule, with steps, code and callouts.",
+  "slug": "getting-started",
+  "seo": {
+    "title": "Getting started with Tern",
+    "description": "Install Tern, create an encrypted vault, run a first backup and restore a file from it in about ten minutes."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b35",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "b34",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "docs",
+            "children": [
+              {
+                "id": "b29",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "nav",
+                "children": [
+                  {
+                    "id": "b27",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Tern handbook · 4.2**",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "navtitle"
+                  },
+                  {
+                    "id": "b28",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    },
+                    "variant": "side"
+                  }
+                ]
+              },
+              {
+                "id": "b31",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "main",
+                "children": [
+                  {
+                    "id": "b30",
+                    "type": "breadcrumbs",
+                    "settings": {
+                      "separator": "chevron",
+                      "showHome": true
+                    },
+                    "variant": "docs"
+                  },
+                  {
+                    "id": "b1",
+                    "type": "hero",
+                    "settings": {
+                      "variant": "minimal",
+                      "eyebrow": "Start here · 10 minutes",
+                      "title": "Getting started",
+                      "text": "Install Tern, create an encrypted vault, run your first backup and restore a file from it."
+                    },
+                    "variant": "pagehead"
+                  },
+                  {
+                    "id": "b2",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Before you begin",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "before-you-begin"
+                    }
+                  },
+                  {
+                    "id": "b3",
+                    "type": "richText",
+                    "settings": {
+                      "body": "You need three things: a machine to back up, somewhere to put the copies, and about ten minutes.\n\n- **A machine** running Linux, macOS 13 or later, or Windows 10 or later.\n- **A destination**: an S3-compatible bucket, an SFTP server or a folder on another disk.\n- **A passphrase** you will not forget. Everything in the vault is encrypted with a key derived from it.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b4",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "note",
+                      "title": "Which destination?",
+                      "text": "A bucket in another region is the safest choice. A second disk in the same room protects you from a failed drive, not from a flood."
+                    }
+                  },
+                  {
+                    "id": "b5",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Install Tern",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "install"
+                    }
+                  },
+                  {
+                    "id": "b6",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Pick your system. Each command installs a single binary and prints its version when it works.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b8",
+                    "type": "tabs",
+                    "settings": {
+                      "title": "",
+                      "text": "",
+                      "variant": "underline",
+                      "items": [
+                        {
+                          "label": "macOS",
+                          "body": "```sh\nbrew install tern/tap/tern\ntern version\n```"
+                        },
+                        {
+                          "label": "Linux",
+                          "body": "```sh\ncurl -fsSL https://get.tern.example/install.sh | sh\ntern version\n```"
+                        },
+                        {
+                          "label": "Windows",
+                          "body": "```powershell\nwinget install Tern.Tern\ntern version\n```"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b10",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Press `Ctrl+C` at any time to stop a running command; Tern finishes the chunk it is writing so the vault is never left half-written.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Create a vault",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "first-vault"
+                    }
+                  },
+                  {
+                    "id": "b12",
+                    "type": "richText",
+                    "settings": {
+                      "body": "A **vault** is the encrypted repository that will hold every snapshot. Creating one takes a single command and one passphrase prompt.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b13",
+                    "type": "manual:steps",
+                    "settings": {
+                      "title": "Create and unlock a vault",
+                      "items": [
+                        {
+                          "title": "Choose where the vault lives",
+                          "text": "For S3, give the region and the bucket. Tern creates a prefix called `tern/` inside it.",
+                          "code": "export TERN_VAULT=s3:eu-north-1/acme-backups"
+                        },
+                        {
+                          "title": "Initialise it",
+                          "text": "You are asked for a passphrase twice. Nothing is uploaded until you confirm.",
+                          "code": "tern init"
+                        },
+                        {
+                          "title": "Confirm it opens",
+                          "text": "The command prints the vault id and the number of snapshots, which is zero.",
+                          "code": "tern snapshots"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b14",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "warning",
+                      "title": "There is no password reset",
+                      "text": "Tern never sees your passphrase. If you lose it and every key file, the vault cannot be opened by anyone, including us."
+                    }
+                  },
+                  {
+                    "id": "b15",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Run a backup",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "first-backup"
+                    }
+                  },
+                  {
+                    "id": "b16",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Back up the folder you would hate to lose. The first run reads everything; later runs only read what changed, so they are much faster.\n\n```sh\ntern backup ~/Documents ~/Pictures --tag laptop\n```\n\nWhen it finishes, Tern prints a snapshot id such as `3f9a1c`. The picture below shows what happened to your files on the way.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b17",
+                    "type": "image",
+                    "settings": {
+                      "image": "assets/diagram-flow.svg",
+                      "caption": "Files are split into chunks on your machine, encrypted, then stored in the vault.",
+                      "width": "normal",
+                      "rounded": false
+                    },
+                    "variant": "diagram"
+                  },
+                  {
+                    "id": "b18",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "tip",
+                      "title": "See it before you do it",
+                      "text": "Add `--dry-run` to list what would be copied. Nothing is written to the vault."
+                    }
+                  },
+                  {
+                    "id": "b19",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Restore a file",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "restore"
+                    }
+                  },
+                  {
+                    "id": "b20",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Restore to a scratch folder first. Compare the result with the original, then copy what you need.\n\n```sh\ntern snapshots --tag laptop --last 3\ntern restore 3f9a1c --include \"Documents/budget.xlsx\" --target ~/restored\n```\n\nTo see a snapshot as a normal folder instead, run `tern mount ~/tern` and browse it in your file manager. Press `q` in the terminal to unmount.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b21",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "danger",
+                      "title": "Do not restore over live data",
+                      "text": "Restoring into the folder you are still working in overwrites newer files without asking. Use `--target` with an empty folder."
+                    }
+                  },
+                  {
+                    "id": "b22",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Schedule it",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "schedule"
+                    }
+                  },
+                  {
+                    "id": "b23",
+                    "type": "richText",
+                    "settings": {
+                      "body": "A backup you must remember to run will eventually be forgotten. Ask Tern to install a timer for your system (systemd, launchd or Task Scheduler):\n\n```sh\ntern schedule add --every day --at 02:00 ~/Documents\n```\n\nKeep the last 14 days, 8 weeks and 12 months with `tern forget --keep-daily 14 --keep-weekly 8 --keep-monthly 12`.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b24",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Where to next",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "next"
+                    }
+                  },
+                  {
+                    "id": "b25",
+                    "type": "richText",
+                    "settings": {
+                      "body": "You now have a working backup. Next, read how [retention](/guides) decides what to keep, and keep the [reference](/reference) open while you write your own schedules.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b26",
+                    "type": "buttons",
+                    "settings": {
+                      "items": [
+                        {
+                          "label": "Previous: Overview",
+                          "link": {
+                            "type": "page",
+                            "pageId": "home"
+                          },
+                          "style": "secondary"
+                        },
+                        {
+                          "label": "Next: CLI reference",
+                          "link": {
+                            "type": "page",
+                            "pageId": "reference"
+                          },
+                          "style": "secondary"
+                        }
+                      ],
+                      "align": "left"
+                    },
+                    "variant": "prevnext"
+                  }
+                ]
+              },
+              {
+                "id": "b33",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "aside",
+                "children": [
+                  {
+                    "id": "b32",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**On this page**\n\n- [Before you begin](#before-you-begin)\n- [Install Tern](#install)\n- [Create a vault](#first-vault)\n- [Run a backup](#first-backup)\n- [Restore a file](#restore)\n- [Schedule it](#schedule)\n- [Where to next](#next)",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "toc"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

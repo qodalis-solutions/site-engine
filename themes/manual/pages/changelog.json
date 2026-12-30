@@ -1,0 +1,230 @@
+{
+  "name": "Changelog",
+  "description": "Release notes by version, newest first.",
+  "slug": "changelog",
+  "seo": {
+    "title": "Tern changelog",
+    "description": "What changed in each release of Tern."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b20",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "b19",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "docs",
+            "children": [
+              {
+                "id": "b14",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "nav",
+                "children": [
+                  {
+                    "id": "b12",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Tern handbook · 4.2**",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "navtitle"
+                  },
+                  {
+                    "id": "b13",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    },
+                    "variant": "side"
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "main",
+                "children": [
+                  {
+                    "id": "b15",
+                    "type": "breadcrumbs",
+                    "settings": {
+                      "separator": "chevron",
+                      "showHome": true
+                    },
+                    "variant": "docs"
+                  },
+                  {
+                    "id": "b1",
+                    "type": "hero",
+                    "settings": {
+                      "variant": "minimal",
+                      "eyebrow": "Release notes",
+                      "title": "Changelog",
+                      "text": "What changed in each release, newest first. Breaking changes are called out."
+                    },
+                    "variant": "pagehead"
+                  },
+                  {
+                    "id": "b2",
+                    "type": "heading",
+                    "settings": {
+                      "text": "4.2.0 · 14 December 2026",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "v4-2-0"
+                    }
+                  },
+                  {
+                    "id": "b3",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Added**\n\n- `tern mount` shows snapshots as a read-only folder.\n- `--dry-run` on `backup` and `forget`.\n- A `keep.monthly` key in `tern.toml`.\n\n**Changed**\n\n- Chunk size now adapts to the file type; vault sizes shrink by about 6% on mixed data.\n\n**Fixed**\n\n- Restores on Windows no longer fail for paths over 260 characters.\n- `tern check` no longer reports a false missing chunk after an interrupted prune.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b4",
+                    "type": "heading",
+                    "settings": {
+                      "text": "4.1.0 · 9 September 2026",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "v4-1-0"
+                    }
+                  },
+                  {
+                    "id": "b5",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Added**\n\n- SFTP vaults, with host-key pinning.\n- `--limit-upload` and `--limit-download`.\n\n**Fixed**\n\n- A crash when two backups of one machine started in the same second.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b6",
+                    "type": "heading",
+                    "settings": {
+                      "text": "4.0.0 · 2 June 2026",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "v4-0-0"
+                    }
+                  },
+                  {
+                    "id": "b7",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "danger",
+                      "title": "Breaking change",
+                      "text": "Vaults created before 4.0 must be upgraded once with `tern upgrade-vault`. The upgrade is not reversible, so copy the vault first."
+                    }
+                  },
+                  {
+                    "id": "b8",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Added**\n\n- A new vault format with per-key access: restore-only keys.\n- Parallel chunk upload; typical backups run twice as fast.\n\n**Removed**\n\n- The `--legacy-index` flag.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b9",
+                    "type": "heading",
+                    "settings": {
+                      "text": "3.9.3 · 18 March 2026",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "v3-9-3"
+                    }
+                  },
+                  {
+                    "id": "b10",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Fixed**\n\n- The Linux installer now verifies its checksum before running.\n- Timers installed on macOS survive a reboot.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "type": "buttons",
+                    "settings": {
+                      "items": [
+                        {
+                          "label": "Previous: Troubleshooting",
+                          "link": {
+                            "type": "page",
+                            "pageId": "troubleshooting"
+                          },
+                          "style": "secondary"
+                        }
+                      ],
+                      "align": "left"
+                    },
+                    "variant": "prevnext"
+                  }
+                ]
+              },
+              {
+                "id": "b18",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "aside",
+                "children": [
+                  {
+                    "id": "b17",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**On this page**\n\n- [4.2.0](#v4-2-0)\n- [4.1.0](#v4-1-0)\n- [4.0.0](#v4-0-0)\n- [3.9.3](#v3-9-3)",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "toc"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

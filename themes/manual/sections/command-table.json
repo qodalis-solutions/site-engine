@@ -1,0 +1,38 @@
+{
+  "name": "Command table",
+  "category": "Reference",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Commands",
+            "level": "2",
+            "align": "left",
+            "anchor": "commands"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "table",
+          "settings": {
+            "caption": "The seven commands of Tern 4.2",
+            "body": "| Command | What it does | Example |\n| --- | --- | --- |\n| `tern init` | Create a vault and its keys | `tern init --vault ./vault` |\n| `tern backup` | Copy files into a new snapshot | `tern backup ~/Documents` |\n| `tern snapshots` | List snapshots in the vault | `tern snapshots --last 10` |\n| `tern restore` | Write a snapshot or a path back to disk | `tern restore latest --target ./out` |\n| `tern forget` | Remove snapshots by a retention rule | `tern forget --keep-daily 14` |\n| `tern check` | Verify chunks and indexes | `tern check --read-data` |\n| `tern mount` | Browse snapshots as a read-only folder | `tern mount ~/tern` |",
+            "striped": false,
+            "stickyHeader": false
+          },
+          "variant": "spec"
+        }
+      ]
+    }
+  ]
+}

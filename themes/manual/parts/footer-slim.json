@@ -1,0 +1,41 @@
+{
+  "kind": "footer",
+  "name": "Slim line",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b3",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "variant": "foot",
+        "children": [
+          {
+            "id": "b1",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Tern Labs · Handbook 4.2",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "meta"
+          },
+          {
+            "id": "b2",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

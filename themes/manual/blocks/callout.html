@@ -1,0 +1,12 @@
+<aside class="mn-callout mn-k-{{kind}}" role="note" aria-label="{{kind}}">
+    <div class="mn-callout-icon">
+        <img class="mn-ic mn-ic-note" src="{{asset "assets/callout-note.svg"}}" alt="" width="24" height="24" loading="lazy" decoding="async">
+        <img class="mn-ic mn-ic-tip" src="{{asset "assets/callout-tip.svg"}}" alt="" width="24" height="24" loading="lazy" decoding="async">
+        <img class="mn-ic mn-ic-warning" src="{{asset "assets/callout-warning.svg"}}" alt="" width="24" height="24" loading="lazy" decoding="async">
+        <img class="mn-ic mn-ic-danger" src="{{asset "assets/callout-danger.svg"}}" alt="" width="24" height="24" loading="lazy" decoding="async">
+    </div>
+    <div class="mn-callout-body">
+        <p class="mn-callout-title"><span class="mn-callout-kind">{{kind}}</span>{{#if title}}<span class="mn-callout-sep" aria-hidden="true"> · </span><span class="mn-callout-name">{{title}}</span>{{/if}}</p>
+        <div class="mn-callout-text">{{md text}}</div>
+    </div>
+</aside>

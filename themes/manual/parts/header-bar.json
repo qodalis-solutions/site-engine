@@ -1,0 +1,67 @@
+{
+  "kind": "header",
+  "name": "Docs bar",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b5",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "bar",
+        "children": [
+          {
+            "id": "b1",
+            "type": "logo",
+            "settings": {
+              "text": "Tern",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "b2",
+            "type": "richText",
+            "settings": {
+              "body": "4.2",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "version"
+          },
+          {
+            "id": "b3",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "Search the handbook",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "style": "link"
+                }
+              ],
+              "align": "left"
+            },
+            "variant": "search"
+          },
+          {
+            "id": "b4",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+<div class="mn-steps-block">
+    {{#if title}}<p class="mn-steps-title">{{title}}</p>{{/if}}
+    <ol class="mn-steps">
+        {{#each items}}<li class="mn-step">
+            <p class="mn-step-title">{{title}}</p>
+            <div class="mn-step-text">{{md text}}</div>
+            {{#if code}}<pre class="mn-step-code" tabindex="0"><code>{{code}}</code></pre>{{/if}}
+        </li>{{/each}}
+    </ol>
+</div>

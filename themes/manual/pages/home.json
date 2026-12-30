@@ -1,0 +1,377 @@
+{
+  "name": "Home",
+  "description": "The handbook landing page: a large search field, topic cards and the most-read articles.",
+  "slug": "/",
+  "seo": {
+    "title": "Tern handbook: guides, reference and answers",
+    "description": "Documentation for Tern, an encrypted, deduplicating backup tool: install, back up, restore, schedule and troubleshoot."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "eyebrow": "Tern handbook · version 4.2",
+          "title": "How can we help you back up?",
+          "text": "Guides, reference and answers for Tern, the backup tool that keeps your files encrypted, deduplicated and easy to restore."
+        },
+        "variant": "landing"
+      },
+      {
+        "id": "b5",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "none"
+        },
+        "children": [
+          {
+            "id": "b4",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "variant": "search-wrap",
+            "children": [
+              {
+                "id": "b2",
+                "type": "buttons",
+                "settings": {
+                  "items": [
+                    {
+                      "label": "Search guides, commands and errors",
+                      "link": {
+                        "type": "page",
+                        "pageId": "guides"
+                      },
+                      "style": "link"
+                    }
+                  ],
+                  "align": "left"
+                },
+                "variant": "search-lg"
+              },
+              {
+                "id": "b3",
+                "type": "richText",
+                "settings": {
+                  "body": "Popular: `tern restore`, retention, “vault is locked”, S3 permissions",
+                  "align": "left",
+                  "width": "normal"
+                },
+                "variant": "meta"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b8",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b6",
+            "type": "heading",
+            "settings": {
+              "text": "Browse by topic",
+              "level": "2",
+              "align": "left",
+              "anchor": "topics"
+            }
+          },
+          {
+            "id": "b7",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "columns": "3",
+              "style": "outlined",
+              "items": [
+                {
+                  "title": "Getting started",
+                  "text": "Install Tern, create a vault and run your first backup in about ten minutes.",
+                  "image": "assets/topic-start.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "getting-started"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Backups",
+                  "text": "What gets copied, how deduplication works and how to keep runs fast.",
+                  "image": "assets/topic-backup.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Restoring",
+                  "text": "Bring back one file, a folder or a whole machine, and test it before you need it.",
+                  "image": "assets/topic-restore.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Schedules and retention",
+                  "text": "Run unattended and decide how long each snapshot is kept.",
+                  "image": "assets/topic-schedule.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Security",
+                  "text": "Keys, passphrases and what Tern can and cannot see in your vault.",
+                  "image": "assets/topic-security.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "CLI reference",
+                  "text": "Every command, option, exit code and configuration key.",
+                  "image": "assets/topic-reference.svg",
+                  "link": {
+                    "type": "page",
+                    "pageId": "reference"
+                  },
+                  "linkLabel": ""
+                }
+              ]
+            },
+            "variant": "topics"
+          }
+        ]
+      },
+      {
+        "id": "b11",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b9",
+            "type": "heading",
+            "settings": {
+              "text": "Popular this week",
+              "level": "2",
+              "align": "left",
+              "anchor": "popular"
+            }
+          },
+          {
+            "id": "b10",
+            "type": "cards",
+            "settings": {
+              "variant": "horizontal",
+              "title": "",
+              "columns": "2",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Install Tern on Linux, macOS and Windows",
+                  "text": "Getting started · 6 min",
+                  "link": {
+                    "type": "page",
+                    "pageId": "getting-started"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Create and unlock a vault",
+                  "text": "Getting started · 4 min",
+                  "link": {
+                    "type": "page",
+                    "pageId": "getting-started"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Restore a single file from last Tuesday",
+                  "text": "Restoring · 3 min",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Keep 14 daily and 8 weekly snapshots",
+                  "text": "Schedules and retention · 5 min",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Why does “tern check” report a missing chunk?",
+                  "text": "Troubleshooting · 4 min",
+                  "link": {
+                    "type": "page",
+                    "pageId": "troubleshooting"
+                  },
+                  "linkLabel": ""
+                },
+                {
+                  "title": "Move a vault to a new bucket",
+                  "text": "Backups · 7 min",
+                  "link": {
+                    "type": "page",
+                    "pageId": "guides"
+                  },
+                  "linkLabel": ""
+                }
+              ]
+            },
+            "variant": "articles"
+          }
+        ]
+      },
+      {
+        "id": "b13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b12",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "Start where you are",
+              "text": "",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "rocket",
+                  "title": "New to Tern",
+                  "text": "Follow the ten-minute guide from install to a tested restore."
+                },
+                {
+                  "icon": "settings",
+                  "title": "Running Tern in production",
+                  "text": "Schedules, retention, monitoring and how to rotate keys without downtime."
+                },
+                {
+                  "icon": "search",
+                  "title": "Something went wrong",
+                  "text": "Look up an error message, or read the checklist we use for every support case."
+                }
+              ]
+            },
+            "variant": "bordered"
+          }
+        ]
+      },
+      {
+        "id": "b15",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "b14",
+            "type": "manual:callout",
+            "settings": {
+              "kind": "note",
+              "title": "New in 4.2",
+              "text": "Snapshots can now be browsed as a normal folder with `tern mount`, and `--dry-run` is available on every command that deletes. Read the [release notes](/changelog)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "b17",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b16",
+            "type": "stats",
+            "settings": {
+              "variant": "divided",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "7",
+                  "label": "commands"
+                },
+                {
+                  "value": "46",
+                  "label": "options"
+                },
+                {
+                  "value": "38",
+                  "label": "guides"
+                },
+                {
+                  "value": "14 Dec",
+                  "label": "last updated"
+                }
+              ]
+            },
+            "variant": "ledger"
+          }
+        ]
+      },
+      {
+        "id": "b18",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Still stuck? Talk to a person.",
+          "text": "Support answers within one working day. Include the output of “tern version --verbose”.",
+          "primaryLabel": "Contact support",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "troubleshooting"
+          },
+          "secondaryLabel": "Read the changelog",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "changelog"
+          },
+          "style": "band"
+        },
+        "variant": "banner"
+      }
+    ]
+  }
+}

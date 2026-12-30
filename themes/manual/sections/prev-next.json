@@ -1,0 +1,43 @@
+{
+  "name": "Previous and next",
+  "category": "Layout",
+  "blocks": [
+    {
+      "id": "b2",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "Previous: Overview",
+                "link": {
+                  "type": "page",
+                  "pageId": "home"
+                },
+                "style": "secondary"
+              },
+              {
+                "label": "Next: CLI reference",
+                "link": {
+                  "type": "page",
+                  "pageId": "reference"
+                },
+                "style": "secondary"
+              }
+            ],
+            "align": "left"
+          },
+          "variant": "prevnext"
+        }
+      ]
+    }
+  ]
+}

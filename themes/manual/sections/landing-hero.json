@@ -1,0 +1,69 @@
+{
+  "name": "Landing hero with search",
+  "category": "Landing",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "hero",
+      "settings": {
+        "variant": "centered",
+        "eyebrow": "Tern handbook · version 4.2",
+        "title": "How can we help you back up?",
+        "text": "Guides, reference and answers for Tern, the backup tool that keeps your files encrypted, deduplicated and easy to restore."
+      },
+      "variant": "landing"
+    },
+    {
+      "id": "b5",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "none"
+      },
+      "children": [
+        {
+          "id": "b4",
+          "type": "container",
+          "settings": {
+            "direction": "column",
+            "align": "stretch",
+            "justify": "start",
+            "wrap": false
+          },
+          "variant": "search-wrap",
+          "children": [
+            {
+              "id": "b2",
+              "type": "buttons",
+              "settings": {
+                "items": [
+                  {
+                    "label": "Search guides, commands and errors",
+                    "link": {
+                      "type": "page",
+                      "pageId": "guides"
+                    },
+                    "style": "link"
+                  }
+                ],
+                "align": "left"
+              },
+              "variant": "search-lg"
+            },
+            {
+              "id": "b3",
+              "type": "richText",
+              "settings": {
+                "body": "Popular: `tern restore`, retention, “vault is locked”, S3 permissions",
+                "align": "left",
+                "width": "normal"
+              },
+              "variant": "meta"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

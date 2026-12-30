@@ -1,0 +1,128 @@
+{
+  "name": "Docs page shell (three zones)",
+  "category": "Layout",
+  "blocks": [
+    {
+      "id": "b11",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "b10",
+          "type": "columns",
+          "settings": {
+            "count": "3",
+            "gap": "large",
+            "align": "top",
+            "stackOn": "tablet"
+          },
+          "variant": "docs",
+          "children": [
+            {
+              "id": "b5",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "variant": "nav",
+              "children": [
+                {
+                  "id": "b3",
+                  "type": "richText",
+                  "settings": {
+                    "body": "**Tern handbook · 4.2**",
+                    "align": "left",
+                    "width": "normal"
+                  },
+                  "variant": "navtitle"
+                },
+                {
+                  "id": "b4",
+                  "type": "menu",
+                  "settings": {
+                    "menu": "footer",
+                    "layout": "vertical",
+                    "align": "left"
+                  },
+                  "variant": "side"
+                }
+              ]
+            },
+            {
+              "id": "b7",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "variant": "main",
+              "children": [
+                {
+                  "id": "b6",
+                  "type": "breadcrumbs",
+                  "settings": {
+                    "separator": "chevron",
+                    "showHome": true
+                  },
+                  "variant": "docs"
+                },
+                {
+                  "id": "b1",
+                  "type": "hero",
+                  "settings": {
+                    "variant": "minimal",
+                    "eyebrow": "Section",
+                    "title": "Page title",
+                    "text": "A one-sentence summary of what this page covers."
+                  },
+                  "variant": "pagehead"
+                },
+                {
+                  "id": "b2",
+                  "type": "richText",
+                  "settings": {
+                    "body": "Write the page here. Headings with an anchor appear in **On this page** on the right.",
+                    "align": "left",
+                    "width": "normal"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b9",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "variant": "aside",
+              "children": [
+                {
+                  "id": "b8",
+                  "type": "richText",
+                  "settings": {
+                    "body": "**On this page**\n\n- [First heading](#first)\n- [Second heading](#second)",
+                    "align": "left",
+                    "width": "normal"
+                  },
+                  "variant": "toc"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

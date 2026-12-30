@@ -1,0 +1,46 @@
+{
+  "name": "Two figures",
+  "category": "Content",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Two pictures worth keeping",
+            "level": "2",
+            "align": "left",
+            "anchor": "pictures"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "2",
+            "images": [
+              {
+                "image": "assets/diagram-flow.svg",
+                "caption": "How a backup flows from your files to the vault"
+              },
+              {
+                "image": "assets/diagram-retention.svg",
+                "caption": "How old snapshots are thinned out"
+              }
+            ]
+          },
+          "variant": "figures"
+        }
+      ]
+    }
+  ]
+}

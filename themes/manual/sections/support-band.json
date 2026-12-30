@@ -1,0 +1,27 @@
+{
+  "name": "Support banner",
+  "category": "Help",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Still stuck? Talk to a person.",
+        "text": "Support answers within one working day. Include the output of “tern version --verbose”.",
+        "primaryLabel": "Contact support",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "troubleshooting"
+        },
+        "secondaryLabel": "Read the changelog",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "changelog"
+        },
+        "style": "band"
+      },
+      "variant": "banner"
+    }
+  ]
+}

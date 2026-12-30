@@ -1,0 +1,369 @@
+{
+  "name": "Troubleshooting & FAQ",
+  "description": "Questions and answers by topic, a contact form and the support plans.",
+  "slug": "troubleshooting",
+  "seo": {
+    "title": "Tern troubleshooting and FAQ",
+    "description": "Fix common errors, find answers to frequent questions and contact Tern support."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b24",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "b23",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "docs",
+            "children": [
+              {
+                "id": "b18",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "nav",
+                "children": [
+                  {
+                    "id": "b16",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Tern handbook · 4.2**",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "navtitle"
+                  },
+                  {
+                    "id": "b17",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    },
+                    "variant": "side"
+                  }
+                ]
+              },
+              {
+                "id": "b20",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "main",
+                "children": [
+                  {
+                    "id": "b19",
+                    "type": "breadcrumbs",
+                    "settings": {
+                      "separator": "chevron",
+                      "showHome": true
+                    },
+                    "variant": "docs"
+                  },
+                  {
+                    "id": "b1",
+                    "type": "hero",
+                    "settings": {
+                      "variant": "minimal",
+                      "eyebrow": "Help",
+                      "title": "Troubleshooting & FAQ",
+                      "text": "Find the message you are seeing, or ask us. Most answers are two steps long."
+                    },
+                    "variant": "pagehead"
+                  },
+                  {
+                    "id": "b2",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Installing",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "installing"
+                    }
+                  },
+                  {
+                    "id": "b3",
+                    "type": "faq",
+                    "settings": {
+                      "variant": "accordion",
+                      "title": "",
+                      "items": [
+                        {
+                          "question": "“tern: command not found” after installing",
+                          "answer": "Open a new terminal so your path is read again. On Linux the installer puts the binary in `~/.local/bin`; check that the folder is on your `PATH`."
+                        },
+                        {
+                          "question": "macOS says the developer cannot be verified",
+                          "answer": "Install with Homebrew, which signs the binary, or run `xattr -d com.apple.quarantine $(which tern)` once."
+                        },
+                        {
+                          "question": "The installer fails behind a proxy",
+                          "answer": "Set `HTTPS_PROXY` before running it. For air-gapped hosts, download the archive on another machine and copy it over."
+                        }
+                      ]
+                    },
+                    "variant": "ledger"
+                  },
+                  {
+                    "id": "b4",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Backing up",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "backing-up"
+                    }
+                  },
+                  {
+                    "id": "b5",
+                    "type": "faq",
+                    "settings": {
+                      "variant": "accordion",
+                      "title": "",
+                      "items": [
+                        {
+                          "question": "“vault is locked”",
+                          "answer": "Another run holds the lock, or a run crashed. Wait for the other run to finish; if none is running, `tern unlock` removes a stale lock."
+                        },
+                        {
+                          "question": "“access denied” from S3",
+                          "answer": "The key needs `s3:GetObject`, `PutObject`, `DeleteObject` and `ListBucket` on the bucket and its prefix. Versioned buckets also need `ListBucketVersions`."
+                        },
+                        {
+                          "question": "The first backup is very slow",
+                          "answer": "It reads and encrypts everything once. Use `--limit-upload` only if you must share the line; later runs read only what changed."
+                        }
+                      ]
+                    },
+                    "variant": "ledger"
+                  },
+                  {
+                    "id": "b6",
+                    "type": "manual:callout",
+                    "settings": {
+                      "kind": "warning",
+                      "title": "Do not delete files in the bucket by hand",
+                      "text": "Tern cannot tell a missing chunk from a corrupted one. If you removed something by mistake, run `tern check --read-data` before the next backup."
+                    }
+                  },
+                  {
+                    "id": "b7",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Restoring",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "restoring"
+                    }
+                  },
+                  {
+                    "id": "b8",
+                    "type": "faq",
+                    "settings": {
+                      "variant": "accordion",
+                      "title": "",
+                      "items": [
+                        {
+                          "question": "“tern check” reports a missing chunk",
+                          "answer": "Run `tern check --read-data` for the full list. Chunks are deduplicated, so a snapshot may be missing a chunk it shares with an older one; run `tern repair` to rebuild what can be rebuilt."
+                        },
+                        {
+                          "question": "Can I restore on a different operating system?",
+                          "answer": "Yes. Paths and permissions are translated; Windows ACLs are restored as far as the target allows."
+                        }
+                      ]
+                    },
+                    "variant": "ledger"
+                  },
+                  {
+                    "id": "b9",
+                    "type": "heading",
+                    "settings": {
+                      "text": "From the forum",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "forum"
+                    }
+                  },
+                  {
+                    "id": "b10",
+                    "type": "testimonials",
+                    "settings": {
+                      "variant": "quote",
+                      "title": "",
+                      "columns": "2",
+                      "items": [
+                        {
+                          "quote": "The restore drill in the guides found a problem in our retention rule on day one. We fixed it before it mattered.",
+                          "name": "Marta Lindqvist",
+                          "role": "Operations lead, Brightwell Dairy"
+                        },
+                        {
+                          "quote": "Two lines in a timer file and the nightly run has not missed once in eleven months.",
+                          "name": "Ibrahim Okafor",
+                          "role": "Systems administrator, Northgate Library"
+                        }
+                      ]
+                    },
+                    "variant": "rule"
+                  },
+                  {
+                    "id": "b11",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Support plans",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "plans"
+                    }
+                  },
+                  {
+                    "id": "b12",
+                    "type": "pricing",
+                    "settings": {
+                      "variant": "cards",
+                      "title": "",
+                      "text": "",
+                      "plans": [
+                        {
+                          "name": "Community",
+                          "price": "Free",
+                          "period": "",
+                          "description": "Forum and public issue tracker.",
+                          "features": "Answers from other users\nPublic issue tracker\nThis handbook",
+                          "buttonLabel": "Open the forum",
+                          "buttonLink": {
+                            "type": "url",
+                            "url": "https://forum.tern.example"
+                          },
+                          "highlighted": false
+                        },
+                        {
+                          "name": "Team",
+                          "price": "€49",
+                          "period": "per month",
+                          "description": "For small teams with a few servers.",
+                          "features": "Email support, one working day\nUp to 5 contacts\nUpgrade advice",
+                          "buttonLabel": "Choose Team",
+                          "buttonLink": {
+                            "type": "url",
+                            "url": "mailto:support@tern.example"
+                          },
+                          "highlighted": true
+                        },
+                        {
+                          "name": "Business",
+                          "price": "€249",
+                          "period": "per month",
+                          "description": "For production fleets.",
+                          "features": "Priority queue, four hours\nShared chat channel\nRestore drills with an engineer",
+                          "buttonLabel": "Talk to sales",
+                          "buttonLink": {
+                            "type": "url",
+                            "url": "mailto:sales@tern.example"
+                          },
+                          "highlighted": false
+                        }
+                      ]
+                    },
+                    "variant": "ledger"
+                  },
+                  {
+                    "id": "b13",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Contact support",
+                      "level": "2",
+                      "align": "left",
+                      "anchor": "contact"
+                    }
+                  },
+                  {
+                    "id": "b14",
+                    "type": "form",
+                    "settings": {
+                      "title": "Tell us what happened",
+                      "text": "Include the output of “tern version --verbose” and the command you ran. Never paste your passphrase."
+                    },
+                    "variant": "support"
+                  },
+                  {
+                    "id": "b15",
+                    "type": "buttons",
+                    "settings": {
+                      "items": [
+                        {
+                          "label": "Previous: Guides",
+                          "link": {
+                            "type": "page",
+                            "pageId": "guides"
+                          },
+                          "style": "secondary"
+                        },
+                        {
+                          "label": "Next: Changelog",
+                          "link": {
+                            "type": "page",
+                            "pageId": "changelog"
+                          },
+                          "style": "secondary"
+                        }
+                      ],
+                      "align": "left"
+                    },
+                    "variant": "prevnext"
+                  }
+                ]
+              },
+              {
+                "id": "b22",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "variant": "aside",
+                "children": [
+                  {
+                    "id": "b21",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**On this page**\n\n- [Installing](#installing)\n- [Backing up](#backing-up)\n- [Restoring](#restoring)\n- [From the forum](#forum)\n- [Support plans](#plans)\n- [Contact support](#contact)",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "toc"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

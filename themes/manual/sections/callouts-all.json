@@ -1,0 +1,63 @@
+{
+  "name": "The four callouts",
+  "category": "Content",
+  "blocks": [
+    {
+      "id": "b6",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Four kinds of callout",
+            "level": "2",
+            "align": "left",
+            "anchor": "callouts"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "manual:callout",
+          "settings": {
+            "kind": "note",
+            "title": "Good to know",
+            "text": "Notes add context that does not change what you do. They never block progress."
+          }
+        },
+        {
+          "id": "b3",
+          "type": "manual:callout",
+          "settings": {
+            "kind": "tip",
+            "title": "Shortcut",
+            "text": "Tips save time. Run `tern backup --dry-run` to see what would be copied without writing anything."
+          }
+        },
+        {
+          "id": "b4",
+          "type": "manual:callout",
+          "settings": {
+            "kind": "warning",
+            "title": "Check before you continue",
+            "text": "Warnings point at something that can cost time or money, such as a bucket with versioning switched off."
+          }
+        },
+        {
+          "id": "b5",
+          "type": "manual:callout",
+          "settings": {
+            "kind": "danger",
+            "title": "Data loss",
+            "text": "Danger is reserved for actions that cannot be undone, such as `tern forget --prune` on the only copy of a snapshot."
+          }
+        }
+      ]
+    }
+  ]
+}

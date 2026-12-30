@@ -1,0 +1,94 @@
+{
+  "name": "Popular articles",
+  "category": "Landing",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Popular this week",
+            "level": "2",
+            "align": "left",
+            "anchor": "popular"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "cards",
+          "settings": {
+            "variant": "horizontal",
+            "title": "",
+            "columns": "2",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Install Tern on Linux, macOS and Windows",
+                "text": "Getting started · 6 min",
+                "link": {
+                  "type": "page",
+                  "pageId": "getting-started"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Create and unlock a vault",
+                "text": "Getting started · 4 min",
+                "link": {
+                  "type": "page",
+                  "pageId": "getting-started"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Restore a single file from last Tuesday",
+                "text": "Restoring · 3 min",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Keep 14 daily and 8 weekly snapshots",
+                "text": "Schedules and retention · 5 min",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Why does “tern check” report a missing chunk?",
+                "text": "Troubleshooting · 4 min",
+                "link": {
+                  "type": "page",
+                  "pageId": "troubleshooting"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Move a vault to a new bucket",
+                "text": "Backups · 7 min",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              }
+            ]
+          },
+          "variant": "articles"
+        }
+      ]
+    }
+  ]
+}

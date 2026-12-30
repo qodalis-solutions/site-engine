@@ -1,0 +1,55 @@
+{
+  "name": "Quick start steps",
+  "category": "Content",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "manual:steps",
+          "settings": {
+            "title": "Your first backup in four steps",
+            "items": [
+              {
+                "title": "Install the command-line tool",
+                "text": "Download the release for your system and put `tern` on your path.",
+                "code": "curl -fsSL https://get.tern.example/install.sh | sh"
+              },
+              {
+                "title": "Create a vault",
+                "text": "A vault is the encrypted repository that holds every snapshot. Point it at a bucket or a folder.",
+                "code": "tern init --vault s3:eu-north-1/acme-backups"
+              },
+              {
+                "title": "Back up a folder",
+                "text": "The first run copies everything; later runs copy only what changed.",
+                "code": "tern backup ~/Documents"
+              },
+              {
+                "title": "Check that it can be restored",
+                "text": "Restore to a scratch folder and compare. A backup you have not restored is a hope, not a backup.",
+                "code": "tern restore latest --target /tmp/restore-test"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b2",
+          "type": "manual:callout",
+          "settings": {
+            "kind": "tip",
+            "title": "Save the passphrase now",
+            "text": "Tern cannot recover a lost passphrase. Store it in your password manager before the first backup."
+          }
+        }
+      ]
+    }
+  ]
+}

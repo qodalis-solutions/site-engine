@@ -1,0 +1,50 @@
+{
+  "name": "Install, by system",
+  "category": "Content",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Install Tern",
+            "level": "2",
+            "align": "left",
+            "anchor": "install"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "tabs",
+          "settings": {
+            "title": "",
+            "text": "",
+            "variant": "underline",
+            "items": [
+              {
+                "label": "macOS",
+                "body": "```sh\nbrew install tern/tap/tern\ntern version\n```"
+              },
+              {
+                "label": "Linux",
+                "body": "```sh\ncurl -fsSL https://get.tern.example/install.sh | sh\ntern version\n```"
+              },
+              {
+                "label": "Windows",
+                "body": "```powershell\nwinget install Tern.Tern\ntern version\n```"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

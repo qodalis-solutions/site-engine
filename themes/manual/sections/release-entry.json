@@ -1,0 +1,36 @@
+{
+  "name": "Release notes entry",
+  "category": "Reference",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "4.2.0 · 14 December 2026",
+            "level": "2",
+            "align": "left",
+            "anchor": "v4-2-0"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "richText",
+          "settings": {
+            "body": "**Added**\n\n- `tern mount` shows snapshots as a read-only folder.\n- `--dry-run` for `backup` and `forget`.\n\n**Fixed**\n\n- Restores on Windows no longer fail for paths over 260 characters.",
+            "align": "left",
+            "width": "normal"
+          }
+        }
+      ]
+    }
+  ]
+}

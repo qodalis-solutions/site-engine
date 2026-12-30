@@ -1,0 +1,100 @@
+{
+  "name": "Topic tiles",
+  "category": "Landing",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Browse by topic",
+            "level": "2",
+            "align": "left",
+            "anchor": "topics"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "columns": "3",
+            "style": "outlined",
+            "items": [
+              {
+                "title": "Getting started",
+                "text": "Install Tern, create a vault and run your first backup in about ten minutes.",
+                "image": "assets/topic-start.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "getting-started"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Backups",
+                "text": "What gets copied, how deduplication works and how to keep runs fast.",
+                "image": "assets/topic-backup.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Restoring",
+                "text": "Bring back one file, a folder or a whole machine, and test it before you need it.",
+                "image": "assets/topic-restore.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Schedules and retention",
+                "text": "Run unattended and decide how long each snapshot is kept.",
+                "image": "assets/topic-schedule.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "Security",
+                "text": "Keys, passphrases and what Tern can and cannot see in your vault.",
+                "image": "assets/topic-security.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "guides"
+                },
+                "linkLabel": ""
+              },
+              {
+                "title": "CLI reference",
+                "text": "Every command, option, exit code and configuration key.",
+                "image": "assets/topic-reference.svg",
+                "link": {
+                  "type": "page",
+                  "pageId": "reference"
+                },
+                "linkLabel": ""
+              }
+            ]
+          },
+          "variant": "topics"
+        }
+      ]
+    }
+  ]
+}

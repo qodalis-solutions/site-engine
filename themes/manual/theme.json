@@ -1,0 +1,581 @@
+{
+  "api": 1,
+  "id": "manual",
+  "name": "Manual",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A quiet, dense theme for documentation, help centres and handbooks: neutral greys with one calm accent, section navigation on the left, a comfortable measure for the text, “On this page” on the right, a search field in the header, callouts, numbered steps, code blocks and tables made for reading and finding.",
+  "license": "MIT (fonts: SIL OFL 1.1)",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#FBFBFC",
+      "surface": "#F2F4F6",
+      "text": "#1B2027",
+      "muted": "#505964",
+      "primary": "#2C5C8A",
+      "primaryText": "#FFFFFF",
+      "border": "#D5DAE0"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#12161B",
+      "surface": "#1A1F26",
+      "text": "#E5E9EE",
+      "muted": "#A0A9B5",
+      "primary": "#8DB6E0",
+      "primaryText": "#0E1318",
+      "border": "#2C333C"
+    },
+    "fontBody": "system-sans",
+    "fontHeading": "system-sans",
+    "scale": "regular",
+    "radius": 6,
+    "containerWidth": 1280,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "none",
+    "density": "compact",
+    "headingWeight": 600,
+    "palette": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#1B2027",
+        "dark": "#E5E9EE"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "light": "#FBFBFC",
+        "dark": "#12161B"
+      },
+      {
+        "id": "mist",
+        "name": "Mist",
+        "light": "#F2F4F6",
+        "dark": "#1A1F26"
+      },
+      {
+        "id": "slate",
+        "name": "Slate blue",
+        "light": "#2C5C8A",
+        "dark": "#8DB6E0"
+      },
+      {
+        "id": "indigo",
+        "name": "Indigo",
+        "light": "#4A4DB3",
+        "dark": "#A9ABF2"
+      },
+      {
+        "id": "moss",
+        "name": "Moss",
+        "light": "#3D6A38",
+        "dark": "#9CCB92"
+      },
+      {
+        "id": "amber",
+        "name": "Amber",
+        "light": "#B26A00",
+        "dark": "#E0A84A"
+      },
+      {
+        "id": "brick",
+        "name": "Brick",
+        "light": "#B53A2C",
+        "dark": "#E88A7E"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "slate",
+      "name": "Slate",
+      "tokens": {
+        "colors": {
+          "background": "#FBFBFC",
+          "surface": "#F2F4F6",
+          "text": "#1B2027",
+          "muted": "#505964",
+          "primary": "#2C5C8A",
+          "primaryText": "#FFFFFF",
+          "border": "#D5DAE0"
+        },
+        "darkColors": {
+          "background": "#12161B",
+          "surface": "#1A1F26",
+          "text": "#E5E9EE",
+          "muted": "#A0A9B5",
+          "primary": "#8DB6E0",
+          "primaryText": "#0E1318",
+          "border": "#2C333C"
+        }
+      }
+    },
+    {
+      "id": "indigo",
+      "name": "Indigo",
+      "tokens": {
+        "colors": {
+          "background": "#FBFBFD",
+          "surface": "#F2F2F8",
+          "text": "#1C1D2B",
+          "muted": "#52536A",
+          "primary": "#4A4DB3",
+          "primaryText": "#FFFFFF",
+          "border": "#D9D9E6"
+        },
+        "darkColors": {
+          "background": "#131320",
+          "surface": "#1B1B2B",
+          "text": "#E7E7F3",
+          "muted": "#A5A6C0",
+          "primary": "#A9ABF2",
+          "primaryText": "#12121E",
+          "border": "#2E2E44"
+        }
+      }
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "tokens": {
+        "colors": {
+          "background": "#FBFCFA",
+          "surface": "#F1F4EE",
+          "text": "#1C231B",
+          "muted": "#505C4D",
+          "primary": "#3D6A38",
+          "primaryText": "#FFFFFF",
+          "border": "#D6DDD1"
+        },
+        "darkColors": {
+          "background": "#131812",
+          "surface": "#1B2119",
+          "text": "#E4EBE1",
+          "muted": "#A2B09E",
+          "primary": "#9CCB92",
+          "primaryText": "#10150F",
+          "border": "#2C3629"
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Source Sans 3",
+      "file": "fonts/source-sans-3.woff2",
+      "weight": "200 900",
+      "style": "normal"
+    },
+    {
+      "family": "Source Sans 3",
+      "file": "fonts/source-sans-3-italic.woff2",
+      "weight": "200 900",
+      "style": "italic"
+    },
+    {
+      "family": "Source Code Pro",
+      "file": "fonts/source-code-pro.woff2",
+      "weight": "200 900",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/manual.css"
+  ],
+  "js": [
+    "js/manual.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "landing",
+        "name": "Landing: centred, search below",
+        "className": "mn-hero-landing"
+      },
+      {
+        "id": "pagehead",
+        "name": "Page head (left, compact)",
+        "className": "mn-hero-pagehead"
+      },
+      {
+        "id": "split",
+        "name": "Split with a picture",
+        "className": "mn-hero-split"
+      }
+    ],
+    "features": [
+      {
+        "id": "rows",
+        "name": "Dense rows",
+        "className": "mn-features-rows"
+      },
+      {
+        "id": "bordered",
+        "name": "Hairline grid",
+        "className": "mn-features-bordered"
+      }
+    ],
+    "cards": [
+      {
+        "id": "topics",
+        "name": "Topic tiles with icon",
+        "className": "mn-cards-topics"
+      },
+      {
+        "id": "articles",
+        "name": "Article list",
+        "className": "mn-cards-articles"
+      },
+      {
+        "id": "compact",
+        "name": "Compact grid",
+        "className": "mn-cards-compact"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "ledger",
+        "name": "Ledger",
+        "className": "mn-pricing-ledger"
+      },
+      {
+        "id": "columns",
+        "name": "Columns with rules",
+        "className": "mn-pricing-columns"
+      }
+    ],
+    "stats": [
+      {
+        "id": "ledger",
+        "name": "Ledger",
+        "className": "mn-stats-ledger"
+      },
+      {
+        "id": "strip",
+        "name": "Strip",
+        "className": "mn-stats-strip"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "rule",
+        "name": "Rule and attribution",
+        "className": "mn-testimonials-rule"
+      },
+      {
+        "id": "cards",
+        "name": "Boxed",
+        "className": "mn-testimonials-cards"
+      }
+    ],
+    "cta": [
+      {
+        "id": "banner",
+        "name": "Banner strip",
+        "className": "mn-cta-banner"
+      },
+      {
+        "id": "card",
+        "name": "Card",
+        "className": "mn-cta-card"
+      }
+    ],
+    "logos": [
+      {
+        "id": "strip",
+        "name": "Even strip",
+        "className": "mn-logos-strip"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "figures",
+        "name": "Figures with captions",
+        "className": "mn-gallery-figures"
+      }
+    ],
+    "faq": [
+      {
+        "id": "ledger",
+        "name": "Ledger",
+        "className": "mn-faq-ledger"
+      },
+      {
+        "id": "boxed",
+        "name": "Boxed",
+        "className": "mn-faq-boxed"
+      }
+    ],
+    "table": [
+      {
+        "id": "spec",
+        "name": "Spec table",
+        "className": "mn-table-spec"
+      },
+      {
+        "id": "compare",
+        "name": "Comparison, striped",
+        "className": "mn-table-compare"
+      }
+    ],
+    "form": [
+      {
+        "id": "support",
+        "name": "Support form",
+        "className": "mn-form-support"
+      }
+    ],
+    "container": [
+      {
+        "id": "main",
+        "name": "Docs: text column",
+        "className": "mn-container-main"
+      },
+      {
+        "id": "nav",
+        "name": "Docs: section navigation",
+        "className": "mn-container-nav"
+      },
+      {
+        "id": "aside",
+        "name": "Docs: on this page",
+        "className": "mn-container-aside"
+      },
+      {
+        "id": "search-wrap",
+        "name": "Search block, centred",
+        "className": "mn-container-search-wrap"
+      },
+      {
+        "id": "bar",
+        "name": "Header bar",
+        "className": "mn-container-bar"
+      },
+      {
+        "id": "stack",
+        "name": "Header, two rows",
+        "className": "mn-container-stack"
+      },
+      {
+        "id": "foot",
+        "name": "Footer grid",
+        "className": "mn-container-foot"
+      }
+    ],
+    "columns": [
+      {
+        "id": "docs",
+        "name": "Docs: three zones",
+        "className": "mn-columns-docs"
+      },
+      {
+        "id": "footer",
+        "name": "Footer columns",
+        "className": "mn-columns-footer"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "search",
+        "name": "Search-shaped (header)",
+        "className": "mn-buttons-search"
+      },
+      {
+        "id": "search-lg",
+        "name": "Search-shaped (large)",
+        "className": "mn-buttons-search-lg"
+      },
+      {
+        "id": "prevnext",
+        "name": "Previous and next",
+        "className": "mn-buttons-prevnext"
+      }
+    ],
+    "richText": [
+      {
+        "id": "toc",
+        "name": "On this page",
+        "className": "mn-text-toc"
+      },
+      {
+        "id": "navtitle",
+        "name": "Navigation title",
+        "className": "mn-text-navtitle"
+      },
+      {
+        "id": "version",
+        "name": "Version pill",
+        "className": "mn-text-version"
+      },
+      {
+        "id": "meta",
+        "name": "Small print",
+        "className": "mn-text-meta"
+      },
+      {
+        "id": "lead",
+        "name": "Lead paragraph",
+        "className": "mn-text-lead"
+      }
+    ],
+    "menu": [
+      {
+        "id": "side",
+        "name": "Section navigation",
+        "className": "mn-menu-side"
+      }
+    ],
+    "breadcrumbs": [
+      {
+        "id": "docs",
+        "name": "Docs trail",
+        "className": "mn-breadcrumbs-docs"
+      }
+    ],
+    "image": [
+      {
+        "id": "diagram",
+        "name": "Diagram",
+        "className": "mn-image-diagram"
+      }
+    ],
+    "heading": [
+      {
+        "id": "label",
+        "name": "Small label",
+        "className": "mn-heading-label"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "manual:callout",
+      "name": "Callout",
+      "category": "Manual",
+      "icon": "info",
+      "description": "A note, tip, warning or danger box. Each kind has its own icon and always names itself in words.",
+      "template": "blocks/callout.html",
+      "fields": [
+        {
+          "name": "kind",
+          "label": "Kind",
+          "type": "select",
+          "required": true,
+          "default": "note",
+          "options": [
+            {
+              "value": "note",
+              "label": "Note"
+            },
+            {
+              "value": "tip",
+              "label": "Tip"
+            },
+            {
+              "value": "warning",
+              "label": "Warning"
+            },
+            {
+              "value": "danger",
+              "label": "Danger"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 80
+        },
+        {
+          "name": "text",
+          "label": "Text",
+          "type": "markdown",
+          "required": true
+        }
+      ]
+    },
+    {
+      "type": "manual:steps",
+      "name": "Numbered steps",
+      "category": "Manual",
+      "icon": "list",
+      "description": "A numbered list of steps, each with a title, a short text and an optional line of code.",
+      "template": "blocks/steps.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "name": "items",
+          "label": "Steps",
+          "type": "list",
+          "required": true,
+          "maxItems": 20,
+          "itemLabel": "title",
+          "itemFields": [
+            {
+              "name": "title",
+              "label": "Step title",
+              "type": "string",
+              "required": true,
+              "maxLength": 100
+            },
+            {
+              "name": "text",
+              "label": "Text",
+              "type": "markdown"
+            },
+            {
+              "name": "code",
+              "label": "Code (optional, one or more lines)",
+              "type": "text",
+              "maxLength": 600
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-bar",
+    "header-stack",
+    "footer-columns",
+    "footer-slim"
+  ],
+  "pages": [
+    "home",
+    "getting-started",
+    "reference",
+    "guides",
+    "troubleshooting",
+    "changelog"
+  ],
+  "sections": [
+    "landing-hero",
+    "topic-grid",
+    "popular-articles",
+    "start-steps",
+    "callouts-all",
+    "install-tabs",
+    "command-table",
+    "faq-group",
+    "release-entry",
+    "support-band",
+    "figures-pair",
+    "handbook-stats",
+    "docs-shell",
+    "prev-next"
+  ],
+  "defaults": {
+    "header": "header-bar",
+    "footer": "footer-columns",
+    "home": "home"
+  }
+}

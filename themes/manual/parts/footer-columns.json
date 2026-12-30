@@ -1,0 +1,117 @@
+{
+  "kind": "footer",
+  "name": "Columns",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b10",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "variant": "foot",
+        "children": [
+          {
+            "id": "b8",
+            "type": "columns",
+            "settings": {
+              "count": "3",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "mobile"
+            },
+            "variant": "footer",
+            "children": [
+              {
+                "id": "b2",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b1",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Tern handbook**\n\nGuides, reference and answers for the Tern backup tool. Version 4.2, updated 14 December 2026.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b5",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b3",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Read**",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  },
+                  {
+                    "id": "b4",
+                    "type": "menu",
+                    "settings": {
+                      "menu": "footer",
+                      "layout": "vertical",
+                      "align": "left"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b6",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Get help**\n\n- [Troubleshooting and FAQ](/troubleshooting)\n- [Contact support](mailto:support@tern.example)\n- [Release notes](/changelog)\n- [Community forum](https://forum.tern.example)",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b9",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Tern Labs. This handbook may be copied with attribution.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "meta"
+          }
+        ]
+      }
+    ]
+  }
+}

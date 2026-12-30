@@ -1,0 +1,44 @@
+{
+  "name": "Handbook at a glance",
+  "category": "Landing",
+  "blocks": [
+    {
+      "id": "b2",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "stats",
+          "settings": {
+            "variant": "divided",
+            "columns": "4",
+            "items": [
+              {
+                "value": "7",
+                "label": "commands"
+              },
+              {
+                "value": "46",
+                "label": "options"
+              },
+              {
+                "value": "38",
+                "label": "guides"
+              },
+              {
+                "value": "14 Dec",
+                "label": "last updated"
+              }
+            ]
+          },
+          "variant": "ledger"
+        }
+      ]
+    }
+  ]
+}

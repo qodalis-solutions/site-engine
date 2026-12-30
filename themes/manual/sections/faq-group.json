@@ -1,0 +1,50 @@
+{
+  "name": "Questions and answers",
+  "category": "Help",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "Questions we hear most",
+            "level": "2",
+            "align": "left",
+            "anchor": "faq"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "faq",
+          "settings": {
+            "variant": "accordion",
+            "title": "",
+            "items": [
+              {
+                "question": "Can Tern back up a running database?",
+                "answer": "Yes, if you take a consistent dump first. Run `tern backup --pre \"pg_dump -Fc app > /var/backups/app.dump\"` and Tern copies the dump file."
+              },
+              {
+                "question": "How much extra space does deduplication need?",
+                "answer": "Almost none. Tern keeps a chunk index of about 1 GB per 10 TB of unique data, and it lives on the machine running the backup."
+              },
+              {
+                "question": "Does Tern work with Backblaze B2 or MinIO?",
+                "answer": "Any S3-compatible service works. Set `--endpoint` and the region the provider documents."
+              }
+            ]
+          },
+          "variant": "ledger"
+        }
+      ]
+    }
+  ]
+}
