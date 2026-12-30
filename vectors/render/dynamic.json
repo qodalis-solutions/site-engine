@@ -104,7 +104,7 @@
       },
       {
         "id": "P2",
-        "path": "/blog",
+        "path": "/blog/post",
         "title": "Article",
         "layout": "default",
         "document": {
@@ -171,6 +171,46 @@
         "updatedAt": "2026-12-30T10:00:00Z",
         "kind": "item",
         "itemCollection": "content/articles"
+      },
+      {
+        "id": "P4",
+        "path": "/blog",
+        "title": "Blog",
+        "layout": "default",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "all",
+              "type": "data-list",
+              "settings": {
+                "collection": "content/articles",
+                "layout": "list",
+                "heading": "All posts",
+                "titleField": "title",
+                "dateField": "publishedAt",
+                "linkTo": "item",
+                "itemPage": {
+                  "type": "page",
+                  "pageId": "P2"
+                },
+                "sortField": "publishedAt",
+                "sortDir": "desc",
+                "size": 5,
+                "paged": true
+              }
+            }
+          ]
+        },
+        "seo": {
+          "title": "",
+          "description": "",
+          "ogImageMediaId": null,
+          "canonicalUrl": "",
+          "noindex": false
+        },
+        "inSitemap": true,
+        "updatedAt": "2026-12-30T10:00:00Z"
       },
       {
         "id": "P3",
@@ -400,10 +440,11 @@
   },
   "files": {
     "/": "27ad06fb60007f14f3a0f69dc55e16dc68319386c1cb2e9668754c65fe35c5b6",
+    "/blog": "4a0e9564153a69024cd2ea2d8ba84d5122158c45cb3da9e6404dbc8c19eea297",
     "/blog/[key]": "a5c760a14acfe125349044a96708f013f3b112089d11f8487bd4b4712a8ec076",
     "/people": "1bb44f63655ce6ca8bb9784389f1e51f664561d68a8a3e49773ba593e6ba4774",
     "/404": "41cd05875c6a89bb91806284965498b2227e8f8b0f3c4a093c90618aff3d09b9",
-    "/sitemap.xml": "bf8c0a08d5e699d47b57f9f5b9c8691adbed3e7e5603e803c022506c26e0e13c",
+    "/sitemap.xml": "baadb3576921c1dccdb8ed9b116c64a1a0006add5de8a5269ee7ca7cc5d9d380",
     "/robots.txt": "5802d52ab8689f3eb67ca83c5b62680be27c368b537b3b2120fa5c03ae287def",
     "/assets/site.82113b7e0830.css": "82113b7e0830991e8cf958add2243c5fbff58ce6d0b2f0dd7f1237832f5ca573"
   }

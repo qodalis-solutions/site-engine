@@ -299,14 +299,21 @@ Also exported: `formatNumber`, `formatDate(value, months)`, `encodeSegment`, `pa
   setting a `{{name}}` inside the address of a link or an image (`](` up to the next `)`), inside `<...>` or on a line that
   defines a reference (`[label]: address`) is not a token either: it stays text, and markdown writes the address with the
   literal characters (`/p/%7B%7Bslug%7D%7D`); the label and the rest of the text keep their tokens.
-- The canonical address of an item page is `<baseUrl><path>/{{key|seg}}` (no `<link rel="canonical">` when the site has no
+- The canonical address of an item page is `<baseUrl><parent>/{{key|seg}}` (see "Where an item page lives") (no `<link rel="canonical">` when the site has no
   `baseUrl`); the page's own `seo.canonicalUrl` is ignored on item pages, since one file serves every row.
 - A build fails with an error when a private placeholder character (U+E000, U+E001) is left in any output file.
 
 ### Regions in a built file
 
-An item page has no file at its own path (it answers 404); its file is `<path>/[key]` and **starts with**
-`<!--qs:item {json}-->` (`collection`, `months`). `routes` list it with the path `<path>/[key]`. The sitemap holds a
+**Where an item page lives.** An item page is addressed under its **parent**, never under its own path: the parent is the
+page path without its last segment (`/blog/post` → `/blog`; a page at the top, such as `/article`, has the home page as
+parent, `/`). The last segment is only the page's name in the tree and appears in no address. The file is `<parent>/[key]`
+(`/blog/[key]`, or `/[key]` for a parent of `/`), nothing is built at the page's own path, `routes` list it with the path
+`<parent>/[key]`, and the addresses of its rows (a list's `linkTo: item` links, the canonical and `og:url`, the sitemap
+region) are `<parent>/{{key|seg}}`, so a list page at `/blog` and its items at `/blog/<key>` work together. `buildSite`
+throws when two item pages have the same parent (their rows would share one address). The home page cannot be an item
+page (it is skipped with a warning). The file **starts with**
+`<!--qs:item {json}-->` (`collection`, `months`). The sitemap holds a
 list region per item page of the sitemap (`size` 1000, empty `unavailable`).
 
 A list is `<!--qs:list {json}-->` ... `<!--/qs:list-->`, with `collection`, `filters` (`{ field, op, value }`), `sort`
@@ -425,9 +432,9 @@ shows the first row; a collection without rows is "not available").
   where `context` is `{ collections?, row?, page?, url? }` and `collections` maps a collection id to `{ fields, rows }`
   (what the region may read) or `null` (unavailable); a collection that is not listed is unavailable too. Compare the
   output byte for byte. Nothing in them depends on a locale, a time zone or the runtime: month names are in the marker.
-- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for five bundles
+- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for six bundles
   (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`, and `dynamic`:
-  the three list layouts, a paged list, an item page with tokens, `data-text` and `data-image`, and the sitemap region).
+  the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`).
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk

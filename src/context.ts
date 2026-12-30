@@ -135,6 +135,17 @@ export interface ResolvedLink {
     pageId?: string;
 }
 
+/** The path an item page is addressed under: its parent (the path without the last segment; `/` for a page at the top). */
+export function itemParent(path: string): string {
+    const i = path.lastIndexOf('/');
+    return i <= 0 ? '/' : path.slice(0, i);
+}
+
+/** An address and a key, with one slash between them. */
+export function joinKey(address: string, key: string): string {
+    return address.endsWith('/') ? address + key : `${address}/${key}`;
+}
+
 export function pageHref(basePath: string, path: string): string {
     return path === '/' ? basePath || '/' : basePath + path;
 }

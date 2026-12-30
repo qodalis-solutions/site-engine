@@ -331,13 +331,16 @@ export function renderBundles(): Record<string, SiteBundle> {
                     linkTo: 'item', itemPage: page('P2'), filters: [{ field: 'views', op: 'gt', value: '-1' }], sortField: 'publishedAt', sortDir: 'desc', size: 6, paged: true, emptyText: 'No articles yet.',
                 }),
             )),
-            makePage('P2', '/blog', 'Article', doc(
+            makePage('P2', '/blog/post', 'Article', doc(
                 block('t', 'heading', { text: '{{title}}', level: '2', anchor: 'article-title' }),
                 block('meta', 'richText', { body: 'Published {{publishedAt}} · tags: {{tags}} · {{views}} views · literal {{nope}} and {{' }),
                 block('img', 'data-image', { field: 'cover', altField: 'title' }),
                 block('txt', 'data-text', { field: 'body' }),
                 block('rel', 'data-list', { collection: 'content/articles', layout: 'list', heading: 'More', titleField: 'title', dateField: 'publishedAt', linkTo: 'item', itemPage: page('P2'), size: 3 }),
             ), { kind: 'item', itemCollection: 'content/articles', seo: { title: '{{title}} · Blog', description: '{{excerpt}}', ogImageMediaId: null, canonicalUrl: '', noindex: false } }),
+            makePage('P4', '/blog', 'Blog', doc(
+                block('all', 'data-list', { collection: 'content/articles', layout: 'list', heading: 'All posts', titleField: 'title', dateField: 'publishedAt', linkTo: 'item', itemPage: page('P2'), sortField: 'publishedAt', sortDir: 'desc', size: 5, paged: true }),
+            )),
             makePage('P3', '/people', 'People', doc(
                 block('who', 'data-list', {
                     collection: 'datasets/people', layout: 'table', columns: [{ field: 'name', label: 'Name' }, { field: 'role', label: 'Role' }, { field: 'since', label: 'Since' }, { field: 'site', label: 'Site' }, { field: 'active', label: 'Active' }],
@@ -351,5 +354,19 @@ export function renderBundles(): Record<string, SiteBundle> {
         { menus: [{ id: 'MENU1', items: [{ label: 'Home', link: page('P1') }, { label: 'People', link: page('P3') }] }], media: MEDIA, collections: COLLECTIONS },
     );
 
-    return { minimal, 'all-blocks': allBlocks, prefixed, 'non-indexable': hidden, dynamic };
+    // An item page at the top of the site: its parent is the home page, so its file is `/[key]`.
+    const dynamicRoot = makeBundle(
+        { language: 'en' },
+        [
+            makePage('P1', '/', 'Home', doc(block('l', 'data-list', { collection: 'content/articles', layout: 'cards', titleField: 'title', textField: 'excerpt', linkTo: 'item', itemPage: page('P2'), size: 4 }))),
+            makePage('P2', '/article', 'Article', doc(block('t', 'heading', { text: '{{title}}', level: '2' }), block('txt', 'data-text', { field: 'body' })), {
+                kind: 'item',
+                itemCollection: 'content/articles',
+                seo: { title: '{{title}}', description: '{{excerpt}}', ogImageMediaId: null, canonicalUrl: '', noindex: false },
+            }),
+        ],
+        { collections: COLLECTIONS },
+    );
+
+    return { minimal, 'all-blocks': allBlocks, prefixed, 'non-indexable': hidden, dynamic, 'dynamic-root': dynamicRoot };
 }

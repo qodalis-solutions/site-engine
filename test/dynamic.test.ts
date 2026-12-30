@@ -13,7 +13,7 @@ const articles = (blocks: BlockNode[]) =>
         {},
         [
             makePage('P1', '/', 'Home', doc(...blocks)),
-            makePage('P2', '/blog', 'Post', doc(block('t', 'heading', { text: '{{title}}', level: '2' })), { kind: 'item', itemCollection: 'content/articles' }),
+            makePage('P2', '/blog/post', 'Post', doc(block('t', 'heading', { text: '{{title}}', level: '2' })), { kind: 'item', itemCollection: 'content/articles' }),
         ],
         { collections: COLLECTIONS, media: { ...MEDIA } },
     );
@@ -23,8 +23,8 @@ describe('dynamic pages in a build', () => {
     it('builds without warnings, with the item file at <path>/[key] and none at the item page path', () => {
         const r = buildSite(dynamic());
         expect(r.warnings).toEqual([]);
-        expect(r.files.map((f) => f.path)).toEqual(['/', '/blog/[key]', '/people', '/404', '/sitemap.xml', '/robots.txt', expect.stringMatching(/^\/assets\/site\.[0-9a-f]{12}\.css$/)]);
-        expect(r.routes).toEqual([{ pageId: 'P1', path: '/' }, { pageId: 'P2', path: '/blog/[key]' }, { pageId: 'P3', path: '/people' }]);
+        expect(r.files.map((f) => f.path)).toEqual(['/', '/blog', '/blog/[key]', '/people', '/404', '/sitemap.xml', '/robots.txt', expect.stringMatching(/^\/assets\/site\.[0-9a-f]{12}\.css$/)]);
+        expect(r.routes).toEqual([{ pageId: 'P1', path: '/' }, { pageId: 'P4', path: '/blog' }, { pageId: 'P2', path: '/blog/[key]' }, { pageId: 'P3', path: '/people' }]);
     });
 
     it('is deterministic', () => {
@@ -37,7 +37,7 @@ describe('dynamic pages in a build', () => {
         expect(f['/blog/[key]']).toContain('<link rel="canonical" href="https://example.com/site/blog/{{slug|seg}}">');
         expect(f['/sitemap.xml']).toContain('<!--qs:list {"collection":"content/articles","filters":[],"sort":null,"size":1000,');
         expect(f['/sitemap.xml']).toContain('<loc>https://example.com/site/blog/{{slug|seg}}</loc>');
-        expect(f['/sitemap.xml']).not.toContain('<loc>https://example.com/site/blog</loc>');
+        expect(f['/sitemap.xml']).not.toContain('/blog/post');
     });
 
     it('a data list is a region with its each, empty and pager parts', () => {
@@ -116,6 +116,52 @@ describe('dynamic pages in a build', () => {
         expect(home(0)).toContain('"size":1');
         expect(home(undefined)).toContain('"size":10');
         expect(home(7.9)).toContain('"size":7');
+    });
+});
+
+describe('item pages are addressed under their parent', () => {
+    it('the file, the route, the links, the canonical and the sitemap use <parent>/[key]; the page slug is in no address', () => {
+        const r = buildSite(dynamic());
+        const f = byPath(dynamic());
+        expect(f['/blog/[key]']).toBeDefined();
+        expect(f['/blog/post/[key]']).toBeUndefined();
+        expect(f['/blog']).toContain('href="/site/blog/{{slug|seg}}"');
+        expect(f['/blog/[key]']).toContain('<link rel="canonical" href="https://example.com/site/blog/{{slug|seg}}">');
+        expect(f['/blog/[key]']).toContain('<meta property="og:url" content="https://example.com/site/blog/{{slug|seg}}">');
+        expect(f['/sitemap.xml']).toContain('<loc>https://example.com/site/blog/{{slug|seg}}</loc>');
+        expect(f['/sitemap.xml']).not.toContain('/blog/post');
+        expect(r.routes.find((x) => x.pageId === 'P2')!.path).toBe('/blog/[key]');
+        expect(Object.values(f).join('')).not.toContain('/blog/post');
+    });
+
+    it('an item page at the top of the site is /[key], and its links have no double slash', () => {
+        const b = renderBundles()['dynamic-root'];
+        const r = buildSite(b);
+        const f = byPath(b);
+        expect(r.warnings).toEqual([]);
+        expect(r.routes).toEqual([{ pageId: 'P1', path: '/' }, { pageId: 'P2', path: '/[key]' }]);
+        expect(f['/[key]']).toBeDefined();
+        expect(f['/']).toContain('href="/{{slug|seg}}"');
+        expect(f['/[key]']).toContain('<link rel="canonical" href="https://example.com/{{slug|seg}}">');
+        expect(f['/sitemap.xml']).toContain('<loc>https://example.com/{{slug|seg}}</loc>');
+        expect(Object.values(f).join('')).not.toMatch(/\/\/\{\{|com\/\/|href="\/\/|\/article(?!s)/);
+        const prefixed = { ...b, site: { ...b.site, basePath: '/s', baseUrl: 'https://example.com/s' } };
+        expect(byPath(prefixed)['/']).toContain('href="/s/{{slug|seg}}"');
+        expect(byPath(prefixed)['/sitemap.xml']).toContain('<loc>https://example.com/s/{{slug|seg}}</loc>');
+    });
+
+    it('two item pages with the same parent make the build throw', () => {
+        const b = renderBundles()['dynamic-root'];
+        b.pages.push(makePage('P3', '/other', 'Other', doc(), { kind: 'item', itemCollection: 'content/articles' }));
+        expect(() => buildSite(b)).toThrow(/same parent/);
+        const c = renderBundles().dynamic;
+        c.pages.push(makePage('P9', '/blog/another', 'x', doc(), { kind: 'item', itemCollection: 'content/articles' }));
+        expect(() => buildSite(c)).toThrow(/same parent \/blog/);
+    });
+
+    it('the preview of an item page paginates and links under the parent', () => {
+        const h = renderPreview(dynamic(), 'P2', { data: SAMPLE_ROWS });
+        expect(h).toContain('href="/site/blog/hello-world"');
     });
 });
 
@@ -300,7 +346,7 @@ describe('the catalogue and validation of data blocks', () => {
 
 describe('tokens never reach an address', () => {
     const ITEM = (blocks: BlockNode[], seo?: Record<string, unknown>) =>
-        makeBundle({}, [makePage('P1', '/', 'Home', doc()), makePage('P2', '/blog', 'Post', doc(...blocks), { kind: 'item', itemCollection: 'content/articles', ...(seo ? { seo: seo as never } : {}) })], {
+        makeBundle({}, [makePage('P1', '/', 'Home', doc()), makePage('P2', '/blog/post', 'Post', doc(...blocks), { kind: 'item', itemCollection: 'content/articles', ...(seo ? { seo: seo as never } : {}) })], {
             collections: COLLECTIONS,
             media: { ...MEDIA },
             forms: [FORM],

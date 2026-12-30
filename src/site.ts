@@ -1,6 +1,6 @@
 import { catalog } from './catalog';
 import { findH1Block, renderBlock } from './blocks';
-import { pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
+import { itemParent, joinKey, pageHref, linkAttrs, resolveLink, toLink, imageHtml, raw, token, finalizeHtml } from './context';
 import type { RenderCtx } from './context';
 import { prepareBundle } from './bundle';
 import { buildCss } from './css';
@@ -126,8 +126,8 @@ function headHtml(ctx: RenderCtx, page: BundlePage, title: string, opts: { notFo
     const seo = isObject(page.seo) ? page.seo : ({} as BundlePage['seo']);
     const lang = /^[A-Za-z0-9-]{2,35}$/.test(site.language) ? site.language : 'en';
     const description = (typeof seo.description === 'string' && seo.description) || site.description || '';
-    const base = opts.notFound ? '' : absolute(ctx.bundle, ctx.basePath, page.path);
-    const abs = base && opts.itemKey ? `${base}/${opts.itemKey}` : base;
+    const base = opts.notFound ? '' : absolute(ctx.bundle, ctx.basePath, opts.itemKey ? itemParent(page.path) : page.path);
+    const abs = base && opts.itemKey ? joinKey(base, opts.itemKey) : base;
     let canonical = '';
     if (!opts.notFound) {
         // An item page has one file for many rows: an author's canonical address would be every row's, so it is ignored.
@@ -302,6 +302,17 @@ function collectPages(bundle: SiteBundle, warnings: string[]): BundlePage[] {
             pages.push(p);
         }
     }
+    const parents = new Map<string, string>();
+    for (const p of pages) {
+        if (p.kind === 'item') {
+            const parent = itemParent(p.path);
+            const other = parents.get(parent);
+            if (other !== undefined) {
+                throw new Error(`site-engine: the item pages ${other} and ${p.path} have the same parent ${parent}: their rows would share one address`);
+            }
+            parents.set(parent, p.path);
+        }
+    }
     return pages.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }
 
@@ -326,8 +337,8 @@ export function buildSite(input: SiteBundle): BuildResult {
     const link = `<link rel="stylesheet" href="${esc(basePath + cssPath)}">`;
 
     const files: SiteFile[] = rendered.map((r) => ({
-        // An item page has no file of its own: its file is `<path>/[key]`, filled for every row.
-        path: r.page.kind === 'item' ? `${r.page.path}/[key]` : r.page.path,
+        // An item page has no file of its own and is addressed under its parent: its file is `<parent>/[key]`, filled for every row.
+        path: r.page.kind === 'item' ? joinKey(itemParent(r.page.path), '[key]') : r.page.path,
         contentType: 'text/html',
         content: r.html(link),
     }));
@@ -342,7 +353,7 @@ export function buildSite(input: SiteBundle): BuildResult {
                     const info = collectionInfo(bundle.collections, p.itemCollection);
                     const region = markerJson({ collection: p.itemCollection, filters: [], sort: null, size: 1000, paged: false, months: ENGLISH_MONTHS, unavailable: '' });
                     return (
-                        `<!--qs:list ${region}--><!--qs:each--><url><loc>${xml(absolute(bundle, basePath, p.path))}/{{${info?.keyField}|seg}}</loc></url>` +
+                        `<!--qs:list ${region}--><!--qs:each--><url><loc>${joinKey(xml(absolute(bundle, basePath, itemParent(p.path))), `{{${info?.keyField}|seg}}`)}</loc></url>` +
                         '<!--/qs:each--><!--/qs:list-->'
                     );
                 }
@@ -368,7 +379,7 @@ export function buildSite(input: SiteBundle): BuildResult {
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
 
-    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? `${p.path}/[key]` : p.path })), warnings: [...new Set(warnings)] };
+    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.kind === 'item' ? joinKey(itemParent(p.path), '[key]') : p.path })), warnings: [...new Set(warnings)] };
 }
 
 export interface PreviewOptions {
@@ -394,5 +405,5 @@ export function renderPreview(input: SiteBundle, pageId: string, options: Previe
         return info && known(id) && Array.isArray(data[id]) ? { rows: data[id], fields: info.fields.map((f) => f.name) } : null;
     };
     const itemRows = page.kind === 'item' && page.itemCollection && known(page.itemCollection) ? data[page.itemCollection] : [];
-    return fillTemplate(html, { rows, row: Array.isArray(itemRows) && itemRows.length > 0 ? itemRows[0] : null, page: 1, url: pageHref(bundle.site.basePath, page.path) });
+    return fillTemplate(html, { rows, row: Array.isArray(itemRows) && itemRows.length > 0 ? itemRows[0] : null, page: 1, url: pageHref(bundle.site.basePath, page.kind === 'item' ? itemParent(page.path) : page.path) });
 }

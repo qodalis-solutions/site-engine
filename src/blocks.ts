@@ -1,5 +1,5 @@
 import { MAX_DEPTH } from './catalog';
-import { Reader, imageHtml, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
+import { Reader, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
 import type { RenderCtx } from './context';
 import { cls, esc, safeAssetUrl, textHtml } from './html';
 import { collectionInfo, markerJson } from './dynamic';
@@ -549,7 +549,7 @@ const dataList: Renderer = (node, r, ctx, nested) => {
         const link = r.link('itemPage');
         const page = link && link.type === 'page' ? ctx.pagesById.get(link.pageId) : undefined;
         if (page && page.kind === 'item' && page.itemCollection === collectionId && info.keyField) {
-            href = esc(pageHref(ctx.basePath, page.path)) + '/' + token(ctx, info.keyField, 'seg');
+            href = joinKey(esc(pageHref(ctx.basePath, itemParent(page.path))), token(ctx, info.keyField, 'seg'));
         } else {
             warn(ctx, node.id, 'the item page is missing or is not an item page of this collection: rows are not linked');
         }
