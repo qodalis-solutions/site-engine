@@ -60,3 +60,48 @@ describe('N1 (build): the output of a block is read with the rules of the HTML p
         });
     }
 });
+
+describe('N2: the engine\'s own markup (inline svg, icons) is accepted inside an own container', () => {
+    const outerPack = (template: string): BlockPack => ({
+        id: 'shop',
+        name: 'Shop',
+        blocks: [{ type: 'shop:outer', name: 'Outer', category: 'Shop', template: 'blocks/outer.html', container: true, fields: [] }],
+        css: [],
+        js: [],
+        files: [{ path: 'blocks/outer.html', content: template }],
+    });
+    const flatten = (blocks: BlockNode[]): BlockNode[] => blocks.flatMap((b) => (b.type === 'section' ? flatten(b.children ?? []) : [b]));
+    const walk = (blocks: BlockNode[], seen: Set<string>): void => {
+        for (const b of blocks) {
+            seen.add(b.type);
+            walk(b.children ?? [], seen);
+        }
+    };
+    const wrapAll = (bundle: SiteBundle, template: string): SiteBundle => ({
+        ...bundle,
+        packs: [outerPack(template)],
+        pages: bundle.pages.map((p) => ({ ...p, document: doc(block(`o-${p.id}`, 'shop:outer', {}, flatten(p.document.blocks))) })),
+    });
+    const all = renderBundles();
+    for (const template of ['<div class="o">{{children}}</div>', '<section class="o"><ul><li>{{children}}</li></ul></section>', '<article><figure>{{children}}</figure></article>']) {
+        it(`builds a site with every block type inside an own container: ${template}`, () => {
+            const seen = new Set<string>();
+            for (const name of ['all-blocks', 'dynamic', 'dynamic-root', 'designs']) {
+                const wrapped = wrapAll(all[name], template);
+                for (const p of wrapped.pages) {
+                    walk(p.document.blocks, seen);
+                }
+                const built = buildSite(wrapped);
+                expect(built.files.length).toBeGreaterThan(0);
+                if (name === 'all-blocks') {
+                    expect(built.files.some((f) => typeof f.content === 'string' && f.content.includes('<svg'))).toBe(true);
+                }
+            }
+            for (const b of catalog.blocks) {
+                if (b.type !== 'section') {
+                    expect(seen.has(b.type), b.type).toBe(true);
+                }
+            }
+        });
+    }
+});

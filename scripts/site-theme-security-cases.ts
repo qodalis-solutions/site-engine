@@ -302,6 +302,8 @@ export function blockMarkupCases(): BlockMarkupCase[] {
         ok('a button and a link next to each other', '<button>a</button><a href="/x"><span>x</span></a>'),
         ok('headings one after the other', '<h2>a</h2><h3>b</h3>'),
         ok('a block of the engine inside a list item', '<ul><li><div class="qs-b"><b>x</b></div></li></ul>'),
+        ok('N2: inline svg with self-closing shapes', '<svg viewBox="0 0 1 1"><path d="M0 0"/><g><circle r="1"/></g></svg>'),
+        ok('N2: svg in a link in a list item', '<ul><li><a href="/x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h2"/></svg>Home</a></li></ul>'),
         ok('an engine marker', '<!--qs:region-->x<!--/qs:region-->'),
         ok('end tags of optional elements left out', '<ul><li>a</ul>'),
         bad('N1: an li inside a li through the wrapper div', '<ul><li><div class="qs-b"><li>x</li></div></li></ul>'),

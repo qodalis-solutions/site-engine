@@ -40,6 +40,16 @@
     "ok": true
   },
   {
+    "name": "N2: inline svg with self-closing shapes",
+    "html": "<div class=\"qs-b qs-x-shop-outer\" data-block-id=\"b1\"><svg viewBox=\"0 0 1 1\"><path d=\"M0 0\"/><g><circle r=\"1\"/></g></svg></div>",
+    "ok": true
+  },
+  {
+    "name": "N2: svg in a link in a list item",
+    "html": "<div class=\"qs-b qs-x-shop-outer\" data-block-id=\"b1\"><ul><li><a href=\"/x\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 1h2\"/></svg>Home</a></li></ul></div>",
+    "ok": true
+  },
+  {
     "name": "an engine marker",
     "html": "<div class=\"qs-b qs-x-shop-outer\" data-block-id=\"b1\"><!--qs:region-->x<!--/qs:region--></div>",
     "ok": true
