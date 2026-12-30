@@ -11,6 +11,7 @@
         "title": "A hall by the water, seven minutes from the train",
         "text": "Halvorsen Hall has step-free entrances, three rooms and a quiet room, and a quay for the closing party.",
         "image": "assets/venue-hall.svg",
+        "imageAlt": "Conference hall with seven tall columns, a pink ceiling light, a stage and rows of seats",
         "primaryLabel": "Get directions",
         "primaryLink": {
           "type": "url",

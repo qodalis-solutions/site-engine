@@ -190,6 +190,7 @@
                   "title": "Main stage",
                   "text": "Keynotes, the panel and the closing talk in Hall A, with live captions and a signed interpreter on request.",
                   "image": "assets/venue-hall.svg",
+                  "imageAlt": "Conference hall with seven tall columns, a pink ceiling light, a stage and rows of seats",
                   "linkLabel": "See the sessions",
                   "link": {
                     "type": "page",
@@ -200,6 +201,7 @@
                   "title": "Build",
                   "text": "Design systems, documentation and workshops in Room Birch. Bring a laptop and a question.",
                   "image": "assets/hero-stage.svg",
+                  "imageAlt": "Conference stage poster: spotlight beams on a speaker at a lectern, a pink sun behind, a crowd in front",
                   "linkLabel": "See the sessions",
                   "link": {
                     "type": "page",
@@ -210,6 +212,7 @@
                   "title": "Ship",
                   "text": "Releases, incidents and pilots in Room Cedar. Practical talks from people who carry the pager.",
                   "image": "assets/venue-map.svg",
+                  "imageAlt": "Map of the venue district: a river bend, a street grid and a dashed walking route from the station to the venue",
                   "linkLabel": "See the sessions",
                   "link": {
                     "type": "page",

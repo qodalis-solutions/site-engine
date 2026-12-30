@@ -18,6 +18,7 @@
           "title": "A hall by the water, seven minutes from the train",
           "text": "Halvorsen Hall has step-free entrances, three rooms and a quiet room, and a quay for the closing party.",
           "image": "assets/venue-hall.svg",
+          "imageAlt": "Conference hall with seven tall columns, a pink ceiling light, a stage and rows of seats",
           "primaryLabel": "Get directions",
           "primaryLink": {
             "type": "url",
@@ -189,14 +190,17 @@
               "images": [
                 {
                   "image": "assets/venue-hall.svg",
+                  "imageAlt": "Conference hall with seven tall columns, a pink ceiling light, a stage and rows of seats",
                   "caption": "Hall A, the Main stage"
                 },
                 {
                   "image": "assets/venue-map.svg",
+                  "imageAlt": "Map of the venue district: a river bend, a street grid and a dashed walking route from the station to the venue",
                   "caption": "Nordkai and the route from the station"
                 },
                 {
                   "image": "assets/hero-stage.svg",
+                  "imageAlt": "Conference stage poster: spotlight beams on a speaker at a lectern, a pink sun behind, a crowd in front",
                   "caption": "Last year, from the third row"
                 }
               ]

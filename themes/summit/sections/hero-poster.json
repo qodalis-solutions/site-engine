@@ -11,6 +11,7 @@
         "title": "Summit North 2027",
         "text": "Two days of talks, workshops and hallway arguments about building and shipping software people rely on. Thirty-six sessions, three stages, one hall by the water.",
         "image": "assets/hero-stage.svg",
+        "imageAlt": "Conference stage poster: spotlight beams on a speaker at a lectern, a pink sun behind, a crowd in front",
         "primaryLabel": "Get tickets",
         "primaryLink": {
           "type": "page",

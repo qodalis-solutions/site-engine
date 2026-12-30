@@ -18,6 +18,7 @@
           "title": "Summit North 2027",
           "text": "Two days of talks, workshops and hallway arguments about building and shipping software people rely on. Thirty-six sessions, three stages, one hall by the water.",
           "image": "assets/hero-stage.svg",
+          "imageAlt": "Conference stage poster: spotlight beams on a speaker at a lectern, a pink sun behind, a crowd in front",
           "primaryLabel": "Get tickets",
           "primaryLink": {
             "type": "page",
@@ -160,6 +161,7 @@
                   "talk": "Opening: what we shipped, what we broke",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-1.svg",
+                  "imageAlt": "Ida Marrow, principal engineer",
                   "initials": "IM",
                   "link": {
                     "type": "page",
@@ -178,6 +180,7 @@
                   "talk": "Small teams, big releases",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-2.svg",
+                  "imageAlt": "Tavish Okoro, VP of product",
                   "initials": "TO",
                   "link": {
                     "type": "page",
@@ -196,6 +199,7 @@
                   "talk": "Design systems that survive a rewrite",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-3.svg",
+                  "imageAlt": "Noor Haldane, design lead",
                   "initials": "NH",
                   "link": {
                     "type": "page",
@@ -214,6 +218,7 @@
                   "talk": "Release trains without the whistles",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-4.svg",
+                  "imageAlt": "Piotr Sandvik, staff engineer",
                   "initials": "PS",
                   "link": {
                     "type": "page",
@@ -398,16 +403,20 @@
               "title": "Made possible by",
               "items": [
                 {
-                  "image": "assets/mark-1.svg"
+                  "image": "assets/mark-1.svg",
+                  "imageAlt": "Partner mark: a dark slanted block beside two bars"
                 },
                 {
-                  "image": "assets/mark-2.svg"
+                  "image": "assets/mark-2.svg",
+                  "imageAlt": "Partner mark: a light grey circle with a dark ring beside two bars"
                 },
                 {
-                  "image": "assets/mark-3.svg"
+                  "image": "assets/mark-3.svg",
+                  "imageAlt": "Partner mark: a pink triangle beside two bars"
                 },
                 {
-                  "image": "assets/mark-4.svg"
+                  "image": "assets/mark-4.svg",
+                  "imageAlt": "Partner mark: three dark stripes beside two bars"
                 }
               ],
               "grayscale": false

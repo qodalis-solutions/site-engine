@@ -48,6 +48,7 @@
                   "talk": "Opening: what we shipped, what we broke",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-1.svg",
+                  "imageAlt": "Ida Marrow, principal engineer",
                   "initials": "IM",
                   "link": {
                     "type": "page",
@@ -66,6 +67,7 @@
                   "talk": "Small teams, big releases",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-2.svg",
+                  "imageAlt": "Tavish Okoro, VP of product",
                   "initials": "TO",
                   "link": {
                     "type": "page",
@@ -84,6 +86,7 @@
                   "talk": "Design systems that survive a rewrite",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-3.svg",
+                  "imageAlt": "Noor Haldane, design lead",
                   "initials": "NH",
                   "link": {
                     "type": "page",
@@ -102,6 +105,7 @@
                   "talk": "Release trains without the whistles",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-4.svg",
+                  "imageAlt": "Piotr Sandvik, staff engineer",
                   "initials": "PS",
                   "link": {
                     "type": "page",
@@ -131,6 +135,7 @@
                   "talk": "Workshop: profiling real traffic",
                   "talkLabel": "On stage",
                   "image": "assets/portrait-5.svg",
+                  "imageAlt": "Mei-Lin Vasquez, performance engineer",
                   "initials": "MV",
                   "link": {
                     "type": "page",
