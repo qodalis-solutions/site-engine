@@ -335,6 +335,184 @@
     "errors": []
   },
   {
+    "name": "fonts: a media id of 64 code points (astral characters count once)",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "fonts": {
+        "custom": [
+          {
+            "id": "serif-1",
+            "family": "Fraunces",
+            "media": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "weight": 600
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "fonts: a media id of 65 code points",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "fonts": {
+        "custom": [
+          {
+            "id": "serif-1",
+            "family": "Fraunces",
+            "media": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "weight": 600
+          }
+        ]
+      }
+    },
+    "errors": [
+      {
+        "path": "fonts.custom[0].media",
+        "code": "too_long"
+      }
+    ]
+  },
+  {
+    "name": "fonts: a media id of 40 astral characters (80 UTF-16 units) is fine",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "fonts": {
+        "custom": [
+          {
+            "id": "serif-1",
+            "family": "Fraunces",
+            "media": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "weight": 600
+          }
+        ]
+      }
+    },
+    "errors": []
+  },
+  {
+    "name": "palette: a name of 40 astral characters is fine, 41 is too long",
+    "theme": {
+      "colors": {
+        "background": "#ffffff",
+        "surface": "#f6f7f9",
+        "text": "#14171f",
+        "muted": "#5b6472",
+        "primary": "#2f5bea",
+        "primaryText": "#ffffff",
+        "border": "#e3e6ec"
+      },
+      "darkMode": "auto",
+      "darkColors": {
+        "background": "#0f1218",
+        "surface": "#171b24",
+        "text": "#eceff5",
+        "muted": "#9aa4b5",
+        "primary": "#7b9bff",
+        "primaryText": "#0b1020",
+        "border": "#272d3a"
+      },
+      "fontBody": "system-sans",
+      "fontHeading": "system-sans",
+      "scale": "regular",
+      "radius": 10,
+      "containerWidth": 1120,
+      "buttonStyle": "solid",
+      "palette": [
+        {
+          "id": "brand",
+          "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+          "light": "#b3400a",
+          "dark": "#ff9a5c"
+        },
+        {
+          "id": "b",
+          "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+          "light": "#b3400a",
+          "dark": "#ff9a5c"
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "palette[1].name",
+        "code": "too_long"
+      }
+    ]
+  },
+  {
     "name": "buttons: an unknown option",
     "theme": {
       "colors": {

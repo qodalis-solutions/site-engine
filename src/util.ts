@@ -3,6 +3,26 @@ export function isObject(v: unknown): v is Record<string, unknown> {
 }
 
 /** Length in Unicode code points (not UTF-16 code units). */
+/** Orders two strings by code point (not by UTF-16 unit: an astral character sorts after U+FFFF). */
+export function compareCodePoints(a: string, b: string): number {
+    const x = Array.from(a);
+    const y = Array.from(b);
+    const n = Math.min(x.length, y.length);
+    for (let i = 0; i < n; i++) {
+        const p = x[i].codePointAt(0)!;
+        const q = y[i].codePointAt(0)!;
+        if (p !== q) {
+            return p < q ? -1 : 1;
+        }
+    }
+    return x.length - y.length;
+}
+
+/** The own keys of an object sorted by code point: errors and warnings that follow keys must not depend on the order a language keeps them in. */
+export function sortedKeys(o: object): string[] {
+    return Object.keys(o).sort(compareCodePoints);
+}
+
 export function codePointLength(s: string): number {
     let n = 0;
     for (let i = 0; i < s.length; i++) {

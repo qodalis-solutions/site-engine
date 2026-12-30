@@ -1,6 +1,6 @@
 import { ICON_NAMES, SOCIAL_NAMES } from './icons';
-import { CONTAINER_STYLES, DEFAULT_STYLES } from './styles';
-import type { BlockDefinition, Catalog, Field } from './types';
+import { BREAKPOINTS, CONTAINER_STYLES, DEFAULT_STYLES, PALETTE_REF, STYLE_SPEC } from './styles';
+import type { BlockDefinition, Catalog, Field, StyleKeyDefinition } from './types';
 
 type Opt = string | [string, string];
 
@@ -654,7 +654,26 @@ for (const b of blocks) {
     b.styles = STYLES_BY_TYPE[b.type] ?? (b.container ? CONTAINER_STYLES : DEFAULT_STYLES);
 }
 
-export const catalog: Catalog = { version: 1, blocks };
+function styleDefinitions(): NonNullable<Catalog['styles']> {
+    const keys: Record<string, StyleKeyDefinition> = {};
+    for (const [key, spec] of Object.entries(STYLE_SPEC)) {
+        const def: StyleKeyDefinition = { abbr: spec.abbr, kind: spec.kind };
+        if (spec.kind === 'enum' || spec.kind === 'color') {
+            def.values = [...spec.values];
+        }
+        if (spec.kind === 'color') {
+            def.paletteRef = PALETTE_REF.source;
+        }
+        if (spec.kind === 'media') {
+            def.maxLength = 64;
+            def.baseOnly = true;
+        }
+        keys[key] = def;
+    }
+    return { breakpoints: [...BREAKPOINTS], keys };
+}
+
+export const catalog: Catalog = { version: 1, blocks, styles: styleDefinitions() };
 
 /** Default `maxLength` per text field type, `maxItems` for lists. */
 export const DEFAULT_MAX_LENGTH = { string: 300, text: 2000, markdown: 20000 } as const;

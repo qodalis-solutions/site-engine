@@ -130,7 +130,7 @@ Limits: 500 blocks in all (nested ones count), nesting depth 6 (a `section`, the
 
 ## The catalogue
 
-`catalog` (also `dist/catalog.json`, equal to it: a test checks) is `{ version: 1, blocks: BlockDefinition[] }`:
+`catalog` (also `dist/catalog.json`, equal to it: a test checks) is `{ version: 1, blocks: BlockDefinition[], styles }` (`styles`: see "Themes"):
 
 ```ts
 interface BlockDefinition { type; title; category: 'layout'|'content'|'media'|'marketing'|'form';
@@ -310,6 +310,7 @@ is given the media ids (not checked without it). A palette colour is used in sty
 `--qs-pal-<id>` and `--qs-pal-<id>-on` (black or white, whichever reads better) in the light set and in the dark set.
 The presets `midnight` and `mono` have `scheme: 'dark'`, so they are dark for every visitor; every pair of presets differs in at least two non-colour tokens (tested).
 A custom catalogue block without `styles` allows no style key at all, in validation and in rendering.
+`catalog.json` carries `styles`: the breakpoints and, for every style key, its short name, kind, the full list of values (`color` keys also `paletteRef`, the pattern of a `palette:<id>` value), the media id's `maxLength` and `baseOnly`. Ports and the Console read the values from there; `validation.json` has a case for every value of every key.
 `vectors/theme.json` pins all of this (`{ name, theme, mediaIds?, errors }`).
 
 **Custom fonts** are written as `@font-face{font-family:"<family>";src:url("<media address>") format("woff2");font-display:swap}` at
@@ -443,6 +444,17 @@ The vectors pin the results; these rules say how to get them in Python or C# wit
   ordinary characters). Case folding is ASCII only: `A-Z` become `a-z`, nothing else changes case (the Kelvin sign U+212A,
   U+0130 and the long s U+017F are not letters of the ASCII alphabet, so `[a](httpſ://x)` is no link and `contains`
   `k` does not match U+212A). No flag such as `re.I`, `RegexOptions.IgnoreCase` or `CultureInfo`.
+- **Order of errors never depends on the order a language keeps object keys in.** JavaScript lists integer-like keys first,
+  Python and .NET keep the document's order, so an error list that follows keys must sort them. Style errors come in the order
+  `base`, `tablet`, `mobile` (those present), then every other top-level key sorted by code point; inside a set the keys are
+  sorted by code point (`"10"` before `"2"`, U+FFFD before U+1F600: by code point, not by UTF-16 unit). The warnings of a bundle
+  that follow a map (`media`, `collections`) are in the same sorted order. Vectors with integer-like, shuffled and astral keys pin it.
+- **Every length limit counts code points**, never UTF-16 units: ids, labels, a style's `backgroundImage` (64), a font's `media`
+  (64), a palette name (40). `validateTheme` and `resolveTheme` count the same way, so an emoji-only id of 64 characters is valid in both.
+- **Ports implement `validateDocument`, `validateTheme`, `validateChrome`, `validateParts` and `normalizeDocument` only.** Rendering,
+  `resolveTheme`, `compileTheme` and the presets stay in the engine. `validateTheme` is strict (it refuses a palette of 13 colours, a
+  41-character palette name), `resolveTheme` is lenient (it keeps what it can: 12 colours, a name cut to 40 code points) and counts
+  with the same limits.
 - **Line breaks.** The only line break is `\n`, after `\r\n` and a lone `\r` have been turned into `\n`. A regular
   expression that matches a whole text must match to the very end (`\Z` in Python, `\z` in .NET: not `$`, which also
   matches before a final line feed; `"5\n"` is not a number, `"2026-01-05\n"` is not a date).
@@ -580,7 +592,7 @@ page document (same blocks, styles and limits). A part is rendered where it is u
 
 **Blocks.** `shared` (field `part`, type `part`: a part of kind `shared`) renders that part's blocks where it stands, as a
 `div.qs-shared` that keeps the block's `data-block-id` in the preview. `menu` (field `menu`, type `menu`: a menu id; `layout`
-`bar` = the desktop list that collapses to a button below 960 px, `vertical`, `inline`; `align`) and `logo` (`image`, default the
+`bar` = the desktop list that collapses to a button below 1025 px, `vertical`, `inline`; `align`) and `logo` (`image`, default the
 site logo; `text`, default the site title; `size`) are blocks too, so a header is built from them. A block used in a part keeps
 its `data-block-id` in the preview; element ids a block writes (`tabs`) are prefixed per part (`h-`, `f-`, `s1-`, `s2-`...), so a shared
 part used twice on a page never repeats an id. A form inside a shared part should be used once per page: its message anchors
@@ -605,7 +617,7 @@ A part's own document is validated once per build (or preview call), however oft
 
 `vectors/` is committed and shipped in the package.
 
-- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 339 cases: every code, every
+- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 465 cases: every code, every
   field type, containers and nesting, refs present and absent, valid documents (each template and one of every
   block). A case without `catalog` runs against `dist/catalog.json`; the few with `catalog` carry their own (to test
   `number`, required lists and `allowedChildren`, which the standard catalogue does not use). Compare `path` and
@@ -626,7 +638,7 @@ A part's own document is validated once per build (or preview call), however oft
 - `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for the bundles
   (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`, and `dynamic`:
   the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`; and, from Phase 4, `designs`: every variant, styles with tablet/mobile overrides, `hideOn` in normalized form, palette colours and a dark-preset theme with custom tokens; `parts`: a header part, a footer part, a shared part used twice, a page with `header: 'none'`, a landing page and a theme with `buttons: 'outline'`).
-- `warnings.json`: see "Parts". `theme.json` (41 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
+- `warnings.json`: see "Parts". `theme.json` (46 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk

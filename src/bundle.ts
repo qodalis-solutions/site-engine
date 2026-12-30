@@ -1,6 +1,6 @@
 import { resolveTheme } from './theme';
 import type { BundleForm, BundleMedia, BundlePage, BundlePart, CollectionInfo, MenuItem, SiteBundle } from './types';
-import { isObject } from './util';
+import { isObject, sortedKeys } from './util';
 
 export const BASE_PATH = /^(\/[a-z0-9][a-z0-9-]{0,62}){0,3}$/;
 const BASE_URL = /^https?:\/\/[^\s/?#\u0000-\u001f\u007f]+(?:\/[^\s?#\u0000-\u001f\u007f]*)?$/i;
@@ -128,7 +128,7 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
     const mediaIn = own(input, 'media');
     const media: Record<string, BundleMedia> = Object.create(null);
     if (isObject(mediaIn)) {
-        for (const id of Object.keys(mediaIn)) {
+        for (const id of sortedKeys(mediaIn)) {
             const m = mediaIn[id];
             if (isObject(m)) {
                 media[id] = {
@@ -162,7 +162,7 @@ export function prepareBundle(raw: unknown): { bundle: SiteBundle; warnings: str
     const collectionsIn = own(input, 'collections');
     const collections: Record<string, CollectionInfo> = Object.create(null);
     if (isObject(collectionsIn)) {
-        for (const id of Object.keys(collectionsIn)) {
+        for (const id of sortedKeys(collectionsIn)) {
             const c = collectionsIn[id];
             if (!isObject(c)) {
                 continue;

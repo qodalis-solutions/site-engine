@@ -3,7 +3,7 @@ import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUM
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
 import { BREAKPOINTS, STYLE_SPEC, styleValueOk } from './styles';
 import type { BlockDefinition, Catalog, CollectionInfo, Field, PageContext, Refs, ValidationError } from './types';
-import { codePointLength, isObject, toSet, utf8Bytes } from './util';
+import { codePointLength, isObject, sortedKeys, toSet, utf8Bytes } from './util';
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
 const HIDE_ON = ['mobile', 'tablet', 'desktop'];
@@ -252,7 +252,10 @@ function validateStyle(ctx: Ctx, style: unknown, path: string, def: BlockDefinit
         return;
     }
     const allowed = def.styles ?? [];
-    for (const bp of Object.keys(style)) {
+    // fixed order: base, tablet, mobile, then any other key sorted by code point (never the order the object keeps its keys in)
+    const known = (BREAKPOINTS as readonly string[]).filter((bp) => has(style, bp));
+    const others = sortedKeys(style).filter((k) => !(BREAKPOINTS as readonly string[]).includes(k));
+    for (const bp of [...known, ...others]) {
         if (!(BREAKPOINTS as readonly string[]).includes(bp)) {
             add(ctx, `${path}.${bp}`, 'unknown_style', 'A style has base, tablet and mobile.', blockId);
             continue;
@@ -265,7 +268,7 @@ function validateStyle(ctx: Ctx, style: unknown, path: string, def: BlockDefinit
             add(ctx, `${path}.${bp}`, 'invalid_type', 'A style set must be an object.', blockId);
             continue;
         }
-        for (const key of Object.keys(set)) {
+        for (const key of sortedKeys(set)) {
             const p = `${path}.${bp}.${key}`;
             const value = set[key];
             if (!has(STYLE_SPEC, key) || !allowed.includes(key)) {

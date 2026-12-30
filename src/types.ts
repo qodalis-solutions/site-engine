@@ -124,9 +124,24 @@ export interface BlockDefinition {
     styles?: string[];
 }
 
+/** One style key of the catalogue: what values it takes. */
+export interface StyleKeyDefinition {
+    /** The short name used in class names (`pt` in `qs-pt-lg`). */
+    abbr: string;
+    /** `enum`: one of `values`; `color`: one of `values` or `palette:<id>` (`paletteRef` is the pattern of the whole value); `media`: a media id of 1 to `maxLength` code points; `boolean`. */
+    kind: 'enum' | 'color' | 'media' | 'boolean';
+    values?: string[];
+    paletteRef?: string;
+    maxLength?: number;
+    /** `true`: only the `base` set may hold it, not `tablet` or `mobile`. */
+    baseOnly?: boolean;
+}
+
 export interface Catalog {
     version: 1;
     blocks: BlockDefinition[];
+    /** The style system: the breakpoints and, in the order the rules are written, every style key with its values. Which keys a block takes is `BlockDefinition.styles`. */
+    styles?: { breakpoints: string[]; keys: Record<string, StyleKeyDefinition> };
 }
 
 export type LinkValue = { type: 'page'; pageId: string } | { type: 'url'; url: string };

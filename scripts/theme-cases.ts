@@ -28,6 +28,10 @@ export function themeCases(): ThemeCase[] {
     add('scheme: an unknown option', t({ scheme: 'night' }), [e('scheme', 'invalid_option')]);
     add('scheme: not text', t({ scheme: true }), [e('scheme', 'invalid_type')]);
     add('scheme: null is absent', t({ scheme: null }), []);
+    add('fonts: a media id of 64 code points (astral characters count once)', t({ fonts: { custom: [{ ...font, media: '\u{1F600}'.repeat(64) }] } }), []);
+    add('fonts: a media id of 65 code points', t({ fonts: { custom: [{ ...font, media: '\u{1F600}'.repeat(65) }] } }), [e('fonts.custom[0].media', 'too_long')]);
+    add('fonts: a media id of 40 astral characters (80 UTF-16 units) is fine', t({ fonts: { custom: [{ ...font, media: '\u{1F600}'.repeat(40) }] } }), []);
+    add('palette: a name of 40 astral characters is fine, 41 is too long', t({ palette: [{ ...color, name: '\u{1F600}'.repeat(40) }, { ...color, id: 'b', name: '\u{1F600}'.repeat(41) }] }), [e('palette[1].name', 'too_long')]);
     add('buttons: an unknown option', t({ buttons: 'round' }), [e('buttons', 'invalid_option')]);
     add('buttons: not text', t({ buttons: 3 }), [e('buttons', 'invalid_type')]);
     add('shadow: an unknown option', t({ shadow: 'xl' }), [e('shadow', 'invalid_option')]);

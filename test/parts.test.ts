@@ -292,3 +292,17 @@ describe('review fixes: landmarks, tables, reserved ids', () => {
         expect(renderPreviewBlock(b, 'P1', 'builtin-header-logo')).toContain('Mine');
     });
 });
+
+describe('invalid input builds in linear time', () => {
+    it('a part with hundreds of errors, used on many pages, is validated once per build', () => {
+        const bad: BundlePart = { id: 'BAD', kind: 'shared', document: doc(...Array.from({ length: 500 }, (_, i) => block(`x${i}`, 'richText', {}))) };
+        const pages = Array.from({ length: 10 }, (_, p) => makePage(`P${p + 1}`, p === 0 ? '/' : `/p${p}`, 'P', doc(...Array.from({ length: 20 }, (_, k) => block(`s${k}`, 'shared', { part: 'BAD' })))));
+        const hd: BundlePart = { id: 'HD', kind: 'header', document: doc(...Array.from({ length: 300 }, (_, i) => block(`h${i}`, 'richText', {}))) };
+        const t0 = Date.now();
+        const out = buildSite(withParts(pages, { header: 'HD' }, [bad, hd]));
+        const ms = Date.now() - t0;
+        expect(out.warnings.filter((w) => w.startsWith('Part BAD:'))).toHaveLength(500);
+        expect(out.warnings.filter((w) => w.startsWith('Part HD:'))).toHaveLength(300);
+        expect(ms).toBeLessThan(5000);
+    });
+});

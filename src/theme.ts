@@ -426,7 +426,7 @@ export function resolveTheme(tokens: unknown): ResolvedTheme {
     const fontsObj = get('fonts');
     const custom = resolveList<CustomFont>(isObject(fontsObj) ? fontsObj.custom : undefined, MAX_CUSTOM_FONTS, (v, seen) => {
         const id = resolveId(v, seen);
-        if (id === null || typeof v.family !== 'string' || !FAMILY.test(v.family) || typeof v.media !== 'string' || v.media === '' || v.media.length > 64) {
+        if (id === null || typeof v.family !== 'string' || !FAMILY.test(v.family) || typeof v.media !== 'string' || v.media === '' || codePointLength(v.media) > 64) {
             return null;
         }
         const weight = typeof v.weight === 'number' && (FONT_WEIGHTS as readonly number[]).includes(v.weight) ? v.weight : 400;

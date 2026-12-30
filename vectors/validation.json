@@ -26998,11 +26998,11 @@
     },
     "errors": [
       {
-        "path": "blocks[0].style.base.padding-top",
+        "path": "blocks[0].style.base.css",
         "code": "unknown_style"
       },
       {
-        "path": "blocks[0].style.base.css",
+        "path": "blocks[0].style.base.padding-top",
         "code": "unknown_style"
       }
     ]
@@ -27076,11 +27076,11 @@
     },
     "errors": [
       {
-        "path": "blocks[0].style.base.paddingTop",
+        "path": "blocks[0].style.base.hidden",
         "code": "invalid_style"
       },
       {
-        "path": "blocks[0].style.base.hidden",
+        "path": "blocks[0].style.base.paddingTop",
         "code": "invalid_style"
       },
       {
@@ -27109,11 +27109,11 @@
     },
     "errors": [
       {
-        "path": "blocks[0].style.base.paddingTop",
+        "path": "blocks[0].style.base.minHeight",
         "code": "invalid_style"
       },
       {
-        "path": "blocks[0].style.base.minHeight",
+        "path": "blocks[0].style.base.paddingTop",
         "code": "invalid_style"
       }
     ]
@@ -27172,11 +27172,11 @@
         "code": "invalid_style"
       },
       {
-        "path": "blocks[0].style.base.textColor",
+        "path": "blocks[0].style.base.borderColor",
         "code": "invalid_style"
       },
       {
-        "path": "blocks[0].style.base.borderColor",
+        "path": "blocks[0].style.base.textColor",
         "code": "invalid_style"
       }
     ]
@@ -27226,7 +27226,7 @@
     "errors": []
   },
   {
-    "name": "style: keys are checked in the order of the object",
+    "name": "style: keys of a set are checked sorted by code point, not in the order of the object",
     "document": {
       "version": 1,
       "blocks": [
@@ -27236,9 +27236,9 @@
           "settings": {},
           "style": {
             "base": {
-              "hidden": "x",
+              "width": "x",
               "nope": 1,
-              "width": "x"
+              "hidden": "x"
             }
           }
         }
@@ -27260,7 +27260,7 @@
     ]
   },
   {
-    "name": "style: base, tablet and mobile in the order of the object",
+    "name": "style: base, tablet and mobile are checked in that order, not in the order of the object",
     "document": {
       "version": 1,
       "blocks": [
@@ -27274,6 +27274,9 @@
             },
             "base": {
               "hidden": 2
+            },
+            "tablet": {
+              "hidden": 3
             }
           }
         }
@@ -27281,14 +27284,2320 @@
     },
     "errors": [
       {
+        "path": "blocks[0].style.base.hidden",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.tablet.hidden",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.mobile.hidden",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: unknown breakpoints come after the known ones, sorted by code point",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "2": {},
+            "10": {},
+            "zeta": {},
+            "mobile": {
+              "hidden": 1
+            },
+            "alpha": {},
+            "base": {
+              "hidden": 2
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.hidden",
+        "code": "invalid_style"
+      },
+      {
         "path": "blocks[0].style.mobile.hidden",
         "code": "invalid_style"
       },
       {
-        "path": "blocks[0].style.base.hidden",
+        "path": "blocks[0].style.10",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.2",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.alpha",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.zeta",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: integer-like keys in a set sort as text: \"10\" before \"2\"",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "2": "x",
+              "10": "x",
+              "b": 1,
+              "a": 1
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.10",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.2",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.a",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.b",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: keys sort by code point, not by UTF-16 unit: U+FFFD before U+1F600",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "😀": 1,
+              "�": 1
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.�",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.😀",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a background image of 64 code points (astral characters count once) is a value",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: a background image of 65 code points is not",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.backgroundImage",
         "code": "invalid_style"
       }
     ]
+  },
+  {
+    "name": "style: a background image of 40 astral characters (80 UTF-16 units) is a value",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = xs",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "xs"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop = 2xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "2xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingTop refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "paddingTop": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.paddingTop",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: paddingBottom = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom = xs",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "xs"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom = 2xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingBottom": "2xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingBottom refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "paddingBottom": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.paddingBottom",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: paddingX = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX = xs",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "xs"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX = 2xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingX": "2xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: paddingX refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "paddingX": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.paddingX",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: marginTop = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop = xs",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "xs"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop = 2xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "2xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginTop refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "marginTop": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.marginTop",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: marginBottom = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom = xs",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "xs"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom = 2xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginBottom": "2xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: marginBottom refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "marginBottom": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.marginBottom",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: gap = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap = xs",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "xs"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap = 2xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "2xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: gap refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "gap": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.gap",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: width = narrow",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "width": "narrow"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: width = normal",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "width": "normal"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: width = wide",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "width": "wide"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: width = full",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "width": "full"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: width refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "width": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.width",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: align = left",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "align": "left"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: align = center",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "align": "center"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: align = right",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "align": "right"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: align refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "align": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.align",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: background = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background = default",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "default"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background = surface",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "surface"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background = muted",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "muted"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background = primary",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "primary"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background = dark",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "dark"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background = gradient",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "gradient"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: background refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "background": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.background",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: textColor = default",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textColor": "default"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textColor = muted",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textColor": "muted"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textColor = primary",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textColor": "primary"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textColor = onPrimary",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textColor": "onPrimary"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textColor = light",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textColor": "light"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textColor = dark",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textColor": "dark"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textColor refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "textColor": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.textColor",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: textSize = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textSize": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textSize = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textSize": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textSize = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textSize": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textSize = xl",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "textSize": "xl"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: textSize refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "textSize": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.textSize",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: radius = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "radius": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: radius = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "radius": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: radius = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "radius": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: radius = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "radius": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: radius = full",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "radius": "full"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: radius refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "radius": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.radius",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: border = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "border": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: border = thin",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "border": "thin"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: border = thick",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "border": "thick"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: border refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "border": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.border",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: borderColor = default",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "borderColor": "default"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: borderColor = muted",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "borderColor": "muted"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: borderColor = primary",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "borderColor": "primary"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: borderColor refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "borderColor": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.borderColor",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: shadow = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "shadow": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: shadow = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "shadow": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: shadow = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "shadow": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: shadow = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "shadow": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: shadow refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "shadow": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.shadow",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: minHeight = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "minHeight": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: minHeight = sm",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "minHeight": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: minHeight = md",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "minHeight": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: minHeight = lg",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "minHeight": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: minHeight = screen",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "minHeight": "screen"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: minHeight refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "minHeight": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.minHeight",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: overlay = none",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "overlay": "none"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: overlay = light",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "overlay": "light"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: overlay = dark",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "overlay": "dark"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every value: overlay refuses an unlisted word",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "overlay": "zz"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.overlay",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: every value: hidden = true and false",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": true
+            },
+            "mobile": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
   },
   {
     "name": "style: a background image at the base",
@@ -27752,11 +30061,11 @@
     },
     "errors": [
       {
-        "path": "blocks[0].style.base.paddingTop",
+        "path": "blocks[0].style.base.background",
         "code": "unknown_style"
       },
       {
-        "path": "blocks[0].style.base.background",
+        "path": "blocks[0].style.base.paddingTop",
         "code": "unknown_style"
       }
     ]

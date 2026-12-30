@@ -3,7 +3,7 @@
 import { cssUrl } from './html';
 import { sha256Hex } from './sha256';
 import type { BlockNode, StyleSet } from './types';
-import { isObject } from './util';
+import { codePointLength, isObject } from './util';
 
 export const SPACING = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 export const BREAKPOINTS = ['base', 'tablet', 'mobile'] as const;
@@ -59,7 +59,7 @@ export function styleValueOk(key: string, v: unknown): boolean {
         case 'color':
             return typeof v === 'string' && (spec.values.includes(v) || PALETTE_REF.test(v));
         case 'media':
-            return typeof v === 'string' && v !== '' && v.length <= 64;
+            return typeof v === 'string' && v !== '' && codePointLength(v) <= 64;
         case 'boolean':
             return typeof v === 'boolean';
     }

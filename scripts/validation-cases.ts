@@ -1,5 +1,6 @@
 // The cases of vectors/validation.json. The expected errors are written by hand (path and code, in the order
 // the README states); the tests check that the engine agrees.
+import { STYLE_SPEC } from '../src/styles';
 import { templates } from '../src/templates';
 import type { BlockNode, Catalog, CollectionInfo, PageContext } from '../src/types';
 import { ALL_BLOCKS_REFS, allBlocksDocument, block, doc, page, url } from './fixtures';
@@ -611,17 +612,34 @@ export function validationCases(): ValidationCase[] {
     st('a set that is not an object', { base: 'x', mobile: [] }, [e('blocks[0].style.base', 'invalid_type'), e('blocks[0].style.mobile', 'invalid_type')]);
     st('a null set is absent', { base: null }, []);
     st('an unknown key', { base: { colour: 'red' } }, [e('blocks[0].style.base.colour', 'unknown_style')]);
-    st('free css is an unknown key', { base: { 'padding-top': '3px', css: 'color:red' } }, [e('blocks[0].style.base.padding-top', 'unknown_style'), e('blocks[0].style.base.css', 'unknown_style')]);
+    st('free css is an unknown key', { base: { 'padding-top': '3px', css: 'color:red' } }, [e('blocks[0].style.base.css', 'unknown_style'), e('blocks[0].style.base.padding-top', 'unknown_style')]);
     st('an unknown key in a narrower set', { tablet: { zIndex: 5 } }, [e('blocks[0].style.tablet.zIndex', 'unknown_style')]);
     st('a value that is not in the list', { base: { paddingTop: 'huge' } }, [e('blocks[0].style.base.paddingTop', 'invalid_style')]);
-    st('a value of another type', { base: { paddingTop: 3, hidden: 'yes', width: true } }, [e('blocks[0].style.base.paddingTop', 'invalid_style'), e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.base.width', 'invalid_style')]);
-    st('a css length is not a value', { base: { paddingTop: '12px', minHeight: '100vh' } }, [e('blocks[0].style.base.paddingTop', 'invalid_style'), e('blocks[0].style.base.minHeight', 'invalid_style')]);
+    st('a value of another type', { base: { paddingTop: 3, hidden: 'yes', width: true } }, [e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.base.paddingTop', 'invalid_style'), e('blocks[0].style.base.width', 'invalid_style')]);
+    st('a css length is not a value', { base: { paddingTop: '12px', minHeight: '100vh' } }, [e('blocks[0].style.base.minHeight', 'invalid_style'), e('blocks[0].style.base.paddingTop', 'invalid_style')]);
     st('a raw colour is not a value', { base: { background: '#ff0000', textColor: 'red' } }, [e('blocks[0].style.base.background', 'invalid_style'), e('blocks[0].style.base.textColor', 'invalid_style')]);
-    st('a palette reference with a bad id', { base: { background: 'palette:', textColor: 'palette:A', borderColor: 'palette:a b' } }, [e('blocks[0].style.base.background', 'invalid_style'), e('blocks[0].style.base.textColor', 'invalid_style'), e('blocks[0].style.base.borderColor', 'invalid_style')]);
+    st('a palette reference with a bad id', { base: { background: 'palette:', textColor: 'palette:A', borderColor: 'palette:a b' } }, [e('blocks[0].style.base.background', 'invalid_style'), e('blocks[0].style.base.borderColor', 'invalid_style'), e('blocks[0].style.base.textColor', 'invalid_style')]);
     st('a palette reference where only names make sense (border width)', { base: { border: 'palette:a' } }, [e('blocks[0].style.base.border', 'invalid_style')]);
     st('the empty string and null are absent', { base: { paddingTop: '', gap: null } }, []);
-    st('keys are checked in the order of the object', { base: { hidden: 'x', nope: 1, width: 'x' } }, [e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.base.nope', 'unknown_style'), e('blocks[0].style.base.width', 'invalid_style')]);
-    st('base, tablet and mobile in the order of the object', { mobile: { hidden: 1 }, base: { hidden: 2 } }, [e('blocks[0].style.mobile.hidden', 'invalid_style'), e('blocks[0].style.base.hidden', 'invalid_style')]);
+    st('keys of a set are checked sorted by code point, not in the order of the object', { base: { width: 'x', nope: 1, hidden: 'x' } }, [e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.base.nope', 'unknown_style'), e('blocks[0].style.base.width', 'invalid_style')]);
+    st('base, tablet and mobile are checked in that order, not in the order of the object', { mobile: { hidden: 1 }, base: { hidden: 2 }, tablet: { hidden: 3 } }, [e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.tablet.hidden', 'invalid_style'), e('blocks[0].style.mobile.hidden', 'invalid_style')]);
+    st('unknown breakpoints come after the known ones, sorted by code point', { zeta: {}, mobile: { hidden: 1 }, 2: {}, alpha: {}, 10: {}, base: { hidden: 2 } }, [e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.mobile.hidden', 'invalid_style'), e('blocks[0].style.10', 'unknown_style'), e('blocks[0].style.2', 'unknown_style'), e('blocks[0].style.alpha', 'unknown_style'), e('blocks[0].style.zeta', 'unknown_style')]);
+    st('integer-like keys in a set sort as text: "10" before "2"', { base: { 2: 'x', 10: 'x', b: 1, a: 1 } }, [e('blocks[0].style.base.10', 'unknown_style'), e('blocks[0].style.base.2', 'unknown_style'), e('blocks[0].style.base.a', 'unknown_style'), e('blocks[0].style.base.b', 'unknown_style')]);
+    st('keys sort by code point, not by UTF-16 unit: U+FFFD before U+1F600', { base: { '\u{1F600}': 1, '\uFFFD': 1 } }, [e('blocks[0].style.base.\uFFFD', 'unknown_style'), e('blocks[0].style.base.\u{1F600}', 'unknown_style')]);
+    st('a background image of 64 code points (astral characters count once) is a value', { base: { backgroundImage: '\u{1F600}'.repeat(64) } }, []);
+    st('a background image of 65 code points is not', { base: { backgroundImage: '\u{1F600}'.repeat(65) } }, [e('blocks[0].style.base.backgroundImage', 'invalid_style')]);
+    st('a background image of 40 astral characters (80 UTF-16 units) is a value', { base: { backgroundImage: '\u{1F600}'.repeat(40) } }, []);
+    // every value of every key, generated from the catalogue's style specification
+    for (const [key, spec] of Object.entries(STYLE_SPEC)) {
+        if (spec.kind === 'enum' || spec.kind === 'color') {
+            for (const value of spec.values) {
+                st(`every value: ${key} = ${value}`, { base: { [key]: value } }, []);
+            }
+            st(`every value: ${key} refuses an unlisted word`, { tablet: { [key]: 'zz' } }, [e(`blocks[0].style.tablet.${key}`, 'invalid_style')]);
+        } else if (spec.kind === 'boolean') {
+            st(`every value: ${key} = true and false`, { base: { [key]: true }, mobile: { [key]: false } }, []);
+        }
+    }
     st('a background image at the base', { base: { backgroundImage: 'M1', overlay: 'light' } }, [], { refs: ALL_BLOCKS_REFS });
     st('a background image that does not exist', { base: { backgroundImage: 'M99' } }, [e('blocks[0].style.base.backgroundImage', 'unknown_media')], { refs: ALL_BLOCKS_REFS });
     st('a background image without refs is not checked', { base: { backgroundImage: 'M99' } }, []);
@@ -633,7 +651,7 @@ export function validationCases(): ValidationCase[] {
     st('palette ids are not checked without paletteIds', { base: { background: 'palette:other' } }, [], { refs: ALL_BLOCKS_REFS });
     add({ name: 'style: gap belongs to containers only', document: doc(styled(block('a', 'hero', { title: 'T' }), { base: { gap: 'md' } })), errors: [e('blocks[0].style.base.gap', 'unknown_style')] });
     add({ name: 'style: gap on a columns block', document: doc(styled(block('a', 'columns'), { base: { gap: 'lg' } })), errors: [] });
-    add({ name: 'style: a spacer takes margins and hidden only', document: doc(styled(block('a', 'spacer'), { base: { marginTop: 'lg', hidden: true, paddingTop: 'lg', background: 'primary' } })), errors: [e('blocks[0].style.base.paddingTop', 'unknown_style'), e('blocks[0].style.base.background', 'unknown_style')] });
+    add({ name: 'style: a spacer takes margins and hidden only', document: doc(styled(block('a', 'spacer'), { base: { marginTop: 'lg', hidden: true, paddingTop: 'lg', background: 'primary' } })), errors: [e('blocks[0].style.base.background', 'unknown_style'), e('blocks[0].style.base.paddingTop', 'unknown_style')] });
     add({ name: 'style: a style on a nested block', document: doc(block('a', 'section', {}, [styled(block('b', 'richText', { body: 'x' }), { mobile: { textSize: 'huge' } })])), errors: [e('blocks[0].children[0].style.mobile.textSize', 'invalid_style')] });
     add({ name: 'style: comes after hideOn and before settings', document: doc(hide(styled(block('a', 'hero', { title: rep('x', 201) }), { base: { gap: 'md' } }), ['phone'])), errors: [e('blocks[0].hideOn[0]', 'invalid_option'), e('blocks[0].style.base.gap', 'unknown_style'), e('blocks[0].settings.title', 'too_long')] });
     add({ name: 'style: not checked on a block of unknown type', document: doc(styled(block('a', 'nope'), { base: { zzz: 1 } })), errors: [e('blocks[0].type', 'unknown_block')] });

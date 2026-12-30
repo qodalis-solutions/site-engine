@@ -77,7 +77,7 @@ function navLabel(ctx: RenderCtx, menuId: string): string {
 export type MenuLayout = 'bar' | 'vertical' | 'inline';
 
 /**
- * A menu as navigation HTML, or '' when no item can be shown. `bar`: the desktop list with its sub menus and, below 960 px, a
+ * A menu as navigation HTML, or '' when no item can be shown. `bar`: the desktop list with its sub menus and, below 1025 px, a
  * button that opens the same links; `vertical`: one list with the sub menus under their parent; `inline`: the links in a
  * row (the footer style).
  */
