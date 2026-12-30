@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { compileTemplate } from '../src/block-template';
 import { checkBlockMarkup, checkBuiltScripts } from '../src/script-forms';
 import type { BlockNode, BlockPack, Field, SiteBundle } from '../src/types';
-import { renderBundles } from '../scripts/fixtures';
-import { buildSite, processCss } from '../src';
+import { renderBundles, SAMPLE_ROWS } from '../scripts/fixtures';
+import { buildSite, previewCsp, processCss, renderPreviewDocument } from '../src';
 import { MAX_PAGE_NODES, MAX_SITE_BYTES, MAX_SITE_NODES, RESERVED_DOM_NAMES } from '../src/block-template';
 import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
 import { blockMarkupCases } from '../scripts/site-theme-security-cases';
@@ -241,5 +241,41 @@ describe('N7: id and name cannot clobber the names scripts read from document an
         expect(codes('<div id="qs-menu">x</div>', false)).toContain('reserved_dom_name');
         expect(codes('<div id="shop-grid">x</div>', false)).toEqual([]);
         expect(RESERVED_DOM_NAMES.has('getelementbyid')).toBe(true);
+    });
+});
+
+describe('N8: the preview frame gets no way to leave, and the document holds only what the page draws', () => {
+    const themed = makeBundle({ homePageId: 'P1' }, [makePage('P1', '/', 'Home', doc(block('h', 'hero', { title: 'Hi' })))], { theme: { id: 'one', version: '1.0.0', css: [], js: [{ path: 'js/a.js', content: 'void 0;' }], files: [], blocks: [], blockStyles: {} } });
+    it('sandbox is exactly "allow-scripts" or "": never top navigation, popups, forms, modals or the same origin', () => {
+        const r = renderPreviewDocument(themed, 'P1', { assets: (ref) => `https://cdn.example/${ref.path}` });
+        expect(r.sandbox).toBe('allow-scripts');
+        for (const token of ['allow-top-navigation', 'allow-popups', 'allow-forms', 'allow-modals', 'allow-same-origin', 'allow-top-navigation-by-user-activation', 'allow-popups-to-escape-sandbox']) {
+            expect(r.sandbox.split(' ')).not.toContain(token);
+        }
+        expect(renderPreviewDocument(themed, 'P1').sandbox).toBe('');
+    });
+    it('a host that does not trust the theme gets a preview with no script: an assets resolver that gives none', () => {
+        const r = renderPreviewDocument(themed, 'P1', { assets: (ref) => (ref.kind === 'script' ? null : `https://cdn.example/${ref.path}`) });
+        expect(r.sandbox).toBe('');
+        expect(r.html).not.toContain('<script');
+        expect(r.csp).toContain("script-src 'none'");
+    });
+    it('the policy has form-action and base-uri none, with or without scripts', () => {
+        for (const csp of [renderPreviewDocument(themed, 'P1', { assets: (ref) => `https://cdn.example/${ref.path}` }).csp, renderPreviewDocument(themed, 'P1').csp, previewCsp(['https://cdn.example'])]) {
+            expect(csp).toContain("form-action 'none'");
+            expect(csp).toContain("base-uri 'none'");
+            expect(csp).toContain("connect-src 'none'");
+        }
+    });
+    it('the document holds the page as drawn and no other field of the sample rows, no token, no comment', () => {
+        const b = renderBundles().dynamic;
+        const rows = JSON.parse(JSON.stringify(SAMPLE_ROWS));
+        rows['content/articles'][0].secret = 'TOPSECRET-FIELD';
+        rows['content/articles'][0].views = 987654;
+        const { html } = renderPreviewDocument(b, 'P1', { data: rows });
+        expect(html).not.toContain('TOPSECRET');
+        expect(html).not.toContain('987654');
+        expect(html).not.toMatch(/<!--/);
+        expect(html).not.toMatch(/token|secret|password|authorization/i);
     });
 });
