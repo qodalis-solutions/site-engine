@@ -19,6 +19,10 @@
             "columns": "4",
             "images": [
               {
+                "image": "assets/hero-shelf.svg",
+                "caption": "The autumn shelf in the studio"
+              },
+              {
                 "image": "assets/mug-clay.svg",
                 "caption": "A tomato-red mug"
               },

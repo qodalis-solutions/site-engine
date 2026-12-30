@@ -10,7 +10,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-185",
+        "id": "hero-186",
         "type": "hero",
         "settings": {
           "variant": "minimal",
@@ -20,7 +20,7 @@
         }
       },
       {
-        "id": "section-191",
+        "id": "section-192",
         "type": "section",
         "settings": {
           "background": "none",
@@ -29,7 +29,7 @@
         },
         "children": [
           {
-            "id": "columns-190",
+            "id": "columns-191",
             "type": "columns",
             "settings": {
               "count": "2",
@@ -39,7 +39,7 @@
             },
             "children": [
               {
-                "id": "form-186",
+                "id": "form-187",
                 "type": "form",
                 "settings": {
                   "title": "Ask about a piece",
@@ -48,7 +48,7 @@
                 "variant": "card"
               },
               {
-                "id": "container-189",
+                "id": "container-190",
                 "type": "container",
                 "settings": {
                   "direction": "column",
@@ -58,7 +58,7 @@
                 },
                 "children": [
                   {
-                    "id": "heading-187",
+                    "id": "heading-188",
                     "type": "heading",
                     "settings": {
                       "text": "Find the studio",
@@ -67,7 +67,7 @@
                     }
                   },
                   {
-                    "id": "iconList-188",
+                    "id": "iconList-189",
                     "type": "iconList",
                     "settings": {
                       "title": "",
@@ -98,7 +98,7 @@
         ]
       },
       {
-        "id": "section-193",
+        "id": "section-194",
         "type": "section",
         "settings": {
           "background": "none",
@@ -107,7 +107,7 @@
         },
         "children": [
           {
-            "id": "marketpricel-192",
+            "id": "marketpricel-193",
             "type": "market:pricelist",
             "settings": {
               "title": "Refills and extras",
@@ -155,7 +155,7 @@
         ]
       },
       {
-        "id": "section-195",
+        "id": "section-196",
         "type": "section",
         "settings": {
           "background": "none",
@@ -164,7 +164,7 @@
         },
         "children": [
           {
-            "id": "cta-194",
+            "id": "cta-195",
             "type": "cta",
             "settings": {
               "variant": "split",

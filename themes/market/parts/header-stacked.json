@@ -32,7 +32,6 @@
             "id": "logo-56",
             "type": "logo",
             "settings": {
-              "image": "assets/mark-tilde.svg",
               "text": "Tilde Goods",
               "size": "large"
             }

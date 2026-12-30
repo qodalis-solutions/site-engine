@@ -10,7 +10,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-169",
+        "id": "hero-170",
         "type": "hero",
         "settings": {
           "variant": "minimal",
@@ -20,7 +20,7 @@
         }
       },
       {
-        "id": "section-172",
+        "id": "section-173",
         "type": "section",
         "settings": {
           "background": "none",
@@ -29,7 +29,7 @@
         },
         "children": [
           {
-            "id": "heading-170",
+            "id": "heading-171",
             "type": "heading",
             "settings": {
               "text": "Stockists near you",
@@ -38,7 +38,7 @@
             }
           },
           {
-            "id": "table-171",
+            "id": "table-172",
             "type": "table",
             "settings": {
               "caption": "Where to find Tilde Goods in a shop, and what they carry",
@@ -51,7 +51,7 @@
         ]
       },
       {
-        "id": "section-175",
+        "id": "section-176",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -60,7 +60,7 @@
         },
         "children": [
           {
-            "id": "heading-173",
+            "id": "heading-174",
             "type": "heading",
             "settings": {
               "text": "Delivery",
@@ -69,7 +69,7 @@
             }
           },
           {
-            "id": "table-174",
+            "id": "table-175",
             "type": "table",
             "settings": {
               "caption": "Prices include packaging. Orders over €80 ship free within the country.",
@@ -82,7 +82,7 @@
         ]
       },
       {
-        "id": "section-181",
+        "id": "section-182",
         "type": "section",
         "settings": {
           "background": "none",
@@ -91,7 +91,7 @@
         },
         "children": [
           {
-            "id": "columns-180",
+            "id": "columns-181",
             "type": "columns",
             "settings": {
               "count": "2",
@@ -101,7 +101,7 @@
             },
             "children": [
               {
-                "id": "image-176",
+                "id": "image-177",
                 "type": "image",
                 "settings": {
                   "image": "assets/parcel-twine.svg",
@@ -111,7 +111,7 @@
                 }
               },
               {
-                "id": "container-179",
+                "id": "container-180",
                 "type": "container",
                 "settings": {
                   "direction": "column",
@@ -121,7 +121,7 @@
                 },
                 "children": [
                   {
-                    "id": "heading-177",
+                    "id": "heading-178",
                     "type": "heading",
                     "settings": {
                       "text": "How we pack",
@@ -130,7 +130,7 @@
                     }
                   },
                   {
-                    "id": "richText-178",
+                    "id": "richText-179",
                     "type": "richText",
                     "settings": {
                       "body": "Pieces go out in recycled card with a wool wrap round anything breakable. If something arrives damaged, send us a photograph within seven days and we will replace it. No questions, no forms.",
@@ -145,7 +145,7 @@
         ]
       },
       {
-        "id": "section-183",
+        "id": "section-184",
         "type": "section",
         "settings": {
           "background": "none",
@@ -154,7 +154,7 @@
         },
         "children": [
           {
-            "id": "faq-182",
+            "id": "faq-183",
             "type": "faq",
             "settings": {
               "variant": "columns",
@@ -183,7 +183,7 @@
         ]
       },
       {
-        "id": "cta-184",
+        "id": "cta-185",
         "type": "cta",
         "settings": {
           "variant": "centered",

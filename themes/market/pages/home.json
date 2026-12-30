@@ -135,7 +135,7 @@
             "settings": {
               "columns": "4",
               "columnsTablet": "2",
-              "columnsMobile": "1"
+              "columnsMobile": "2"
             },
             "children": [
               {
@@ -290,7 +290,7 @@
             "settings": {
               "columns": "4",
               "columnsTablet": "2",
-              "columnsMobile": "1"
+              "columnsMobile": "2"
             },
             "children": [
               {

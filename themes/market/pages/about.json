@@ -10,7 +10,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-150",
+        "id": "hero-151",
         "type": "hero",
         "settings": {
           "variant": "centered",
@@ -31,7 +31,7 @@
         "variant": "band"
       },
       {
-        "id": "section-156",
+        "id": "section-157",
         "type": "section",
         "settings": {
           "background": "none",
@@ -40,7 +40,7 @@
         },
         "children": [
           {
-            "id": "columns-155",
+            "id": "columns-156",
             "type": "columns",
             "settings": {
               "count": "2",
@@ -50,7 +50,7 @@
             },
             "children": [
               {
-                "id": "image-151",
+                "id": "image-152",
                 "type": "image",
                 "settings": {
                   "image": "assets/studio-wheel.svg",
@@ -60,7 +60,7 @@
                 }
               },
               {
-                "id": "container-154",
+                "id": "container-155",
                 "type": "container",
                 "settings": {
                   "direction": "column",
@@ -70,7 +70,7 @@
                 },
                 "children": [
                   {
-                    "id": "heading-152",
+                    "id": "heading-153",
                     "type": "heading",
                     "settings": {
                       "text": "Two makers, one table",
@@ -79,7 +79,7 @@
                     }
                   },
                   {
-                    "id": "richText-153",
+                    "id": "richText-154",
                     "type": "richText",
                     "settings": {
                       "body": "Noor Haldane throws the ceramics. Jonas Brandt weaves, prints and pours. We met at an evening class in 2018, shared a kiln for a year and rented the studio on Alder Row in 2019.\n\nWe make in small batches, so a mug you love may sell out. When it does, we will tell you when the next one is coming.",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "id": "section-158",
+        "id": "section-159",
         "type": "section",
         "settings": {
           "background": "none",
@@ -103,7 +103,7 @@
         },
         "children": [
           {
-            "id": "stats-157",
+            "id": "stats-158",
             "type": "stats",
             "settings": {
               "variant": "cards",
@@ -132,7 +132,7 @@
         ]
       },
       {
-        "id": "section-160",
+        "id": "section-161",
         "type": "section",
         "settings": {
           "background": "none",
@@ -141,7 +141,7 @@
         },
         "children": [
           {
-            "id": "features-159",
+            "id": "features-160",
             "type": "features",
             "settings": {
               "variant": "grid",
@@ -170,7 +170,7 @@
         ]
       },
       {
-        "id": "section-162",
+        "id": "section-163",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -179,7 +179,7 @@
         },
         "children": [
           {
-            "id": "steps-161",
+            "id": "steps-162",
             "type": "steps",
             "settings": {
               "variant": "horizontal",
@@ -208,7 +208,7 @@
         ]
       },
       {
-        "id": "section-166",
+        "id": "section-167",
         "type": "section",
         "settings": {
           "background": "none",
@@ -217,7 +217,7 @@
         },
         "children": [
           {
-            "id": "heading-163",
+            "id": "heading-164",
             "type": "heading",
             "settings": {
               "text": "Around the studio",
@@ -226,12 +226,16 @@
             }
           },
           {
-            "id": "gallery-164",
+            "id": "gallery-165",
             "type": "gallery",
             "settings": {
               "variant": "grid",
               "columns": "4",
               "images": [
+                {
+                  "image": "assets/hero-shelf.svg",
+                  "caption": "The autumn shelf in the studio"
+                },
                 {
                   "image": "assets/mug-clay.svg",
                   "caption": "A tomato-red mug"
@@ -271,7 +275,7 @@
         ]
       },
       {
-        "id": "section-168",
+        "id": "section-169",
         "type": "section",
         "settings": {
           "background": "none",
@@ -280,7 +284,7 @@
         },
         "children": [
           {
-            "id": "cta-167",
+            "id": "cta-168",
             "type": "cta",
             "settings": {
               "variant": "split",

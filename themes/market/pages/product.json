@@ -39,7 +39,7 @@
         ]
       },
       {
-        "id": "section-139",
+        "id": "section-140",
         "type": "section",
         "settings": {
           "background": "none",
@@ -48,7 +48,7 @@
         },
         "children": [
           {
-            "id": "columns-138",
+            "id": "columns-139",
             "type": "columns",
             "settings": {
               "count": "2",
@@ -68,7 +68,7 @@
                 }
               },
               {
-                "id": "container-137",
+                "id": "container-138",
                 "type": "container",
                 "settings": {
                   "direction": "column",
@@ -108,10 +108,19 @@
                     }
                   },
                   {
-                    "id": "iconList-136",
+                    "id": "heading-136",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Good to know",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-137",
                     "type": "iconList",
                     "settings": {
-                      "title": "Facts",
+                      "title": "",
                       "columns": "1",
                       "items": [
                         {
@@ -139,7 +148,7 @@
         ]
       },
       {
-        "id": "section-141",
+        "id": "section-142",
         "type": "section",
         "settings": {
           "background": "none",
@@ -148,7 +157,7 @@
         },
         "children": [
           {
-            "id": "tabs-140",
+            "id": "tabs-141",
             "type": "tabs",
             "settings": {
               "title": "",
@@ -173,7 +182,7 @@
         ]
       },
       {
-        "id": "section-148",
+        "id": "section-149",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -182,7 +191,7 @@
         },
         "children": [
           {
-            "id": "heading-142",
+            "id": "heading-143",
             "type": "heading",
             "settings": {
               "text": "You may also like",
@@ -191,16 +200,16 @@
             }
           },
           {
-            "id": "grid-147",
+            "id": "grid-148",
             "type": "grid",
             "settings": {
               "columns": "4",
               "columnsTablet": "2",
-              "columnsMobile": "1"
+              "columnsMobile": "2"
             },
             "children": [
               {
-                "id": "marketproduc-143",
+                "id": "marketproduc-144",
                 "type": "market:product",
                 "settings": {
                   "image": "assets/bowl-sage.svg",
@@ -232,7 +241,7 @@
                 }
               },
               {
-                "id": "marketproduc-144",
+                "id": "marketproduc-145",
                 "type": "market:product",
                 "settings": {
                   "image": "assets/plates-set.svg",
@@ -263,7 +272,7 @@
                 }
               },
               {
-                "id": "marketproduc-145",
+                "id": "marketproduc-146",
                 "type": "market:product",
                 "settings": {
                   "image": "assets/candle-amber.svg",
@@ -293,7 +302,7 @@
                 }
               },
               {
-                "id": "marketproduc-146",
+                "id": "marketproduc-147",
                 "type": "market:product",
                 "settings": {
                   "image": "assets/towels-hung.svg",
@@ -328,7 +337,7 @@
         ]
       },
       {
-        "id": "cta-149",
+        "id": "cta-150",
         "type": "cta",
         "settings": {
           "variant": "centered",
