@@ -1,0 +1,13 @@
+<div class="ex-callout-body" data-tone="{{tone}}">
+    <h3>{{title}}</h3>
+    {{#if body}}<div class="ex-callout-text">{{md body}}</div>{{/if}}
+    {{#if image}}<img src="{{media image}}" alt="{{media image "alt"}}">{{/if}}
+    {{#if points}}
+    <ul>
+        {{#each points}}<li data-index="{{@index}}">{{text}}{{#if more}} <a href="{{link more}}">more</a>{{/if}}</li>{{/each}}
+    </ul>
+    {{/if}}
+    {{#if cta}}<p><a class="qs-btn qs-btn-primary" href="{{link cta}}">Read on</a></p>{{/if}}
+    <img class="ex-mark" src="{{asset "assets/logo.svg"}}" alt="" width="60" height="16">
+    {{children}}
+</div>

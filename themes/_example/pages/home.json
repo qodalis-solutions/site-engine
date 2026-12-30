@@ -1,0 +1,58 @@
+{
+  "name": "Home",
+  "description": "A hero and a callout.",
+  "slug": "/",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "h1",
+        "type": "hero",
+        "variant": "split",
+        "settings": {
+          "title": "Hello from the example theme",
+          "text": "A **small** theme.",
+          "image": "assets/logo.svg"
+        }
+      },
+      {
+        "id": "s1",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "c1",
+            "type": "example:callout",
+            "variant": "wide",
+            "settings": {
+              "title": "A callout",
+              "body": "Everything here is **escaped** by default.",
+              "tone": "info",
+              "points": [
+                {
+                  "text": "One"
+                },
+                {
+                  "text": "Two",
+                  "more": {
+                    "type": "url",
+                    "url": "https://example.com/more"
+                  }
+                }
+              ],
+              "cta": {
+                "type": "page",
+                "pageId": "home"
+              }
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

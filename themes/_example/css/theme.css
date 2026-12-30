@@ -1,0 +1,8 @@
+/* the look of the example theme */
+.ex-hero-split{background:var(--qs-surface)}
+.ex-hero-quiet{opacity:.95}
+.ex-tone{letter-spacing:.01em}
+.ex-callout-wide{max-width:none}
+.qs-x-example-callout{border:1px solid var(--qs-border);border-radius:var(--qs-radius);padding:1.25rem;background:url(../assets/dots.svg) right top no-repeat}
+.qs-x-example-callout[data-tone="warn"]{border-color:#b3400a}
+.ex-callout-body > img{max-width:100%;height:auto}

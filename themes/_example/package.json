@@ -1,0 +1,12 @@
+{
+  "name": "@qodalis/site-theme-example",
+  "version": "1.0.0",
+  "description": "A small example theme: the fixture of the engine's tests.",
+  "keywords": [
+    "qodalis-site-theme"
+  ],
+  "qodalis": {
+    "kind": "site-theme"
+  },
+  "license": "MIT"
+}

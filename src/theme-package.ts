@@ -3,7 +3,7 @@ import { catalog } from './catalog';
 import { processCss } from './css-check';
 import { OWN_TYPE, STYLE_ID, catalogFor, sanitizeFields, validClassName, MAX_BLOCKS_PER_PACKAGE, MAX_STYLES_PER_BLOCK } from './theme-blocks';
 import { contrastRatio, validateTheme } from './theme';
-import type { BlockDefinition, BundleTheme, Catalog, Field, PackageFile, PageDocument, ThemeBlock, ThemeFont, ThemeManifest, ThemeTokens } from './types';
+import type { BlockDefinition, BlockPack, BundleTheme, Catalog, Field, PackageFile, PageDocument, ThemeBlock, ThemeFont, ThemeManifest, ThemeTokens } from './types';
 import { isObject, utf8Length } from './util';
 import { validateDocument } from './validate';
 
@@ -796,4 +796,104 @@ export function readThemePackage(input: PackageFile[], options: { packedSize?: n
         ...(fonts.length > 0 ? { fonts } : {}),
     };
     return result(manifest, theme);
+}
+
+/**
+ * Checks a block pack as a plugin registers it (`site.blocks`): the same rules as the blocks, stylesheets and scripts of a theme.
+ * Block types are `<pack id>:<name>`; templates are `blocks/<name>.html` in `files`.
+ */
+export function checkBlockPack(pack: BlockPack): { errors: PackageIssue[]; warnings: PackageIssue[] } {
+    const r = new Report();
+    if (!isObject(pack) || typeof pack.id !== 'string' || !THEME_ID.test(pack.id)) {
+        r.err('', 'invalid_id', 'The plugin id has 2 to 40 characters of a-z, 0-9 and -, and starts with a letter.', { field: 'id' });
+        return r;
+    }
+    if (typeof pack.name !== 'string' || pack.name === '' || [...pack.name].length > 60) {
+        r.err('', 'invalid_type', 'name is 1 to 60 characters.', { field: 'name' });
+    }
+    const files = new Map<string, Uint8Array | string>();
+    let total = 0;
+    for (const f of Array.isArray(pack.files) ? pack.files : []) {
+        const bad = isObject(f) ? pathProblem(f.path) : 'The file is not an object.';
+        const path = isObject(f) ? String(f.path) : '';
+        if (bad || (typeof f.content !== 'string' && !(f.content instanceof Uint8Array))) {
+            r.err(path.slice(0, 80), 'invalid_path', bad ?? 'The content of a file is text or bytes.');
+        } else if (!kindOf(path) || !['asset', 'font', 'css', 'js', 'block'].includes(kindOf(path) as string)) {
+            r.err(path, 'unknown_file', 'A pack brings blocks/, css/, js/, assets/ and fonts/ files only.');
+        } else if (files.has(path)) {
+            r.err(path, 'duplicate_path', 'The pack has this file twice.');
+        } else {
+            total += bytesOf(f.content);
+            files.set(path, f.content);
+            if (bytesOf(f.content) > PACKAGE_LIMITS.fileBytes) {
+                r.err(path, 'file_too_large', 'A file is at most 5 MB.');
+            }
+        }
+    }
+    if (files.size > PACKAGE_LIMITS.files || total > PACKAGE_LIMITS.unpackedBytes) {
+        r.err('', 'package_too_large', 'A pack has at most 400 files and 40 MB.');
+    }
+    const textOf = (path: string, max: number): string | null => {
+        const c = files.get(path);
+        const t = c === undefined ? null : decode(c);
+        if (t === null) {
+            r.err(path, files.has(path) ? 'invalid_encoding' : 'missing_file', files.has(path) ? 'The file is not valid UTF-8 text.' : `The pack has no file ${path}.`);
+        } else if (bytesOf(t) > max) {
+            r.err(path, 'file_too_large', 'A stylesheet or script is at most 512 KB.');
+            return null;
+        }
+        return t;
+    };
+    const names: Array<['css' | 'js', string[] | undefined]> = [['css', pack.css], ['js', pack.js]];
+    for (const [kind, list] of names) {
+        if (list !== undefined && (!Array.isArray(list) || list.length > 8)) {
+            r.err('', 'invalid_type', `${kind} is a list of at most 8 paths.`, { field: kind });
+            continue;
+        }
+        for (const p of list ?? []) {
+            if (typeof p !== 'string' || (files.has(p) && kindOf(p) !== kind) || (!files.has(p) && !r.errors.some((e) => e.path === p))) {
+                r.err(String(p), files.has(String(p)) ? 'wrong_file_type' : 'missing_file', `${String(p)} is not a ${kind} file of the pack.`, { field: kind });
+                continue;
+            }
+            const t = textOf(p, PACKAGE_LIMITS.textFileBytes);
+            if (t !== null && kind === 'css') {
+                const dir = p.slice(0, p.lastIndexOf('/'));
+                processCss(t, { baseDir: dir, resolve: (a) => (files.has(a) ? `/${a}` : null) }).errors.forEach((e) => r.err(p, e.code, e.message, { line: e.line }));
+            }
+        }
+    }
+    if (!Array.isArray(pack.blocks) || pack.blocks.length > MAX_BLOCKS_PER_PACKAGE) {
+        r.err('', 'invalid_block', `blocks is a list of at most ${MAX_BLOCKS_PER_PACKAGE} blocks.`, { field: 'blocks' });
+        return r;
+    }
+    const seen = new Set<string>();
+    pack.blocks.forEach((b, i) => {
+        const at = `blocks[${i}]`;
+        const tm = isObject(b) && typeof b.type === 'string' ? OWN_TYPE.exec(b.type) : null;
+        if (!isObject(b) || !tm || tm[1] !== pack.id) {
+            r.err('', 'invalid_block_type', `A block type is "${pack.id}:<name>" (a-z, 0-9, -).`, { field: `${at}.type` });
+            return;
+        }
+        if (seen.has(b.type)) {
+            r.err('', 'duplicate_block', `The block type ${b.type} is used twice.`, { field: `${at}.type` });
+            return;
+        }
+        seen.add(b.type);
+        if (typeof b.name !== 'string' || b.name === '' || typeof b.category !== 'string' || b.category === '') {
+            r.err('', 'required', 'A block needs a name and a category.', { field: at });
+        }
+        const { fields, issues } = sanitizeFields(b.fields, `${at}.fields`);
+        issues.forEach((e) => r.err('', e.code, e.message, { field: e.path }));
+        if (typeof b.template !== 'string' || !/^blocks\/[a-z][a-z0-9-]{0,39}\.html$/.test(b.template)) {
+            r.err('', 'invalid_template_path', 'A template is blocks/<name>.html.', { field: `${at}.template` });
+        } else if (fields) {
+            const src = textOf(b.template, 64 * 1024);
+            if (src !== null) {
+                const c = compileTemplate(src, { fields, container: b.container === true, hasFile: (p) => files.has(p) && kindOf(p) === 'asset' });
+                c.errors.forEach((e) => r.err(b.template, e.code, e.message, { line: e.line }));
+                c.warnings.forEach((e) => r.warn(b.template, e.code, e.message, { line: e.line }));
+            }
+        }
+    });
+    return r;
 }

@@ -1,7 +1,10 @@
-import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { buildSite } from './site';
-import type { SiteBundle, SiteFile } from './types';
+import { PACKAGE_LIMITS, readThemePackage } from './theme-package';
+import type { PackageIssue } from './theme-package';
+import { ZipError, readZip, writeZip } from './zip';
+import type { PackageFile, SiteBundle, SiteFile } from './types';
 import { ENGINE_VERSION } from './version';
 
 export interface CliIo {
@@ -18,11 +21,16 @@ Usage:
   site-engine build <bundle.json> --out <dir>
   site-engine publish --server <url> --token <qd_pat_...> --site <id> [--note <text>]
                       [--publish <pageId,pageId>] [--unpublish <pageId,pageId>]
+  site-engine theme check <folder|file.zip>
+  site-engine theme pack <folder> [--out <dir>]
 
 build    renders a site bundle to a folder of static files.
 publish  (--server and --token may come from QD_URL and QD_TOKEN; prefer QD_TOKEN: a flag shows in the process list)
          fetches the bundle of a site from a Qodalis server, renders it here and uploads the result as a new
-         version (for servers that cannot render: Python and .NET).`;
+         version (for servers that cannot render: Python and .NET).
+theme    check: reads a theme package (a folder or a .zip) and prints its errors and warnings; exit code 1 on errors.
+         pack: checks a theme folder and writes <id>-<version>.zip (sorted entries, fixed timestamps: the same folder
+         always gives the same file).`;
 
 function parseArgs(argv: string[]): { positional: string[]; flags: Record<string, string> } {
     const positional: string[] = [];
@@ -82,7 +90,7 @@ export function writeBuild(files: SiteFile[], outDir: string): void {
         }
         refuseSymlinks(root, target);
         mkdirSync(dirname(target), { recursive: true });
-        writeFileSync(target, f.content, 'utf8');
+        writeFileSync(target, f.encoding === 'base64' ? Buffer.from(f.content, 'base64') : f.content, f.encoding === 'base64' ? undefined : 'utf8');
     }
 }
 
@@ -175,6 +183,95 @@ async function publish(args: string[], io: CliIo): Promise<number> {
     }
 }
 
+/** The files of a folder as a package: paths relative to it with `/`, symbolic links refused, `.DS_Store` ignored. */
+function readFolder(root: string): PackageFile[] {
+    const files: PackageFile[] = [];
+    let total = 0;
+    const walk = (dir: string, prefix: string): void => {
+        for (const name of readdirSync(dir).sort()) {
+            const full = join(dir, name);
+            const st = lstatSync(full);
+            if (st.isSymbolicLink()) {
+                throw new ZipError('invalid_path', `${prefix}${name} is a symbolic link.`);
+            }
+            if (st.isDirectory()) {
+                walk(full, `${prefix}${name}/`);
+            } else if (st.isFile() && name !== '.DS_Store') {
+                total += st.size;
+                if (files.length >= PACKAGE_LIMITS.files * 2 || total > PACKAGE_LIMITS.unpackedBytes * 2) {
+                    throw new ZipError('too_many_files', 'The folder holds too many files or too much data for a theme.');
+                }
+                files.push({ path: `${prefix}${name}`, content: new Uint8Array(readFileSync(full)) });
+            }
+        }
+    };
+    walk(root, '');
+    return files;
+}
+
+function loadPackage(target: string): { files: PackageFile[]; packedSize?: number } {
+    const st = lstatSync(target);
+    if (st.isDirectory()) {
+        return { files: readFolder(target) };
+    }
+    return readZip(new Uint8Array(readFileSync(target)));
+}
+
+function formatIssue(kind: 'error' | 'warning', i: PackageIssue): string {
+    const where = i.path ? `${i.path}${i.line ? ':' + i.line : ''}` : '(package)';
+    return `${kind} ${where}${i.field ? ` [${i.field}]` : ''} ${i.code}: ${i.message}`;
+}
+
+async function theme(args: string[], io: CliIo): Promise<number> {
+    const [sub, ...rest] = args;
+    const { positional, flags } = parseArgs(rest);
+    const target = positional[0];
+    if ((sub !== 'check' && sub !== 'pack') || !target) {
+        io.err('Usage: site-engine theme check <folder|file.zip>\n       site-engine theme pack <folder> [--out <dir>]');
+        return 1;
+    }
+    let loaded: { files: PackageFile[]; packedSize?: number };
+    try {
+        if (sub === 'pack' && !lstatSync(target).isDirectory()) {
+            io.err('theme pack takes a folder.');
+            return 1;
+        }
+        loaded = loadPackage(target);
+    } catch (e) {
+        const code = e instanceof ZipError ? e.code : 'invalid_archive';
+        io.err(`error (package) ${code}: ${e instanceof ZipError ? e.message : `Cannot read ${target}: ${(e as Error).message}`}`);
+        return 1;
+    }
+    const result = readThemePackage(loaded.files, { packedSize: loaded.packedSize });
+    result.warnings.forEach((w) => io.err(formatIssue('warning', w)));
+    result.errors.forEach((e) => io.err(formatIssue('error', e)));
+    if (result.errors.length > 0 || !result.manifest) {
+        io.err(`${result.errors.length} error${result.errors.length === 1 ? '' : 's'}, ${result.warnings.length} warning${result.warnings.length === 1 ? '' : 's'}`);
+        return 1;
+    }
+    const m = result.manifest;
+    if (sub === 'check') {
+        io.out(`${m.id} ${m.version}: ${loaded.files.length} files, ${result.warnings.length} warning${result.warnings.length === 1 ? '' : 's'}, no errors`);
+        return 0;
+    }
+    try {
+        const zip = writeZip(loaded.files);
+        if (zip.length > PACKAGE_LIMITS.packedBytes) {
+            io.err('error (package) package_too_large: A package is at most 20 MB packed.');
+            return 1;
+        }
+        const dir = resolve(flags.out || '.');
+        mkdirSync(dir, { recursive: true });
+        const file = join(dir, `${m.id}-${m.version}.zip`);
+        writeFileSync(file, zip);
+        io.out(`Wrote ${file} (${loaded.files.length} files, ${zip.length} bytes)`);
+        return 0;
+    } catch (e) {
+        io.err(`Cannot write the package: ${(e as Error).message}`);
+        return 1;
+    }
+}
+
 /** Runs the command line; returns the exit code. */
 export async function main(argv: string[], io: CliIo): Promise<number> {
     const [command, ...rest] = argv;
@@ -183,6 +280,8 @@ export async function main(argv: string[], io: CliIo): Promise<number> {
             return build(rest, io);
         case 'publish':
             return publish(rest, io);
+        case 'theme':
+            return theme(rest, io);
         case '--version':
         case '-v':
             io.out(ENGINE_VERSION);

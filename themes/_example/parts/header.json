@@ -1,0 +1,35 @@
+{
+  "kind": "header",
+  "name": "Simple header",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hd",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "hd-logo",
+            "type": "logo",
+            "settings": {}
+          },
+          {
+            "id": "hd-menu",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

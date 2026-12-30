@@ -1,0 +1,42 @@
+{
+  "name": "Three features",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "f1",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "f2",
+          "type": "features",
+          "settings": {
+            "title": "Why",
+            "columns": "3",
+            "items": [
+              {
+                "icon": "bolt",
+                "title": "Fast",
+                "text": "Quick."
+              },
+              {
+                "icon": "shield",
+                "title": "Safe",
+                "text": "Checked."
+              },
+              {
+                "icon": "heart",
+                "title": "Kind",
+                "text": "Friendly."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

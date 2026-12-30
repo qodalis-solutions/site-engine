@@ -1,0 +1,168 @@
+{
+  "api": 1,
+  "id": "example",
+  "name": "Example",
+  "version": "1.0.0",
+  "author": "Qodalis Solutions",
+  "description": "A small theme with one block style, one own block, a header, a page and a section.",
+  "license": "MIT",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#ffffff",
+      "surface": "#f4f6f4",
+      "text": "#16201a",
+      "muted": "#4f5f55",
+      "primary": "#1f6f4a",
+      "primaryText": "#ffffff",
+      "border": "#dbe3dd"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#0e1511",
+      "surface": "#16201a",
+      "text": "#e8f0ea",
+      "muted": "#a3b5a9",
+      "primary": "#6fd3a0",
+      "primaryText": "#08140d",
+      "border": "#25332b"
+    },
+    "fontBody": "humanist",
+    "fontHeading": "humanist",
+    "scale": "regular",
+    "radius": 12,
+    "containerWidth": 1120,
+    "buttonStyle": "solid",
+    "buttons": "pill",
+    "shadow": "sm",
+    "density": "normal",
+    "headingWeight": 700
+  },
+  "schemes": [
+    {
+      "id": "sand",
+      "name": "Sand",
+      "tokens": {
+        "colors": {
+          "background": "#fffdf8",
+          "surface": "#f7f1e6",
+          "text": "#241d12",
+          "muted": "#62573f",
+          "primary": "#8a5a12",
+          "primaryText": "#ffffff",
+          "border": "#e7dcc6"
+        }
+      }
+    }
+  ],
+  "css": [
+    "css/theme.css"
+  ],
+  "js": [
+    "js/theme.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "split",
+        "name": "Split",
+        "className": "ex-hero-split"
+      },
+      {
+        "id": "quiet",
+        "name": "Quiet",
+        "className": "ex-hero-quiet ex-tone"
+      }
+    ],
+    "example:callout": [
+      {
+        "id": "wide",
+        "name": "Wide",
+        "className": "ex-callout-wide"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "example:callout",
+      "name": "Callout",
+      "category": "Example",
+      "icon": "megaphone",
+      "description": "A highlighted note with an optional picture, link and list.",
+      "template": "blocks/callout.html",
+      "container": true,
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "maxLength": 120
+        },
+        {
+          "name": "body",
+          "label": "Text",
+          "type": "markdown"
+        },
+        {
+          "name": "tone",
+          "label": "Tone",
+          "type": "select",
+          "options": [
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "warn",
+              "label": "Warning"
+            }
+          ],
+          "default": "info"
+        },
+        {
+          "name": "image",
+          "label": "Image",
+          "type": "media"
+        },
+        {
+          "name": "cta",
+          "label": "Button link",
+          "type": "link"
+        },
+        {
+          "name": "points",
+          "label": "Points",
+          "type": "list",
+          "maxItems": 8,
+          "itemLabel": "text",
+          "itemFields": [
+            {
+              "name": "text",
+              "label": "Text",
+              "type": "string"
+            },
+            {
+              "name": "more",
+              "label": "More",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header"
+  ],
+  "pages": [
+    "home"
+  ],
+  "sections": [
+    "features"
+  ],
+  "defaults": {
+    "header": "header",
+    "home": "home"
+  }
+}
