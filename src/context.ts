@@ -16,6 +16,11 @@ export interface RenderCtx {
     /** A prefix for the element ids a block writes (tabs): '' on the page, another one inside a part, so a part used twice never repeats an id. */
     scope: string;
     scopeCounter: number;
+    /** Preview only: capture the HTML of the block with this id (and in this part: null = on the page itself). */
+    capture: { id: string; partId: string | null } | null;
+    captured: string | null;
+    /** The id of the part being rendered (a header, a footer or a shared part), null on the page. */
+    partId: string | null;
     /** Built-in header and footer blocks are not the author's: they carry no `data-block-id`. */
     builtin: boolean;
     /** The kind of the part being rendered inside a `shared` block (a part cannot hold another `shared`). */
@@ -74,7 +79,20 @@ export class Reader {
     constructor(
         private readonly raw: Record<string, unknown>,
         private readonly fields: Field[],
+        /** The path of this object in the block's settings (`items.2.`), for the preview markers. */
+        private readonly prefix = '',
+        private readonly preview = false,
     ) {}
+
+    /** In the preview, the marker that tells the editor which setting an element shows: ` data-qs-field="items.2.title"`; otherwise ''. */
+    fa(name: string): string {
+        return this.preview ? ` data-qs-field="${this.prefix}${name}"` : '';
+    }
+
+    /** In the preview, the marker that tells the editor which media setting an image shows: ` data-qs-media="items.2.image"`; otherwise ''. */
+    ma(name: string): string {
+        return this.preview ? ` data-qs-media="${this.prefix}${name}"` : '';
+    }
 
     private field(name: string): Field | undefined {
         return this.fields.find((f) => f.name === name);
@@ -129,10 +147,15 @@ export class Reader {
         if (!f || !Array.isArray(v)) {
             return [];
         }
-        return v
-            .filter(isObject)
-            .slice(0, f.maxItems ?? DEFAULT_MAX_ITEMS)
-            .map((item) => new Reader(item, f.itemFields ?? []));
+        const out: Reader[] = [];
+        const max = f.maxItems ?? DEFAULT_MAX_ITEMS;
+        for (let i = 0; i < v.length && out.length < max; i++) {
+            const item = v[i];
+            if (isObject(item)) {
+                out.push(new Reader(item, f.itemFields ?? [], `${this.prefix}${name}.${i}.`, this.preview));
+            }
+        }
+        return out;
     }
 }
 
@@ -202,6 +225,8 @@ export interface ImageOptions {
     className?: string;
     /** The header logo: eager, and not counted as the first image of the page. */
     logo?: boolean;
+    /** Preview: the `data-qs-media` marker (written by `Reader.ma`). */
+    mediaAttr?: string;
 }
 
 /** `<img>` for a media id, or null (with a warning) when the media is missing or not an image. */
@@ -217,7 +242,7 @@ export function imageHtml(ctx: RenderCtx, blockId: string | null, mediaId: strin
         ctx.firstImage = false;
     }
     const alt = o.alt ?? m.alt ?? '';
-    let h = `<img${o.className ? ` class="${o.className}"` : ''} src="${esc(src)}" alt="${esc(alt)}"`;
+    let h = `<img${o.className ? ` class="${o.className}"` : ''} src="${esc(src)}" alt="${esc(alt)}"${o.mediaAttr ?? ''}`;
     if (typeof m.width === 'number' && m.width > 0) {
         h += ` width="${Math.round(m.width)}"`;
     }

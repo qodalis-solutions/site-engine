@@ -258,7 +258,7 @@ describe('renderPreview with data', () => {
 
     it('an item page shows the first row', () => {
         const h = renderPreview(dynamic(), 'P2', { data: SAMPLE_ROWS });
-        expect(h).toContain('id="article-title" data-block-id="t">Hello &lt;World&gt;</h2>');
+        expect(h).toContain('id="article-title" data-block-id="t" data-qs-field="text">Hello &lt;World&gt;</h2>');
         expect(h).toContain('<title>Hello &lt;World&gt; · Blog</title>');
         expect(h).toContain('<strong>bold</strong>');
         expect(h).toContain('literal &#123;&#123;nope}}');

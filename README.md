@@ -25,7 +25,7 @@ import {
     catalog, templates, newBlock,                   // the block catalogue, page templates, a fresh block
     normalizeDocument, validateDocument,            // documents
     validateTheme, compileTheme, contrastRatio, defaultTheme,   // themes
-    buildSite, renderPreview,                       // rendering
+    buildSite, renderPreview, renderPreviewBlock,   // rendering
     sha256Hex,                                      // pure-JS SHA-256 (also used for the stylesheet name)
 } from '@qodalis/site-engine';
 
@@ -45,6 +45,7 @@ const html = renderPreview(bundle, pageId);               // one document, style
 | `contrastRatio(a, b)` | WCAG contrast ratio of two `#rgb` / `#rrggbb` colors (1 for an invalid color). |
 | `buildSite(bundle)` | `{ files: SiteFile[]; routes; warnings }`. Throws an `Error` for an unusable bundle (see below). |
 | `renderPreview(bundle, pageId)` | One HTML document for the page. Every block has an element with `data-block-id`: a block that renders nothing in a build (a missing form or image, an unknown type) shows a small placeholder saying what is missing ("Form: choose a form"). Throws when the page is not in the bundle. |
+| `renderPreviewBlock(bundle, pageId, blockId, options?)` | The HTML of one block's root element, **equal to the element `renderPreview` has for it** (the page is rendered the same way and the block is cut out, so `loading` attributes and filled data regions agree). `options` are those of `renderPreview` plus `partId`: the block is in the document of that part (a header, footer or shared part), not in the page's (ids may repeat between a page and its parts). Throws when the page or the block does not exist. |
 | `newBlock(type)` | `{ id, type, settings: <catalogue defaults>, children?: [] }` with a fresh id. |
 | `templates` | `blank`, `landing`, `about`, `pricing`, `contact`, `faq`: `{ id, name, description, document }`. All are valid. |
 
@@ -518,6 +519,19 @@ old widths were 640 to 959 and 959 and up.)
 `qs-bgi-<10 hex>` (a background image), and for `hidden` after the cascade `qs-hide-desktop`, `qs-hide-tablet`, `qs-hide-mobile`.
 No inline style and no per-page stylesheet: the site stylesheet gets the rules of the classes the site uses (only those),
 and a background image is a rule with the media address.
+
+## Preview hooks
+
+For the visual editor (`renderPreview` and `renderPreviewBlock` only; **none of these attributes is ever in a real build**, a test checks
+every render vector):
+
+- `data-block-id="<id>"` on the root element of every block, also inside parts. The built-in header and footer's blocks have none.
+- `data-qs-part="<part id>"` on the root of a part: the `<header>` / `<footer>` of a header or footer part, and the `div.qs-shared` of a
+  shared block (which also has its own `data-block-id`). The built-in ones are `data-qs-part="builtin-header"` / `"builtin-footer"`.
+- `data-qs-field="<settings path>"` on every element that shows a plain `string` or `text` setting as its whole content: `title`,
+  `eyebrow`, `primaryLabel`, and for list items `items.2.title` (the index is the item's place in the stored list). Markdown settings (`body`,
+  `answer`...) and the text of the built-in header and footer have none.
+- `data-qs-media="<settings path>"` on the `<img>` of a media setting (`image`, `items.1.image`, `photo`).
 
 ## Parts: headers, footers and shared blocks
 

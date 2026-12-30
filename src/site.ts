@@ -10,7 +10,7 @@ import { collectionInfo, markerJson, tokenizeDocument, tokenizeString } from './
 import { esc, safeAssetUrl } from './html';
 import { siteTexts } from './i18n';
 import { ENGLISH_MONTHS, fillTemplate } from './template';
-import type { RowSource } from './template';
+import type { FillContext, RowSource } from './template';
 import { sha256Hex } from './sha256';
 import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
@@ -22,6 +22,8 @@ interface Rendered {
     page: BundlePage;
     /** The whole document, given the stylesheet's `<link>` or `<style>` element. */
     html: (stylesheet: string) => string;
+    /** Preview only: the HTML of the block asked for with `capture`, null when the page has no such block. */
+    captured?: string | null;
     used: Set<string>;
     styles: StyleBag;
 }
@@ -120,11 +122,13 @@ function chromeHtml(ctx: RenderCtx, kind: 'header' | 'footer'): string {
     const savedFirst = ctx.firstImage;
     ctx.scope = kind === 'header' ? 'h-' : 'f-';
     ctx.part = 'shared';
+    ctx.partId = part ? part.id : null;
     ctx.firstImage = false;
     ctx.builtin = !part;
     const inner = blocks.map((b) => renderBlock(b, ctx, false, 1)).join('');
     ctx.scope = savedScope;
     ctx.part = null;
+    ctx.partId = null;
     ctx.builtin = false;
     ctx.firstImage = savedFirst;
     if (inner === '') {
@@ -206,6 +210,9 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         scopeCounter: 0,
         part: null,
         builtin: false,
+        capture: null,
+        captured: null,
+        partId: null,
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
         defs: new Map(catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
@@ -227,8 +234,10 @@ function renderPage(
     preview: boolean,
     warnings: string[],
     pagesById: Map<string, BundlePage>,
+    capture: { id: string; partId: string | null } | null = null,
 ): Rendered {
     const ctx = makeCtx(bundle, page, preview, warnings, pagesById);
+    ctx.capture = capture;
     const itemId = page.kind === 'item' && page.itemCollection ? page.itemCollection : null;
     const itemInfo = itemId ? collectionInfo(bundle.collections, itemId) : null;
     ctx.item = itemId && itemInfo ? { id: itemId, info: itemInfo } : null;
@@ -262,6 +271,10 @@ function renderPage(
     const itemKey = ctx.item && ctx.item.info.keyField ? token(ctx, ctx.item.info.keyField, 'seg') : undefined;
     return {
         page,
+        captured:
+            ctx.captured === null
+                ? null
+                : finalizeHtml((ctx.item ? raw(ctx, `<!--qs:item ${markerJson({ collection: ctx.item.id, months: siteTexts(bundle.site.language).months })}-->`) : '') + ctx.captured, ctx),
         used: ctx.usedTypes,
         styles: { used: ctx.styleUsed, media: ctx.styleMedia },
         html: (stylesheet) =>
@@ -415,17 +428,8 @@ export interface PreviewOptions {
     data?: Record<string, DataRow[]>;
 }
 
-/** One HTML document for the page: stylesheet inline, `data-block-id` on every block's root element, regions filled with `options.data`. */
-export function renderPreview(input: SiteBundle, pageId: string, options: PreviewOptions = {}): string {
-    const { bundle } = prepareBundle(input);
-    const page = bundle.pages.find((p) => p.id === pageId);
-    if (!page) {
-        throw new Error(`The bundle has no page ${pageId}.`);
-    }
-    const pagesById = new Map(bundle.pages.map((p) => [p.id, p]));
-    const r = renderPage(bundle, page, true, [], pagesById);
-    const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media);
-    const html = r.html(`<style>\n${css}</style>`);
+/** The sample rows and the item row of a preview. */
+function previewSources(bundle: SiteBundle, page: BundlePage, options: PreviewOptions): FillContext {
     const data = isObject(options.data) ? options.data : {};
     const known = (id: string): boolean => Object.prototype.hasOwnProperty.call(data, id);
     const rows: RowSource = (id) => {
@@ -433,5 +437,44 @@ export function renderPreview(input: SiteBundle, pageId: string, options: Previe
         return info && known(id) && Array.isArray(data[id]) ? { rows: data[id], fields: info.fields.map((f) => f.name) } : null;
     };
     const itemRows = page.kind === 'item' && page.itemCollection && known(page.itemCollection) ? data[page.itemCollection] : [];
-    return fillTemplate(html, { rows, row: Array.isArray(itemRows) && itemRows.length > 0 ? itemRows[0] : null, page: 1, url: pageHref(bundle.site.basePath, page.kind === 'item' ? itemParent(page.path) : page.path) });
+    return { rows, row: Array.isArray(itemRows) && itemRows.length > 0 ? itemRows[0] : null, page: 1, url: pageHref(bundle.site.basePath, page.kind === 'item' ? itemParent(page.path) : page.path) };
+}
+
+function previewPage(input: SiteBundle, pageId: string, capture: { id: string; partId: string | null } | null): { bundle: SiteBundle; page: BundlePage; rendered: Rendered } {
+    const { bundle } = prepareBundle(input);
+    const page = bundle.pages.find((p) => p.id === pageId);
+    if (!page) {
+        throw new Error(`The bundle has no page ${pageId}.`);
+    }
+    const pagesById = new Map(bundle.pages.map((p) => [p.id, p]));
+    return { bundle, page, rendered: renderPage(bundle, page, true, [], pagesById, capture) };
+}
+
+/**
+ * One HTML document for the page: stylesheet inline, `data-block-id` on every block's root element (also inside parts, with
+ * `data-qs-part` on the root of a part), `data-qs-field` and `data-qs-media` on the elements that show a setting, regions
+ * filled with `options.data`.
+ */
+export function renderPreview(input: SiteBundle, pageId: string, options: PreviewOptions = {}): string {
+    const { bundle, page, rendered: r } = previewPage(input, pageId, null);
+    const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media);
+    return fillTemplate(r.html(`<style>\n${css}</style>`), previewSources(bundle, page, options));
+}
+
+export interface PreviewBlockOptions extends PreviewOptions {
+    /** The block is in the document of this part (a header, a footer or a shared part), not in the page's. A block inside a part is found in the page's render of it: `shared` blocks and the page's header and footer. */
+    partId?: string;
+}
+
+/**
+ * The HTML of one block's root element (with everything inside it), exactly as `renderPreview` has it for that block: the page is
+ * rendered the same way (so a block's `loading` attributes and data regions are the same) and the block is cut out. Throws when
+ * the page or the block does not exist.
+ */
+export function renderPreviewBlock(input: SiteBundle, pageId: string, blockId: string, options: PreviewBlockOptions = {}): string {
+    const { bundle, page, rendered } = previewPage(input, pageId, { id: blockId, partId: typeof options.partId === 'string' ? options.partId : null });
+    if (rendered.captured === null || rendered.captured === undefined) {
+        throw new Error(`The page ${pageId} has no block ${blockId}.`);
+    }
+    return fillTemplate(rendered.captured, previewSources(bundle, page, options));
 }
