@@ -18,6 +18,7 @@ import { HASH_LENGTH, ThemeView } from './theme-view';
 import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
 import { scanBuilt } from './script-forms';
+import { startPageBudget } from './block-template';
 
 const PAGE_PATH = /^(?:\/|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)$/;
 const views = new WeakMap<SiteBundle, ThemeView>();
@@ -272,6 +273,8 @@ function renderPage(
     capture: { id: string; partId: string | null } | null = null,
 ): Rendered {
     const ctx = makeCtx(bundle, page, preview, warnings, pagesById);
+    // the render budget of own blocks is per page (header and footer are rendered with it)
+    startPageBudget(ctx.view.budget);
     ctx.capture = capture;
     const itemId = page.kind === 'item' && page.itemCollection ? page.itemCollection : null;
     const itemInfo = itemId ? collectionInfo(bundle.collections, itemId) : null;
@@ -335,6 +338,7 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
         updatedAt: '',
     };
     const ctx = makeCtx(bundle, page, false, warnings, pagesById);
+    startPageBudget(ctx.view.budget);
     const siteTitle = bundle.site.title || bundle.site.name;
     const homeHref = pageHref(ctx.basePath, home ? home.path : '/');
     const main =

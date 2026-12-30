@@ -4,7 +4,9 @@ import type { TemplateEnv } from '../src/block-template';
 import { Reader } from '../src/context';
 import type { Field } from '../src/types';
 import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
-import { previewCsp, renderPreviewDocument } from '../src';
+import { buildSite, previewCsp, renderPreviewDocument } from '../src';
+import { MAX_PAGE_NODES, MAX_SITE_BYTES, MAX_SITE_NODES } from '../src/block-template';
+import type { SiteBundle } from '../src/types';
 
 // The inputs of the re-review of 2026-12-30 (engine-themes-rereview), one test per finding.
 const fields: Field[] = [
@@ -101,5 +103,43 @@ describe('R2: a meta CSP cannot sandbox: the preview says how the frame is sandb
         expect(renderPreviewDocument(b, 'P1', { assets: (ref) => `https://cdn.example/${ref.path}` }).csp).not.toMatch(/img-src[^;]*\bhttps:(;|\s|$)/);
         expect(renderPreviewDocument(b, 'P1').csp).toContain("img-src 'self' data: https:");
         expect(renderPreviewDocument(b, 'P1').sandbox).toBe('');
+    });
+});
+
+describe('R3: the render budget is per page, with one large ceiling for the whole site', () => {
+    const big = (pages: number, rowsPerBlock: number): SiteBundle => {
+        const rows = Array.from({ length: rowsPerBlock }, (_, i) => ({ a: `a${i}`, b: `b${i}`, c: `c${i}` }));
+        const template = '<ul>{{#each items}}<li class="r">{{a}} {{b}} {{c}} <b>{{@index}}</b> {{#if a}}<i>{{a}}</i>{{/if}}</li>{{/each}}</ul>';
+        return makeBundle(
+            { homePageId: 'P0' },
+            Array.from({ length: pages }, (_, i) => makePage(`P${i}`, i === 0 ? '/' : `/p${i}`, `Page ${i}`, doc(block(`h${i}`, 'big:list', { items: rows }), block(`f${i}`, 'big:list', { items: rows })))),
+            {
+                packs: [
+                    {
+                        id: 'big',
+                        name: 'Big',
+                        blocks: [{ type: 'big:list', name: 'List', category: 'Big', template: 'blocks/list.html', fields: [{ name: 'items', label: 'Items', type: 'list', maxItems: 100, itemFields: ['a', 'b', 'c'].map((n) => ({ name: n, label: n, type: 'string' as const })) }] }],
+                        css: [],
+                        js: [],
+                        files: [{ path: 'blocks/list.html', content: template }],
+                    },
+                ],
+            },
+        );
+    };
+    it('a site whose pages each use a big header and footer builds, though the sum is over the old site-wide limit', () => {
+        // 40 pages of about 70,000 parts each: 2,800,000 in all, over the old limit of 2,000,000 for the whole build (it failed at page 29)
+        const bundle = big(40, 100);
+        const started = Date.now();
+        const out = buildSite(bundle);
+        expect(Date.now() - started).toBeLessThan(2000);
+        expect(out.files.filter((f) => f.contentType === 'text/html')).toHaveLength(41);
+        expect(out.warnings).toEqual([]);
+    });
+    it('the site-wide ceiling is only a guard: a 20,000-page site with its own header and footer fits under it', () => {
+        // generous per-page estimate: 2 own blocks of 150 parts and 3 KB each
+        expect(20_000 * 2 * 150 * 4).toBeLessThan(MAX_SITE_NODES);
+        expect(20_000 * 2 * 3 * 1024 * 4).toBeLessThan(MAX_SITE_BYTES);
+        expect(MAX_PAGE_NODES).toBe(2_000_000);
     });
 });

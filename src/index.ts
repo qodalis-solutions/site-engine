@@ -14,7 +14,7 @@ export type { PreviewOptions, PreviewBlockOptions } from './site';
 export type { AssetRef, AssetResolver } from './theme-view';
 export { readThemePackage, checkBlockPack, PACKAGE_LIMITS } from './theme-package';
 export type { PackageIssue, ThemePackageResult } from './theme-package';
-export { compileTemplate, renderTemplate, parseTemplate, TemplateLimitError, MAX_SITE_NODES, MAX_SITE_BYTES } from './block-template';
+export { compileTemplate, renderTemplate, parseTemplate, TemplateLimitError, MAX_SITE_NODES, MAX_SITE_BYTES, MAX_PAGE_NODES, MAX_PAGE_BYTES } from './block-template';
 export type { CompiledTemplate, CompileOptions, TemplateEnv, TplIssue } from './block-template';
 export { processCss } from './css-check';
 export { svgProblem, SVG_ELEMENTS, SVG_ATTRIBUTES } from './svg-check';

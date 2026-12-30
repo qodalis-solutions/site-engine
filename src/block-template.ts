@@ -985,14 +985,29 @@ export interface TemplateEnv {
     warn?(message: string): void;
 }
 
-/** The work all the templates of one build or preview may do together: nodes visited and bytes written. */
+/**
+ * The work the templates may do: nodes visited and bytes written. `nodes` and `bytes` are the budget of ONE page (the build starts
+ * a new one for each page, so a big site is not a runaway template); `totalNodes` and `totalBytes` count the whole build against a
+ * ceiling that only stops a runaway loop.
+ */
 export interface RenderBudget {
     nodes: number;
     bytes: number;
+    totalNodes?: number;
+    totalBytes?: number;
 }
-export const MAX_SITE_NODES = 2_000_000;
-export const MAX_SITE_BYTES = 32 * 1024 * 1024;
-export const newRenderBudget = (): RenderBudget => ({ nodes: 0, bytes: 0 });
+/** What the templates of one page may do (own blocks, header and footer included). */
+export const MAX_PAGE_NODES = 2_000_000;
+export const MAX_PAGE_BYTES = 32 * 1024 * 1024;
+/** The ceiling for a whole build: far above any real site (a 20,000-page site with its own header and footer uses a few percent of it). */
+export const MAX_SITE_NODES = 1_000_000_000;
+export const MAX_SITE_BYTES = 8 * 1024 * 1024 * 1024;
+export const newRenderBudget = (): RenderBudget => ({ nodes: 0, bytes: 0, totalNodes: 0, totalBytes: 0 });
+/** Starts the budget of the next page: the page counters go back to zero, the totals stay. */
+export function startPageBudget(b: RenderBudget): void {
+    b.nodes = 0;
+    b.bytes = 0;
+}
 
 /** A template went over a limit of the render: the caller names the block and fails the build. */
 export class TemplateLimitError extends Error {
@@ -1061,15 +1076,23 @@ function renderNodes(nodes: TplNode[], r: Reader, env: TemplateEnv, st: RenderSt
         out += piece;
         st.size += piece.length;
         st.budget.bytes += piece.length;
+        st.budget.totalBytes = (st.budget.totalBytes ?? 0) + piece.length;
         if (st.size > MAX_OUTPUT) {
             throw new TemplateLimitError('template_output_limit', `the template writes more than ${MAX_OUTPUT / 1024} KB itself`);
         }
-        if (st.budget.bytes > MAX_SITE_BYTES) {
-            throw new TemplateLimitError('site_render_limit', `the templates of the site wrote more than ${MAX_SITE_BYTES / (1024 * 1024)} MB`);
+        if (st.budget.bytes > MAX_PAGE_BYTES) {
+            throw new TemplateLimitError('site_render_limit', `the templates of one page wrote more than ${MAX_PAGE_BYTES / (1024 * 1024)} MB`);
+        }
+        if (st.budget.totalBytes > MAX_SITE_BYTES) {
+            throw new TemplateLimitError('site_render_limit', `the templates of the site wrote more than ${MAX_SITE_BYTES / (1024 * 1024 * 1024)} GB`);
         }
     };
     for (const node of nodes) {
-        if (++st.budget.nodes > MAX_SITE_NODES) {
+        st.budget.totalNodes = (st.budget.totalNodes ?? 0) + 1;
+        if (++st.budget.nodes > MAX_PAGE_NODES) {
+            throw new TemplateLimitError('site_render_limit', `the templates of one page visited more than ${MAX_PAGE_NODES} parts`);
+        }
+        if (st.budget.totalNodes > MAX_SITE_NODES) {
             throw new TemplateLimitError('site_render_limit', `the templates of the site visited more than ${MAX_SITE_NODES} parts`);
         }
         switch (node.t) {
