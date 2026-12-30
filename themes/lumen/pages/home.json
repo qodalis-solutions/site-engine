@@ -19,6 +19,7 @@
           "title": "Production, without the pager anxiety",
           "text": "Push a branch and get a preview. Merge and get a rollout with a safety net. Lumen watches the numbers that matter and undoes a bad release by itself.",
           "image": "assets/dashboard.svg",
+          "imageAlt": "A deploy dashboard with latency, error rate and a list of recent deploys",
           "primaryLabel": "Start free",
           "primaryLink": {
             "type": "page",
@@ -50,22 +51,28 @@
               "grayscale": false,
               "items": [
                 {
-                  "image": "assets/logo-northwind-labs.svg"
+                  "image": "assets/logo-northwind-labs.svg",
+                  "imageAlt": "Northwind Labs logo"
                 },
                 {
-                  "image": "assets/logo-halcyon.svg"
+                  "image": "assets/logo-halcyon.svg",
+                  "imageAlt": "Halcyon logo"
                 },
                 {
-                  "image": "assets/logo-brightbyte.svg"
+                  "image": "assets/logo-brightbyte.svg",
+                  "imageAlt": "Brightbyte logo"
                 },
                 {
-                  "image": "assets/logo-orbital-works.svg"
+                  "image": "assets/logo-orbital-works.svg",
+                  "imageAlt": "Orbital Works logo"
                 },
                 {
-                  "image": "assets/logo-pinecone-io.svg"
+                  "image": "assets/logo-pinecone-io.svg",
+                  "imageAlt": "Pinecone IO logo"
                 },
                 {
-                  "image": "assets/logo-kestrel.svg"
+                  "image": "assets/logo-kestrel.svg",
+                  "imageAlt": "Kestrel logo"
                 }
               ]
             },

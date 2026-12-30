@@ -105,6 +105,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/pipeline.svg",
+                  "imageAlt": "A five-stage deploy pipeline with the preview stage running",
                   "caption": "",
                   "width": "wide",
                   "rounded": false
@@ -139,6 +140,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/rollback.svg",
+                  "imageAlt": "A deploy history timeline where one bad release was rolled back automatically",
                   "caption": "",
                   "width": "wide",
                   "rounded": false
@@ -273,6 +275,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/metrics.svg",
+                  "imageAlt": "Metric charts for CPU, memory and requests with a latency-by-route bar chart",
                   "caption": "",
                   "width": "wide",
                   "rounded": false
@@ -307,6 +310,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/alerts.svg",
+                  "imageAlt": "An alert list with firing, warning and resolved alerts and an on-call notification",
                   "caption": "",
                   "width": "wide",
                   "rounded": false

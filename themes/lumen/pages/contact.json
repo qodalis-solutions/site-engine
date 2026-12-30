@@ -124,22 +124,28 @@
               "grayscale": false,
               "items": [
                 {
-                  "image": "assets/logo-northwind-labs.svg"
+                  "image": "assets/logo-northwind-labs.svg",
+                  "imageAlt": "Northwind Labs logo"
                 },
                 {
-                  "image": "assets/logo-halcyon.svg"
+                  "image": "assets/logo-halcyon.svg",
+                  "imageAlt": "Halcyon logo"
                 },
                 {
-                  "image": "assets/logo-brightbyte.svg"
+                  "image": "assets/logo-brightbyte.svg",
+                  "imageAlt": "Brightbyte logo"
                 },
                 {
-                  "image": "assets/logo-orbital-works.svg"
+                  "image": "assets/logo-orbital-works.svg",
+                  "imageAlt": "Orbital Works logo"
                 },
                 {
-                  "image": "assets/logo-pinecone-io.svg"
+                  "image": "assets/logo-pinecone-io.svg",
+                  "imageAlt": "Pinecone IO logo"
                 },
                 {
-                  "image": "assets/logo-kestrel.svg"
+                  "image": "assets/logo-kestrel.svg",
+                  "imageAlt": "Kestrel logo"
                 }
               ]
             },
