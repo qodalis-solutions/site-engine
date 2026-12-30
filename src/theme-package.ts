@@ -3,6 +3,7 @@ import { catalog } from './catalog';
 import { processCss } from './css-check';
 import { OWN_TYPE, STYLE_ID, catalogFor, sanitizeFields, validClassName, MAX_BLOCKS_PER_PACKAGE, MAX_STYLES_PER_BLOCK } from './theme-blocks';
 import { svgProblem } from './svg-check';
+import { textBinding } from './site-texts';
 import { contrastRatio, validateTheme } from './theme';
 import type { BlockDefinition, BlockPack, BundleTheme, Catalog, Field, PackageFile, PageDocument, ThemeBlock, ThemeFont, ThemeManifest, ThemeTokens } from './types';
 import { isObject, utf8Length } from './util';
@@ -258,6 +259,8 @@ function checkDocument(r: Report, path: string, field: string, doc: unknown, cat
                 r.err(path, 'unknown_page', `The link goes to the page "${v.pageId}", which is not a page of the package.`, { field: `${at}.${f.name}` });
             } else if (f.type === 'link' && isObject(v) && v.type === 'action' && (v.actionId !== undefined || typeof v.placeholder !== 'string')) {
                 r.err(path, 'action_in_theme', 'A theme carries no action: a button that does something is { "type": "action", "placeholder": "<name>" } and stays disabled until the owner of a site binds an action to it.', { field: `${at}.${f.name}` });
+            } else if ((f.type === 'string' || f.type === 'text' || f.type === 'markdown') && textBinding(v) !== null) {
+                r.err(path, 'text_in_theme', 'A theme carries no binding to a text of a site: it cannot know which texts a site has, and could publish one the owner kept for internal use. Write the text in the document.', { field: `${at}.${f.name}` });
             } else if (f.type === 'list' && Array.isArray(v) && f.itemFields) {
                 v.forEach((item, i) => isObject(item) && walkFields(f.itemFields as Field[], item, `${at}.${f.name}[${i}]`));
             }

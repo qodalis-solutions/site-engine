@@ -84,5 +84,8 @@ export function textsBuildCases(): TextsBuildCase[] {
         run('bound fields in a block, a list row, a part and a page', mk(texts, { title: { bind: { text: 'phone' } } })),
         run('a text the site does not have', mk({ about: 'x' }, { title: { bind: { text: 'nope' } } })),
         run('no texts at all', mk(undefined, { title: 'Plain' })),
+        run('L7: a bound one-line field gets one line and the hero is still the h1', mk({ ...texts, phone: '<b>1</b>\n**x**\n\n[l](javascript:alert(1))' }, { title: { bind: { text: 'phone' } } })),
+        run('L7: a bound text longer than the field is cut at its limit', mk({ ...texts, phone: 'a'.repeat(400) }, { title: { bind: { text: 'phone' } } })),
+        run('L7: an empty bound title is no h1', mk({ ...texts, phone: '' }, { title: { bind: { text: 'phone' } } })),
     ];
 }

@@ -1,5 +1,5 @@
 import { catalog, MAX_DEPTH, MAX_PAGE_BYTES, MAX_RENDERED_BLOCKS } from './catalog';
-import { resolveTextBindings } from './site-texts';
+import { fitBoundText, resolveTextBindings, textBinding } from './site-texts';
 import { actionButton } from './action-button';
 import { actionLink } from './site-actions';
 import { Reader, firstCheckOfPart, hasBlockType, imageHtml, itemParent, joinKey, linkAttrs, pageHref, raw, resolveLink, toLink, token, warn } from './context';
@@ -1133,7 +1133,7 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
     ctx.usedTypes.add(def.type);
     const block = node as unknown as BlockNode;
     const rawSettings = isObject(block.settings) ? block.settings : {};
-    const settings = resolveTextBindings(rawSettings, def.fields, ctx.texts, ctx.textsUsed, (name) => warn(ctx, block.id, `site_text_missing: the site has no text "${name}"`));
+    const settings = resolveTextBindings(rawSettings, def.fields, ctx.texts, ctx.textsUsed, (name) => warn(ctx, block.id, `site_text_missing: the site has no text "${name}"`), (name, field, note) => warn(ctx, block.id, `site_text_fitted: the text "${name}" does not fit the field ${field.name}: ${note}`));
     const reader = new Reader(settings, def.fields, '', ctx.preview && !ctx.builtin);
     const before = ctx.warnings.length;
     const startBytes = ctx.bytes;
@@ -1146,8 +1146,18 @@ function renderBlockHtml(node: unknown, ctx: RenderCtx, nested: boolean, depth: 
     return html;
 }
 
+/** The title of a hero as it will be written: its own text, or the site's text it is bound to (as the field takes it); '' when it has none. */
+function heroTitle(v: unknown, texts: Record<string, string>): string {
+    const name = textBinding(v);
+    if (name !== null) {
+        const f = catalog.blocks.find((x) => x.type === 'hero')?.fields.find((x) => x.name === 'title');
+        return Object.prototype.hasOwnProperty.call(texts, name) && f ? fitBoundText(f, texts[name]).text : '';
+    }
+    return typeof v === 'string' ? v : '';
+}
+
 /** The id of the first hero (document order) with a title: it carries the page's h1. */
-export function findH1Block(blocks: unknown): string | null {
+export function findH1Block(blocks: unknown, texts: Record<string, string> = {}): string | null {
     if (!Array.isArray(blocks)) {
         return null;
     }
@@ -1155,10 +1165,10 @@ export function findH1Block(blocks: unknown): string | null {
         if (!isObject(b)) {
             continue;
         }
-        if (b.type === 'hero' && typeof b.id === 'string' && isObject(b.settings) && typeof b.settings.title === 'string' && b.settings.title !== '') {
+        if (b.type === 'hero' && typeof b.id === 'string' && isObject(b.settings) && heroTitle(b.settings.title, texts) !== '') {
             return b.id;
         }
-        const inner = findH1Block(b.children);
+        const inner = findH1Block(b.children, texts);
         if (inner) {
             return inner;
         }

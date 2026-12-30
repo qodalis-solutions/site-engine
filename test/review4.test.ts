@@ -428,3 +428,57 @@ describe('L6: id references point only at ids the template defines', () => {
         }
     });
 });
+
+describe('L7: a bound text keeps the limits of its field, and a bound hero title is the page\'s h1', () => {
+    const textBundle = (texts: Record<string, string>, settings: Record<string, unknown>, type = 'hero', extra: Record<string, unknown> = {}): SiteBundle =>
+        makeBundle({ homePageId: 'P1', texts, ...extra } as never, [makePage('P1', '/', 'Home', doc(block('h', type, settings)))]);
+    const home = (b: SiteBundle): { html: string; warnings: string[] } => {
+        const out = buildSite(b);
+        return { html: pageOf(out, '/'), warnings: out.warnings };
+    };
+    it('a one-line field gets the text on one line, and the page keeps its h1 from the hero', () => {
+        const r = home(textBundle({ phone: '<b>1</b>\n**x**\n\n[l](javascript:alert(1))' }, { title: { bind: { text: 'phone' } } }));
+        expect(r.html).toContain('<h1 class="qs-hero-title"');
+        expect(r.html).not.toContain('qs-sr">');
+        expect(r.html).not.toMatch(/<h1 class="qs-hero-title"[^>]*>[^<]*\n/);
+        expect(r.html).toContain('&lt;b&gt;1&lt;/b&gt; **x** [l](javascript:alert(1))');
+        expect(r.warnings.some((w) => w.includes('site_text_fitted:') && w.includes('"phone"'))).toBe(true);
+    });
+    it('a text longer than the field\'s limit is cut at the limit, with a warning', async () => {
+        const { catalog } = await import('../src');
+        const max = catalog.blocks.find((x) => x.type === 'hero')!.fields.find((x) => x.name === 'title')!.maxLength!;
+        expect(max).toBeLessThan(400);
+        const long = 'a'.repeat(max + 100);
+        const r = home(textBundle({ t: long }, { title: { bind: { text: 't' } } }));
+        expect(r.html).toContain(`>${'a'.repeat(max)}<`);
+        expect(r.html).not.toContain('a'.repeat(max + 1));
+        expect(r.warnings.some((w) => w.includes('site_text_fitted:') && w.includes(`cut at ${max}`))).toBe(true);
+        const ok = home(textBundle({ t: 'fine' }, { title: { bind: { text: 't' } } }));
+        expect(ok.warnings.filter((w) => w.includes('site_text_fitted'))).toEqual([]);
+    });
+    it('a text that fits is written as before', () => {
+        const r = home(textBundle({ t: 'Call us' }, { title: { bind: { text: 't' } } }));
+        expect(r.html).toContain('>Call us<');
+    });
+    it('an empty or missing text does not make an h1', () => {
+        expect(home(textBundle({}, { title: { bind: { text: 'nope' } } })).html).toContain('<h1 class="qs-sr">');
+        expect(home(textBundle({ e: '' }, { title: { bind: { text: 'e' } } })).html).toContain('<h1 class="qs-sr">');
+    });
+    it('a table field gets no text that is too big for it', async () => {
+        const rows = ['| a | b |', '| - | - |', ...Array.from({ length: 150 }, () => '| 1 | 2 |')].join('\n');
+        const r = home(textBundle({ big: rows }, { body: { bind: { text: 'big' } } }, 'table'));
+        expect(r.html).not.toContain('<td>1</td>');
+        expect(r.warnings.some((w) => w.includes('site_text_fitted:'))).toBe(true);
+    });
+    it('a theme package carries no binding to a text of a site', async () => {
+        const { exampleFiles } = await import('../scripts/site-theme-cases');
+        const { readThemePackage } = await import('../src');
+        const files = exampleFiles().map((f) => ({ path: f.path, content: f.base64 !== undefined ? new Uint8Array(Buffer.from(f.base64, 'base64')) : (f.text as string) }));
+        const i = files.findIndex((f) => f.path === 'pages/home.json');
+        const j = JSON.parse(files[i].content as string);
+        j.document.blocks[0].settings.title = { bind: { text: 'phone' } };
+        files[i] = { path: files[i].path, content: JSON.stringify(j) };
+        const r = readThemePackage(files);
+        expect(r.errors.map((e) => e.code)).toContain('text_in_theme');
+    });
+});

@@ -81,6 +81,7 @@ export function packageCases(): PackageCase[] {
         c('versions disagree', [json('package.json', (j) => (j.version = '1.0.1'))], [e(T, 'version_mismatch')]),
         c('package.json has no keyword', [json('package.json', (j) => delete j.keywords)], [], [e('package.json', 'missing_keyword')]),
         // the alt text of a picture named by a package path (gap 3): <field>Alt next to the media field
+        c('L7: a theme page that binds a text of the site', [page((j) => (j.document.blocks[0].settings.title = { bind: { text: 'phone' } }))], [e('pages/home.json', 'text_in_theme')]),
         c('a picture without alt text', [page((j) => delete j.document.blocks[0].settings.imageAlt)], [], [e('pages/home.json', 'missing_alt')]),
         c('a decorative picture (empty alt)', [page((j) => (j.document.blocks[0].settings.imageAlt = ''))], [], []),
         c('an alt that is not text', [page((j) => (j.document.blocks[0].settings.imageAlt = 5))], [e('pages/home.json', 'invalid_alt')]),

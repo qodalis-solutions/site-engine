@@ -1,3 +1,5 @@
+import { DEFAULT_MAX_LENGTH } from './catalog';
+import { tableTooBig } from './table';
 import type { Field, ValidationError } from './types';
 import { isObject } from './util';
 
@@ -64,10 +66,42 @@ export function textBinding(v: unknown): string | null {
 const BINDABLE = new Set(['string', 'text', 'markdown']);
 
 /**
+ * A site's text as the field it is bound to would take it, by the limits `validateDocument` applies to the field's own text: a `string` is
+ * one line (line breaks become one space), at most `maxLength` characters (default 300 / 2,000 / 20,000: longer text is cut there), and a
+ * `table` field takes no Markdown table of more than 100 rows or 12 columns (the text is left out). `note` says what was done, or null.
+ */
+export function fitBoundText(field: Field, text: string): { text: string; note: string | null } {
+    const notes: string[] = [];
+    let out = text;
+    if (field.type === 'string' && /[\r\n]/.test(out)) {
+        out = out.replace(/[ \t]*[\r\n]+[ \t]*/g, ' ').trim();
+        notes.push('line breaks became spaces (the field is one line)');
+    }
+    const max = field.maxLength ?? DEFAULT_MAX_LENGTH[field.type as 'string' | 'text' | 'markdown'];
+    const chars = [...out];
+    if (chars.length > max) {
+        out = chars.slice(0, max).join('');
+        notes.push(`cut at ${max} characters`);
+    }
+    if (field.table && tableTooBig(out)) {
+        out = '';
+        notes.push('left out (the table has too many rows or columns for the field)');
+    }
+    return { text: out, note: notes.length > 0 ? notes.join(', ') : null };
+}
+
+/**
  * A copy of the settings in which every bound text field (also in the rows of a list) holds the site's text: a name that is not a text of
  * the site gives an empty text and a warning. `used` collects the names the settings used.
  */
-export function resolveTextBindings(settings: Record<string, unknown>, fields: Field[], texts: Record<string, string>, used: Set<string>, missing: (name: string) => void): Record<string, unknown> {
+export function resolveTextBindings(
+    settings: Record<string, unknown>,
+    fields: Field[],
+    texts: Record<string, string>,
+    used: Set<string>,
+    missing: (name: string) => void,
+    fitted: (name: string, field: Field, note: string) => void = () => {},
+): Record<string, unknown> {
     let out: Record<string, unknown> | null = null;
     const set = (name: string, value: unknown): void => {
         if (!out) {
@@ -85,7 +119,11 @@ export function resolveTextBindings(settings: Record<string, unknown>, fields: F
             if (name !== null) {
                 used.add(name);
                 if (Object.prototype.hasOwnProperty.call(texts, name)) {
-                    set(f.name, texts[name]);
+                    const fit = fitBoundText(f, texts[name]);
+                    if (fit.note !== null) {
+                        fitted(name, f, fit.note);
+                    }
+                    set(f.name, fit.text);
                 } else {
                     missing(name);
                     set(f.name, '');
@@ -97,7 +135,7 @@ export function resolveTextBindings(settings: Record<string, unknown>, fields: F
                 if (!isObject(row)) {
                     return row;
                 }
-                const r = resolveTextBindings(row, f.itemFields as Field[], texts, used, missing);
+                const r = resolveTextBindings(row, f.itemFields as Field[], texts, used, missing, fitted);
                 changed = changed || r !== row;
                 return r;
             });

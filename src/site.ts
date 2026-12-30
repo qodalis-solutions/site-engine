@@ -291,7 +291,7 @@ function renderPage(
     const source = isObject(page.document) ? page.document : { version: 1 as const, blocks: [] };
     const doc = ctx.item ? tokenizeDocument(source, ctx.defs, ctx) : source;
     const blocks = Array.isArray(doc.blocks) ? doc.blocks : [];
-    ctx.h1Block = findH1Block(blocks);
+    ctx.h1Block = findH1Block(blocks, ctx.texts);
     const isHome = page.id === bundle.site.homePageId;
     const siteTitle = bundle.site.title || bundle.site.name;
     const rawSeo = isObject(page.seo) ? page.seo : ({} as BundlePage['seo']);
