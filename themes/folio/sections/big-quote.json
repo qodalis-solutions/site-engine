@@ -1,0 +1,38 @@
+{
+  "name": "Big quote",
+  "category": "Proof",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "04  Kind words",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "quote",
+          "settings": {
+            "variant": "plain",
+            "text": "Noa asked the one question nobody on the team wanted to answer, and the whole product got simpler.",
+            "author": "Idun Falk",
+            "role": "Chief executive, Tideline"
+          },
+          "variant": "pull"
+        }
+      ]
+    }
+  ]
+}

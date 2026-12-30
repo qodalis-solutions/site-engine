@@ -1,0 +1,12 @@
+{
+  "name": "@qodalis/site-theme-folio",
+  "version": "3.1.1",
+  "description": "Folio: a portfolio theme for designers, developers, photographers and illustrators. Part of the Qodalis site builder.",
+  "keywords": [
+    "qodalis-site-theme"
+  ],
+  "qodalis": {
+    "kind": "site-theme"
+  },
+  "license": "MIT"
+}

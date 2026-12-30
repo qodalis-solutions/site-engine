@@ -1,0 +1,157 @@
+{
+  "name": "Notes",
+  "description": "A short writing list: eight notes in the same index style, then a subscribe line.",
+  "slug": "notes",
+  "seo": {
+    "title": "Notes: Noa Lindqvist",
+    "description": "Short writing on product design, pricing and working with developers."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Notes · One a month",
+          "title": "Short writing on design work.",
+          "text": "What I learned this month, written down so I stop repeating it in meetings."
+        },
+        "variant": "page"
+      },
+      {
+        "id": "b3",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b2",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "items": [
+                {
+                  "title": "Nobody wants a dashboard",
+                  "text": "14 Dec 2026 · 5 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "How I price a project without lying to myself",
+                  "text": "2 Nov 2026 · 7 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "The case for the boring button",
+                  "text": "9 Sep 2026 · 4 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "Notes from forty user interviews",
+                  "text": "18 Jun 2026 · 9 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "Designing with developers in the room",
+                  "text": "3 Apr 2026 · 6 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "A week with no Figma",
+                  "text": "12 Feb 2026 · 5 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "What I check before I say yes",
+                  "text": "20 Nov 2025 · 4 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                },
+                {
+                  "title": "Ten rules for empty states",
+                  "text": "1 Aug 2025 · 6 min",
+                  "image": "",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "notes"
+                  }
+                }
+              ],
+              "columns": "3",
+              "style": "plain"
+            },
+            "variant": "notes"
+          }
+        ]
+      },
+      {
+        "id": "b5",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "variant": "tint",
+        "children": [
+          {
+            "id": "b4",
+            "type": "cta",
+            "settings": {
+              "variant": "split",
+              "title": "One note a month, nothing else.",
+              "text": "No tracking, no pop-ups. Reply to any note and I will write back.",
+              "primaryLabel": "Subscribe by email",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "style": "card"
+            },
+            "variant": "line"
+          }
+        ]
+      }
+    ]
+  }
+}

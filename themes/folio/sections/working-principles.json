@@ -1,0 +1,56 @@
+{
+  "name": "Working principles",
+  "category": "About",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "variant": "tint",
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "04  How I work",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "text": "",
+            "items": [
+              {
+                "icon": "none",
+                "title": "One person, start to finish",
+                "text": "You talk to the person who designs. No account managers, no handovers, no telephone game."
+              },
+              {
+                "icon": "none",
+                "title": "Weekly, in the open",
+                "text": "A shared file and a short note every Friday. You always know what is done, what is not and what I doubt."
+              },
+              {
+                "icon": "none",
+                "title": "Small, on purpose",
+                "text": "Three projects a year. It keeps the work close and the invoices honest."
+              }
+            ],
+            "columns": "3"
+          },
+          "variant": "cols"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "name": "Work",
+  "description": "The complete index of projects with a hover preview, how a project runs, and a closing line.",
+  "slug": "work",
+  "seo": {
+    "title": "Work: Noa Lindqvist",
+    "description": "Eight selected projects from 2021 to 2025: products, brands and objects."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Work · 2021 — 2025",
+          "title": "Work that holds up.",
+          "text": "Eight projects from the last five years. Each started as a messy brief and ended as something a stranger can use without help."
+        },
+        "variant": "page"
+      },
+      {
+        "id": "b3",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b2",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "items": [
+                {
+                  "title": "Tideline",
+                  "text": "Fintech · 2025",
+                  "image": "assets/tideline-app.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "case-study"
+                  }
+                },
+                {
+                  "title": "Mörkbrygg Coffee",
+                  "text": "Brand and packaging · 2024",
+                  "image": "assets/morkbrygg-pack.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Fieldnote",
+                  "text": "SaaS · 2024",
+                  "image": "assets/fieldnote-screens.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Linje",
+                  "text": "Transport · 2023",
+                  "image": "assets/linje-rail.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Söndag Poster Club",
+                  "text": "Illustration · 2023",
+                  "image": "assets/sondag-posters.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Parcelwise",
+                  "text": "B2B dashboard · 2022",
+                  "image": "assets/parcelwise-dash.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Oda Care",
+                  "text": "Design system · 2022",
+                  "image": "assets/oda-system.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Lykta",
+                  "text": "Objects and identity · 2021",
+                  "image": "assets/lykta-lamp.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                }
+              ],
+              "columns": "3",
+              "style": "plain"
+            },
+            "variant": "index"
+          }
+        ]
+      },
+      {
+        "id": "b9",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "tint",
+        "children": [
+          {
+            "id": "b8",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "label",
+            "children": [
+              {
+                "id": "b6",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b4",
+                    "type": "heading",
+                    "settings": {
+                      "text": "How a project runs",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b5",
+                    "type": "steps",
+                    "settings": {
+                      "variant": "vertical",
+                      "title": "",
+                      "items": [
+                        {
+                          "title": "Listen",
+                          "text": "Two weeks of interviews, numbers and watching people use what exists."
+                        },
+                        {
+                          "title": "Sketch",
+                          "text": "Many cheap ideas, thrown away in public. You see the dead ends too."
+                        },
+                        {
+                          "title": "Build",
+                          "text": "A prototype in the browser that behaves like the real thing."
+                        },
+                        {
+                          "title": "Hand over",
+                          "text": "Files, notes and a call with your engineers. I stay for the first release."
+                        }
+                      ],
+                      "numbered": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b11",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b10",
+            "type": "cta",
+            "settings": {
+              "variant": "split",
+              "title": "Looking for something that is not here?",
+              "text": "Some work is under NDA. Ask, and I will show what I can.",
+              "primaryLabel": "Ask for the full portfolio",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "style": "card"
+            },
+            "variant": "line"
+          }
+        ]
+      }
+    ]
+  }
+}

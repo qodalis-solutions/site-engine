@@ -1,0 +1,65 @@
+{
+  "name": "Experience timeline",
+  "category": "About",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "03  Experience",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "folio:timeline",
+          "settings": {
+            "items": [
+              {
+                "period": "2021 — Now",
+                "role": "Independent product designer",
+                "place": "Gothenburg, working remotely",
+                "text": "Fintech, logistics and research tools. Eight long projects, a handful of short sprints and one design system I am still fond of."
+              },
+              {
+                "period": "2018 — 2021",
+                "role": "Senior product designer",
+                "place": "Brunn, travel start-up, Stockholm",
+                "text": "Led design of the booking app from 40,000 to 600,000 monthly users. Hired and looked after two designers."
+              },
+              {
+                "period": "2016 — 2018",
+                "role": "Product designer",
+                "place": "Studio Halvmåne, Malmö",
+                "text": "Client work for retail, public transport and a small museum. Learned to sketch fast and present slowly."
+              },
+              {
+                "period": "2014 — 2016",
+                "role": "Interaction designer",
+                "place": "Kodsmedjan, Gothenburg",
+                "text": "My first agency job: forty-odd websites, a lot of spreadsheets and the habit of testing on a real phone."
+              },
+              {
+                "period": "2011 — 2014",
+                "role": "BA in Interaction Design",
+                "place": "Västra Design School",
+                "text": "Final project on queueing at pharmacies. Still the most useful thing I made there."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

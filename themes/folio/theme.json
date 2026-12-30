@@ -1,0 +1,559 @@
+{
+  "api": 1,
+  "id": "folio",
+  "name": "Folio",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A portfolio theme for designers, developers, photographers and illustrators: oversized type that fills the width, near-white and near-black with one vivid accent, big project covers, a hover index of work and small mono labels for the facts.",
+  "license": "MIT (fonts: SIL OFL 1.1)",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#F7F6F2",
+      "surface": "#ECEAE3",
+      "text": "#0D0D0C",
+      "muted": "#55534D",
+      "primary": "#C71F0A",
+      "primaryText": "#FFFFFF",
+      "border": "#CFCCC1"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#0B0B0A",
+      "surface": "#171715",
+      "text": "#F3F2ED",
+      "muted": "#A9A79F",
+      "primary": "#FF6450",
+      "primaryText": "#0B0B0A",
+      "border": "#2E2D2A"
+    },
+    "fontBody": "system-sans",
+    "fontHeading": "system-sans",
+    "scale": "regular",
+    "radius": 0,
+    "containerWidth": 1280,
+    "buttonStyle": "solid",
+    "buttons": "solid",
+    "shadow": "none",
+    "density": "normal",
+    "headingWeight": 500,
+    "palette": [
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#0D0D0C",
+        "dark": "#F3F2ED"
+      },
+      {
+        "id": "paper",
+        "name": "Paper",
+        "light": "#F7F6F2",
+        "dark": "#0B0B0A"
+      },
+      {
+        "id": "stone",
+        "name": "Stone",
+        "light": "#ECEAE3",
+        "dark": "#171715"
+      },
+      {
+        "id": "signal",
+        "name": "Signal",
+        "light": "#C71F0A",
+        "dark": "#FF6450"
+      },
+      {
+        "id": "cobalt",
+        "name": "Cobalt",
+        "light": "#2339E0",
+        "dark": "#8EA2FF"
+      },
+      {
+        "id": "lime",
+        "name": "Lime",
+        "light": "#456300",
+        "dark": "#C6F135"
+      },
+      {
+        "id": "sun",
+        "name": "Sun",
+        "light": "#E8A317",
+        "dark": "#F2C14E"
+      },
+      {
+        "id": "grey",
+        "name": "Grey",
+        "light": "#6B6A63",
+        "dark": "#A9A79F"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "signal",
+      "name": "Signal red",
+      "tokens": {
+        "colors": {
+          "background": "#F7F6F2",
+          "surface": "#ECEAE3",
+          "text": "#0D0D0C",
+          "muted": "#55534D",
+          "primary": "#C71F0A",
+          "primaryText": "#FFFFFF",
+          "border": "#CFCCC1"
+        },
+        "darkColors": {
+          "background": "#0B0B0A",
+          "surface": "#171715",
+          "text": "#F3F2ED",
+          "muted": "#A9A79F",
+          "primary": "#FF6450",
+          "primaryText": "#0B0B0A",
+          "border": "#2E2D2A"
+        }
+      }
+    },
+    {
+      "id": "cobalt",
+      "name": "Cobalt",
+      "tokens": {
+        "colors": {
+          "background": "#F6F7FA",
+          "surface": "#E8EBF3",
+          "text": "#0B0C10",
+          "muted": "#4F5463",
+          "primary": "#2339E0",
+          "primaryText": "#FFFFFF",
+          "border": "#CBCFDC"
+        },
+        "darkColors": {
+          "background": "#0A0B10",
+          "surface": "#14161E",
+          "text": "#F1F2F7",
+          "muted": "#A3A8B8",
+          "primary": "#8EA2FF",
+          "primaryText": "#0A0B10",
+          "border": "#2A2D3A"
+        }
+      }
+    },
+    {
+      "id": "lime",
+      "name": "Lime",
+      "tokens": {
+        "colors": {
+          "background": "#F8F8F3",
+          "surface": "#ECEDE2",
+          "text": "#0E100B",
+          "muted": "#555A47",
+          "primary": "#456300",
+          "primaryText": "#FFFFFF",
+          "border": "#D0D3C3"
+        },
+        "darkColors": {
+          "background": "#0B0C09",
+          "surface": "#161812",
+          "text": "#F2F4EA",
+          "muted": "#A8AE98",
+          "primary": "#C6F135",
+          "primaryText": "#0B0C09",
+          "border": "#2B2E24"
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Unbounded",
+      "file": "fonts/unbounded.woff2",
+      "weight": "200 900",
+      "style": "normal"
+    },
+    {
+      "family": "Inter Tight",
+      "file": "fonts/inter-tight.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "family": "JetBrains Mono",
+      "file": "fonts/jetbrains-mono.woff2",
+      "weight": "100 800",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/folio.css"
+  ],
+  "js": [
+    "js/folio.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "giant",
+        "name": "Giant title",
+        "className": "fo-hero-giant"
+      },
+      {
+        "id": "page",
+        "name": "Page title",
+        "className": "fo-hero-page"
+      },
+      {
+        "id": "split",
+        "name": "Title and portrait",
+        "className": "fo-hero-split"
+      },
+      {
+        "id": "cover",
+        "name": "Title over a wide cover",
+        "className": "fo-hero-cover"
+      }
+    ],
+    "features": [
+      {
+        "id": "index",
+        "name": "Numbered index",
+        "className": "fo-feat-index"
+      },
+      {
+        "id": "cols",
+        "name": "Three ruled columns",
+        "className": "fo-feat-cols"
+      }
+    ],
+    "cards": [
+      {
+        "id": "covers",
+        "name": "Big covers",
+        "className": "fo-cards-covers"
+      },
+      {
+        "id": "index",
+        "name": "Hover index",
+        "className": "fo-cards-index"
+      },
+      {
+        "id": "notes",
+        "name": "Plain index (writing)",
+        "className": "fo-cards-index fo-cards-notes"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "columns",
+        "name": "Ruled columns",
+        "className": "fo-pricing-columns"
+      }
+    ],
+    "stats": [
+      {
+        "id": "big",
+        "name": "Oversized numbers",
+        "className": "fo-stats-big"
+      }
+    ],
+    "quote": [
+      {
+        "id": "pull",
+        "name": "Pull quote",
+        "className": "fo-quote-pull"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "wide",
+        "name": "Wide frames",
+        "className": "fo-gallery-wide"
+      },
+      {
+        "id": "tight",
+        "name": "Hairline gaps",
+        "className": "fo-gallery-tight"
+      }
+    ],
+    "cta": [
+      {
+        "id": "giant",
+        "name": "Giant call",
+        "className": "fo-cta-giant"
+      },
+      {
+        "id": "line",
+        "name": "Ruled line",
+        "className": "fo-cta-line"
+      }
+    ],
+    "section": [
+      {
+        "id": "ruled",
+        "name": "Ruled above",
+        "className": "fo-sec-ruled"
+      },
+      {
+        "id": "tint",
+        "name": "Stone band",
+        "className": "fo-sec-tint"
+      },
+      {
+        "id": "inverse",
+        "name": "Ink band",
+        "className": "fo-sec-inverse"
+      }
+    ],
+    "heading": [
+      {
+        "id": "label",
+        "name": "Mono label",
+        "className": "fo-h-label"
+      },
+      {
+        "id": "display",
+        "name": "Display",
+        "className": "fo-h-display"
+      },
+      {
+        "id": "index",
+        "name": "Index heading",
+        "className": "fo-h-index"
+      }
+    ],
+    "image": [
+      {
+        "id": "fig",
+        "name": "Figure with number",
+        "className": "fo-fig"
+      },
+      {
+        "id": "bleed",
+        "name": "Wide figure with number",
+        "className": "fo-fig-bleed"
+      }
+    ],
+    "columns": [
+      {
+        "id": "label",
+        "name": "Label and wide column",
+        "className": "fo-cols-label"
+      },
+      {
+        "id": "even",
+        "name": "Two equal columns",
+        "className": "fo-cols-even"
+      }
+    ],
+    "richText": [
+      {
+        "id": "lede",
+        "name": "Lede",
+        "className": "fo-text-lede"
+      },
+      {
+        "id": "case",
+        "name": "Case study body",
+        "className": "fo-text-case"
+      },
+      {
+        "id": "mono",
+        "name": "Mono details",
+        "className": "fo-text-mono"
+      },
+      {
+        "id": "facts",
+        "name": "Facts grid",
+        "className": "fo-text-facts"
+      },
+      {
+        "id": "bigname",
+        "name": "Giant name",
+        "className": "fo-text-bigname"
+      },
+      {
+        "id": "fine",
+        "name": "Fine print",
+        "className": "fo-text-fine"
+      },
+      {
+        "id": "status",
+        "name": "Status",
+        "className": "fo-status"
+      },
+      {
+        "id": "ask",
+        "name": "Footer ask",
+        "className": "fo-foot-ask"
+      },
+      {
+        "id": "mail",
+        "name": "Email, with copy button",
+        "className": "fo-text-mail fo-text-copy"
+      }
+    ],
+    "container": [
+      {
+        "id": "head-bar",
+        "name": "Header: name, status, menu",
+        "className": "fo-head fo-head-bar"
+      },
+      {
+        "id": "head-action",
+        "name": "Header: name, menu, action",
+        "className": "fo-head fo-head-action"
+      },
+      {
+        "id": "foot-giant",
+        "name": "Footer: giant name",
+        "className": "fo-foot-giant"
+      },
+      {
+        "id": "foot-line",
+        "name": "Footer: one line",
+        "className": "fo-foot-line"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "folio:project",
+      "name": "Project cover",
+      "category": "Folio",
+      "icon": "image",
+      "description": "A large project cover with a title, one line, a list of facts (year, role, client...) and a link.",
+      "template": "blocks/project.html",
+      "fields": [
+        {
+          "name": "image",
+          "label": "Cover picture",
+          "type": "media"
+        },
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "maxLength": 80,
+          "default": "Project name"
+        },
+        {
+          "name": "line",
+          "label": "One line about it",
+          "type": "string",
+          "maxLength": 160
+        },
+        {
+          "name": "facts",
+          "label": "Facts",
+          "type": "list",
+          "maxItems": 8,
+          "itemLabel": "label",
+          "itemFields": [
+            {
+              "name": "label",
+              "label": "Label (Year, Role, Client)",
+              "type": "string",
+              "required": true,
+              "maxLength": 24
+            },
+            {
+              "name": "value",
+              "label": "Value",
+              "type": "string",
+              "maxLength": 80
+            }
+          ]
+        },
+        {
+          "name": "link",
+          "label": "Link",
+          "type": "link"
+        },
+        {
+          "name": "cta",
+          "label": "Link text",
+          "type": "string",
+          "maxLength": 40,
+          "default": "View the project"
+        }
+      ]
+    },
+    {
+      "type": "folio:timeline",
+      "name": "Experience timeline",
+      "category": "Folio",
+      "icon": "clock",
+      "description": "A ruled list of jobs and studies: period, role, place and a short text.",
+      "template": "blocks/timeline.html",
+      "fields": [
+        {
+          "name": "items",
+          "label": "Entries",
+          "type": "list",
+          "maxItems": 16,
+          "itemLabel": "role",
+          "itemFields": [
+            {
+              "name": "period",
+              "label": "Period",
+              "type": "string",
+              "required": true,
+              "maxLength": 24
+            },
+            {
+              "name": "role",
+              "label": "Role",
+              "type": "string",
+              "required": true,
+              "maxLength": 80
+            },
+            {
+              "name": "place",
+              "label": "Place",
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "name": "text",
+              "label": "Short text",
+              "type": "text",
+              "maxLength": 300
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-bar",
+    "header-action",
+    "footer-giant",
+    "footer-line"
+  ],
+  "pages": [
+    "home",
+    "work",
+    "case-study",
+    "about",
+    "notes",
+    "contact"
+  ],
+  "sections": [
+    "giant-introduction",
+    "project-covers",
+    "hover-index-of-work",
+    "numbers-on-ink",
+    "big-quote",
+    "giant-call",
+    "services-and-rates",
+    "experience-timeline",
+    "working-principles",
+    "contact-with-details",
+    "case-study-facts",
+    "questions"
+  ],
+  "defaults": {
+    "header": "header-bar",
+    "footer": "footer-giant",
+    "home": "home"
+  }
+}

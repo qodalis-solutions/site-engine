@@ -1,0 +1,412 @@
+{
+  "name": "Case study",
+  "description": "A long case study: cover, facts, brief, findings, wireframes, flow, outcome in numbers and the next project.",
+  "slug": "case-study",
+  "seo": {
+    "title": "Tideline: banking for people who avoid it · Noa Lindqvist",
+    "description": "How a savings app for freelancers went from first interview to the App Store in twelve weeks."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Case study · Fintech · 2025",
+          "title": "Tideline: banking for people who avoid it",
+          "text": "A savings and spending app for freelancers whose income arrives in lumps. Twelve weeks from first interview to the App Store.",
+          "image": "assets/tideline-app.svg"
+        },
+        "variant": "cover"
+      },
+      {
+        "id": "b3",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b2",
+            "type": "richText",
+            "settings": {
+              "body": "- **Client**  \nTideline\n- **Role**  \nLead product designer\n- **Team**  \nOne product manager, three engineers\n- **Timeline**  \n12 weeks, spring 2025\n- **Platform**  \niOS and Android\n- **Tools**  \nFigma, Maze, TestFlight\n- **Scope**  \nResearch, UX, UI, prototype\n- **Outcome**  \nApp Store, 4.8 after three months",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "facts"
+          }
+        ]
+      },
+      {
+        "id": "b9",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b8",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "label",
+            "children": [
+              {
+                "id": "b6",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b4",
+                    "type": "heading",
+                    "settings": {
+                      "text": "01  The brief",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  }
+                ]
+              },
+              {
+                "id": "b7",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b5",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Freelancers do not get a salary, they get invoices. Tideline wanted an app that treats money as a tide: some weeks in, some weeks out, and a level you can live on.\n\nThe founders had a bank licence, a small team and a deadline. They did not have a product anyone could explain in one sentence.\n\nMy job was to find that sentence, then draw it.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "case"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b11",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "none"
+        },
+        "children": [
+          {
+            "id": "b10",
+            "type": "image",
+            "settings": {
+              "image": "assets/studio-desk.svg",
+              "caption": "Interview notes and a cold coffee, week two.",
+              "width": "wide",
+              "rounded": false
+            },
+            "variant": "bleed"
+          }
+        ]
+      },
+      {
+        "id": "b18",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b17",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "label",
+            "children": [
+              {
+                "id": "b15",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b12",
+                    "type": "heading",
+                    "settings": {
+                      "text": "02  What we found",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  }
+                ]
+              },
+              {
+                "id": "b16",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b13",
+                    "type": "richText",
+                    "settings": {
+                      "body": "We spoke to twenty-two freelancers in three weeks. None of them wanted a budget. All of them wanted to know, on any given day, how much they could safely spend.\n\nThat became the only number on the first screen. Everything else, charts, categories, goals, moved one tap away.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "case"
+                  },
+                  {
+                    "id": "b14",
+                    "type": "quote",
+                    "settings": {
+                      "variant": "plain",
+                      "text": "I don’t need a budget. I need to know if I can buy the thing.",
+                      "author": "Interview 14",
+                      "role": "Illustrator, Malmö"
+                    },
+                    "variant": "pull"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b20",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "none"
+        },
+        "children": [
+          {
+            "id": "b19",
+            "type": "image",
+            "settings": {
+              "image": "assets/case-wireframes.svg",
+              "caption": "Three of the forty wireframes we threw away.",
+              "width": "wide",
+              "rounded": false
+            },
+            "variant": "bleed"
+          }
+        ]
+      },
+      {
+        "id": "b27",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b26",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "label",
+            "children": [
+              {
+                "id": "b24",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b21",
+                    "type": "heading",
+                    "settings": {
+                      "text": "03  What we made",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  }
+                ]
+              },
+              {
+                "id": "b25",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b22",
+                    "type": "richText",
+                    "settings": {
+                      "body": "We tested five prototypes with real people before a line of production code was written. The version that shipped has one home screen, three tabs and a “safe to spend” figure that updates when an invoice is paid.\n\nThe flow below shows the decision that mattered most: asking for the income schedule after the first win, not before.",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "case"
+                  },
+                  {
+                    "id": "b23",
+                    "type": "gallery",
+                    "settings": {
+                      "variant": "grid",
+                      "images": [
+                        {
+                          "image": "assets/case-flow.svg",
+                          "caption": "The onboarding flow, with the one decision in lime."
+                        },
+                        {
+                          "image": "assets/tideline-app.svg",
+                          "caption": "Home and spending ring, as shipped."
+                        }
+                      ],
+                      "columns": "2"
+                    },
+                    "variant": "wide"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b31",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "inverse",
+        "children": [
+          {
+            "id": "b28",
+            "type": "heading",
+            "settings": {
+              "text": "04  Outcome",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b29",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "items": [
+                {
+                  "value": "+41%",
+                  "label": "More people finish setup"
+                },
+                {
+                  "value": "2.3×",
+                  "label": "More weekly savings deposits"
+                },
+                {
+                  "value": "4.8",
+                  "label": "App Store rating, three months in"
+                }
+              ],
+              "columns": "3"
+            },
+            "variant": "big"
+          },
+          {
+            "id": "b30",
+            "type": "richText",
+            "settings": {
+              "body": "Tideline reached its first ten thousand users four weeks ahead of plan. The “safe to spend” number is still the first thing you see.",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "case"
+          }
+        ]
+      },
+      {
+        "id": "b33",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "b32",
+            "type": "cta",
+            "settings": {
+              "variant": "split",
+              "title": "Next: Mörkbrygg Coffee",
+              "text": "Packaging and identity for a roaster that prints the origin of its beans on the front.",
+              "primaryLabel": "See the next project",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "work"
+              },
+              "style": "card",
+              "secondaryLabel": "All work",
+              "secondaryLink": {
+                "type": "page",
+                "pageId": "work"
+              }
+            },
+            "variant": "line"
+          }
+        ]
+      }
+    ]
+  }
+}

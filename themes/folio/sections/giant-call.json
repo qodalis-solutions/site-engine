@@ -1,0 +1,22 @@
+{
+  "name": "Giant call",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Have a product that needs a clear head?",
+        "text": "I take on three projects a year. Next openings: March and September 2027.",
+        "primaryLabel": "Start a conversation",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "style": "band"
+      },
+      "variant": "giant"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Contact with details",
+  "category": "Contact",
+  "blocks": [
+    {
+      "id": "b9",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b8",
+          "type": "columns",
+          "settings": {
+            "count": "2",
+            "gap": "large",
+            "align": "top",
+            "stackOn": "tablet"
+          },
+          "variant": "even",
+          "children": [
+            {
+              "id": "b6",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "b5",
+                  "type": "heading",
+                  "settings": {
+                    "text": "Write",
+                    "level": "2",
+                    "align": "left"
+                  },
+                  "variant": "label"
+                },
+                {
+                  "id": "b1",
+                  "type": "form",
+                  "settings": {
+                    "title": "",
+                    "text": "Tell me about the product, the date it has to ship and what worries you."
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b7",
+              "type": "container",
+              "settings": {
+                "direction": "column",
+                "align": "stretch",
+                "justify": "start",
+                "wrap": false
+              },
+              "children": [
+                {
+                  "id": "b2",
+                  "type": "heading",
+                  "settings": {
+                    "text": "Direct",
+                    "level": "2",
+                    "align": "left"
+                  },
+                  "variant": "label"
+                },
+                {
+                  "id": "b3",
+                  "type": "richText",
+                  "settings": {
+                    "body": "[hello@noalindqvist.example](mailto:hello@noalindqvist.example)",
+                    "align": "left",
+                    "width": "normal"
+                  },
+                  "variant": "mail"
+                },
+                {
+                  "id": "b4",
+                  "type": "richText",
+                  "settings": {
+                    "body": "**Studio**  \nMagasinsgatan 14, Gothenburg\n\n**Booking**  \nFrom March 2027\n\n**Reply time**  \nWithin two working days",
+                    "align": "left",
+                    "width": "normal"
+                  },
+                  "variant": "mono"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

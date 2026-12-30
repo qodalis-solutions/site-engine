@@ -1,0 +1,77 @@
+{
+  "name": "Services and rates",
+  "category": "Services",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "02  Services and rates",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "pricing",
+          "settings": {
+            "variant": "minimal",
+            "title": "",
+            "text": "",
+            "plans": [
+              {
+                "name": "Product sprint",
+                "price": "€6,500",
+                "period": "fixed fee · 2 weeks",
+                "description": "From a vague brief to a clickable prototype you can put in front of real people.",
+                "features": "Stakeholder interviews\nFive user conversations\nClickable prototype\nA ranked list of next steps",
+                "buttonLabel": "Book a sprint",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              },
+              {
+                "name": "Design partner",
+                "price": "€9,800",
+                "period": "per month · rolling",
+                "description": "Two days a week inside your team and your tools, for as long as it is useful.",
+                "features": "Weekly design reviews\nPairing with engineers\nDesign system upkeep\nCancel with 30 days’ notice",
+                "buttonLabel": "Ask about availability",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": true
+              },
+              {
+                "name": "Brand and launch",
+                "price": "€14,500",
+                "period": "fixed fee · 6–8 weeks",
+                "description": "A small identity, a website and the first campaign, designed together so they match.",
+                "features": "Naming workshop\nLogo, type and colour\nWebsite design and handoff\nLaunch assets",
+                "buttonLabel": "Start a brand",
+                "buttonLink": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "highlighted": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

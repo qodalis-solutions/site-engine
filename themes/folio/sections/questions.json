@@ -1,0 +1,57 @@
+{
+  "name": "Questions",
+  "category": "Contact",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "05  Questions",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "faq",
+          "settings": {
+            "variant": "accordion",
+            "title": "",
+            "items": [
+              {
+                "question": "How soon can you start?",
+                "answer": "I plan three projects a year, usually starting in March and September. If your date is tight, write anyway: a short sprint sometimes fits between two long ones."
+              },
+              {
+                "question": "Do you work with early-stage teams?",
+                "answer": "Yes, and I like it. A product sprint is built for teams with an idea and no product yet. I will tell you honestly if you do not need a designer yet."
+              },
+              {
+                "question": "What do you need from me in the first week?",
+                "answer": "Access to the people who use the product, the numbers you already have and one person who can say yes or no. Everything else I can find out."
+              },
+              {
+                "question": "Do you write code?",
+                "answer": "I prototype in the browser and read code well enough to pair with engineers. I do not ship production code, and I will not pretend to."
+              },
+              {
+                "question": "How do you handle feedback?",
+                "answer": "In the open and early. You see work every week, in a shared file, with a short note on what I am unsure about. Nothing is a surprise on delivery day."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

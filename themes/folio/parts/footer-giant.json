@@ -1,0 +1,104 @@
+{
+  "kind": "footer",
+  "name": "Giant name",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b7",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "stretch",
+          "justify": "start",
+          "wrap": false
+        },
+        "variant": "foot-giant",
+        "children": [
+          {
+            "id": "b1",
+            "type": "richText",
+            "settings": {
+              "body": "Have a product that needs a clear head? [**hello@noalindqvist.example**](mailto:hello@noalindqvist.example)",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "ask"
+          },
+          {
+            "id": "b2",
+            "type": "richText",
+            "settings": {
+              "body": "Noa Lindqvist",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "bigname"
+          },
+          {
+            "id": "b6",
+            "type": "container",
+            "settings": {
+              "direction": "row",
+              "align": "center",
+              "justify": "between",
+              "wrap": true
+            },
+            "variant": "foot-line",
+            "children": [
+              {
+                "id": "b3",
+                "type": "richText",
+                "settings": {
+                  "body": "© 2026 Noa Lindqvist · Gothenburg",
+                  "align": "left",
+                  "width": "normal"
+                },
+                "variant": "fine"
+              },
+              {
+                "id": "b4",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "inline",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "b5",
+                "type": "social",
+                "settings": {
+                  "items": [
+                    {
+                      "network": "instagram",
+                      "link": {
+                        "type": "url",
+                        "url": "https://instagram.example/noalindqvist"
+                      }
+                    },
+                    {
+                      "network": "linkedin",
+                      "link": {
+                        "type": "url",
+                        "url": "https://linkedin.example/in/noalindqvist"
+                      }
+                    },
+                    {
+                      "network": "github",
+                      "link": {
+                        "type": "url",
+                        "url": "https://github.example/noalindqvist"
+                      }
+                    }
+                  ],
+                  "align": "right"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

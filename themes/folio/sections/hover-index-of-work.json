@@ -1,0 +1,107 @@
+{
+  "name": "Hover index of work",
+  "category": "Work",
+  "blocks": [
+    {
+      "id": "b4",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "02  More work",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "items": [
+              {
+                "title": "Linje",
+                "text": "Transport · 2023",
+                "image": "assets/linje-rail.svg",
+                "linkLabel": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "work"
+                }
+              },
+              {
+                "title": "Söndag Poster Club",
+                "text": "Illustration · 2023",
+                "image": "assets/sondag-posters.svg",
+                "linkLabel": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "work"
+                }
+              },
+              {
+                "title": "Parcelwise",
+                "text": "B2B dashboard · 2022",
+                "image": "assets/parcelwise-dash.svg",
+                "linkLabel": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "work"
+                }
+              },
+              {
+                "title": "Oda Care",
+                "text": "Design system · 2022",
+                "image": "assets/oda-system.svg",
+                "linkLabel": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "work"
+                }
+              },
+              {
+                "title": "Lykta",
+                "text": "Objects and identity · 2021",
+                "image": "assets/lykta-lamp.svg",
+                "linkLabel": "",
+                "link": {
+                  "type": "page",
+                  "pageId": "work"
+                }
+              }
+            ],
+            "columns": "3",
+            "style": "plain"
+          },
+          "variant": "index"
+        },
+        {
+          "id": "b3",
+          "type": "buttons",
+          "settings": {
+            "items": [
+              {
+                "label": "All projects",
+                "link": {
+                  "type": "page",
+                  "pageId": "work"
+                },
+                "style": "primary"
+              }
+            ],
+            "align": "left"
+          }
+        }
+      ]
+    }
+  ]
+}

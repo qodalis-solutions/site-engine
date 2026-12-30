@@ -1,0 +1,123 @@
+{
+  "name": "Project covers",
+  "category": "Work",
+  "blocks": [
+    {
+      "id": "b5",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "01  Selected work",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "folio:project",
+          "settings": {
+            "image": "assets/tideline-app.svg",
+            "title": "Tideline",
+            "line": "A savings and spending app for freelancers whose income arrives in lumps.",
+            "facts": [
+              {
+                "label": "Client",
+                "value": "Tideline"
+              },
+              {
+                "label": "Role",
+                "value": "Lead product designer"
+              },
+              {
+                "label": "Year",
+                "value": "2025"
+              },
+              {
+                "label": "Scope",
+                "value": "Research, UX, UI, prototype"
+              }
+            ],
+            "link": {
+              "type": "page",
+              "pageId": "case-study"
+            },
+            "cta": "Read the case study"
+          }
+        },
+        {
+          "id": "b3",
+          "type": "folio:project",
+          "settings": {
+            "image": "assets/morkbrygg-pack.svg",
+            "title": "Mörkbrygg Coffee",
+            "line": "Packaging and identity for a roaster that prints its beans’ origin on the front.",
+            "facts": [
+              {
+                "label": "Client",
+                "value": "Mörkbrygg"
+              },
+              {
+                "label": "Role",
+                "value": "Brand and packaging"
+              },
+              {
+                "label": "Year",
+                "value": "2024"
+              },
+              {
+                "label": "Scope",
+                "value": "Identity, bag, tin, cup"
+              }
+            ],
+            "link": {
+              "type": "page",
+              "pageId": "work"
+            },
+            "cta": "See the project"
+          }
+        },
+        {
+          "id": "b4",
+          "type": "folio:project",
+          "settings": {
+            "image": "assets/fieldnote-screens.svg",
+            "title": "Fieldnote",
+            "line": "A note-taking tool that keeps researchers’ quotes attached to the people who said them.",
+            "facts": [
+              {
+                "label": "Client",
+                "value": "Fieldnote"
+              },
+              {
+                "label": "Role",
+                "value": "Product designer"
+              },
+              {
+                "label": "Year",
+                "value": "2024"
+              },
+              {
+                "label": "Scope",
+                "value": "Product, design system"
+              }
+            ],
+            "link": {
+              "type": "page",
+              "pageId": "work"
+            },
+            "cta": "See the project"
+          }
+        }
+      ]
+    }
+  ]
+}

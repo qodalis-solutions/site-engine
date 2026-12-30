@@ -1,0 +1,49 @@
+{
+  "kind": "header",
+  "name": "Wordmark and status",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b4",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": false
+        },
+        "variant": "head-bar",
+        "children": [
+          {
+            "id": "b1",
+            "type": "logo",
+            "settings": {
+              "text": "Noa Lindqvist",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "b2",
+            "type": "richText",
+            "settings": {
+              "body": "Booking from March 2027",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "status"
+          },
+          {
+            "id": "b3",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

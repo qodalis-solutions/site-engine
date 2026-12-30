@@ -1,0 +1,350 @@
+{
+  "name": "Home",
+  "description": "Giant introduction, three big covers, a hover index of more work, numbers, a quote and a closing call.",
+  "slug": "/",
+  "seo": {
+    "title": "Noa Lindqvist: independent product designer",
+    "description": "Noa Lindqvist designs products for small teams: fintech, tools and brands. Based in Gothenburg, booking from March 2027."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Product designer · Gothenburg · Booking from March 2027",
+          "title": "Design that earns its place.",
+          "text": "I’m Noa Lindqvist, an independent product designer. I help small teams turn a good idea into something people understand in ten seconds and come back to.",
+          "primaryLabel": "See selected work",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "work"
+          },
+          "secondaryLabel": "Say hello",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          }
+        },
+        "variant": "giant"
+      },
+      {
+        "id": "b6",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b2",
+            "type": "heading",
+            "settings": {
+              "text": "01  Selected work",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b3",
+            "type": "folio:project",
+            "settings": {
+              "image": "assets/tideline-app.svg",
+              "title": "Tideline",
+              "line": "A savings and spending app for freelancers whose income arrives in lumps.",
+              "facts": [
+                {
+                  "label": "Client",
+                  "value": "Tideline"
+                },
+                {
+                  "label": "Role",
+                  "value": "Lead product designer"
+                },
+                {
+                  "label": "Year",
+                  "value": "2025"
+                },
+                {
+                  "label": "Scope",
+                  "value": "Research, UX, UI, prototype"
+                }
+              ],
+              "link": {
+                "type": "page",
+                "pageId": "case-study"
+              },
+              "cta": "Read the case study"
+            }
+          },
+          {
+            "id": "b4",
+            "type": "folio:project",
+            "settings": {
+              "image": "assets/morkbrygg-pack.svg",
+              "title": "Mörkbrygg Coffee",
+              "line": "Packaging and identity for a roaster that prints its beans’ origin on the front.",
+              "facts": [
+                {
+                  "label": "Client",
+                  "value": "Mörkbrygg"
+                },
+                {
+                  "label": "Role",
+                  "value": "Brand and packaging"
+                },
+                {
+                  "label": "Year",
+                  "value": "2024"
+                },
+                {
+                  "label": "Scope",
+                  "value": "Identity, bag, tin, cup"
+                }
+              ],
+              "link": {
+                "type": "page",
+                "pageId": "work"
+              },
+              "cta": "See the project"
+            }
+          },
+          {
+            "id": "b5",
+            "type": "folio:project",
+            "settings": {
+              "image": "assets/fieldnote-screens.svg",
+              "title": "Fieldnote",
+              "line": "A note-taking tool that keeps researchers’ quotes attached to the people who said them.",
+              "facts": [
+                {
+                  "label": "Client",
+                  "value": "Fieldnote"
+                },
+                {
+                  "label": "Role",
+                  "value": "Product designer"
+                },
+                {
+                  "label": "Year",
+                  "value": "2024"
+                },
+                {
+                  "label": "Scope",
+                  "value": "Product, design system"
+                }
+              ],
+              "link": {
+                "type": "page",
+                "pageId": "work"
+              },
+              "cta": "See the project"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b10",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b7",
+            "type": "heading",
+            "settings": {
+              "text": "02  More work",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b8",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "items": [
+                {
+                  "title": "Linje",
+                  "text": "Transport · 2023",
+                  "image": "assets/linje-rail.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Söndag Poster Club",
+                  "text": "Illustration · 2023",
+                  "image": "assets/sondag-posters.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Parcelwise",
+                  "text": "B2B dashboard · 2022",
+                  "image": "assets/parcelwise-dash.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Oda Care",
+                  "text": "Design system · 2022",
+                  "image": "assets/oda-system.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                },
+                {
+                  "title": "Lykta",
+                  "text": "Objects and identity · 2021",
+                  "image": "assets/lykta-lamp.svg",
+                  "linkLabel": "",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  }
+                }
+              ],
+              "columns": "3",
+              "style": "plain"
+            },
+            "variant": "index"
+          },
+          {
+            "id": "b9",
+            "type": "buttons",
+            "settings": {
+              "items": [
+                {
+                  "label": "All projects",
+                  "link": {
+                    "type": "page",
+                    "pageId": "work"
+                  },
+                  "style": "primary"
+                }
+              ],
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "variant": "inverse",
+        "children": [
+          {
+            "id": "b11",
+            "type": "heading",
+            "settings": {
+              "text": "03  In numbers",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b12",
+            "type": "stats",
+            "settings": {
+              "variant": "row",
+              "items": [
+                {
+                  "value": "9",
+                  "label": "Years designing products"
+                },
+                {
+                  "value": "34",
+                  "label": "Products shipped"
+                },
+                {
+                  "value": "+41%",
+                  "label": "Setup completion, Tideline"
+                },
+                {
+                  "value": "6",
+                  "label": "Countries, 11 clients"
+                }
+              ],
+              "columns": "4"
+            },
+            "variant": "big"
+          }
+        ]
+      },
+      {
+        "id": "b16",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b14",
+            "type": "heading",
+            "settings": {
+              "text": "04  Kind words",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b15",
+            "type": "quote",
+            "settings": {
+              "variant": "plain",
+              "text": "Noa asked the one question nobody on the team wanted to answer, and the whole product got simpler.",
+              "author": "Idun Falk",
+              "role": "Chief executive, Tideline"
+            },
+            "variant": "pull"
+          }
+        ]
+      },
+      {
+        "id": "b17",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Have a product that needs a clear head?",
+          "text": "I take on three projects a year. Next openings: March and September 2027.",
+          "primaryLabel": "Start a conversation",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "style": "band"
+        },
+        "variant": "giant"
+      }
+    ]
+  }
+}

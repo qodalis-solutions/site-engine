@@ -1,0 +1,27 @@
+{
+  "name": "Giant introduction",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "hero",
+      "settings": {
+        "variant": "minimal",
+        "eyebrow": "Product designer · Gothenburg · Booking from March 2027",
+        "title": "Design that earns its place.",
+        "text": "I’m Noa Lindqvist, an independent product designer. I help small teams turn a good idea into something people understand in ten seconds and come back to.",
+        "primaryLabel": "See selected work",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "work"
+        },
+        "secondaryLabel": "Say hello",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        }
+      },
+      "variant": "giant"
+    }
+  ]
+}

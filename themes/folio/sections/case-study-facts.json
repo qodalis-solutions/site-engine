@@ -1,0 +1,27 @@
+{
+  "name": "Case study facts",
+  "category": "Case study",
+  "blocks": [
+    {
+      "id": "b2",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "b1",
+          "type": "richText",
+          "settings": {
+            "body": "- **Client**  \nTideline\n- **Role**  \nLead product designer\n- **Team**  \nOne product manager, three engineers\n- **Timeline**  \n12 weeks, spring 2025\n- **Platform**  \niOS and Android\n- **Tools**  \nFigma, Maze, TestFlight\n- **Scope**  \nResearch, UX, UI, prototype\n- **Outcome**  \nApp Store, 4.8 after three months",
+            "align": "left",
+            "width": "normal"
+          },
+          "variant": "facts"
+        }
+      ]
+    }
+  ]
+}

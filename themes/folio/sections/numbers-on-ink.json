@@ -1,0 +1,55 @@
+{
+  "name": "Numbers on ink",
+  "category": "Proof",
+  "blocks": [
+    {
+      "id": "b3",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "variant": "inverse",
+      "children": [
+        {
+          "id": "b1",
+          "type": "heading",
+          "settings": {
+            "text": "03  In numbers",
+            "level": "2",
+            "align": "left"
+          },
+          "variant": "label"
+        },
+        {
+          "id": "b2",
+          "type": "stats",
+          "settings": {
+            "variant": "row",
+            "items": [
+              {
+                "value": "9",
+                "label": "Years designing products"
+              },
+              {
+                "value": "34",
+                "label": "Products shipped"
+              },
+              {
+                "value": "+41%",
+                "label": "Setup completion, Tideline"
+              },
+              {
+                "value": "6",
+                "label": "Countries, 11 clients"
+              }
+            ],
+            "columns": "4"
+          },
+          "variant": "big"
+        }
+      ]
+    }
+  ]
+}

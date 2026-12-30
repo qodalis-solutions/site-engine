@@ -1,0 +1,172 @@
+{
+  "name": "Contact",
+  "description": "A short form beside the direct details, then the questions people ask first.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact: Noa Lindqvist",
+    "description": "Write to Noa about a project. Replies within two working days."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b1",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Contact · Booking from March 2027",
+          "title": "Let’s talk.",
+          "text": "Tell me about the product, the date it has to ship and what worries you. I answer within two working days."
+        },
+        "variant": "page"
+      },
+      {
+        "id": "b10",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b9",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "variant": "even",
+            "children": [
+              {
+                "id": "b7",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b6",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Write",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  },
+                  {
+                    "id": "b2",
+                    "type": "form",
+                    "settings": {
+                      "title": "",
+                      "text": "Tell me about the product, the date it has to ship and what worries you."
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b8",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "b3",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Direct",
+                      "level": "2",
+                      "align": "left"
+                    },
+                    "variant": "label"
+                  },
+                  {
+                    "id": "b4",
+                    "type": "richText",
+                    "settings": {
+                      "body": "[hello@noalindqvist.example](mailto:hello@noalindqvist.example)",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "mail"
+                  },
+                  {
+                    "id": "b5",
+                    "type": "richText",
+                    "settings": {
+                      "body": "**Studio**  \nMagasinsgatan 14, Gothenburg\n\n**Booking**  \nFrom March 2027\n\n**Reply time**  \nWithin two working days",
+                      "align": "left",
+                      "width": "normal"
+                    },
+                    "variant": "mono"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b13",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "b11",
+            "type": "heading",
+            "settings": {
+              "text": "05  Questions",
+              "level": "2",
+              "align": "left"
+            },
+            "variant": "label"
+          },
+          {
+            "id": "b12",
+            "type": "faq",
+            "settings": {
+              "variant": "accordion",
+              "title": "",
+              "items": [
+                {
+                  "question": "How soon can you start?",
+                  "answer": "I plan three projects a year, usually starting in March and September. If your date is tight, write anyway: a short sprint sometimes fits between two long ones."
+                },
+                {
+                  "question": "Do you work with early-stage teams?",
+                  "answer": "Yes, and I like it. A product sprint is built for teams with an idea and no product yet. I will tell you honestly if you do not need a designer yet."
+                },
+                {
+                  "question": "What do you need from me in the first week?",
+                  "answer": "Access to the people who use the product, the numbers you already have and one person who can say yes or no. Everything else I can find out."
+                },
+                {
+                  "question": "Do you write code?",
+                  "answer": "I prototype in the browser and read code well enough to pair with engineers. I do not ship production code, and I will not pretend to."
+                },
+                {
+                  "question": "How do you handle feedback?",
+                  "answer": "In the open and early. You see work every week, in a shared file, with a short note on what I am unsure about. Nothing is a surprise on delivery day."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

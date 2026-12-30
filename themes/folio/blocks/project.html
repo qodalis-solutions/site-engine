@@ -1,0 +1,13 @@
+<article class="fo-project">
+    <div class="fo-project-cover-wrap">
+        {{#if link}}<a class="fo-project-cover" href="{{link link}}" tabindex="-1" aria-hidden="true"><img src="{{media image}}" alt="" loading="lazy" decoding="async"></a>{{else}}<span class="fo-project-cover"><img src="{{media image}}" alt="{{media image "alt"}}" loading="lazy" decoding="async"></span>{{/if}}
+    </div>
+    <div class="fo-project-meta">
+        <div class="fo-project-head">
+            <h3 class="fo-project-title">{{#if link}}<a href="{{link link}}">{{title}}</a>{{else}}{{title}}{{/if}}</h3>
+            <p class="fo-project-line">{{line}}</p>
+            {{#if link}}<a class="fo-project-go" href="{{link link}}">{{cta}}</a>{{/if}}
+        </div>
+        {{#if facts}}<dl class="fo-facts">{{#each facts}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>{{/if}}
+    </div>
+</article>

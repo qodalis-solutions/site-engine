@@ -1,0 +1,71 @@
+{
+  "kind": "footer",
+  "name": "One line",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "b4",
+        "type": "container",
+        "settings": {
+          "direction": "row",
+          "align": "center",
+          "justify": "between",
+          "wrap": true
+        },
+        "variant": "foot-line",
+        "children": [
+          {
+            "id": "b1",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Noa Lindqvist · Gothenburg",
+              "align": "left",
+              "width": "normal"
+            },
+            "variant": "fine"
+          },
+          {
+            "id": "b2",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "left"
+            }
+          },
+          {
+            "id": "b3",
+            "type": "social",
+            "settings": {
+              "items": [
+                {
+                  "network": "instagram",
+                  "link": {
+                    "type": "url",
+                    "url": "https://instagram.example/noalindqvist"
+                  }
+                },
+                {
+                  "network": "linkedin",
+                  "link": {
+                    "type": "url",
+                    "url": "https://linkedin.example/in/noalindqvist"
+                  }
+                },
+                {
+                  "network": "github",
+                  "link": {
+                    "type": "url",
+                    "url": "https://github.example/noalindqvist"
+                  }
+                }
+              ],
+              "align": "right"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
