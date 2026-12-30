@@ -18,6 +18,7 @@
           "title": "Hello, I’m Noa.",
           "text": "Independent product designer in Gothenburg. Nine years of products, the last five on my own.",
           "image": "assets/portrait-noa.svg",
+          "imageAlt": "Noa, independent product designer",
           "primaryLabel": "Work with me",
           "primaryLink": {
             "type": "page",

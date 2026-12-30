@@ -17,7 +17,8 @@
           "eyebrow": "Case study · Fintech · 2025",
           "title": "Tideline: banking for people who avoid it",
           "text": "A savings and spending app for freelancers whose income arrives in lumps. Twelve weeks from first interview to the App Store.",
-          "image": "assets/tideline-app.svg"
+          "image": "assets/tideline-app.svg",
+          "imageAlt": "Two phone screens of a banking app on red"
         },
         "variant": "cover"
       },
@@ -124,6 +125,7 @@
             "type": "image",
             "settings": {
               "image": "assets/studio-desk.svg",
+              "imageAlt": "A desk seen from above",
               "caption": "Interview notes and a cold coffee, week two.",
               "width": "wide",
               "rounded": false
@@ -225,6 +227,7 @@
             "type": "image",
             "settings": {
               "image": "assets/case-wireframes.svg",
+              "imageAlt": "Three wireframes side by side",
               "caption": "Three of the forty wireframes we threw away.",
               "width": "wide",
               "rounded": false
@@ -303,10 +306,12 @@
                       "images": [
                         {
                           "image": "assets/case-flow.svg",
+                          "imageAlt": "A user flow diagram on black",
                           "caption": "The onboarding flow, with the one decision in lime."
                         },
                         {
                           "image": "assets/tideline-app.svg",
+                          "imageAlt": "Two phone screens of a banking app on red",
                           "caption": "Home and spending ring, as shipped."
                         }
                       ],

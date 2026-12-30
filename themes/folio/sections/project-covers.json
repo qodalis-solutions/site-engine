@@ -26,6 +26,7 @@
           "type": "folio:project",
           "settings": {
             "image": "assets/tideline-app.svg",
+            "imageAlt": "Two phone screens of a banking app on red",
             "title": "Tideline",
             "line": "A savings and spending app for freelancers whose income arrives in lumps.",
             "facts": [
@@ -58,6 +59,7 @@
           "type": "folio:project",
           "settings": {
             "image": "assets/morkbrygg-pack.svg",
+            "imageAlt": "Packaging for a coffee roaster",
             "title": "Mörkbrygg Coffee",
             "line": "Packaging and identity for a roaster that prints its beans’ origin on the front.",
             "facts": [
@@ -90,6 +92,7 @@
           "type": "folio:project",
           "settings": {
             "image": "assets/fieldnote-screens.svg",
+            "imageAlt": "A note-taking tool on a blue background",
             "title": "Fieldnote",
             "line": "A note-taking tool that keeps researchers’ quotes attached to the people who said them.",
             "facts": [

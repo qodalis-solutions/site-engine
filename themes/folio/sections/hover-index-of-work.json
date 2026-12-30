@@ -32,6 +32,7 @@
                 "title": "Linje",
                 "text": "Transport · 2023",
                 "image": "assets/linje-rail.svg",
+                "imageAlt": "A rail route drawn as bold lines on lime",
                 "linkLabel": "",
                 "link": {
                   "type": "page",
@@ -42,6 +43,7 @@
                 "title": "Söndag Poster Club",
                 "text": "Illustration · 2023",
                 "image": "assets/sondag-posters.svg",
+                "imageAlt": "Three overlapping posters",
                 "linkLabel": "",
                 "link": {
                   "type": "page",
@@ -52,6 +54,7 @@
                 "title": "Parcelwise",
                 "text": "B2B dashboard · 2022",
                 "image": "assets/parcelwise-dash.svg",
+                "imageAlt": "A dark logistics dashboard",
                 "linkLabel": "",
                 "link": {
                   "type": "page",
@@ -62,6 +65,7 @@
                 "title": "Oda Care",
                 "text": "Design system · 2022",
                 "image": "assets/oda-system.svg",
+                "imageAlt": "Components of a design system",
                 "linkLabel": "",
                 "link": {
                   "type": "page",
@@ -72,6 +76,7 @@
                 "title": "Lykta",
                 "text": "Objects and identity · 2021",
                 "image": "assets/lykta-lamp.svg",
+                "imageAlt": "A paper lamp on red",
                 "linkLabel": "",
                 "link": {
                   "type": "page",
