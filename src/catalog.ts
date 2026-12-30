@@ -552,6 +552,7 @@ const blocks: BlockDefinition[] = [
         category: 'content',
         fields: [
             menuField('menu', 'Menu', { required: true }),
+            str('label', 'Accessible name (default: the menu name)', { maxLength: 60 }),
             select('layout', 'Layout', [['bar', 'Bar (collapses to a button on a phone)'], ['vertical', 'Vertical list'], ['inline', 'Inline links']], 'bar'),
             select('align', 'Alignment', ['left', 'center', 'right'], 'left'),
         ],

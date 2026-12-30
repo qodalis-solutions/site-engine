@@ -662,6 +662,9 @@ export function validationCases(): ValidationCase[] {
     add({ name: 'menu: a menu of the site', document: mk('menu', { menu: 'MENU1' }), refs: mrefs, errors: [] });
     add({ name: 'menu: without refs the menu is not checked', document: mk('menu', { menu: 'NOPE' }), errors: [] });
     add({ name: 'menu: unknown', document: mk('menu', { menu: 'NOPE' }), refs: mrefs, errors: [e('blocks[0].settings.menu', 'unknown_menu')] });
+    add({ name: 'menu: an accessible name', document: mk('menu', { menu: 'MENU1', label: 'Sidebar' }), refs: mrefs, errors: [] });
+    add({ name: 'menu: the accessible name is at most 60 characters', document: mk('menu', { menu: 'MENU1', label: 'x'.repeat(61) }), refs: mrefs, errors: [e('blocks[0].settings.label', 'too_long')] });
+    add({ name: 'menu: the accessible name is text', document: mk('menu', { menu: 'MENU1', label: 5 }), refs: mrefs, errors: [e('blocks[0].settings.label', 'invalid_type')] });
     add({ name: 'menu: required', document: mk('menu', {}), errors: [e('blocks[0].settings.menu', 'required')] });
     add({ name: 'menu: not text', document: mk('menu', { menu: 5 }), errors: [e('blocks[0].settings.menu', 'invalid_type')] });
     add({ name: 'menu: longer than 64 characters', document: mk('menu', { menu: rep('m', 65) }), errors: [e('blocks[0].settings.menu', 'too_long')] });

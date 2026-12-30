@@ -65,10 +65,10 @@ export function menuById(ctx: RenderCtx, id: string | null): MenuItem[] | null {
  * after its menu (its `name`, else its id). A name already used on the page gets a number ("Main 2"), so no two landmarks of a page
  * share a name.
  */
-function navLabel(ctx: RenderCtx, menuId: string): string {
+function navLabel(ctx: RenderCtx, menuId: string, own = ''): string {
     const menu = Array.isArray(ctx.bundle.menus) ? ctx.bundle.menus.find((x) => isObject(x) && x.id === menuId) : undefined;
     const named = menu && typeof menu.name === 'string' && menu.name.trim() !== '' ? menu.name.trim() : menuId;
-    const base = ctx.chrome === 'header' ? 'Main' : ctx.chrome === 'footer' ? 'Footer' : named;
+    const base = own !== '' ? own : ctx.chrome === 'header' ? 'Main' : ctx.chrome === 'footer' ? 'Footer' : named;
     const n = (ctx.navNames.get(base) ?? 0) + 1;
     ctx.navNames.set(base, n);
     return esc(n === 1 ? base : `${base} ${n}`);
@@ -81,19 +81,19 @@ export type MenuLayout = 'bar' | 'vertical' | 'inline';
  * button that opens the same links; `vertical`: one list with the sub menus under their parent; `inline`: the links in a
  * row (the footer style).
  */
-export function menuHtml(ctx: RenderCtx, menuId: string, layout: MenuLayout): string {
+export function menuHtml(ctx: RenderCtx, menuId: string, layout: MenuLayout, label = ''): string {
     const items = menuById(ctx, menuId);
     if (!items) {
         return '';
     }
-    const label = navLabel(ctx, menuId);
+    const name = navLabel(ctx, menuId, label.trim());
     if (layout === 'inline') {
         const list = menuItemsHtml(ctx, items, 'footer', menuId);
-        return list ? `<nav aria-label="${label}"><ul class="qs-footer-menu">${list}</ul></nav>` : '';
+        return list ? `<nav aria-label="${name}"><ul class="qs-footer-menu">${list}</ul></nav>` : '';
     }
     if (layout === 'vertical') {
         const list = menuItemsHtml(ctx, items, 'mobile', menuId);
-        return list ? `<nav aria-label="${label}"><ul class="qs-mobile-list qs-menu-vertical">${list}</ul></nav>` : '';
+        return list ? `<nav aria-label="${name}"><ul class="qs-mobile-list qs-menu-vertical">${list}</ul></nav>` : '';
     }
     const desktop = menuItemsHtml(ctx, items, 'desktop', menuId);
     if (!desktop) {
@@ -101,8 +101,8 @@ export function menuHtml(ctx: RenderCtx, menuId: string, layout: MenuLayout): st
     }
     const mobile = menuItemsHtml(ctx, items, 'mobile', menuId);
     return (
-        `<nav class="qs-nav-desktop" aria-label="${label}"><ul class="qs-menu">${desktop}</ul></nav>` +
+        `<nav class="qs-nav-desktop" aria-label="${name}"><ul class="qs-menu">${desktop}</ul></nav>` +
         `<details class="qs-mobile"><summary><span class="qs-sr">Menu</span>${MENU_ICON}</summary>` +
-        `<nav class="qs-mobile-panel" aria-label="${label}"><ul class="qs-mobile-list">${mobile}</ul></nav></details>`
+        `<nav class="qs-mobile-panel" aria-label="${name}"><ul class="qs-mobile-list">${mobile}</ul></nav></details>`
     );
 }

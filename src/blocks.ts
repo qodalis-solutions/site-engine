@@ -721,7 +721,7 @@ const social: Renderer = (node, r, ctx, nested) => {
 };
 
 const menu: Renderer = (node, r, ctx, nested) => {
-    const html = menuHtml(ctx, r.str('menu'), r.sel('layout') as 'bar' | 'vertical' | 'inline');
+    const html = menuHtml(ctx, r.str('menu'), r.sel('layout') as 'bar' | 'vertical' | 'inline', r.str('label'));
     return html ? open('div', node, ctx, nested, [`qs-menu-${r.sel('layout')}`, `qs-ma-${r.sel('align')}`]) + html + '</div>' : '';
 };
 

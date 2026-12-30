@@ -638,7 +638,8 @@
               "settings": {
                 "menu": "MENU2",
                 "layout": "inline",
-                "align": "center"
+                "align": "center",
+                "label": "Sitemap"
               }
             },
             {
@@ -950,7 +951,7 @@
     ]
   },
   "files": {
-    "/": "404011e1dc85039e285b969ab3d2a5702274cd9e40d919abd07b8335c31590b8",
+    "/": "ee0bb34d530b5e8bf6833818fb24644bec411373982115bf7214b225c9283a0d",
     "/about": "6407dc00a7d68337dec0256640b37af95183b22e284a5c30503584f0b3312481",
     "/about/team": "c1f4d0995d1b842621b6112a3f1193c8c1960eb6a47e103f2d7a8d75607c2afe",
     "/404": "4ea0ec14f1b445dac0ce1d80af8caf0fcadeaac473894e995371b8ebbf2951ce",

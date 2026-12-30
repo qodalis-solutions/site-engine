@@ -184,3 +184,20 @@ describe('gap 6: {{#if (eq field "value")}}', () => {
         }
     });
 });
+
+
+describe('gap 7: the menu block names its navigation', () => {
+    const navs = (blocks: ReturnType<typeof block>[]): string[] => {
+        const b = makeBundle({ headerMenuId: null, footerMenuId: null }, [makePage('P1', '/', 'Home', doc(...blocks))], { menus: [{ id: 'MENU2', name: 'Links', items: [{ label: 'Home', link: { type: 'url', url: '/' } }] }] });
+        const html = buildSite(b).files.find((f) => f.path === '/')!.content as string;
+        return [...html.matchAll(/<nav[^>]*aria-label="([^"]*)"/g)].map((m) => m[1]);
+    };
+    it('uses the menu name without a label and the label with one', () => {
+        expect(navs([block('m', 'menu', { menu: 'MENU2', layout: 'vertical' })])).toEqual(['Links']);
+        expect(navs([block('m', 'menu', { menu: 'MENU2', layout: 'vertical', label: 'Sidebar' })])).toEqual(['Sidebar']);
+    });
+    it('a bar gives both of its navigations the name; a repeated label is numbered', () => {
+        const names = navs([block('a', 'menu', { menu: 'MENU2', layout: 'bar', label: 'Side' }), block('b', 'menu', { menu: 'MENU2', layout: 'vertical', label: 'Side' })]);
+        expect(names.filter((n) => n.startsWith('Side'))).toEqual(['Side', 'Side', 'Side 2']);
+    });
+});

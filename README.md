@@ -694,6 +694,8 @@ import {
   next to the media field: the field `image` has `imageAlt` (also inside list items). `""` marks a decoration. `theme check` warns `missing_alt` for a picture without one and
   fails `invalid_alt` for a value that is not text, longer than 300 characters or has control characters. `packageMediaAlt(settings, 'image')` gives the declared alt
   (`null`: none). Whoever applies the theme (the server, `scripts/preview-theme.mjs`) copies it to the media item it makes from the file.
+- **Name of a navigation.** The `menu` block has an optional field `label` (at most 60 characters): the `aria-label` of its `<nav>`; without it the menu's name is used (the header and
+  footer chrome keep "Main" and "Footer"). A name used twice on a page is numbered ("Sidebar 2"), so a sidebar that reuses the footer menu is not announced "Footer".
 - **Field types for own blocks** are those of the catalogue; `anchor` *declares* an anchor on the page (twice is `duplicate_anchor`), `anchorRef` *refers* to one: the value is
   validated as an anchor name (`invalid_anchor`), never declared, and `{{target}}` writes `#name` (`#` when empty or invalid), so a contents list writes `<a href="{{target}}">`
   (`#{{target}}` is `anchor_ref_prefix`).
