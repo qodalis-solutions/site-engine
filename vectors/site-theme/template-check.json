@@ -5874,6 +5874,630 @@
     "warnings": []
   },
   {
+    "name": "eq on a select",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "{{#if (eq tone \"a\")}}<b>{{title}}</b>{{else}}<i>x</i>{{/if}}",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "eq on a number",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "{{#if (eq count 3)}}<b>3</b>{{/if}}",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "eq with an unknown field",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "{{#if (eq nope \"a\")}}<b>x</b>{{/if}}",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "unknown_field",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "eq on a boolean",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "{{#if (eq on \"a\")}}<b>x</b>{{/if}}",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "wrong_field_type",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "eq of a number with text",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "{{#if (eq count \"3\")}}<b>x</b>{{/if}}",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "wrong_field_type",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "eq with a field on the right",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "{{#if (eq tone title)}}<b>x</b>{{/if}}",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "template_syntax",
+        "line": 1
+      },
+      {
+        "code": "template_unbalanced",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "eq inside a tag",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<p {{#if (eq tone \"a\")}}class=\"x\"{{/if}}>x</p>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "control_tag_outside_content",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
     "name": "anchorRef as the whole address",
     "fields": [
       {

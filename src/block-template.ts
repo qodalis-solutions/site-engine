@@ -24,7 +24,8 @@ export type TplNode =
     | { t: 'asset'; path: string; line: number }
     | { t: 'children'; line: number }
     | { t: 'index'; line: number }
-    | { t: 'if'; name: string; ftype: FieldType; then: TplNode[]; else: TplNode[]; line: number }
+    /** `eq`: the literal of `{{#if (eq field "value")}}` (a string or a number); absent for a plain `{{#if field}}`. */
+    | { t: 'if'; name: string; ftype: FieldType; eq?: string | number; then: TplNode[]; else: TplNode[]; line: number }
     | { t: 'each'; name: string; body: TplNode[]; line: number }
     /** Made by the compiler around an address built from template tags (its quoted value): the result is normalised when rendered. */
     | { t: 'url'; body: TplNode[]; absolute: boolean; line: number };
@@ -57,6 +58,8 @@ const PH = '\uE100';
 const CTRL = '\uE101';
 const BAD_CHARS = /[\u0000-\u0008\u000b\u000e-\u001f\u007f\uE000\uE001\uE100\uE101]/;
 const RE_IF = new RegExp(`^#if\\s+(${NAME})$`);
+// {{#if (eq field "text")}} or {{#if (eq field 12)}}: a literal on the right only; the text has no quote, backslash, < > & or control character
+const RE_IF_EQ = new RegExp(`^#if\\s+\\(\\s*eq\\s+(${NAME})\\s+(?:"([^"\\\\<>&\\u0000-\\u001f\\u007f\\uE000-\\uE1FF{}]{0,64})"|(-?\\d{1,9}(?:\\.\\d{1,6})?))\\s*\\)$`);
 const RE_EACH = new RegExp(`^#each\\s+(${NAME})$`);
 const RE_HELPER = new RegExp(`^(md|link|media)\\s+(${NAME})$`);
 const RE_ALT = new RegExp(`^media\\s+(${NAME})\\s+"alt"$`);
@@ -131,6 +134,14 @@ export function parseTemplate(source: string): { nodes: TplNode[]; errors: TplIs
             push({ t: 'index', line: tagLine });
         } else if ((m = RE_IF.exec(body))) {
             const node: TplNode = { t: 'if', name: m[1], ftype: 'string', then: [], else: [], line: tagLine };
+            push(node);
+            if (stack.length > MAX_NESTING) {
+                err('template_too_deep', `Blocks nest at most ${MAX_NESTING} levels.`, start);
+                continue;
+            }
+            stack.push({ kind: 'if', list: node.then, node, inElse: false, open: tagLine });
+        } else if ((m = RE_IF_EQ.exec(body))) {
+            const node: TplNode = { t: 'if', name: m[1], ftype: 'string', eq: m[2] !== undefined ? m[2] : Number(m[3]), then: [], else: [], line: tagLine };
             push(node);
             if (stack.length > MAX_NESTING) {
                 err('template_too_deep', `Blocks nest at most ${MAX_NESTING} levels.`, start);
@@ -251,6 +262,16 @@ function checkFields(nodes: TplNode[], fields: Field[], inEach: boolean, o: Comp
                     out.errors.push({ code: 'unknown_field', message: `The block has no field "${node.name}"${inEach ? ' in the rows of this list' : ''}.`, line: node.line });
                 } else {
                     node.ftype = f.type;
+                    if (node.eq !== undefined) {
+                        const textual = f.type === 'select' || f.type === 'string' || f.type === 'text';
+                        if (!(textual || f.type === 'number')) {
+                            out.errors.push({ code: 'wrong_field_type', message: `(eq ${node.name} ...) compares a field of type select, string, text or number, but ${node.name} is ${f.type}.`, line: node.line });
+                        } else if (typeof node.eq === 'number' && !(f.type === 'number' || f.type === 'select')) {
+                            out.errors.push({ code: 'wrong_field_type', message: `(eq ${node.name} ${node.eq}) compares a number with a ${f.type} field: write the value in quotes.`, line: node.line });
+                        } else if (typeof node.eq === 'string' && f.type === 'number') {
+                            out.errors.push({ code: 'wrong_field_type', message: `(eq ${node.name} "${node.eq}") compares text with a number field: write the number without quotes.`, line: node.line });
+                        }
+                    }
                 }
                 checkFields(node.then, fields, inEach, o, out);
                 checkFields(node.else, fields, inEach, o, out);
@@ -1139,6 +1160,15 @@ function climbs(address: string): boolean {
     return path.split(/[/\\]/).includes('..');
 }
 
+function equals(r: Reader, name: string, ftype: FieldType, literal: string | number): boolean {
+    const v = r.value(name);
+    if (ftype === 'number') {
+        return typeof v === 'number' && v === literal;
+    }
+    const text = ftype === 'select' ? r.sel(name) : typeof v === 'string' ? v : '';
+    return text === String(literal);
+}
+
 function truthy(r: Reader, name: string, ftype: FieldType, env: TemplateEnv): boolean {
     const v = r.value(name);
     switch (ftype) {
@@ -1222,7 +1252,7 @@ function renderNodes(nodes: TplNode[], r: Reader, env: TemplateEnv, st: RenderSt
                 break;
             }
             case 'if':
-                out += renderNodes(truthy(r, node.name, node.ftype, env) ? node.then : node.else, r, env, st, index, top);
+                out += renderNodes((node.eq !== undefined ? equals(r, node.name, node.ftype, node.eq) : truthy(r, node.name, node.ftype, env)) ? node.then : node.else, r, env, st, index, top);
                 break;
             case 'each': {
                 const rows = r.list(node.name);

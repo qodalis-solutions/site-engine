@@ -144,3 +144,43 @@ describe('gap 4: the field type anchorRef refers to an anchor and never declares
         expect(catalogFor(null, [pack]).blocks.find((b) => b.type === 'shop:toc')?.fields[0].type).toBe('anchorRef');
     });
 });
+
+describe('gap 6: {{#if (eq field "value")}}', () => {
+    const fields: Field[] = [
+        { name: 'tone', label: 'Tone', type: 'select', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }], default: 'a' },
+        { name: 'title', label: 'Title', type: 'string' },
+        { name: 'count', label: 'Count', type: 'number' },
+        { name: 'on', label: 'On', type: 'boolean' },
+    ];
+    const env = { link: () => null, media: () => null, markdown: (t: string) => t, asset: () => null, children: () => '' };
+    const run = (tpl: string, values: Record<string, unknown>): string => {
+        const c = compileTemplate(tpl, { fields, container: false });
+        expect(c.errors).toEqual([]);
+        return renderTemplate(c.template!, new Reader(values, fields, '', false), env);
+    };
+    const codes = (tpl: string): string[] => compileTemplate(tpl, { fields, container: false }).errors.map((e) => e.code);
+    it('shows only the branch that matches', () => {
+        const t = '{{#if (eq tone "a")}}<p>A</p>{{else}}<p>other</p>{{/if}}';
+        expect(run(t, { tone: 'a' })).toBe('<p>A</p>');
+        expect(run(t, { tone: 'b' })).toBe('<p>other</p>');
+        expect(run(t, {})).toBe('<p>A</p>'); // the default
+        expect(run('{{#if (eq title "x y")}}<i>1</i>{{/if}}', { title: 'x y' })).toBe('<i>1</i>');
+        expect(run('{{#if (eq title "x y")}}<i>1</i>{{/if}}', { title: 'x' })).toBe('');
+        expect(run('{{#if (eq count 3)}}<i>3</i>{{else}}<i>no</i>{{/if}}', { count: 3 })).toBe('<i>3</i>');
+        expect(run('{{#if (eq count 3)}}<i>3</i>{{else}}<i>no</i>{{/if}}', { count: 4 })).toBe('<i>no</i>');
+        expect(run('{{#if (eq count 2.5)}}<i>y</i>{{/if}}', { count: 2.5 })).toBe('<i>y</i>');
+    });
+    it('is checked by the branch rules of {{#if}}', () => {
+        expect(codes('<p {{#if (eq tone "a")}}class="x"{{/if}}>x</p>')).toContain('control_tag_outside_content');
+        expect(codes('{{#if (eq tone "a")}}<div>{{/if}}')).toContain('unbalanced_element');
+        expect(codes('{{#if (eq nope "a")}}<p>x</p>{{/if}}')).toEqual(['unknown_field']);
+    });
+    it('compares a literal on the right only, with matching types', () => {
+        expect(codes('{{#if (eq on "a")}}<p>x</p>{{/if}}')).toEqual(['wrong_field_type']);
+        expect(codes('{{#if (eq count "3")}}<p>x</p>{{/if}}')).toEqual(['wrong_field_type']);
+        expect(codes('{{#if (eq title 3)}}<p>x</p>{{/if}}')).toEqual(['wrong_field_type']);
+        for (const bad of ['(eq "a" tone)', '(eq tone tone)', '(eq tone "a" "b")', '(eq tone "a" + "b")', '(ne tone "a")', '(eq tone "a\\"b")', '(eq tone "<b>")', '(eq tone "a&b")', '(eq tone)', '(and on on)']) {
+            expect(codes(`{{#if ${bad}}}<p>x</p>{{/if}}`), bad).toContain('template_syntax');
+        }
+    });
+});

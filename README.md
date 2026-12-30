@@ -701,9 +701,15 @@ import {
 ### Template language (own blocks)
 
 `{{field}}` (escaped), `{{md f}}`, `{{link f}}`, `{{media f}}`, `{{media f "alt"}}`, `{{asset "assets/x.svg"}}`, `{{children}}`,
-`{{#if f}}...{{else}}...{{/if}}`, `{{#each list}}...{{/each}}`, `{{@index}}` (0-based). Nothing else: no `{{{raw}}}`, no expressions,
+`{{#if f}}...{{else}}...{{/if}}`, `{{#if (eq f "text")}}...{{else}}...{{/if}}` (or a number: `(eq f 3)`), `{{#each list}}...{{/each}}`, `{{@index}}` (0-based). Nothing else: no `{{{raw}}}`, no expressions,
 no partials. Inside `{{#each}}` only the fields of the row are visible; `{{children}}` is not allowed there. The engine writes
 `<div class="qs-b qs-x-<id>-<name> ..." data-block-id>` around the template's output, so the editor markers and block styles work whatever the template is.
+
+**Equality.** `{{#if (eq field "value")}}` is true when a `select`, `string` or `text` field equals the literal (a `select` that is unset uses its default), or when a `number` field equals a number
+literal (`(eq count 3)`, `(eq ratio 2.5)`). Only a literal on the right, in quotes for text, bare for a number; no other helper, no expression, no field on the right, no `ne`/`and`/`or`
+(`template_syntax`). The text holds no `"`, `\`, `<`, `>`, `&` or control character and at most 64 characters. A boolean, list, link or media field, text compared with a number field or a number
+with a string field is `wrong_field_type`. It stands where `{{#if}}` stands and each branch is checked on its own, so use it to write only the variant a select chose instead of
+writing every variant and hiding them with CSS.
 
 **Where a tag may stand (the template is checked per run).**
 - `{{#if}}`, `{{#each}}`, `{{else}}` and their closers stand **only in element content** (the data state): never inside a tag, an attribute name or value, a
