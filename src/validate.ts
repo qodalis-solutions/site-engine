@@ -1,6 +1,6 @@
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
-import type { BlockDefinition, Catalog, Field, Refs, ValidationError } from './types';
+import type { BlockDefinition, Catalog, CollectionInfo, Field, PageContext, Refs, ValidationError } from './types';
 import { codePointLength, isObject, toSet, utf8Bytes } from './util';
 
 const ID_PATTERN = /^[A-Za-z0-9_-]{1,32}$/;
@@ -15,7 +15,17 @@ interface Ctx {
     media?: Set<string>;
     forms?: Set<string>;
     pages?: Set<string>;
+    collections?: Record<string, CollectionInfo>;
+    itemPages?: Record<string, string>;
+    page: PageContext;
+    def: BlockDefinition | null;
+    settings: Record<string, unknown> | null;
+    pagedSeen: boolean;
 }
+
+const COLLECTION_ID = /^[a-z][a-z0-9-]{0,31}\/[a-z0-9][a-z0-9-]{0,63}$/;
+const FIELD_NAME = /^[A-Za-z][A-Za-z0-9_]{0,63}$/;
+const has = (o: object, k: string): boolean => Object.prototype.hasOwnProperty.call(o, k);
 
 /** The value counts as absent: undefined, null or the empty string. */
 function isEmpty(v: unknown): boolean {
@@ -30,17 +40,31 @@ function add(ctx: Ctx, path: string, code: string, message: string, blockId?: st
     ctx.errors.push(e);
 }
 
-export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs): ValidationError[] {
+/**
+ * Validates a document. `refs` switches the `unknown_*` checks on (a kind missing from it is an empty list); `page`
+ * is the page that holds the document (absent: an ordinary page); when it is given its own errors (`kind`,
+ * `itemCollection`) come first.
+ */
+export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs, page?: PageContext): ValidationError[] {
     const ctx: Ctx = {
         catalog: new Map(catalog.blocks.map((b) => [b.type, b])),
         errors: [],
         ids: new Set(),
         anchors: new Set(),
+        page: page ?? {},
+        def: null,
+        settings: null,
+        pagedSeen: false,
     };
     if (refs) {
+        ctx.collections = isObject(refs.collections) ? refs.collections : {};
+        ctx.itemPages = isObject(refs.itemPages) ? refs.itemPages : undefined;
         ctx.media = toSet(refs.mediaIds);
         ctx.forms = toSet(refs.formIds);
         ctx.pages = toSet(refs.pageIds);
+    }
+    if (page) {
+        validatePage(ctx, page);
     }
     if (!isObject(doc)) {
         add(ctx, '', 'invalid_document', 'The document must be an object.');
@@ -63,6 +87,30 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs): V
     }
     doc.blocks.forEach((b, i) => validateBlock(ctx, b, `blocks[${i}]`, 1, null));
     return ctx.errors;
+}
+
+function validatePage(ctx: Ctx, page: PageContext): void {
+    const raw = page as Record<string, unknown>;
+    if (raw.kind !== undefined && raw.kind !== null && raw.kind !== 'page' && raw.kind !== 'item') {
+        add(ctx, 'kind', 'invalid_option', 'A page is a page or an item page.');
+        return;
+    }
+    if (raw.kind !== 'item') {
+        return;
+    }
+    const c = raw.itemCollection;
+    if (c === undefined || c === null || c === '') {
+        add(ctx, 'itemCollection', 'required', 'An item page needs a collection.');
+    } else if (typeof c !== 'string') {
+        add(ctx, 'itemCollection', 'invalid_type', 'The collection must be text.');
+    } else if (!COLLECTION_ID.test(c) || (ctx.collections && !has(ctx.collections, c))) {
+        add(ctx, 'itemCollection', 'unknown_collection', 'The collection does not exist.');
+    } else if (ctx.collections) {
+        const k = ctx.collections[c].keyField;
+        if (typeof k !== 'string' || k === '') {
+            add(ctx, 'itemCollection', 'not_an_item_collection', 'The collection has no key field, so it cannot have item pages.');
+        }
+    }
 }
 
 function countBlocks(blocks: unknown[]): number {
@@ -103,6 +151,9 @@ function validateBlock(
         add(ctx, `${path}.type`, 'unknown_block', 'Unknown block type.', blockId);
         return;
     }
+    if (def.itemPageOnly && ctx.page.kind !== 'item') {
+        add(ctx, `${path}.type`, 'item_block_outside_item_page', `A ${def.type} block belongs on an item page.`, blockId);
+    }
     if (parent) {
         const allowed = parent.allowedChildren
             ? parent.allowedChildren.includes(def.type)
@@ -127,9 +178,16 @@ function validateBlock(
     if (!isObject(node.settings)) {
         add(ctx, `${path}.settings`, 'invalid_document', 'A block must have settings (an object).', blockId);
     } else {
+        ctx.def = def;
+        ctx.settings = node.settings;
         for (const field of def.fields) {
             validateField(ctx, field, node.settings[field.name], `${path}.settings.${field.name}`, blockId);
         }
+        if (def.type === 'data-list') {
+            checkDataList(ctx, node.settings, `${path}.settings`, blockId);
+        }
+        ctx.def = null;
+        ctx.settings = null;
     }
 
     if (node.children !== undefined) {
@@ -149,9 +207,50 @@ function validateBlock(
     }
 }
 
+function checkDataList(ctx: Ctx, settings: Record<string, unknown>, path: string, blockId?: string): void {
+    if (settings.paged === true) {
+        if (ctx.pagedSeen) {
+            add(ctx, `${path}.paged`, 'multiple_paged_lists', 'A page can have only one paged list.', blockId);
+        }
+        ctx.pagedSeen = true;
+    }
+    const link = settings.itemPage;
+    if (settings.linkTo === 'item' && ctx.itemPages && isObject(link) && link.type === 'page' && typeof link.pageId === 'string' && link.pageId !== '') {
+        const known = !ctx.pages || ctx.pages.has(link.pageId);
+        if (known && (!has(ctx.itemPages, link.pageId) || ctx.itemPages[link.pageId] !== settings.collection)) {
+            add(ctx, `${path}.itemPage.pageId`, 'not_an_item_collection', 'The linked page is not an item page of this collection.', blockId);
+        }
+    }
+}
+
+/** The collection a `datafield` reads from, or null when it cannot be told (nothing to check against then). */
+function fieldCollection(ctx: Ctx, field: Field): string | null {
+    if (field.collectionFrom) {
+        const v = ctx.settings && has(ctx.settings, field.collectionFrom) ? ctx.settings[field.collectionFrom] : null;
+        return typeof v === 'string' ? v : null;
+    }
+    const c = ctx.page.kind === 'item' ? ctx.page.itemCollection : null;
+    return typeof c === 'string' ? c : null;
+}
+
+function isRequired(ctx: Ctx, field: Field): boolean {
+    if (field.required) {
+        return true;
+    }
+    const w = field.requiredWhen;
+    if (!w || !ctx.settings || !ctx.def) {
+        return false;
+    }
+    let v = has(ctx.settings, w.field) ? ctx.settings[w.field] : undefined;
+    if (isEmpty(v)) {
+        v = ctx.def.fields.find((f) => f.name === w.field)?.default;
+    }
+    return typeof v === 'string' && w.values.includes(v);
+}
+
 function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blockId?: string): void {
     if (isEmpty(value) || (field.type === 'list' && Array.isArray(value) && value.length === 0)) {
-        if (field.required) {
+        if (isRequired(ctx, field)) {
             add(ctx, path, 'required', `${field.label} is required.`, blockId);
         }
         return;
@@ -228,6 +327,33 @@ function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blo
                     `${field.label} does not exist.`,
                     blockId,
                 );
+            }
+            return;
+        }
+        case 'collection': {
+            if (typeof value !== 'string') {
+                add(ctx, path, 'invalid_type', `${field.label} must be text.`, blockId);
+            } else if (!COLLECTION_ID.test(value) || (ctx.collections && !has(ctx.collections, value))) {
+                add(ctx, path, 'unknown_collection', `${field.label} does not exist.`, blockId);
+            }
+            return;
+        }
+        case 'datafield': {
+            if (typeof value !== 'string') {
+                add(ctx, path, 'invalid_type', `${field.label} must be text.`, blockId);
+                return;
+            }
+            if (!FIELD_NAME.test(value)) {
+                add(ctx, path, 'unknown_field', `${field.label} is not a field name.`, blockId);
+                return;
+            }
+            const id = fieldCollection(ctx, field);
+            const info = id !== null && ctx.collections && has(ctx.collections, id) ? ctx.collections[id] : null;
+            if (info) {
+                const f = (Array.isArray(info.fields) ? info.fields : []).find((x) => isObject(x) && x.name === value);
+                if (!f || (field.fieldTypes && !field.fieldTypes.includes(f.type))) {
+                    add(ctx, path, 'unknown_field', `${field.label} is not a usable field of the collection.`, blockId);
+                }
             }
             return;
         }

@@ -406,7 +406,7 @@ describe('a snapshot per block', () => {
         });
     walk(allBlocksDocument().blocks);
 
-    for (const def of catalog.blocks) {
+    for (const def of catalog.blocks.filter((b) => !b.type.startsWith('data-'))) {
         it(def.type, () => {
             const node = seen.get(def.type)!;
             const bundle = makeBundle({}, [makePage('P1', '/', 'Home', doc(JSON.parse(JSON.stringify(node)))), makePage('P2', '/about', 'About', doc())], { media: MEDIA, forms: [FORM] });

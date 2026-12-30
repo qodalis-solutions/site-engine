@@ -25,6 +25,8 @@ export type FieldType =
     | 'media'
     | 'link'
     | 'form'
+    | 'collection'
+    | 'datafield'
     | 'list';
 
 export interface Field {
@@ -43,6 +45,24 @@ export interface Field {
     maxItems?: number;
     /** `list`: the field shown as the row title. */
     itemLabel?: string;
+    /** `datafield`: the name of the field of the same block that holds the collection; absent: the collection of the item page. */
+    collectionFrom?: string;
+    /** `datafield`: only fields of these collection field types are accepted. */
+    fieldTypes?: CollectionFieldType[];
+    /** The field is required when the select `field` of the same block has one of `values` (its default counts when it is absent). */
+    requiredWhen?: { field: string; values: string[] };
+}
+
+export type CollectionFieldType = 'text' | 'longtext' | 'markdown' | 'number' | 'boolean' | 'date' | 'url' | 'image' | 'list';
+
+/** One row of a collection. */
+export type DataRow = Record<string, string | number | boolean | string[] | null>;
+
+export interface CollectionInfo {
+    label?: string;
+    /** The field that identifies a row in an item page address; null or absent: no item pages. */
+    keyField?: string | null;
+    fields: Array<{ name: string; label?: string; type: CollectionFieldType }>;
 }
 
 export type BlockCategory = 'layout' | 'content' | 'media' | 'marketing' | 'form';
@@ -56,6 +76,8 @@ export interface BlockDefinition {
     /** Block types; absent = any non-section block. */
     allowedChildren?: string[];
     fields: Field[];
+    /** Only valid on an item page. */
+    itemPageOnly?: boolean;
 }
 
 export interface Catalog {
@@ -76,6 +98,17 @@ export interface Refs {
     mediaIds: Iterable<string>;
     formIds: Iterable<string>;
     pageIds: Iterable<string>;
+    /** Collection id (`<source>/<collection>`) → what the site may use. A missing object means no collection is known. */
+    collections?: Record<string, CollectionInfo>;
+    /** Page id → the collection of that item page; only for the `not_an_item_collection` check of a list's item page. */
+    itemPages?: Record<string, string>;
+}
+
+/** What the validator needs to know about the page that holds the document. */
+export interface PageContext {
+    /** `page` (default) or `item`. */
+    kind?: 'page' | 'item';
+    itemCollection?: string | null;
 }
 
 export type FontKey =
@@ -173,6 +206,9 @@ export interface BundlePage {
     };
     inSitemap: boolean;
     updatedAt: string;
+    /** `page` (default) or `item`: an item page is served once per row of `itemCollection`, at `<path>/<key>`. */
+    kind?: 'page' | 'item';
+    itemCollection?: string | null;
 }
 
 export interface SiteBundle {
@@ -202,6 +238,8 @@ export interface SiteBundle {
     menus: Array<{ id: string; items: MenuItem[] }>;
     forms: BundleForm[];
     media: Record<string, BundleMedia>;
+    /** The collections the site may use, by id (`<source>/<collection>`), with their public fields. */
+    collections?: Record<string, CollectionInfo>;
 }
 
 export interface SiteFile {

@@ -65,6 +65,13 @@ const list = (name: string, label: string, itemFields: Field[], itemLabel: strin
     ...extra,
 });
 
+const datafield = (name: string, label: string, extra: Partial<Field> = {}): Field => ({
+    name,
+    label,
+    type: 'datafield',
+    ...extra,
+});
+
 const columnCount = (name: string, def: string, values: string[]): Field =>
     select(name, 'Columns', values, def);
 
@@ -315,6 +322,67 @@ const blocks: BlockDefinition[] = [
             select('level', 'Level', [['2', 'Heading 2'], ['3', 'Heading 3'], ['4', 'Heading 4']], '2'),
             select('align', 'Alignment', ['left', 'center'], 'left'),
             anchor('anchor', 'Anchor'),
+        ],
+    },
+    {
+        type: 'data-list',
+        title: 'Data list',
+        category: 'content',
+        fields: [
+            { name: 'collection', label: 'Collection', type: 'collection', required: true },
+            select('layout', 'Layout', ['cards', 'list', 'table'], 'cards'),
+            datafield('titleField', 'Title field', {
+                collectionFrom: 'collection',
+                fieldTypes: ['text', 'number', 'date'],
+                requiredWhen: { field: 'layout', values: ['cards', 'list'] },
+            }),
+            datafield('textField', 'Text field', { collectionFrom: 'collection', fieldTypes: ['text', 'longtext', 'markdown'] }),
+            datafield('imageField', 'Image field', { collectionFrom: 'collection', fieldTypes: ['image'] }),
+            datafield('dateField', 'Date field', { collectionFrom: 'collection', fieldTypes: ['date'] }),
+            list(
+                'columns',
+                'Table columns',
+                [datafield('field', 'Field', { collectionFrom: 'collection', required: true }), str('label', 'Label', { required: true, maxLength: 60 })],
+                'label',
+                { maxItems: 8, requiredWhen: { field: 'layout', values: ['table'] } },
+            ),
+            select('linkTo', 'Link rows to', [['none', 'Nothing'], ['item', 'An item page'], ['field', 'A link field']], 'none'),
+            link('itemPage', 'Item page', { requiredWhen: { field: 'linkTo', values: ['item'] } }),
+            datafield('linkField', 'Link field', { collectionFrom: 'collection', fieldTypes: ['url'], requiredWhen: { field: 'linkTo', values: ['field'] } }),
+            list(
+                'filters',
+                'Filters',
+                [
+                    datafield('field', 'Field', { collectionFrom: 'collection', required: true }),
+                    select('op', 'Operator', [['eq', 'Equals'], ['ne', 'Does not equal'], ['contains', 'Contains'], ['gt', 'Greater than'], ['lt', 'Less than'], ['empty', 'Is empty'], ['notEmpty', 'Is not empty']], 'eq'),
+                    str('value', 'Value', { maxLength: 200 }),
+                ],
+                'field',
+                { maxItems: 5 },
+            ),
+            datafield('sortField', 'Sort by', { collectionFrom: 'collection' }),
+            select('sortDir', 'Sort direction', [['asc', 'Ascending'], ['desc', 'Descending']], 'asc'),
+            { name: 'size', label: 'Rows per page', type: 'number', min: 1, max: 50, default: 10 },
+            bool('paged', 'Split into pages'),
+            str('heading', 'Heading'),
+            str('emptyText', 'Text when there are no rows', { maxLength: 200 }),
+        ],
+    },
+    {
+        type: 'data-text',
+        title: 'Data text',
+        category: 'content',
+        itemPageOnly: true,
+        fields: [datafield('field', 'Field', { fieldTypes: ['longtext', 'markdown'], required: true })],
+    },
+    {
+        type: 'data-image',
+        title: 'Data image',
+        category: 'media',
+        itemPageOnly: true,
+        fields: [
+            datafield('field', 'Image field', { fieldTypes: ['image'], required: true }),
+            datafield('altField', 'Alternative text field', { fieldTypes: ['text', 'longtext'] }),
         ],
     },
     {

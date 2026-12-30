@@ -9,10 +9,11 @@ describe('catalog', () => {
         expect(JSON.parse(readFileSync(file, 'utf8'))).toEqual(JSON.parse(JSON.stringify(catalog)));
     });
 
-    it('has the 18 blocks of the design', () => {
+    it('has the 18 blocks of the design and the 3 data blocks', () => {
         expect(catalog.blocks.map((b) => b.type)).toEqual([
             'section', 'columns', 'spacer', 'hero', 'richText', 'image', 'gallery', 'video', 'cards', 'features',
-            'cta', 'pricing', 'faq', 'testimonials', 'logos', 'stats', 'heading', 'form',
+            'cta', 'pricing', 'faq', 'testimonials', 'logos', 'stats', 'heading',
+            'data-list', 'data-text', 'data-image', 'form',
         ]);
         expect(catalog.blocks.filter((b) => b.container).map((b) => b.type)).toEqual(['section', 'columns']);
     });
@@ -58,8 +59,11 @@ describe('templates and newBlock', () => {
                 if (f.required && f.type === 'markdown') block.settings[f.name] = 'x';
                 if (f.required && f.type === 'media') block.settings[f.name] = 'M1';
                 if (f.required && f.type === 'form') block.settings[f.name] = 'F1';
+                if (f.required && f.type === 'collection') block.settings[f.name] = 'content/articles';
+                if ((f.required || f.requiredWhen) && f.type === 'datafield') block.settings[f.name] = 'title';
             }
-            expect(validateDocument({ version: 1, blocks: [block] }, catalog), def.type).toEqual([]);
+            const page = def.itemPageOnly ? { kind: 'item' as const, itemCollection: 'content/articles' } : undefined;
+            expect(validateDocument({ version: 1, blocks: [block] }, catalog, undefined, page), def.type).toEqual([]);
         }
     });
 });

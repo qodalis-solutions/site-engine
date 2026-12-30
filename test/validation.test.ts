@@ -25,7 +25,7 @@ describe('vectors/validation.json', () => {
         for (const code of [
             'invalid_document', 'unknown_block', 'duplicate_id', 'invalid_id', 'not_container', 'child_not_allowed',
             'too_deep', 'too_many_blocks', 'required', 'invalid_type', 'too_long', 'out_of_range', 'invalid_option',
-            'invalid_link', 'too_many_items', 'unknown_media', 'unknown_form', 'unknown_page', 'invalid_anchor', 'duplicate_anchor',
+            'invalid_link', 'too_many_items', 'unknown_media', 'unknown_form', 'unknown_page', 'invalid_anchor', 'duplicate_anchor', 'unknown_collection', 'unknown_field', 'multiple_paged_lists', 'item_block_outside_item_page', 'not_an_item_collection',
         ]) {
             expect(codes.has(code), code).toBe(true);
         }
@@ -39,7 +39,7 @@ describe('vectors/validation.json', () => {
         }));
         visit(catalog);
         vectors.forEach((v) => v.catalog && visit(v.catalog));
-        expect([...used].sort()).toEqual(['anchor', 'boolean', 'form', 'link', 'list', 'markdown', 'media', 'number', 'select', 'string', 'text']);
+        expect([...used].sort()).toEqual(['anchor', 'boolean', 'collection', 'datafield', 'form', 'link', 'list', 'markdown', 'media', 'number', 'select', 'string', 'text']);
     });
 
     it('has a valid case for each template', () => {
@@ -50,7 +50,7 @@ describe('vectors/validation.json', () => {
 
     for (const v of vectors) {
         it(v.name, () => {
-            const errors = validateDocument(v.document, v.catalog ?? catalog, v.refs).map((e) => ({ path: e.path, code: e.code }));
+            const errors = validateDocument(v.document, v.catalog ?? catalog, v.refs, v.page).map((e) => ({ path: e.path, code: e.code }));
             expect(errors).toEqual(v.errors);
         });
     }
@@ -87,7 +87,7 @@ describe('validateDocument', () => {
                 walk((b.children ?? []) as never);
             });
         walk(allBlocksDocument().blocks);
-        expect([...types].sort()).toEqual(catalog.blocks.map((b) => b.type).sort());
+        expect([...types].sort()).toEqual(catalog.blocks.map((b) => b.type).filter((t) => !t.startsWith('data-')).sort());
         expect(validateDocument(allBlocksDocument(), catalog, ALL_BLOCKS_REFS)).toEqual([]);
     });
 });

@@ -1,13 +1,21 @@
 // The cases of vectors/validation.json. The expected errors are written by hand (path and code, in the order
 // the README states); the tests check that the engine agrees.
 import { templates } from '../src/templates';
-import type { BlockNode, Catalog } from '../src/types';
+import type { BlockNode, Catalog, CollectionInfo, PageContext } from '../src/types';
 import { ALL_BLOCKS_REFS, allBlocksDocument, block, doc, page, url } from './fixtures';
 
 export interface ValidationCase {
     name: string;
     document: unknown;
-    refs?: { mediaIds: string[]; formIds: string[]; pageIds: string[] };
+    refs?: {
+        mediaIds: string[];
+        formIds: string[];
+        pageIds: string[];
+        collections?: Record<string, CollectionInfo>;
+        itemPages?: Record<string, string>;
+    };
+    /** The page that holds the document; its own errors (`kind`, `itemCollection`) come first. */
+    page?: PageContext;
     /** Present only for cases that need fields the standard catalogue does not use (number, required lists...). */
     catalog?: Catalog;
     errors: Array<{ path: string; code: string }>;
@@ -432,6 +440,121 @@ export function validationCases(): ValidationCase[] {
         document: { version: 1, blocks: [...Array.from({ length: 299 }, (_, i) => block(`s${i}`, 'spacer')), null] },
         errors: [e('blocks[299]', 'invalid_document')],
     });
+
+
+    // dynamic data (phase 3)
+    const ARTICLES: CollectionInfo = {
+        keyField: 'slug',
+        fields: [
+            { name: 'title', type: 'text' },
+            { name: 'slug', type: 'text' },
+            { name: 'excerpt', type: 'longtext' },
+            { name: 'body', type: 'markdown' },
+            { name: 'cover', type: 'image' },
+            { name: 'publishedAt', type: 'date' },
+            { name: 'tags', type: 'list' },
+            { name: 'views', type: 'number' },
+            { name: 'link', type: 'url' },
+        ],
+    };
+    const NOKEY: CollectionInfo = { keyField: null, fields: [{ name: 'name', type: 'text' }] };
+    const dataRefs = (extra: Partial<NonNullable<ValidationCase['refs']>> = {}) => ({
+        mediaIds: [],
+        formIds: [],
+        pageIds: ['P1', 'P2'],
+        collections: { 'content/articles': ARTICLES, 'datasets/people': NOKEY },
+        itemPages: { P2: 'content/articles' },
+        ...extra,
+    });
+    const dl = (id: string, settings: Record<string, unknown> = {}) =>
+        block(id, 'data-list', { collection: 'content/articles', titleField: 'title', ...settings });
+    const d = (name: string, document: unknown, errors: ValidationCase['errors'], extra: Partial<ValidationCase> = {}) =>
+        add({ name: `data: ${name}`, document, errors, ...extra });
+    const withRefs = { refs: dataRefs() };
+    const itemPage: PageContext = { kind: 'item', itemCollection: 'content/articles' };
+
+    d('a valid data list', doc(dl('a')), [], withRefs);
+    d('a full data list', doc(dl('a', { layout: 'cards', textField: 'excerpt', imageField: 'cover', dateField: 'publishedAt', linkTo: 'item', itemPage: page('P2'), sortField: 'publishedAt', sortDir: 'desc', size: 12, paged: true, heading: 'News', emptyText: 'Nothing yet', filters: [{ field: 'tags', op: 'contains', value: 'news' }, { field: 'title', op: 'notEmpty' }] })), [], withRefs);
+    d('without refs the names are only checked for form', doc(dl('a', { collection: 'other/thing', titleField: 'whatever' })), []);
+    d('collection missing', doc(block('a', 'data-list', { titleField: 'title' })), [e('blocks[0].settings.collection', 'required')]);
+    d('collection given a number', doc(dl('a', { collection: 5 })), [e('blocks[0].settings.collection', 'invalid_type')]);
+    d('collection is not of the form source/collection', doc(dl('a', { collection: 'articles' })), [e('blocks[0].settings.collection', 'unknown_collection')]);
+    d('collection with capitals is not a collection id', doc(dl('a', { collection: 'Content/articles' })), [e('blocks[0].settings.collection', 'unknown_collection')]);
+    d('collection that refs do not know', doc(dl('a', { collection: 'content/pages' })), [e('blocks[0].settings.collection', 'unknown_collection')], withRefs);
+    d('refs without collections know no collection', doc(dl('a')), [e('blocks[0].settings.collection', 'unknown_collection')], { refs: { mediaIds: [], formIds: [], pageIds: [] } });
+    d('an unknown collection does not make its fields unknown too', doc(dl('a', { collection: 'content/pages', textField: 'nope' })), [e('blocks[0].settings.collection', 'unknown_collection')], withRefs);
+    d('a field that is not in the collection', doc(dl('a', { titleField: 'headline' })), [e('blocks[0].settings.titleField', 'unknown_field')], withRefs);
+    d('a field of a type the setting does not take (image as title)', doc(dl('a', { titleField: 'cover' })), [e('blocks[0].settings.titleField', 'unknown_field')], withRefs);
+    d('a field with a bad name is unknown even without refs', doc(dl('a', { titleField: 'my title' })), [e('blocks[0].settings.titleField', 'unknown_field')]);
+    d('a field given a number', doc(dl('a', { titleField: 3 })), [e('blocks[0].settings.titleField', 'invalid_type')]);
+    d('textField must be text, longtext or markdown', doc(dl('a', { textField: 'views' })), [e('blocks[0].settings.textField', 'unknown_field')], withRefs);
+    d('imageField must be an image', doc(dl('a', { imageField: 'title' })), [e('blocks[0].settings.imageField', 'unknown_field')], withRefs);
+    d('dateField must be a date', doc(dl('a', { dateField: 'title' })), [e('blocks[0].settings.dateField', 'unknown_field')], withRefs);
+    d('titleField is required for cards (the default layout)', doc(block('a', 'data-list', { collection: 'content/articles' })), [e('blocks[0].settings.titleField', 'required')], withRefs);
+    d('titleField is required for list', doc(block('a', 'data-list', { collection: 'content/articles', layout: 'list' })), [e('blocks[0].settings.titleField', 'required')], withRefs);
+    d('titleField is not required for table, columns are', doc(block('a', 'data-list', { collection: 'content/articles', layout: 'table' })), [e('blocks[0].settings.columns', 'required')], withRefs);
+    d('a table with columns', doc(block('a', 'data-list', { collection: 'content/articles', layout: 'table', columns: [{ field: 'title', label: 'Title' }, { field: 'tags', label: 'Tags' }] })), [], withRefs);
+    d('a table column with an unknown field and no label', doc(block('a', 'data-list', { collection: 'content/articles', layout: 'table', columns: [{ field: 'nope', label: 'X' }, { field: 'title' }] })), [e('blocks[0].settings.columns[0].field', 'unknown_field'), e('blocks[0].settings.columns[1].label', 'required')], withRefs);
+    d('more than 8 columns', doc(block('a', 'data-list', { collection: 'content/articles', layout: 'table', columns: Array.from({ length: 9 }, () => ({ field: 'title', label: 'T' })) })), [e('blocks[0].settings.columns', 'too_many_items')], withRefs);
+    d('layout that is not an option', doc(dl('a', { layout: 'grid' })), [e('blocks[0].settings.layout', 'invalid_option')], withRefs);
+    d('linkTo item needs an item page', doc(dl('a', { linkTo: 'item' })), [e('blocks[0].settings.itemPage', 'required')], withRefs);
+    d('linkTo field needs a link field', doc(dl('a', { linkTo: 'field' })), [e('blocks[0].settings.linkField', 'required')], withRefs);
+    d('linkTo field with a url field', doc(dl('a', { linkTo: 'field', linkField: 'link' })), [], withRefs);
+    d('linkTo field with a field that is not a url', doc(dl('a', { linkTo: 'field', linkField: 'title' })), [e('blocks[0].settings.linkField', 'unknown_field')], withRefs);
+    d('itemPage is not needed when linkTo is none', doc(dl('a', { itemPage: page('P404') })), [e('blocks[0].settings.itemPage.pageId', 'unknown_page')], withRefs);
+    d('item page that does not exist', doc(dl('a', { linkTo: 'item', itemPage: page('P404') })), [e('blocks[0].settings.itemPage.pageId', 'unknown_page')], withRefs);
+    d('item page that is an ordinary page', doc(dl('a', { linkTo: 'item', itemPage: page('P1') })), [e('blocks[0].settings.itemPage.pageId', 'not_an_item_collection')], withRefs);
+    d('item page of another collection', doc(dl('a', { linkTo: 'item', itemPage: page('P2'), collection: 'datasets/people', titleField: 'name' })), [e('blocks[0].settings.itemPage.pageId', 'not_an_item_collection')], withRefs);
+    d('item page link given as a url', doc(dl('a', { linkTo: 'item', itemPage: url('/blog/x') })), [], withRefs);
+    d('without refs.itemPages the item page is not checked', doc(dl('a', { linkTo: 'item', itemPage: page('P1') })), [], { refs: dataRefs({ itemPages: undefined }) });
+    d('filters: all operators', doc(dl('a', { filters: ['eq', 'ne', 'contains', 'gt', 'lt'].map((op) => ({ field: 'title', op, value: 'x' })) })), [], withRefs);
+    d('filters: empty and notEmpty need no value', doc(dl('a', { filters: [{ field: 'title', op: 'empty' }, { field: 'tags', op: 'notEmpty' }] })), [], withRefs);
+    d('filters: unknown operator, field and a missing field', doc(dl('a', { filters: [{ field: 'title', op: 'like', value: 'x' }, { field: 'nope', op: 'eq', value: 'x' }, { op: 'eq' }] })), [e('blocks[0].settings.filters[0].op', 'invalid_option'), e('blocks[0].settings.filters[1].field', 'unknown_field'), e('blocks[0].settings.filters[2].field', 'required')], withRefs);
+    d('filters: six are too many', doc(dl('a', { filters: Array.from({ length: 6 }, () => ({ field: 'title', op: 'empty' })) })), [e('blocks[0].settings.filters', 'too_many_items')], withRefs);
+    d('filters: a value over 200 characters', doc(dl('a', { filters: [{ field: 'title', op: 'eq', value: rep('x', 201) }] })), [e('blocks[0].settings.filters[0].value', 'too_long')], withRefs);
+    d('sortField accepts any field', doc(dl('a', { sortField: 'views', sortDir: 'desc' }), dl('b', { sortField: 'nope' })), [e('blocks[1].settings.sortField', 'unknown_field')], withRefs);
+    d('sortDir that is not an option', doc(dl('a', { sortDir: 'up' })), [e('blocks[0].settings.sortDir', 'invalid_option')], withRefs);
+    d('size at the limits', doc(dl('a', { size: 1 }), dl('b', { size: 50 })), [], withRefs);
+    d('size out of range', doc(dl('a', { size: 0 }), dl('b', { size: 51 })), [e('blocks[0].settings.size', 'out_of_range'), e('blocks[1].settings.size', 'out_of_range')], withRefs);
+    d('size given text', doc(dl('a', { size: '10' })), [e('blocks[0].settings.size', 'invalid_type')], withRefs);
+    d('paged given text', doc(dl('a', { paged: 'yes' })), [e('blocks[0].settings.paged', 'invalid_type')], withRefs);
+    d('two paged lists: the second is reported', doc(dl('a', { paged: true }), dl('b', { paged: true })), [e('blocks[1].settings.paged', 'multiple_paged_lists')]);
+    d('three paged lists: the second and third', doc(dl('a', { paged: true }), dl('b', { paged: true }), dl('c', { paged: true })), [e('blocks[1].settings.paged', 'multiple_paged_lists'), e('blocks[2].settings.paged', 'multiple_paged_lists')]);
+    d('a paged list and lists that are not paged', doc(dl('a', { paged: true }), dl('b'), dl('c', { paged: false })), []);
+    d('paged lists in sections count together', doc(block('s', 'section', {}, [dl('a', { paged: true })]), dl('b', { paged: true })), [e('blocks[1].settings.paged', 'multiple_paged_lists')]);
+    d('a paged list with another error still counts', doc(dl('a', { paged: true, size: 0 }), dl('b', { paged: true })), [e('blocks[0].settings.size', 'out_of_range'), e('blocks[1].settings.paged', 'multiple_paged_lists')]);
+    d('heading and emptyText over their limits', doc(dl('a', { heading: rep('h', 301), emptyText: rep('e', 201) })), [e('blocks[0].settings.heading', 'too_long'), e('blocks[0].settings.emptyText', 'too_long')]);
+    d('a data list inside a columns block', doc(block('s', 'section', {}, [block('c', 'columns', {}, [dl('a')])])), [], withRefs);
+
+    // item pages
+    d('data-text on an item page', doc(block('a', 'data-text', { field: 'body' })), [], { refs: dataRefs(), page: itemPage });
+    d('data-text on an ordinary page', doc(block('a', 'data-text', { field: 'body' })), [e('blocks[0].type', 'item_block_outside_item_page')]);
+    d('data-text on a page whose kind is page', doc(block('a', 'data-text', { field: 'body' })), [e('blocks[0].type', 'item_block_outside_item_page')], { page: { kind: 'page' } });
+    d('data-image on an ordinary page', doc(block('a', 'data-image', { field: 'cover' })), [e('blocks[0].type', 'item_block_outside_item_page')], { refs: dataRefs() });
+    d('data-image on an item page with an alt field', doc(block('a', 'data-image', { field: 'cover', altField: 'title' })), [], { refs: dataRefs(), page: itemPage });
+    d('data-image field must be an image', doc(block('a', 'data-image', { field: 'title' })), [e('blocks[0].settings.field', 'unknown_field')], { refs: dataRefs(), page: itemPage });
+    d('data-image altField must be text', doc(block('a', 'data-image', { field: 'cover', altField: 'views' })), [e('blocks[0].settings.altField', 'unknown_field')], { refs: dataRefs(), page: itemPage });
+    d('data-text field must be longtext or markdown', doc(block('a', 'data-text', { field: 'title' }), block('b', 'data-text', { field: 'excerpt' })), [e('blocks[0].settings.field', 'unknown_field')], { refs: dataRefs(), page: itemPage });
+    d('data-text field is required', doc(block('a', 'data-text', {})), [e('blocks[0].settings.field', 'required')], { page: itemPage });
+    d('on an ordinary page the field cannot be checked, the block is still refused', doc(block('a', 'data-text', { field: 'nope' })), [e('blocks[0].type', 'item_block_outside_item_page')], { refs: dataRefs() });
+    d('data-text without refs is checked only for form', doc(block('a', 'data-text', { field: 'anything' })), [], { page: itemPage });
+    d('data-text field with a bad name', doc(block('a', 'data-text', { field: 'a b' })), [e('blocks[0].settings.field', 'unknown_field')], { page: itemPage });
+    d('a data list on an item page reads its own collection setting, not the page collection', doc(dl('a', { collection: 'datasets/people', titleField: 'name' })), [], { refs: dataRefs(), page: itemPage });
+    d('the item page collection is unknown to refs', doc(), [e('itemCollection', 'unknown_collection')], { refs: dataRefs(), page: { kind: 'item', itemCollection: 'content/pages' } });
+    d('the item page collection has no key field', doc(), [e('itemCollection', 'not_an_item_collection')], { refs: dataRefs(), page: { kind: 'item', itemCollection: 'datasets/people' } });
+    d('an item page without a collection', doc(), [e('itemCollection', 'required')], { page: { kind: 'item' } });
+    d('an item page with a null collection', doc(), [e('itemCollection', 'required')], { page: { kind: 'item', itemCollection: null } });
+    d('an item page with an empty collection', doc(), [e('itemCollection', 'required')], { page: { kind: 'item', itemCollection: '' } });
+    d('an item page whose collection has a bad form', doc(), [e('itemCollection', 'unknown_collection')], { page: { kind: 'item', itemCollection: 'Articles' } });
+    d('an item page whose collection is a number', doc(), [e('itemCollection', 'invalid_type')], { page: { kind: 'item', itemCollection: 5 as unknown as string } });
+    d('an item page, valid, with refs', doc(), [], { refs: dataRefs(), page: itemPage });
+    d('an item page, valid, without refs', doc(), [], { page: itemPage });
+    d('a page kind that is not an option', doc(), [e('kind', 'invalid_option')], { page: { kind: 'article' as unknown as 'page' } });
+    d('an ordinary page ignores itemCollection', doc(), [], { page: { kind: 'page', itemCollection: 'nonsense' } });
+    d('page errors come before document errors', { version: 2, blocks: [] }, [e('itemCollection', 'required'), e('version', 'invalid_document')], { page: { kind: 'item' } });
+    d('{{field}} tokens are plain text in settings, valid or not, on any page', doc(block('a', 'heading', { text: 'About {{title}} and {{nope}} {{' })), [], withRefs);
+    d('{{field}} tokens on an item page are not checked either', doc(block('a', 'heading', { text: '{{title}} {{nope}}' })), [], { refs: dataRefs(), page: itemPage });
+    d('a data block is unknown to a catalogue that does not have it', doc(block('a', 'data-list', {})), [e('blocks[0].type', 'unknown_block')], { catalog: custom });
 
     // custom catalogue: number, required lists, maxLength, allowedChildren
     const c = (name: string, document: unknown, errors: ValidationCase['errors']) =>
