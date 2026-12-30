@@ -34,6 +34,7 @@
                 "title": "Getting started",
                 "text": "Install Tern, create a vault and run your first backup in about ten minutes.",
                 "image": "assets/topic-start.svg",
+                "imageAlt": "",
                 "link": {
                   "type": "page",
                   "pageId": "getting-started"
@@ -44,6 +45,7 @@
                 "title": "Backups",
                 "text": "What gets copied, how deduplication works and how to keep runs fast.",
                 "image": "assets/topic-backup.svg",
+                "imageAlt": "",
                 "link": {
                   "type": "page",
                   "pageId": "guides"
@@ -54,6 +56,7 @@
                 "title": "Restoring",
                 "text": "Bring back one file, a folder or a whole machine, and test it before you need it.",
                 "image": "assets/topic-restore.svg",
+                "imageAlt": "",
                 "link": {
                   "type": "page",
                   "pageId": "guides"
@@ -64,6 +67,7 @@
                 "title": "Schedules and retention",
                 "text": "Run unattended and decide how long each snapshot is kept.",
                 "image": "assets/topic-schedule.svg",
+                "imageAlt": "",
                 "link": {
                   "type": "page",
                   "pageId": "guides"
@@ -74,6 +78,7 @@
                 "title": "Security",
                 "text": "Keys, passphrases and what Tern can and cannot see in your vault.",
                 "image": "assets/topic-security.svg",
+                "imageAlt": "",
                 "link": {
                   "type": "page",
                   "pageId": "guides"
@@ -84,6 +89,7 @@
                 "title": "CLI reference",
                 "text": "Every command, option, exit code and configuration key.",
                 "image": "assets/topic-reference.svg",
+                "imageAlt": "",
                 "link": {
                   "type": "page",
                   "pageId": "reference"

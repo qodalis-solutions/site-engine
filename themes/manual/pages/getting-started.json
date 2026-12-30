@@ -248,6 +248,7 @@
                     "type": "image",
                     "settings": {
                       "image": "assets/diagram-flow.svg",
+                      "imageAlt": "How a Tern backup flows",
                       "caption": "Files are split into chunks on your machine, encrypted, then stored in the vault.",
                       "width": "normal",
                       "rounded": false

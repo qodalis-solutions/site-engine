@@ -30,10 +30,12 @@
             "images": [
               {
                 "image": "assets/diagram-flow.svg",
+                "imageAlt": "How a Tern backup flows",
                 "caption": "How a backup flows from your files to the vault"
               },
               {
                 "image": "assets/diagram-retention.svg",
+                "imageAlt": "How Tern thins out old snapshots",
                 "caption": "How old snapshots are thinned out"
               }
             ]

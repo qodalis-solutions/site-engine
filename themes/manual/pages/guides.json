@@ -226,6 +226,7 @@
                     "type": "image",
                     "settings": {
                       "image": "assets/diagram-retention.svg",
+                      "imageAlt": "How Tern thins out old snapshots",
                       "caption": "Hourly, daily, weekly and monthly tiers get sparser the further back they go.",
                       "width": "normal",
                       "rounded": false
