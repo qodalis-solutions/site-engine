@@ -20,16 +20,20 @@
             "grayscale": true,
             "items": [
               {
-                "image": "assets/mark-1.svg"
+                "image": "assets/mark-1.svg",
+                "imageAlt": "Partner mark: a circle beside two lines"
               },
               {
-                "image": "assets/mark-2.svg"
+                "image": "assets/mark-2.svg",
+                "imageAlt": "Partner mark: an arch beside two lines"
               },
               {
-                "image": "assets/mark-3.svg"
+                "image": "assets/mark-3.svg",
+                "imageAlt": "Partner mark: a triangle beside two lines"
               },
               {
-                "image": "assets/mark-4.svg"
+                "image": "assets/mark-4.svg",
+                "imageAlt": "Partner mark: a rounded square beside two lines"
               }
             ]
           }

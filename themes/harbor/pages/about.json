@@ -43,6 +43,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/interior-arches.svg",
+                  "imageAlt": "Abstract interior: three tall arched openings in a sand-coloured wall with soft light falling on the floor",
                   "caption": "The arcade room at The Salt Store, one of our first conversions.",
                   "width": "wide",
                   "rounded": true
@@ -197,16 +198,20 @@
               "grayscale": true,
               "items": [
                 {
-                  "image": "assets/mark-1.svg"
+                  "image": "assets/mark-1.svg",
+                  "imageAlt": "Partner mark: a circle beside two lines"
                 },
                 {
-                  "image": "assets/mark-2.svg"
+                  "image": "assets/mark-2.svg",
+                  "imageAlt": "Partner mark: an arch beside two lines"
                 },
                 {
-                  "image": "assets/mark-3.svg"
+                  "image": "assets/mark-3.svg",
+                  "imageAlt": "Partner mark: a triangle beside two lines"
                 },
                 {
-                  "image": "assets/mark-4.svg"
+                  "image": "assets/mark-4.svg",
+                  "imageAlt": "Partner mark: a rounded square beside two lines"
                 }
               ]
             }

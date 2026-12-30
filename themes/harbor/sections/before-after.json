@@ -17,7 +17,9 @@
           "settings": {
             "title": "A boatshed, before and after",
             "before": "assets/boatshed-before.svg",
+            "beforeAlt": "Abstract boatshed before renovation: grey weathered planks, a sagging roof and broken dark windows",
             "after": "assets/boatshed-after.svg",
+            "afterAlt": "The same abstract boatshed after renovation: clean sand-coloured cladding, a deep blue door, warm lit windows and planters",
             "beforeLabel": "Before",
             "afterLabel": "After",
             "caption": "The 1950s boatshed on Slip Road, left as we found it and as it stands today. Drag the handle to compare.",

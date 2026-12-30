@@ -20,26 +20,32 @@
             "images": [
               {
                 "image": "assets/quay-houses.svg",
+                "imageAlt": "Abstract row of narrow gabled quay houses in blue, sand, copper and deep navy reflected in calm water",
                 "caption": "Quay Row, four narrow houses"
               },
               {
                 "image": "assets/light-detail.svg",
+                "imageAlt": "Abstract light study: a window casts bright bars across a sand wall beside a blue vase with two green stems",
                 "caption": "Studio light, Harbour Lane"
               },
               {
                 "image": "assets/staircase.svg",
+                "imageAlt": "Abstract staircase rising diagonally across a deep blue wall with a slim copper handrail",
                 "caption": "The copper stair, Number 9"
               },
               {
                 "image": "assets/facade-timber.svg",
+                "imageAlt": "Abstract timber facade: vertical slats, a corner window, a blue front door and a pitched dark roof under a pale sky",
                 "caption": "Timber house on the north shore"
               },
               {
                 "image": "assets/interior-arches.svg",
+                "imageAlt": "Abstract interior: three tall arched openings in a sand-coloured wall with soft light falling on the floor",
                 "caption": "Arcade room, The Salt Store"
               },
               {
                 "image": "assets/boatshed-after.svg",
+                "imageAlt": "The same abstract boatshed after renovation: clean sand-coloured cladding, a deep blue door, warm lit windows and planters",
                 "caption": "Boatshed conversion"
               }
             ]

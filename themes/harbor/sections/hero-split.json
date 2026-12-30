@@ -11,6 +11,7 @@
         "title": "Rooms that feel like they were always meant to be there",
         "text": "Harbor Studio designs homes, workplaces and harbour-side conversions for people who want calm, well-lit spaces and a building process that stays calm too.",
         "image": "assets/hero-quay.svg",
+        "imageAlt": "Abstract harbour front: a row of quay houses with arched windows, a low sun and a small sailing boat on dark water",
         "primaryLabel": "Start a conversation",
         "primaryLink": {
           "type": "page",

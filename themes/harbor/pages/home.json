@@ -18,6 +18,7 @@
           "title": "Rooms that feel like they were always meant to be there",
           "text": "Harbor Studio designs homes, workplaces and harbour-side conversions for people who want calm, well-lit spaces and a building process that stays calm too.",
           "image": "assets/hero-quay.svg",
+          "imageAlt": "Abstract harbour front: a row of quay houses with arched windows, a low sun and a small sailing boat on dark water",
           "primaryLabel": "Start a conversation",
           "primaryLink": {
             "type": "page",
@@ -92,6 +93,7 @@
                   "title": "Architecture",
                   "text": "New houses, extensions and small public buildings, drawn for their light, their view and the way people will really use them.",
                   "image": "assets/facade-timber.svg",
+                  "imageAlt": "Abstract timber facade: vertical slats, a corner window, a blue front door and a pitched dark roof under a pale sky",
                   "linkLabel": "About our architecture",
                   "link": {
                     "type": "page",
@@ -102,6 +104,7 @@
                   "title": "Interiors",
                   "text": "Layouts, joinery, colour and furniture chosen together, so a room feels finished the day you move in.",
                   "image": "assets/interior-arches.svg",
+                  "imageAlt": "Abstract interior: three tall arched openings in a sand-coloured wall with soft light falling on the floor",
                   "linkLabel": "About our interiors",
                   "link": {
                     "type": "page",
@@ -112,6 +115,7 @@
                   "title": "Renovation",
                   "text": "Careful work on old walls, sheds and shopfronts: repair what is good, replace what is not, and keep the character.",
                   "image": "assets/staircase.svg",
+                  "imageAlt": "Abstract staircase rising diagonally across a deep blue wall with a slim copper handrail",
                   "linkLabel": "About renovation",
                   "link": {
                     "type": "page",
@@ -143,26 +147,32 @@
               "images": [
                 {
                   "image": "assets/quay-houses.svg",
+                  "imageAlt": "Abstract row of narrow gabled quay houses in blue, sand, copper and deep navy reflected in calm water",
                   "caption": "Quay Row, four narrow houses"
                 },
                 {
                   "image": "assets/light-detail.svg",
+                  "imageAlt": "Abstract light study: a window casts bright bars across a sand wall beside a blue vase with two green stems",
                   "caption": "Studio light, Harbour Lane"
                 },
                 {
                   "image": "assets/staircase.svg",
+                  "imageAlt": "Abstract staircase rising diagonally across a deep blue wall with a slim copper handrail",
                   "caption": "The copper stair, Number 9"
                 },
                 {
                   "image": "assets/facade-timber.svg",
+                  "imageAlt": "Abstract timber facade: vertical slats, a corner window, a blue front door and a pitched dark roof under a pale sky",
                   "caption": "Timber house on the north shore"
                 },
                 {
                   "image": "assets/interior-arches.svg",
+                  "imageAlt": "Abstract interior: three tall arched openings in a sand-coloured wall with soft light falling on the floor",
                   "caption": "Arcade room, The Salt Store"
                 },
                 {
                   "image": "assets/boatshed-after.svg",
+                  "imageAlt": "The same abstract boatshed after renovation: clean sand-coloured cladding, a deep blue door, warm lit windows and planters",
                   "caption": "Boatshed conversion"
                 }
               ]
@@ -224,7 +234,9 @@
             "settings": {
               "title": "A boatshed, before and after",
               "before": "assets/boatshed-before.svg",
+              "beforeAlt": "Abstract boatshed before renovation: grey weathered planks, a sagging roof and broken dark windows",
               "after": "assets/boatshed-after.svg",
+              "afterAlt": "The same abstract boatshed after renovation: clean sand-coloured cladding, a deep blue door, warm lit windows and planters",
               "beforeLabel": "Before",
               "afterLabel": "After",
               "caption": "The 1950s boatshed on Slip Road, left as we found it and as it stands today. Drag the handle to compare.",

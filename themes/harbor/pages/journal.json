@@ -41,32 +41,38 @@
                   "title": "Why we kept the old beams",
                   "text": "Notes from the Salt Store, and what a 140-year-old oak frame taught us about modern joinery.",
                   "image": "assets/interior-arches.svg",
+                  "imageAlt": "Abstract interior: three tall arched openings in a sand-coloured wall with soft light falling on the floor",
                   "linkLabel": ""
                 },
                 {
                   "title": "Eighteen months in a boatshed",
                   "text": "A conversion diary: planning, cold mornings, and the day the first light came through the new roof.",
-                  "image": "assets/boatshed-after.svg"
+                  "image": "assets/boatshed-after.svg",
+                  "imageAlt": "The same abstract boatshed after renovation: clean sand-coloured cladding, a deep blue door, warm lit windows and planters"
                 },
                 {
                   "title": "A short guide to winter light",
                   "text": "How we place windows for low sun, and what it does to a kitchen table.",
-                  "image": "assets/light-detail.svg"
+                  "image": "assets/light-detail.svg",
+                  "imageAlt": "Abstract light study: a window casts bright bars across a sand wall beside a blue vase with two green stems"
                 },
                 {
                   "title": "Four quay houses, one afternoon",
                   "text": "A walk down Quay Row, and the thinking behind the narrow gables.",
-                  "image": "assets/quay-houses.svg"
+                  "image": "assets/quay-houses.svg",
+                  "imageAlt": "Abstract row of narrow gabled quay houses in blue, sand, copper and deep navy reflected in calm water"
                 },
                 {
                   "title": "The copper stair",
                   "text": "Building a staircase that hides its supports, one weld at a time.",
-                  "image": "assets/staircase.svg"
+                  "image": "assets/staircase.svg",
+                  "imageAlt": "Abstract staircase rising diagonally across a deep blue wall with a slim copper handrail"
                 },
                 {
                   "title": "Timber that weathers well",
                   "text": "Choosing cladding for a salty, windy shore, and what we would do differently.",
-                  "image": "assets/facade-timber.svg"
+                  "image": "assets/facade-timber.svg",
+                  "imageAlt": "Abstract timber facade: vertical slats, a corner window, a blue front door and a pitched dark roof under a pale sky"
                 }
               ]
             },

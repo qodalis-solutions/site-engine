@@ -25,6 +25,7 @@
                 "title": "Architecture",
                 "text": "New houses, extensions and small public buildings, drawn for their light, their view and the way people will really use them.",
                 "image": "assets/facade-timber.svg",
+                "imageAlt": "Abstract timber facade: vertical slats, a corner window, a blue front door and a pitched dark roof under a pale sky",
                 "linkLabel": "About our architecture",
                 "link": {
                   "type": "page",
@@ -35,6 +36,7 @@
                 "title": "Interiors",
                 "text": "Layouts, joinery, colour and furniture chosen together, so a room feels finished the day you move in.",
                 "image": "assets/interior-arches.svg",
+                "imageAlt": "Abstract interior: three tall arched openings in a sand-coloured wall with soft light falling on the floor",
                 "linkLabel": "About our interiors",
                 "link": {
                   "type": "page",
@@ -45,6 +47,7 @@
                 "title": "Renovation",
                 "text": "Careful work on old walls, sheds and shopfronts: repair what is good, replace what is not, and keep the character.",
                 "image": "assets/staircase.svg",
+                "imageAlt": "Abstract staircase rising diagonally across a deep blue wall with a slim copper handrail",
                 "linkLabel": "About renovation",
                 "link": {
                   "type": "page",
