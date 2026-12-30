@@ -1,0 +1,62 @@
+{
+    "name": "@qodalis/site-engine",
+    "version": "3.1.1",
+    "description": "Rendering engine of the Qodalis site builder: validates block documents and renders pages to static HTML and CSS.",
+    "license": "MIT",
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            }
+        },
+        "./catalog.json": "./dist/catalog.json",
+        "./package.json": "./package.json"
+    },
+    "bin": {
+        "site-engine": "./dist/bin.js"
+    },
+    "files": [
+        "dist",
+        "vectors",
+        "README.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "build": "tsup && node scripts/write-catalog.mjs",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "vectors": "tsx scripts/vectors.ts"
+    },
+    "keywords": [
+        "qodalis",
+        "site-builder",
+        "static-site",
+        "renderer"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/qodalis-solutions/site-engine.git"
+    },
+    "dependencies": {
+        "markdown-it": "^14.1.0"
+    },
+    "devDependencies": {
+        "@types/markdown-it": "^14.2.0",
+        "@types/node": "^26.6.12",
+        "tsup": "^9.0.0",
+        "tsx": "^4.23.18",
+        "typescript": "^7.1.2",
+        "vitest": "^5.1.2"
+    }
+}
