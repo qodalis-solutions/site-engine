@@ -35,7 +35,7 @@
     "scripts": {
         "build": "tsup && node scripts/write-catalog.mjs",
         "typecheck": "tsc --noEmit",
-        "test": "vitest run",
+        "test": "npm run build && vitest run",
         "vectors": "tsx scripts/vectors.ts"
     },
     "keywords": [

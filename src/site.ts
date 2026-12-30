@@ -182,6 +182,11 @@ function headHtml(ctx: RenderCtx, page: BundlePage, title: string, opts: { notFo
     return `${lines.join('\n')}\n`;
 }
 
+function bodyHtml(bodyClass: string, header: string, main: string, footer: string): string {
+    const parts = ['<a class="qs-skip" href="#main">Skip to content</a>', header, main, footer].filter((p) => p !== '');
+    return `<body class="${bodyClass}">\n${parts.join('\n')}\n</body>\n</html>\n`;
+}
+
 function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warnings: string[], pagesById: Map<string, BundlePage>): RenderCtx {
     return {
         bundle,
@@ -228,9 +233,7 @@ function renderPage(
     return {
         page,
         used: ctx.usedTypes,
-        html: (stylesheet) =>
-            headHtml(ctx, page, title, {}, stylesheet) +
-            `<body class="qs-page-${layout}">\n<a class="qs-skip" href="#main">Skip to content</a>\n${header}\n${main}\n${footer}\n</body>\n</html>\n`,
+        html: (stylesheet) => headHtml(ctx, page, title, {}, stylesheet) + bodyHtml(`qs-page-${layout}`, header, main, footer),
     };
 }
 
@@ -258,7 +261,7 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
         used: new Set(),
         html: (stylesheet) =>
             headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, stylesheet) +
-            `<body class="qs-page-default">\n<a class="qs-skip" href="#main">Skip to content</a>\n${headerHtml(ctx)}\n${main}\n${footerHtml(ctx)}\n</body>\n</html>\n`,
+            bodyHtml('qs-page-default', headerHtml(ctx), main, footerHtml(ctx)),
     };
 }
 
@@ -333,7 +336,7 @@ export function buildSite(bundle: SiteBundle): BuildResult {
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
 
-    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.path })), warnings };
+    return { files, routes: pages.map((p) => ({ pageId: p.id, path: p.path })), warnings: [...new Set(warnings)] };
 }
 
 /** One HTML document for the page: stylesheet inline, `data-block-id` on every block's root element. */

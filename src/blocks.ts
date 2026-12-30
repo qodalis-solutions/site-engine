@@ -22,7 +22,7 @@ function open(
     const hide = Array.isArray(node.hideOn)
         ? HIDE_ON.filter((h) => (node.hideOn as unknown[]).includes(h)).map((h) => `qs-hide-${h}`)
         : [];
-    const c = cls('qs-b', `qs-${node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...hide);
+    const c = cls('qs-b', `qs-${node.type === 'richText' ? 'rich-text' : node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...hide);
     let h = `<${tag} class="${c}"`;
     if (anchor && /^[a-z0-9-]{1,64}$/.test(anchor)) {
         h += ` id="${anchor}"`;

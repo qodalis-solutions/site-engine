@@ -1,0 +1,222 @@
+# @qodalis/site-engine
+
+The rendering engine of the Qodalis site builder. A framework-free TypeScript library that validates block
+documents and renders pages to static HTML and CSS. It runs in browsers and in Node: the library entry imports no
+Node built-in and touches no DOM (only the `site-engine` command line uses Node). The one runtime dependency is
+`markdown-it`.
+
+- One implementation of every block: servers store and serve, the engine renders.
+- Output is HTML first, **no JavaScript** (`faq` and the phone menu use `<details>`, the form is a plain
+  `<form method="post">`), no `style` attributes and no inline `<style>` in built pages, so a site can be served
+  with `script-src 'none'; style-src 'self'`.
+- Deterministic: the same bundle gives the same bytes; the order of object keys in the input does not matter.
+
+```sh
+npm install @qodalis/site-engine
+```
+
+## API
+
+Everything is exported from the package root (ESM and CJS), plus `@qodalis/site-engine/catalog.json`.
+
+```ts
+import {
+    ENGINE, ENGINE_VERSION,                         // 1, the package version
+    catalog, templates, newBlock,                   // the block catalogue, page templates, a fresh block
+    normalizeDocument, validateDocument,            // documents
+    validateTheme, compileTheme, contrastRatio, defaultTheme,   // themes
+    buildSite, renderPreview,                       // rendering
+    sha256Hex,                                      // pure-JS SHA-256 (also used for the stylesheet name)
+} from '@qodalis/site-engine';
+
+const doc = normalizeDocument(input, catalog);
+const errors = validateDocument(doc, catalog, { mediaIds, formIds, pageIds });   // [] when valid
+
+const { files, routes, warnings } = buildSite(bundle);   // every file of the site
+const html = renderPreview(bundle, pageId);               // one document, stylesheet inline, data-block-id on blocks
+```
+
+| Function | |
+|---|---|
+| `normalizeDocument(doc, catalog)` | Copy without settings keys the catalogue does not define (also inside list rows) and without NUL characters. Applies nothing else. |
+| `validateDocument(doc, catalog, refs?)` | `ValidationError[]`: `{ path, blockId?, code, message }`. `refs` (`{ mediaIds, formIds, pageIds }`, arrays or sets) switches on the `unknown_*` checks. |
+| `validateTheme(tokens)` | `ValidationError[]` for `ThemeTokens`. |
+| `compileTheme(tokens)` | The `:root` custom properties (and the `prefers-color-scheme: dark` set when `darkMode` is `auto`) as CSS. |
+| `contrastRatio(a, b)` | WCAG contrast ratio of two `#rgb` / `#rrggbb` colors (1 for an invalid color). |
+| `buildSite(bundle)` | `{ files: SiteFile[]; routes; warnings }`. Throws when `bundle.engine !== 1`. |
+| `renderPreview(bundle, pageId)` | One HTML document for the page. Throws when the page is not in the bundle. |
+| `newBlock(type)` | `{ id, type, settings: <catalogue defaults>, children?: [] }` with a fresh id. |
+| `templates` | `blank`, `landing`, `about`, `pricing`, `contact`, `faq`: `{ id, name, description, document }`. All are valid. |
+
+### The site bundle and the build
+
+`buildSite` takes a `SiteBundle` (see `src/types.ts`: `site`, `pages`, `menus`, `forms`, `media`) and returns files
+keyed by URL path below the site's base:
+
+| path | content type | |
+|---|---|---|
+| each page's `path` (`/`, `/about`, ...) | `text/html` | sorted by path |
+| `/404` | `text/html`, `status: 404` | built-in "page not found" page with the site's header and footer |
+| `/sitemap.xml` | `application/xml` | pages with `inSitemap` and without `noindex`; only when `baseUrl` is set (else a warning) |
+| `/robots.txt` | `text/plain` | `Disallow: /` when the site is not indexable, else `Allow: /`; a `Sitemap:` line when `baseUrl` is set |
+| `/assets/site.<hash>.css` | `text/css` | theme, base styles and the styles of the block types the site uses; `<hash>` = first 12 hex of its SHA-256 |
+
+Pages link the stylesheet as `basePath + /assets/site.<hash>.css`. `warnings` lists everything the renderer
+skipped (a link to a page that is not in the bundle, a missing media id, an unknown block, validation problems of a
+document...), without repeats. `routes` is `[{ pageId, path }]` sorted by path.
+
+Rendering rules in short: every text value is HTML-escaped; markdown goes through `markdown-it` with `html: false`,
+without images, headings shifted one level down (one `h1` per page), and the link rule below; external links get
+`rel="noopener"`; `page` links resolve to the page's path (the home page, `/`, to `basePath` or `/`) with `basePath`
+in front, root-relative URLs get `basePath` in front; images carry `width`, `height`, `loading="lazy"`, the first
+image of a page is `loading="eager" fetchpriority="high"`; videos are embedded only for YouTube
+(`youtube-nocookie.com/embed/<id>`) and Vimeo (`player.vimeo.com/video/<id>`), anything else is a link; the form block
+posts to the bundle form's `action` with a honeypot `website`, hidden `_page` (the page path) and `_block` (the block
+id), and `<blockId>-sent` / `<blockId>-error` messages shown with `:target`.
+
+### Command line
+
+```sh
+site-engine build bundle.json --out ./site
+site-engine publish --server https://example.com --token qd_pat_... --site <siteId> [--note "text"]
+```
+
+`build` writes `/` as `index.html`, `/about` as `about/index.html`, `/404` as `404.html` and every other file at its
+path. `publish` is what the Console does on a server that cannot render (Python, .NET): `POST
+/api/v1/qd/site/sites/{id}/bundle`, `buildSite`, `POST /api/v1/qd/site/sites/{id}/versions` with `{ stamp, publish,
+unpublish, note, files, routes }`; it prints `Published version <n>` or the server's error and exits 1.
+
+## The document
+
+```ts
+interface PageDocument { version: 1; blocks: BlockNode[] }
+interface BlockNode {
+    id: string;                 // unique in the document, [A-Za-z0-9_-]{1,32}
+    type: string;               // a catalogue block type
+    settings: Record<string, unknown>;
+    hideOn?: Array<'mobile' | 'tablet' | 'desktop'>;
+    children?: BlockNode[];     // only for container blocks
+}
+```
+
+Limits: 300 blocks in all (nested ones count), nesting depth 3 (`section` → `columns` → leaf), serialized size 512 KB.
+
+## The catalogue
+
+`catalog` (also `dist/catalog.json`, equal to it: a test checks) is `{ version: 1, blocks: BlockDefinition[] }`:
+
+```ts
+interface BlockDefinition { type; title; category: 'layout'|'content'|'media'|'marketing'|'form';
+                            container?: boolean; allowedChildren?: string[]; fields: Field[] }
+interface Field { name; label; type: 'string'|'text'|'markdown'|'number'|'boolean'|'select'|'media'|'link'|'form'|'list';
+                  required?; maxLength?; min?; max?; pattern?; options?: {value,label}[]; default?;
+                  itemFields?: Field[]; maxItems?; itemLabel? }
+```
+
+`pattern` is an addition to the design: for `string` fields, a regular expression the whole value must match
+(`[a-z0-9-]+` for `anchor`). The 18 blocks: `section`, `columns`, `spacer`, `hero`, `richText`, `image`, `gallery`,
+`video`, `cards`, `features`, `cta`, `pricing`, `faq`, `testimonials`, `logos`, `stats`, `heading`, `form`.
+**Select values are always strings**, also for numbers (`columns.count` is `"2"`, `"3"` or `"4"`).
+
+## Validation rules
+
+Everything a validator in another language needs. Errors are `{ path, code }` (+ `blockId`, `message` in the
+engine); the order is the order below, which is **document order, then field order of the catalogue**.
+`vectors/validation.json` pins all of it (see "Vectors").
+
+**Strings count Unicode code points**, not UTF-16 code units (an emoji is 1 character), for `maxLength` and every
+other length. JSON numbers are compared as numbers.
+
+**Absent** means `undefined`, `null` or the empty string `''` (for a list: also `[]` when the list is `required`).
+An absent value is an error `required` only when the field is `required`; otherwise it is fine and nothing else is
+checked.
+
+Paths: `blocks[2].children[0].settings.items[1].title`; document level `version`, `blocks`, or `''` for the whole
+document; inside a link `...settings.link.url`, `...settings.link.pageId`, `...settings.link.type`.
+
+### Document
+
+1. Not an object → `invalid_document` at `''`, stop.
+2. `version !== 1` → `invalid_document` at `version` (and go on).
+3. `blocks` not an array → `invalid_document` at `blocks`, stop.
+4. Compact JSON serialization longer than 512 KB (524288 UTF-8 bytes) → `too_long` at `''`, stop. (Not in the vectors: it depends on the serializer.)
+5. More than 300 blocks counting every nested block → `too_many_blocks` at `blocks`, stop (no block is checked).
+6. Every top-level block, in order, is validated as below.
+
+### One block (depth 1 at the top level)
+
+In this order:
+
+1. Not an object → `invalid_document` at the block's path, nothing else for it.
+2. `id` not a string matching `^[A-Za-z0-9_-]{1,32}$` → `invalid_id` at `.id`. A valid id already used by an earlier
+   block (document order, parents before children) → `duplicate_id` at `.id`. Invalid ids are not remembered.
+3. `type` not a string of the catalogue → `unknown_block` at `.type`, and **nothing else is checked for the block**
+   (neither settings nor children).
+4. When the block is a child: not in the parent's `allowedChildren`, or, when the parent has none, the type is
+   `section` → `child_not_allowed` at `.type` (the block is still validated).
+5. `hideOn` present: not an array → `invalid_type` at `.hideOn`; each entry not `mobile`, `tablet` or `desktop` →
+   `invalid_option` at `.hideOn[k]`.
+6. `settings` not an object → `invalid_document` at `.settings`. Else every field of the catalogue, in catalogue
+   order, at `.settings.<name>`. Keys the catalogue does not define are ignored.
+7. `children` present: not an array → `invalid_type` at `.children`; empty → fine; non-empty and the block is not a
+   `container` → `not_container` at `.children` (children not checked); non-empty at depth 3 → `too_deep` at
+   `.children` (children not checked); otherwise each child is validated as a block at depth + 1, path
+   `.children[k]`.
+
+### Fields
+
+| type | rule |
+|---|---|
+| `string` | must be a string (else `invalid_type`), without `\n` or `\r` (else `invalid_type`), at most `maxLength` code points, default 300 (else `too_long`); if the field has `pattern`, the whole value must match it (else `invalid_option`) |
+| `text` | string, `maxLength` default 2000, line breaks allowed |
+| `markdown` | string, `maxLength` default 20000, line breaks allowed |
+| `number` | a finite number (else `invalid_type`); below `min` or above `max` → `out_of_range` |
+| `boolean` | `true` or `false` (else `invalid_type`) |
+| `select` | a string (else `invalid_type`) equal to the `value` of one option (else `invalid_option`) |
+| `media`, `form` | a string (else `invalid_type`) of at most 64 code points (else `too_long`); with `refs`, in `mediaIds` / `formIds` (else `unknown_media` / `unknown_form`) |
+| `link` | see below |
+| `list` | an array (else `invalid_type`) of at most `maxItems` items, default 24 (else `too_many_items`, items not checked); each item an object (else `invalid_type` at `[i]`) whose `itemFields` are checked in order at `[i].<name>` |
+
+**Links.** Not an object → `invalid_type`. `type: 'page'`: `pageId` must be a non-empty string (else `invalid_link`
+at `.pageId`); with `refs`, in `pageIds` (else `unknown_page`). `type: 'url'`: `url` must be a string that is a valid
+address (else `invalid_link` at `.url`), and at most 2000 code points (else `too_long` at `.url`). Any other
+`type` → `invalid_type` at `.type`.
+
+A valid address contains no character at or below U+0020 and no U+007F, and: starts with `#`; or starts with `/` and
+the next character is neither `/` nor `\`; or starts, in any letter case, with `http://`, `https://`, `mailto:` or
+`tel:` followed by at least one character.
+
+### Themes
+
+`validateTheme(tokens)` → errors in the order `colors.<key>` (`background`, `surface`, `text`, `muted`, `primary`,
+`primaryText`, `border`), `darkMode`, `darkColors.<key>`, `fontBody`, `fontHeading`, `scale`, `radius`,
+`containerWidth`, `buttonStyle`. A missing value is `required`, a wrong type or a color that is not `#rgb` /
+`#rrggbb` is `invalid_type`, a value outside the options `invalid_option`, `radius` outside 0..24 or
+`containerWidth` outside 960..1440 `out_of_range`; not an object → `invalid_document` at `''`.
+
+## Vectors
+
+`vectors/` is committed and shipped in the package.
+
+- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 130+ cases: every code, every
+  field type, containers and nesting, refs present and absent, valid documents (each template and one of every
+  block). A case without `catalog` runs against `dist/catalog.json`; the few with `catalog` carry their own (to test
+  `number`, required lists and `allowedChildren`, which the standard catalogue does not use). Compare `path` and
+  `code` of every error, in order.
+- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for four bundles
+  (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`).
+
+`npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
+validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk
+are out of date or the engine disagrees with them.
+
+## Development
+
+```sh
+npm ci
+npm run typecheck
+npm test          # builds, then runs vitest (validation and render vectors, snapshots per block, security, CLI)
+npm run build     # tsup (CJS, ESM, d.ts, bin) and dist/catalog.json
+```
+
+License: MIT.

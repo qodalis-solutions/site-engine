@@ -136,7 +136,7 @@ const BLOCKS: Record<string, string> = {
 .qs-hero-image-background .qs-hero-text,.qs-hero-image-background .qs-eyebrow{color:rgba(255,255,255,.9)}
 @media(min-width:900px){.qs-hero-split .qs-hero-inner{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 `,
-    richText: `.qs-richtext{--qs-b-y:var(--qs-y-sm)}
+    richText: `.qs-rich-text{--qs-b-y:var(--qs-y-sm)}
 .qs-prose-narrow{max-width:42rem}
 .qs-ta-center .qs-prose-narrow{margin-inline:auto}
 `,
