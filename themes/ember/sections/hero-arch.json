@@ -11,6 +11,7 @@
         "title": "Fire, flour and a long table.",
         "text": "Ember & Rye is a wood-fire kitchen and bakery on Ash Lane. We light the oven at four in the morning and cook what it does best until the last table leaves.",
         "image": "assets/oven-arch.svg",
+        "imageAlt": "The wood-fire oven: a brick dome with flames in its mouth and a peel holding two loaves",
         "primaryLabel": "Book a table",
         "primaryLink": {
           "type": "page",

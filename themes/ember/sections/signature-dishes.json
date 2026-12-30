@@ -34,6 +34,7 @@
                 "title": "Charred flatbread",
                 "text": "White beans, rosemary and green olive oil, straight from the oven floor.",
                 "image": "assets/dish-flatbread.svg",
+                "imageAlt": "A charred flatbread seen from above, topped with white beans, rosemary and olive oil, on a dark plate",
                 "linkLabel": "See the menu",
                 "link": {
                   "type": "page",
@@ -44,6 +45,7 @@
                 "title": "Fire-grilled trout",
                 "text": "Whole, salted and finished over embers with lemon and brown butter.",
                 "image": "assets/dish-trout.svg",
+                "imageAlt": "A whole fire-grilled trout on a long plate with lemon halves and a pile of green herbs",
                 "linkLabel": "See the menu",
                 "link": {
                   "type": "page",
@@ -54,6 +56,7 @@
                 "title": "Roasted carrots",
                 "text": "Sweet from the heat, set on whipped yoghurt with dill and seeds.",
                 "image": "assets/dish-carrots.svg",
+                "imageAlt": "Fire-roasted carrots lying on a bed of whipped yoghurt with dill and toasted seeds",
                 "linkLabel": "See the menu",
                 "link": {
                   "type": "page",

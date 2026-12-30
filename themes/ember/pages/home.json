@@ -18,6 +18,7 @@
           "title": "Fire, flour and a long table.",
           "text": "Ember & Rye is a wood-fire kitchen and bakery on Ash Lane. We light the oven at four in the morning and cook what it does best until the last table leaves.",
           "image": "assets/oven-arch.svg",
+          "imageAlt": "The wood-fire oven: a brick dome with flames in its mouth and a peel holding two loaves",
           "primaryLabel": "Book a table",
           "primaryLink": {
             "type": "page",
@@ -102,6 +103,7 @@
                   "title": "Charred flatbread",
                   "text": "White beans, rosemary and green olive oil, straight from the oven floor.",
                   "image": "assets/dish-flatbread.svg",
+                  "imageAlt": "A charred flatbread seen from above, topped with white beans, rosemary and olive oil, on a dark plate",
                   "linkLabel": "See the menu",
                   "link": {
                     "type": "page",
@@ -112,6 +114,7 @@
                   "title": "Fire-grilled trout",
                   "text": "Whole, salted and finished over embers with lemon and brown butter.",
                   "image": "assets/dish-trout.svg",
+                  "imageAlt": "A whole fire-grilled trout on a long plate with lemon halves and a pile of green herbs",
                   "linkLabel": "See the menu",
                   "link": {
                     "type": "page",
@@ -122,6 +125,7 @@
                   "title": "Roasted carrots",
                   "text": "Sweet from the heat, set on whipped yoghurt with dill and seeds.",
                   "image": "assets/dish-carrots.svg",
+                  "imageAlt": "Fire-roasted carrots lying on a bed of whipped yoghurt with dill and toasted seeds",
                   "linkLabel": "See the menu",
                   "link": {
                     "type": "page",
@@ -207,6 +211,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/loaf-rye.svg",
+                  "imageAlt": "A scored rye loaf on a floury wooden board with a bread knife and a sprig of rosemary",
                   "caption": "A rye loaf from the 06:00 bake.",
                   "width": "normal",
                   "rounded": false
@@ -427,18 +432,22 @@
               "images": [
                 {
                   "image": "assets/room-dining.svg",
+                  "imageAlt": "The dining room in the evening: arched windows, hanging lamps, and wooden tables set with candles",
                   "caption": "The dining room"
                 },
                 {
                   "image": "assets/bread-basket.svg",
+                  "imageAlt": "A woven basket of round rolls and sliced sourdough under a checked cloth",
                   "caption": "Bread for the table"
                 },
                 {
                   "image": "assets/pastry-case.svg",
+                  "imageAlt": "A bakery counter with a tray of cardamom buns, a croissant and a basket of rolls under warm light",
                   "caption": "The bakery counter"
                 },
                 {
                   "image": "assets/dish-tart.svg",
+                  "imageAlt": "A slice of pear and rye tart with a spoon of cream on a small plate",
                   "caption": "Pear and rye tart"
                 }
               ]

@@ -67,6 +67,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/wood-stack.svg",
+                  "imageAlt": "A neat stack of split oak and beech logs beside the oven door, with a few embers glowing at the bottom",
                   "caption": "Oak and beech, seasoned for two summers.",
                   "width": "normal",
                   "rounded": false

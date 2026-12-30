@@ -100,6 +100,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/dish-flatbread.svg",
+                  "imageAlt": "A charred flatbread seen from above, topped with white beans, rosemary and olive oil, on a dark plate",
                   "caption": "The flatbread, fresh off the oven floor.",
                   "width": "normal",
                   "rounded": false
@@ -210,6 +211,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/bread-basket.svg",
+                  "imageAlt": "A woven basket of round rolls and sliced sourdough under a checked cloth",
                   "caption": "Loaves leave the oven at 06:00 and 11:00.",
                   "width": "normal",
                   "rounded": false

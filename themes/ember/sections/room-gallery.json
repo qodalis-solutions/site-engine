@@ -30,18 +30,22 @@
             "images": [
               {
                 "image": "assets/room-dining.svg",
+                "imageAlt": "The dining room in the evening: arched windows, hanging lamps, and wooden tables set with candles",
                 "caption": "The dining room"
               },
               {
                 "image": "assets/bread-basket.svg",
+                "imageAlt": "A woven basket of round rolls and sliced sourdough under a checked cloth",
                 "caption": "Bread for the table"
               },
               {
                 "image": "assets/pastry-case.svg",
+                "imageAlt": "A bakery counter with a tray of cardamom buns, a croissant and a basket of rolls under warm light",
                 "caption": "The bakery counter"
               },
               {
                 "image": "assets/dish-tart.svg",
+                "imageAlt": "A slice of pear and rye tart with a spoon of cream on a small plate",
                 "caption": "Pear and rye tart"
               }
             ]

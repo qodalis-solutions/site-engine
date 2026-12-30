@@ -75,6 +75,7 @@
               "type": "image",
               "settings": {
                 "image": "assets/loaf-rye.svg",
+                "imageAlt": "A scored rye loaf on a floury wooden board with a bread knife and a sprig of rosemary",
                 "caption": "A rye loaf from the 06:00 bake.",
                 "width": "normal",
                 "rounded": false

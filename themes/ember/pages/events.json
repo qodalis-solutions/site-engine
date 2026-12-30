@@ -18,6 +18,7 @@
           "title": "Dinner by the fire, for your people.",
           "text": "Take the whole house, or the long table beside the oven, for a birthday, a wedding supper or a team that deserves a proper meal.",
           "image": "assets/table-long.svg",
+          "imageAlt": "A long communal table laid for a private dinner, with bread, wine glasses, candles and herbs down the middle",
           "primaryLabel": "Ask about a date",
           "primaryLink": {
             "type": "page",
@@ -180,18 +181,22 @@
               "images": [
                 {
                   "image": "assets/table-long.svg",
+                  "imageAlt": "A long communal table laid for a private dinner, with bread, wine glasses, candles and herbs down the middle",
                   "caption": "The long table, set for twenty"
                 },
                 {
                   "image": "assets/room-dining.svg",
+                  "imageAlt": "The dining room in the evening: arched windows, hanging lamps, and wooden tables set with candles",
                   "caption": "The dining room at dusk"
                 },
                 {
                   "image": "assets/dish-trout.svg",
+                  "imageAlt": "A whole fire-grilled trout on a long plate with lemon halves and a pile of green herbs",
                   "caption": "Trout, to share"
                 },
                 {
                   "image": "assets/dish-carrots.svg",
+                  "imageAlt": "Fire-roasted carrots lying on a bed of whipped yoghurt with dill and toasted seeds",
                   "caption": "Carrots, to share"
                 }
               ]
@@ -330,6 +335,7 @@
                     "type": "image",
                     "settings": {
                       "image": "assets/room-dining.svg",
+                      "imageAlt": "The dining room in the evening: arched windows, hanging lamps, and wooden tables set with candles",
                       "caption": "",
                       "width": "normal",
                       "rounded": false

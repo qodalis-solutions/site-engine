@@ -11,6 +11,7 @@
         "title": "Dinner by the fire, for your people.",
         "text": "Take the whole house, or the long table beside the oven, for a birthday, a wedding supper or a team that deserves a proper meal.",
         "image": "assets/table-long.svg",
+        "imageAlt": "A long communal table laid for a private dinner, with bread, wine glasses, candles and herbs down the middle",
         "primaryLabel": "Ask about a date",
         "primaryLink": {
           "type": "page",
