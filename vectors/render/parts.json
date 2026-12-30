@@ -1,0 +1,333 @@
+{
+  "bundle": {
+    "engine": 1,
+    "site": {
+      "id": "S1",
+      "name": "Acme",
+      "language": "en",
+      "baseUrl": "https://example.com",
+      "basePath": "",
+      "title": "Acme Inc.",
+      "description": "We make everything.",
+      "logoMediaId": null,
+      "faviconMediaId": null,
+      "headerMenuId": "MENU1",
+      "footerMenuId": null,
+      "footerText": "Not shown: the footer part replaces it.",
+      "indexable": true,
+      "theme": {
+        "colors": {
+          "background": "#ffffff",
+          "surface": "#f6f7f9",
+          "text": "#14171f",
+          "muted": "#5b6472",
+          "primary": "#2f5bea",
+          "primaryText": "#ffffff",
+          "border": "#e3e6ec"
+        },
+        "darkMode": "auto",
+        "darkColors": {
+          "background": "#0f1218",
+          "surface": "#171b24",
+          "text": "#eceff5",
+          "muted": "#9aa4b5",
+          "primary": "#7b9bff",
+          "primaryText": "#0b1020",
+          "border": "#272d3a"
+        },
+        "fontBody": "system-sans",
+        "fontHeading": "system-sans",
+        "scale": "regular",
+        "radius": 10,
+        "containerWidth": 1120,
+        "buttonStyle": "solid",
+        "shadow": "md",
+        "buttons": "outline"
+      },
+      "homePageId": "P1",
+      "header": "HD1",
+      "footer": "FT1"
+    },
+    "pages": [
+      {
+        "id": "P1",
+        "path": "/",
+        "title": "Home",
+        "layout": "default",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "h",
+              "type": "heading",
+              "settings": {
+                "text": "Welcome",
+                "level": "2"
+              }
+            },
+            {
+              "id": "s1",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              },
+              "style": {
+                "base": {
+                  "marginTop": "lg",
+                  "marginBottom": "sm"
+                },
+                "mobile": {
+                  "hidden": true
+                }
+              }
+            },
+            {
+              "id": "s2",
+              "type": "shared",
+              "settings": {
+                "part": "SH1"
+              }
+            }
+          ]
+        },
+        "seo": {
+          "title": "",
+          "description": "",
+          "ogImageMediaId": null,
+          "canonicalUrl": "",
+          "noindex": false
+        },
+        "inSitemap": true,
+        "updatedAt": "2026-12-30T10:00:00Z"
+      },
+      {
+        "id": "P2",
+        "path": "/about",
+        "title": "About",
+        "layout": "default",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "t",
+              "type": "richText",
+              "settings": {
+                "body": "About us."
+              }
+            }
+          ]
+        },
+        "seo": {
+          "title": "",
+          "description": "",
+          "ogImageMediaId": null,
+          "canonicalUrl": "",
+          "noindex": false
+        },
+        "inSitemap": true,
+        "updatedAt": "2026-12-30T10:00:00Z",
+        "header": "none",
+        "footer": "default"
+      },
+      {
+        "id": "P3",
+        "path": "/promo",
+        "title": "Promo",
+        "layout": "landing",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "t",
+              "type": "richText",
+              "settings": {
+                "body": "Promo."
+              }
+            }
+          ]
+        },
+        "seo": {
+          "title": "",
+          "description": "",
+          "ogImageMediaId": null,
+          "canonicalUrl": "",
+          "noindex": false
+        },
+        "inSitemap": true,
+        "updatedAt": "2026-12-30T10:00:00Z",
+        "header": "HD1"
+      }
+    ],
+    "menus": [
+      {
+        "id": "MENU1",
+        "items": [
+          {
+            "label": "About",
+            "link": {
+              "type": "page",
+              "pageId": "P2"
+            }
+          },
+          {
+            "label": "Promo",
+            "link": {
+              "type": "page",
+              "pageId": "P3"
+            }
+          }
+        ]
+      }
+    ],
+    "forms": [],
+    "media": {
+      "M1": {
+        "url": "/api/qd/site/public/media/M1/hero.jpg",
+        "alt": "A bright office",
+        "width": 1600,
+        "height": 900,
+        "contentType": "image/jpeg"
+      },
+      "M2": {
+        "url": "/api/qd/site/public/media/M2/team.webp",
+        "alt": "The team",
+        "width": 1200,
+        "height": 800,
+        "contentType": "image/webp"
+      },
+      "M3": {
+        "url": "/api/qd/site/public/media/M3/logo.png",
+        "alt": "Acme logo",
+        "width": 240,
+        "height": 80,
+        "contentType": "image/png"
+      },
+      "M4": {
+        "url": "/api/qd/site/public/media/M4/photo.avif",
+        "alt": "Portrait of Ana",
+        "width": 400,
+        "height": 400,
+        "contentType": "image/avif"
+      },
+      "M5": {
+        "url": "/api/qd/site/public/media/M5/fav.png",
+        "alt": "",
+        "width": 64,
+        "height": 64,
+        "contentType": "image/png"
+      },
+      "M6": {
+        "url": "/api/qd/site/public/media/M6/nosize.gif",
+        "alt": "No size known",
+        "width": null,
+        "height": null,
+        "contentType": "image/gif"
+      }
+    },
+    "parts": [
+      {
+        "id": "HD1",
+        "kind": "header",
+        "name": "Main header",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "hd",
+              "type": "container",
+              "settings": {
+                "direction": "row",
+                "justify": "between"
+              },
+              "children": [
+                {
+                  "id": "hd-l",
+                  "type": "logo",
+                  "settings": {
+                    "text": "Acme",
+                    "size": "large"
+                  }
+                },
+                {
+                  "id": "hd-m",
+                  "type": "menu",
+                  "settings": {
+                    "menu": "MENU1",
+                    "layout": "bar"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "FT1",
+        "kind": "footer",
+        "name": "Main footer",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "ft-m",
+              "type": "menu",
+              "settings": {
+                "menu": "MENU1",
+                "layout": "inline",
+                "align": "center"
+              }
+            },
+            {
+              "id": "ft-t",
+              "type": "richText",
+              "settings": {
+                "body": "Copyright **Acme**."
+              },
+              "style": {
+                "base": {
+                  "textColor": "muted",
+                  "align": "center"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "SH1",
+        "kind": "shared",
+        "name": "Tabs",
+        "document": {
+          "version": 1,
+          "blocks": [
+            {
+              "id": "sh-t",
+              "type": "tabs",
+              "settings": {
+                "items": [
+                  {
+                    "label": "A",
+                    "body": "a"
+                  },
+                  {
+                    "label": "B",
+                    "body": "b"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "files": {
+    "/": "c7bd7b400513b99bccac958d176bf3d0121d8b137fc71f3f0f95dacd17e910d2",
+    "/about": "66dd7ce60f86769bb7dc3571553bf10257b66da2b865f32e066c4d59039aff85",
+    "/promo": "09d91d87967911ac7ecd4f6939cbca6b5abc656fcf0e2467b42c07a7c689134e",
+    "/404": "092bf2adca3beab8cf73be78c7fceffc8231f3b105f1dda63650eb993c1e36fa",
+    "/sitemap.xml": "fd321208ca7e7311897008fcc40672550b283d340cc43f2be3657f9864fae9ba",
+    "/robots.txt": "316d29a60270c66b7555f0e80fcb9a039458be20c576cfe3c6cd73b5d68a67a2",
+    "/assets/site.12a424ae9e8c.css": "12a424ae9e8cc2d79da1eccd599c89d420780bdf88cd76bd70ea7068540d63e8"
+  }
+}

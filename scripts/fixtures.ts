@@ -437,5 +437,26 @@ export function renderBundles(): Record<string, SiteBundle> {
         }
     });
 
-    return { minimal, 'all-blocks': allBlocks, designs, prefixed, 'non-indexable': hidden, dynamic, 'dynamic-root': dynamicRoot };
+    // Parts: a header and a footer part (with styles), a shared part used twice, a page with no header and a landing page.
+    const partsBundle = makeBundle(
+        { header: 'HD1', footer: 'FT1', footerText: 'Not shown: the footer part replaces it.', headerMenuId: 'MENU1', theme: { ...defaultTheme, shadow: 'md', buttons: 'outline' } },
+        [
+            makePage('P1', '/', 'Home', doc(block('h', 'heading', { text: 'Welcome', level: '2' }), block('s1', 'shared', { part: 'SH1' }), block('s2', 'shared', { part: 'SH1' }))),
+            makePage('P2', '/about', 'About', doc(block('t', 'richText', { body: 'About us.' })), { header: 'none', footer: 'default' }),
+            makePage('P3', '/promo', 'Promo', doc(block('t', 'richText', { body: 'Promo.' })), { layout: 'landing', header: 'HD1' }),
+        ],
+        {
+            media: MEDIA,
+            menus: [{ id: 'MENU1', items: [{ label: 'About', link: { type: 'page', pageId: 'P2' } }, { label: 'Promo', link: { type: 'page', pageId: 'P3' } }] }],
+            parts: [
+                { id: 'HD1', kind: 'header', name: 'Main header', document: doc(block('hd', 'container', { direction: 'row', justify: 'between' }, [block('hd-l', 'logo', { text: 'Acme', size: 'large' }), block('hd-m', 'menu', { menu: 'MENU1', layout: 'bar' })])) },
+                { id: 'FT1', kind: 'footer', name: 'Main footer', document: doc(block('ft-m', 'menu', { menu: 'MENU1', layout: 'inline', align: 'center' }), block('ft-t', 'richText', { body: 'Copyright **Acme**.' })) },
+                { id: 'SH1', kind: 'shared', name: 'Tabs', document: doc(block('sh-t', 'tabs', { items: [{ label: 'A', body: 'a' }, { label: 'B', body: 'b' }] })) },
+            ],
+        },
+    );
+    partsBundle.pages[0].document.blocks[1].style = { base: { marginTop: 'lg', marginBottom: 'sm' }, mobile: { hidden: true } };
+    partsBundle.parts![1].document.blocks[1].style = { base: { textColor: 'muted', align: 'center' } };
+
+    return { minimal, 'all-blocks': allBlocks, designs, parts: partsBundle, prefixed, 'non-indexable': hidden, dynamic, 'dynamic-root': dynamicRoot };
 }

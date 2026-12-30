@@ -572,7 +572,7 @@ longer than 64 → `too_long`, not a part → `unknown_part`, a part of another 
 
 `vectors/` is committed and shipped in the package.
 
-- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 190+ cases: every code, every
+- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 339 cases: every code, every
   field type, containers and nesting, refs present and absent, valid documents (each template and one of every
   block). A case without `catalog` runs against `dist/catalog.json`; the few with `catalog` carry their own (to test
   `number`, required lists and `allowedChildren`, which the standard catalogue does not use). Compare `path` and
@@ -590,9 +590,10 @@ longer than 64 → `too_long`, not a part → `unknown_part`, a part of another 
   where `context` is `{ collections?, row?, page?, url? }` and `collections` maps a collection id to `{ fields, rows }`
   (what the region may read) or `null` (unavailable); a collection that is not listed is unavailable too. Compare the
   output byte for byte. Nothing in them depends on a locale, a time zone or the runtime: month names are in the marker.
-- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for six bundles
+- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for the bundles
   (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`, and `dynamic`:
-  the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`).
+  the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`; and, from Phase 4, `designs`: every variant, styles with tablet/mobile overrides, `hideOn` in normalized form, palette colours and a dark-preset theme with custom tokens; `parts`: a header part, a footer part, a shared part used twice, a page with `header: 'none'`, a landing page and a theme with `buttons: 'outline'`).
+- `theme.json` (37 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk
