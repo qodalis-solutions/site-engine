@@ -10,13 +10,13 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-93",
+        "id": "hero-95",
         "type": "hero",
         "settings": {
           "variant": "centered",
           "eyebrow": "Services",
           "title": "Everything under one calm roof",
-          "text": "Eight kinds of visit, each with the time it takes and what it costs, so there are no surprises. Not sure? Call us and we will help you choose.",
+          "text": "Nine kinds of visit, each with the time it takes and what it costs, so there are no surprises. Not sure? Call us and we will help you choose.",
           "image": "",
           "primaryLabel": "Book a visit",
           "primaryLink": {
@@ -32,7 +32,7 @@
         "variant": "centre"
       },
       {
-        "id": "section-103",
+        "id": "section-106",
         "type": "section",
         "settings": {
           "background": "none",
@@ -41,7 +41,7 @@
         },
         "children": [
           {
-            "id": "grid-102",
+            "id": "grid-105",
             "type": "grid",
             "settings": {
               "columns": "3",
@@ -50,7 +50,7 @@
             },
             "children": [
               {
-                "id": "verdeservice-94",
+                "id": "verdeservice-96",
                 "type": "verde:service",
                 "settings": {
                   "name": "GP appointment",
@@ -70,7 +70,7 @@
                 }
               },
               {
-                "id": "verdeservice-95",
+                "id": "verdeservice-97",
                 "type": "verde:service",
                 "settings": {
                   "name": "Children's check-up",
@@ -90,7 +90,7 @@
                 }
               },
               {
-                "id": "verdeservice-96",
+                "id": "verdeservice-98",
                 "type": "verde:service",
                 "settings": {
                   "name": "Family health check",
@@ -110,7 +110,7 @@
                 }
               },
               {
-                "id": "verdeservice-97",
+                "id": "verdeservice-99",
                 "type": "verde:service",
                 "settings": {
                   "name": "Physiotherapy",
@@ -130,7 +130,7 @@
                 }
               },
               {
-                "id": "verdeservice-98",
+                "id": "verdeservice-100",
                 "type": "verde:service",
                 "settings": {
                   "name": "Dental check-up",
@@ -150,7 +150,7 @@
                 }
               },
               {
-                "id": "verdeservice-99",
+                "id": "verdeservice-101",
                 "type": "verde:service",
                 "settings": {
                   "name": "Vaccinations and travel",
@@ -170,7 +170,27 @@
                 }
               },
               {
-                "id": "verdeservice-100",
+                "id": "verdeservice-102",
+                "type": "verde:service",
+                "settings": {
+                  "name": "Women's health",
+                  "icon": "heart",
+                  "text": "Screening, contraception, pregnancy planning and menopause advice with a doctor or nurse who has all the time you need.",
+                  "duration": "25 min",
+                  "pricePrefix": "",
+                  "price": "£55",
+                  "audienceLabel": "For",
+                  "audience": "Women and girls from age 14",
+                  "group": "adults",
+                  "linkLabel": "Book a visit",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  }
+                }
+              },
+              {
+                "id": "verdeservice-103",
                 "type": "verde:service",
                 "settings": {
                   "name": "Counselling",
@@ -190,7 +210,7 @@
                 }
               },
               {
-                "id": "verdeservice-101",
+                "id": "verdeservice-104",
                 "type": "verde:service",
                 "settings": {
                   "name": "Care at home",
@@ -214,7 +234,7 @@
         ]
       },
       {
-        "id": "section-105",
+        "id": "section-108",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -223,7 +243,7 @@
         },
         "children": [
           {
-            "id": "features-104",
+            "id": "features-107",
             "type": "features",
             "settings": {
               "variant": "grid",
@@ -258,7 +278,7 @@
         ]
       },
       {
-        "id": "section-107",
+        "id": "section-110",
         "type": "section",
         "settings": {
           "background": "none",
@@ -267,7 +287,7 @@
         },
         "children": [
           {
-            "id": "cta-106",
+            "id": "cta-109",
             "type": "cta",
             "settings": {
               "variant": "centered",
@@ -290,7 +310,7 @@
         ]
       },
       {
-        "id": "section-109",
+        "id": "section-112",
         "type": "section",
         "settings": {
           "background": "none",
@@ -299,7 +319,7 @@
         },
         "children": [
           {
-            "id": "faq-108",
+            "id": "faq-111",
             "type": "faq",
             "settings": {
               "variant": "accordion",

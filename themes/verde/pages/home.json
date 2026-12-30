@@ -70,7 +70,7 @@
         ]
       },
       {
-        "id": "section-74",
+        "id": "section-75",
         "type": "section",
         "settings": {
           "background": "none",
@@ -79,16 +79,25 @@
         },
         "children": [
           {
-            "id": "richText-68",
+            "id": "heading-68",
+            "type": "heading",
+            "settings": {
+              "text": "What we can help with",
+              "level": "2",
+              "align": "center"
+            }
+          },
+          {
+            "id": "richText-69",
             "type": "richText",
             "settings": {
-              "body": "## What we can help with\n\nFrom a first cough to a long-term plan. These are the visits people book most. Every price is final: what you see is what you pay.",
+              "body": "From a first cough to a long-term plan. These are the visits people book most. Every price is final: what you see is what you pay.",
               "align": "center",
               "width": "narrow"
             }
           },
           {
-            "id": "grid-72",
+            "id": "grid-73",
             "type": "grid",
             "settings": {
               "columns": "3",
@@ -97,7 +106,7 @@
             },
             "children": [
               {
-                "id": "verdeservice-69",
+                "id": "verdeservice-70",
                 "type": "verde:service",
                 "settings": {
                   "name": "GP appointment",
@@ -117,7 +126,7 @@
                 }
               },
               {
-                "id": "verdeservice-70",
+                "id": "verdeservice-71",
                 "type": "verde:service",
                 "settings": {
                   "name": "Children's check-up",
@@ -137,7 +146,7 @@
                 }
               },
               {
-                "id": "verdeservice-71",
+                "id": "verdeservice-72",
                 "type": "verde:service",
                 "settings": {
                   "name": "Physiotherapy",
@@ -159,7 +168,7 @@
             ]
           },
           {
-            "id": "buttons-73",
+            "id": "buttons-74",
             "type": "buttons",
             "settings": {
               "align": "center",
@@ -178,7 +187,7 @@
         ]
       },
       {
-        "id": "section-76",
+        "id": "section-77",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -187,7 +196,7 @@
         },
         "children": [
           {
-            "id": "features-75",
+            "id": "features-76",
             "type": "features",
             "settings": {
               "variant": "grid",
@@ -217,7 +226,7 @@
         ]
       },
       {
-        "id": "section-83",
+        "id": "section-85",
         "type": "section",
         "settings": {
           "background": "none",
@@ -226,16 +235,25 @@
         },
         "children": [
           {
-            "id": "richText-77",
+            "id": "heading-78",
+            "type": "heading",
+            "settings": {
+              "text": "The people behind the desk",
+              "level": "2",
+              "align": "center"
+            }
+          },
+          {
+            "id": "richText-79",
             "type": "richText",
             "settings": {
-              "body": "## The people behind the desk\n\nSix friendly professionals who speak seven languages between them.",
+              "body": "Six friendly professionals who speak seven languages between them.",
               "align": "center",
               "width": "narrow"
             }
           },
           {
-            "id": "grid-81",
+            "id": "grid-83",
             "type": "grid",
             "settings": {
               "columns": "3",
@@ -244,7 +262,7 @@
             },
             "children": [
               {
-                "id": "verdeteam-78",
+                "id": "verdeteam-80",
                 "type": "verde:team",
                 "settings": {
                   "name": "Dr Amara Okafor",
@@ -263,7 +281,7 @@
                 }
               },
               {
-                "id": "verdeteam-79",
+                "id": "verdeteam-81",
                 "type": "verde:team",
                 "settings": {
                   "name": "Priya Raman",
@@ -282,7 +300,7 @@
                 }
               },
               {
-                "id": "verdeteam-80",
+                "id": "verdeteam-82",
                 "type": "verde:team",
                 "settings": {
                   "name": "Dr Hana Kobayashi",
@@ -303,7 +321,7 @@
             ]
           },
           {
-            "id": "buttons-82",
+            "id": "buttons-84",
             "type": "buttons",
             "settings": {
               "align": "center",
@@ -322,7 +340,7 @@
         ]
       },
       {
-        "id": "section-85",
+        "id": "section-87",
         "type": "section",
         "settings": {
           "background": "none",
@@ -331,7 +349,7 @@
         },
         "children": [
           {
-            "id": "testimonials-84",
+            "id": "testimonials-86",
             "type": "testimonials",
             "settings": {
               "variant": "cards",
@@ -360,7 +378,7 @@
         ]
       },
       {
-        "id": "section-87",
+        "id": "section-89",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -369,7 +387,7 @@
         },
         "children": [
           {
-            "id": "cards-86",
+            "id": "cards-88",
             "type": "cards",
             "settings": {
               "variant": "grid",
@@ -415,7 +433,7 @@
         ]
       },
       {
-        "id": "section-89",
+        "id": "section-91",
         "type": "section",
         "settings": {
           "background": "none",
@@ -424,7 +442,7 @@
         },
         "children": [
           {
-            "id": "cta-88",
+            "id": "cta-90",
             "type": "cta",
             "settings": {
               "variant": "centered",
@@ -447,7 +465,7 @@
         ]
       },
       {
-        "id": "section-91",
+        "id": "section-93",
         "type": "section",
         "settings": {
           "background": "none",
@@ -456,7 +474,7 @@
         },
         "children": [
           {
-            "id": "faq-90",
+            "id": "faq-92",
             "type": "faq",
             "settings": {
               "variant": "accordion",
@@ -485,7 +503,7 @@
         ]
       },
       {
-        "id": "cta-92",
+        "id": "cta-94",
         "type": "cta",
         "settings": {
           "variant": "centered",

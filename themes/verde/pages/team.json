@@ -10,7 +10,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-110",
+        "id": "hero-113",
         "type": "hero",
         "settings": {
           "variant": "centered",
@@ -32,7 +32,7 @@
         "variant": "centre"
       },
       {
-        "id": "section-118",
+        "id": "section-121",
         "type": "section",
         "settings": {
           "background": "none",
@@ -41,7 +41,7 @@
         },
         "children": [
           {
-            "id": "grid-117",
+            "id": "grid-120",
             "type": "grid",
             "settings": {
               "columns": "3",
@@ -50,7 +50,7 @@
             },
             "children": [
               {
-                "id": "verdeteam-111",
+                "id": "verdeteam-114",
                 "type": "verde:team",
                 "settings": {
                   "name": "Dr Amara Okafor",
@@ -69,7 +69,7 @@
                 }
               },
               {
-                "id": "verdeteam-112",
+                "id": "verdeteam-115",
                 "type": "verde:team",
                 "settings": {
                   "name": "Dr Tomas Lindqvist",
@@ -88,7 +88,7 @@
                 }
               },
               {
-                "id": "verdeteam-113",
+                "id": "verdeteam-116",
                 "type": "verde:team",
                 "settings": {
                   "name": "Priya Raman",
@@ -107,7 +107,7 @@
                 }
               },
               {
-                "id": "verdeteam-114",
+                "id": "verdeteam-117",
                 "type": "verde:team",
                 "settings": {
                   "name": "Jonas Ferreira",
@@ -126,7 +126,7 @@
                 }
               },
               {
-                "id": "verdeteam-115",
+                "id": "verdeteam-118",
                 "type": "verde:team",
                 "settings": {
                   "name": "Dr Hana Kobayashi",
@@ -145,7 +145,7 @@
                 }
               },
               {
-                "id": "verdeteam-116",
+                "id": "verdeteam-119",
                 "type": "verde:team",
                 "settings": {
                   "name": "Marta Silva",
@@ -168,7 +168,7 @@
         ]
       },
       {
-        "id": "section-120",
+        "id": "section-123",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -177,7 +177,7 @@
         },
         "children": [
           {
-            "id": "quote-119",
+            "id": "quote-122",
             "type": "quote",
             "settings": {
               "variant": "bar",
@@ -190,7 +190,7 @@
         ]
       },
       {
-        "id": "section-127",
+        "id": "section-130",
         "type": "section",
         "settings": {
           "background": "none",
@@ -199,7 +199,7 @@
         },
         "children": [
           {
-            "id": "columns-126",
+            "id": "columns-129",
             "type": "columns",
             "settings": {
               "count": "2",
@@ -209,7 +209,7 @@
             },
             "children": [
               {
-                "id": "image-121",
+                "id": "image-124",
                 "type": "image",
                 "settings": {
                   "image": "assets/hands-care.svg",
@@ -219,7 +219,7 @@
                 }
               },
               {
-                "id": "container-125",
+                "id": "container-128",
                 "type": "container",
                 "settings": {
                   "direction": "column",
@@ -229,7 +229,7 @@
                 },
                 "children": [
                   {
-                    "id": "heading-122",
+                    "id": "heading-125",
                     "type": "heading",
                     "settings": {
                       "text": "How we work together",
@@ -238,7 +238,7 @@
                     }
                   },
                   {
-                    "id": "richText-123",
+                    "id": "richText-126",
                     "type": "richText",
                     "settings": {
                       "body": "Doctors, nurses, the physiotherapist and the dentist meet every Tuesday for twenty minutes to talk about the people we are worried about. It means you rarely have to repeat your story.\n\nWe also keep a list of every language the team speaks on the front desk, so you can ask for someone who speaks yours.",
@@ -247,7 +247,7 @@
                     }
                   },
                   {
-                    "id": "iconList-124",
+                    "id": "iconList-127",
                     "type": "iconList",
                     "settings": {
                       "title": "",
@@ -278,7 +278,7 @@
         ]
       },
       {
-        "id": "cta-128",
+        "id": "cta-131",
         "type": "cta",
         "settings": {
           "variant": "centered",

@@ -10,7 +10,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-129",
+        "id": "hero-132",
         "type": "hero",
         "settings": {
           "variant": "centered",
@@ -32,7 +32,7 @@
         "variant": "centre"
       },
       {
-        "id": "section-131",
+        "id": "section-134",
         "type": "section",
         "settings": {
           "background": "none",
@@ -41,7 +41,7 @@
         },
         "children": [
           {
-            "id": "pricing-130",
+            "id": "pricing-133",
             "type": "pricing",
             "settings": {
               "variant": "cards",
@@ -94,7 +94,7 @@
         ]
       },
       {
-        "id": "section-133",
+        "id": "section-136",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -103,7 +103,7 @@
         },
         "children": [
           {
-            "id": "table-132",
+            "id": "table-135",
             "type": "table",
             "settings": {
               "caption": "Every visit and what it costs",
@@ -116,7 +116,7 @@
         ]
       },
       {
-        "id": "section-136",
+        "id": "section-139",
         "type": "section",
         "settings": {
           "background": "none",
@@ -125,7 +125,7 @@
         },
         "children": [
           {
-            "id": "logos-134",
+            "id": "logos-137",
             "type": "logos",
             "settings": {
               "variant": "grid",
@@ -155,7 +155,7 @@
             "variant": "pills"
           },
           {
-            "id": "richText-135",
+            "id": "richText-138",
             "type": "richText",
             "settings": {
               "body": "We bill Northfield Health Cover, Greenbridge Mutual, Lantern Care Plan, Oakline Insurance, Harbourlight Health and Fairway Benefits directly. Bring your membership card and your policy number, and we take care of the paperwork. If your insurer is not on the list, we give you an itemised receipt to claim back.",
@@ -166,7 +166,7 @@
         ]
       },
       {
-        "id": "section-138",
+        "id": "section-141",
         "type": "section",
         "settings": {
           "background": "none",
@@ -175,7 +175,7 @@
         },
         "children": [
           {
-            "id": "faq-137",
+            "id": "faq-140",
             "type": "faq",
             "settings": {
               "variant": "accordion",
@@ -204,7 +204,7 @@
         ]
       },
       {
-        "id": "cta-139",
+        "id": "cta-142",
         "type": "cta",
         "settings": {
           "variant": "centered",

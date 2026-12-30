@@ -10,7 +10,7 @@
     "version": 1,
     "blocks": [
       {
-        "id": "hero-140",
+        "id": "hero-143",
         "type": "hero",
         "settings": {
           "variant": "image-behind",
@@ -32,7 +32,7 @@
         "variant": "card"
       },
       {
-        "id": "section-142",
+        "id": "section-145",
         "type": "section",
         "settings": {
           "background": "none",
@@ -42,7 +42,7 @@
         },
         "children": [
           {
-            "id": "steps-141",
+            "id": "steps-144",
             "type": "steps",
             "settings": {
               "variant": "vertical",
@@ -75,7 +75,7 @@
         ]
       },
       {
-        "id": "section-148",
+        "id": "section-151",
         "type": "section",
         "settings": {
           "background": "surface",
@@ -84,7 +84,7 @@
         },
         "children": [
           {
-            "id": "columns-147",
+            "id": "columns-150",
             "type": "columns",
             "settings": {
               "count": "2",
@@ -94,7 +94,7 @@
             },
             "children": [
               {
-                "id": "image-143",
+                "id": "image-146",
                 "type": "image",
                 "settings": {
                   "image": "assets/bag-checklist.svg",
@@ -104,7 +104,7 @@
                 }
               },
               {
-                "id": "container-146",
+                "id": "container-149",
                 "type": "container",
                 "settings": {
                   "direction": "column",
@@ -114,7 +114,7 @@
                 },
                 "children": [
                   {
-                    "id": "heading-144",
+                    "id": "heading-147",
                     "type": "heading",
                     "settings": {
                       "text": "What to bring",
@@ -123,7 +123,7 @@
                     }
                   },
                   {
-                    "id": "iconList-145",
+                    "id": "iconList-148",
                     "type": "iconList",
                     "settings": {
                       "title": "",
@@ -164,7 +164,7 @@
         ]
       },
       {
-        "id": "section-150",
+        "id": "section-153",
         "type": "section",
         "settings": {
           "background": "none",
@@ -173,7 +173,7 @@
         },
         "children": [
           {
-            "id": "gallery-149",
+            "id": "gallery-152",
             "type": "gallery",
             "settings": {
               "variant": "grid",
@@ -198,7 +198,7 @@
         ]
       },
       {
-        "id": "section-152",
+        "id": "section-155",
         "type": "section",
         "settings": {
           "background": "none",
@@ -207,7 +207,7 @@
         },
         "children": [
           {
-            "id": "cta-151",
+            "id": "cta-154",
             "type": "cta",
             "settings": {
               "variant": "centered",
@@ -230,7 +230,7 @@
         ]
       },
       {
-        "id": "section-154",
+        "id": "section-157",
         "type": "section",
         "settings": {
           "background": "none",
@@ -239,7 +239,7 @@
         },
         "children": [
           {
-            "id": "faq-153",
+            "id": "faq-156",
             "type": "faq",
             "settings": {
               "variant": "accordion",
