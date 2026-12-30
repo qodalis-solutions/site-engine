@@ -2,6 +2,7 @@ import { compileTemplate } from './block-template';
 import { catalog } from './catalog';
 import { processCss } from './css-check';
 import { OWN_TYPE, STYLE_ID, catalogFor, sanitizeFields, validClassName, MAX_BLOCKS_PER_PACKAGE, MAX_STYLES_PER_BLOCK } from './theme-blocks';
+import { svgProblem } from './svg-check';
 import { contrastRatio, validateTheme } from './theme';
 import type { BlockDefinition, BlockPack, BundleTheme, Catalog, Field, PackageFile, PageDocument, ThemeBlock, ThemeFont, ThemeManifest, ThemeTokens } from './types';
 import { isObject, utf8Length } from './util';
@@ -47,6 +48,8 @@ const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:
 const THEME_ID = /^[a-z][a-z0-9-]{1,39}$/;
 const FILE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const IMAGE_EXT = 'png|jpe?g|gif|webp|avif|svg|ico';
+/** `README.md`, `LICENSE`, `LICENSE.md` and `licenses/<name>.txt`: kept in the package (a font's licence travels with it), never built into a site. */
+const DOC_PATH = /^(?:README\.md|LICENSE|LICENSE\.md|licenses\/[A-Za-z0-9][A-Za-z0-9._-]{0,59}\.txt)$/;
 const PATH_RULES: Array<[string, RegExp]> = [
     ['package', /^package\.json$/],
     ['manifest', /^theme\.json$/],
@@ -59,10 +62,13 @@ const PATH_RULES: Array<[string, RegExp]> = [
     ['part', /^parts\/[a-z0-9][a-z0-9-]{0,63}\.json$/],
     ['page', /^pages\/[a-z0-9][a-z0-9-]{0,63}\.json$/],
     ['section', /^sections\/[a-z0-9][a-z0-9-]{0,63}\.json$/],
+    ['doc', DOC_PATH],
 ];
 
-type Kind = 'package' | 'manifest' | 'screenshot' | 'font' | 'asset' | 'css' | 'js' | 'block' | 'part' | 'page' | 'section';
-const TEXT_KINDS = new Set<Kind>(['package', 'manifest', 'css', 'js', 'block', 'part', 'page', 'section']);
+type Kind = 'package' | 'manifest' | 'screenshot' | 'font' | 'asset' | 'css' | 'js' | 'block' | 'part' | 'page' | 'section' | 'doc';
+const TEXT_KINDS = new Set<Kind>(['package', 'manifest', 'css', 'js', 'block', 'part', 'page', 'section', 'doc']);
+/** A README, a LICENSE or a licence text is at most this long. */
+const DOC_BYTES = 64 * 1024;
 
 export function pathProblem(path: unknown): string | null {
     if (typeof path !== 'string' || path === '') {
@@ -146,36 +152,6 @@ export function imageSize(b: Uint8Array): { width: number; height: number } | nu
     return null;
 }
 
-/** Best-effort checks of an SVG that will be served from the site's own address (opened on its own, it could run script). */
-export function svgProblem(text: string): string | null {
-    const decoded = text
-        .replace(/&#[xX]([0-9a-fA-F]+);?|&#([0-9]+);?/g, (_m, h?: string, d?: string) => {
-            const cp = h !== undefined ? parseInt(h, 16) : parseInt(d as string, 10);
-            return cp > 0 && cp < 0x110000 ? String.fromCodePoint(cp) : '';
-        })
-        .replace(/[\u0000-\u0020]+/g, ' ')
-        .toLowerCase();
-    if (!/<svg[\s>]/.test(decoded)) {
-        return 'The file is not an SVG image.';
-    }
-    const rules: Array<[RegExp, string]> = [
-        [/<\s*script/, 'an SVG cannot hold a <script>'],
-        [/<\s*(?:foreignobject|iframe|embed|object|animate|set)\b/, 'an SVG cannot hold <foreignObject>, <iframe>, <embed>, <object>, <animate> or <set>'],
-        [/<!\s*(?:entity|doctype[^>]*\[)/, 'an SVG cannot declare entities'],
-        [/\son[a-z]+\s*=/, 'an SVG cannot hold event handlers'],
-        [/(?:java|vb)script\s*:/, 'an SVG cannot hold a javascript: address'],
-        [/data\s*:\s*text\/html/, 'an SVG cannot hold a data: page'],
-        [/@import/, 'an SVG cannot @import a stylesheet'],
-        [/<\s*\?\s*xml-stylesheet/, 'an SVG cannot load a stylesheet'],
-    ];
-    for (const [re, message] of rules) {
-        if (re.test(decoded)) {
-            return `${message}.`;
-        }
-    }
-    return null;
-}
-
 class Report {
     errors: PackageIssue[] = [];
     warnings: PackageIssue[] = [];
@@ -202,6 +178,43 @@ function decode(content: Uint8Array | string): string | null {
 
 function bytesOf(content: Uint8Array | string): number {
     return typeof content === 'string' ? utf8Length(content) : content.length;
+}
+
+const CONTROL = /[\u0000-\u0008\u000b\u000e-\u001f\u007f]/;
+
+/**
+ * The checks every file of a theme package or of a block pack gets: text files are UTF-8 without control characters, an SVG
+ * passes the allow-list (`svg-check.ts`), a binary file has the magic bytes of its type. Returns the text of a text file.
+ */
+function checkFileContent(r: Report, path: string, kind: Kind, content: Uint8Array | string): string | null {
+    if (TEXT_KINDS.has(kind) || (kind === 'asset' && path.endsWith('.svg'))) {
+        const t = decode(content);
+        if (t === null) {
+            r.err(path, 'invalid_encoding', 'The file is not valid UTF-8 text.');
+            return null;
+        }
+        if (CONTROL.test(t)) {
+            r.err(path, 'invalid_character', 'The file holds a control character.');
+            return null;
+        }
+        if (kind === 'asset') {
+            const bad = svgProblem(t);
+            if (bad) {
+                r.err(path, 'unsafe_svg', `${bad}.`);
+            }
+        }
+        return t;
+    }
+    if (typeof content === 'string') {
+        r.err(path, 'invalid_file', 'An image or a font is given as bytes.');
+        return null;
+    }
+    const ext = path.slice(path.lastIndexOf('.') + 1);
+    const magic = MAGIC[ext === 'jpeg' ? 'jpg' : ext];
+    if (magic && !magic(content)) {
+        r.err(path, 'invalid_file', `The file is not a real ${ext.toUpperCase()} file.`);
+    }
+    return null;
 }
 
 /** A document file (`document` or `blocks`) checked against the catalogue the package gives; errors are written to `r`. */
@@ -320,7 +333,8 @@ export function readThemePackage(input: PackageFile[], options: { packedSize?: n
     let total = 0;
     for (const f of input) {
         const path = isObject(f) ? (f as unknown as PackageFile).path : undefined;
-        const bad = pathProblem(path);
+        const isDoc = typeof path === 'string' && DOC_PATH.test(path);
+        const bad = isDoc ? null : pathProblem(path);
         if (bad) {
             r.err(typeof path === 'string' ? path.slice(0, 80) : '', 'invalid_path', bad);
             continue;
@@ -331,7 +345,7 @@ export function readThemePackage(input: PackageFile[], options: { packedSize?: n
         }
         const kind = kindOf(path as string);
         if (!kind) {
-            r.err(path as string, 'unknown_file', 'This file is not part of a theme package: only package.json, theme.json, screenshots/, fonts/, assets/, css/, js/, blocks/, parts/, pages/ and sections/ are allowed.');
+            r.err(path as string, 'unknown_file', 'This file is not part of a theme package: only package.json, theme.json, screenshots/, fonts/, assets/, css/, js/, blocks/, parts/, pages/ and sections/ are allowed, besides README.md, LICENSE, LICENSE.md and licenses/*.txt.');
             continue;
         }
         const content = (f as PackageFile).content;
@@ -341,9 +355,9 @@ export function readThemePackage(input: PackageFile[], options: { packedSize?: n
         }
         const size = bytesOf(content);
         total += size;
-        const limit = kind === 'css' || kind === 'js' ? PACKAGE_LIMITS.textFileBytes : PACKAGE_LIMITS.fileBytes;
+        const limit = kind === 'doc' ? DOC_BYTES : kind === 'css' || kind === 'js' ? PACKAGE_LIMITS.textFileBytes : PACKAGE_LIMITS.fileBytes;
         if (size > limit) {
-            r.err(path as string, 'file_too_large', `A ${kind === 'css' || kind === 'js' ? 'stylesheet or script is at most 512 KB' : 'file is at most 5 MB'}.`);
+            r.err(path as string, 'file_too_large', `A ${kind === 'doc' ? 'README, LICENSE or licence text is at most 64 KB' : kind === 'css' || kind === 'js' ? 'stylesheet or script is at most 512 KB' : 'file is at most 5 MB'}.`);
         }
         files.set(path as string, { content, kind, size });
     }
@@ -361,29 +375,9 @@ export function readThemePackage(input: PackageFile[], options: { packedSize?: n
     // ---- text files, and what a binary file must look like
     const texts = new Map<string, string>();
     for (const [path, f] of [...files].sort(([a], [b]) => (a < b ? -1 : 1))) {
-        if (TEXT_KINDS.has(f.kind) || (f.kind === 'asset' && path.endsWith('.svg'))) {
-            const t = decode(f.content);
-            if (t === null) {
-                r.err(path, 'invalid_encoding', 'The file is not valid UTF-8 text.');
-            } else if (/[\u0000-\u0008\u000b\u000e-\u001f\u007f]/.test(t)) {
-                r.err(path, 'invalid_character', 'The file holds a control character.');
-            } else {
-                texts.set(path, t);
-            }
-            if (f.kind === 'asset' && t !== null) {
-                const bad = svgProblem(t);
-                if (bad) {
-                    r.err(path, 'unsafe_svg', bad);
-                }
-            }
-        } else if (typeof f.content === 'string') {
-            r.err(path, 'invalid_file', 'An image or a font is given as bytes.');
-        } else {
-            const ext = path.slice(path.lastIndexOf('.') + 1);
-            const magic = MAGIC[ext === 'jpeg' ? 'jpg' : ext];
-            if (magic && !magic(f.content)) {
-                r.err(path, 'invalid_file', `The file is not a real ${ext.toUpperCase()} file.`);
-            }
+        const t = checkFileContent(r, path, f.kind, f.content);
+        if (t !== null) {
+            texts.set(path, t);
         }
     }
 
@@ -825,8 +819,12 @@ export function checkBlockPack(pack: BlockPack): { errors: PackageIssue[]; warni
         } else {
             total += bytesOf(f.content);
             files.set(path, f.content);
-            if (bytesOf(f.content) > PACKAGE_LIMITS.fileBytes) {
-                r.err(path, 'file_too_large', 'A file is at most 5 MB.');
+            const kind = kindOf(path) as Kind;
+            if (bytesOf(f.content) > (kind === 'css' || kind === 'js' ? PACKAGE_LIMITS.textFileBytes : PACKAGE_LIMITS.fileBytes)) {
+                r.err(path, 'file_too_large', kind === 'css' || kind === 'js' ? 'A stylesheet or script is at most 512 KB.' : 'A file is at most 5 MB.');
+            } else {
+                // the checks of a theme package: encoding, control characters, the SVG allow-list, the magic bytes of images and fonts
+                checkFileContent(r, path, kind, f.content);
             }
         }
     }
@@ -862,6 +860,10 @@ export function checkBlockPack(pack: BlockPack): { errors: PackageIssue[]; warni
             }
         }
     }
+    const routes = (pack as { publicRoutes?: unknown }).publicRoutes;
+    if (routes !== undefined && (!Array.isArray(routes) || routes.length > 8 || routes.some((x) => typeof x !== 'string' || !/^\/[A-Za-z0-9._~/-]{0,200}$/.test(x)))) {
+        r.err('', 'invalid_route', 'publicRoutes is a list of at most 8 paths of the plugin (/api/v1/qd/site/public/..., a-z, 0-9, . _ ~ - /).', { field: 'publicRoutes' });
+    }
     if (!Array.isArray(pack.blocks) || pack.blocks.length > MAX_BLOCKS_PER_PACKAGE) {
         r.err('', 'invalid_block', `blocks is a list of at most ${MAX_BLOCKS_PER_PACKAGE} blocks.`, { field: 'blocks' });
         return r;
@@ -881,6 +883,11 @@ export function checkBlockPack(pack: BlockPack): { errors: PackageIssue[]; warni
         seen.add(b.type);
         if (typeof b.name !== 'string' || b.name === '' || typeof b.category !== 'string' || b.category === '') {
             r.err('', 'required', 'A block needs a name and a category.', { field: at });
+        }
+        for (const k of ['container', 'needsStorage'] as const) {
+            if ((b as unknown as Record<string, unknown>)[k] !== undefined && typeof (b as unknown as Record<string, unknown>)[k] !== 'boolean') {
+                r.err('', 'invalid_block', `${k} must be true or false.`, { field: `${at}.${k}` });
+            }
         }
         const { fields, issues } = sanitizeFields(b.fields, `${at}.fields`);
         issues.forEach((e) => r.err('', e.code, e.message, { field: e.path }));
