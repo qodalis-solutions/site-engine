@@ -269,6 +269,51 @@
     "text": "9 martie 2026"
   },
   {
+    "name": "an offset that crosses the month start goes back a day (floor, not truncation)",
+    "value": "2024-03-01T00:30+01:00",
+    "text": "29 February 2024"
+  },
+  {
+    "name": "an offset that crosses the year start",
+    "value": "2026-01-01T00:10+01:00",
+    "text": "31 December 2025"
+  },
+  {
+    "name": "an offset that crosses the month end",
+    "value": "2026-02-28T23:30-01:00",
+    "text": "1 March 2026"
+  },
+  {
+    "name": "the year before 0001 is refused",
+    "value": "0001-01-01T00:00+00:01",
+    "text": null
+  },
+  {
+    "name": "the year 0001 is fine",
+    "value": "0001-01-01T00:01+00:01",
+    "text": "1 January 0001"
+  },
+  {
+    "name": "year 9999 end is fine",
+    "value": "9999-12-31T23:59Z",
+    "text": "31 December 9999"
+  },
+  {
+    "name": "year 9999 pushed over by an offset is refused",
+    "value": "9999-12-31T23:59-00:01",
+    "text": null
+  },
+  {
+    "name": "the long s does not make T",
+    "value": "2026-01-01ſ00:00",
+    "text": null
+  },
+  {
+    "name": "Arabic-Indic digits are refused",
+    "value": "٢٠٢٦-01-01",
+    "text": null
+  },
+  {
     "name": "month names are escaped",
     "value": "2026-03-09",
     "months": [

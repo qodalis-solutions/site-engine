@@ -86,6 +86,17 @@ export function templateFiles(): Record<string, TemplateCase[]> {
     ];
     const tok = (name: string, tpl: string, row: DataRow, months?: string[]): void => t(name, ...one(tpl, row, months));
     tok('plain text is escaped', '{{title}}', { title: '<b>"Tom" & \'Jerry\'</b>' });
+    tok('url: the long s is not an s in a scheme', '[{{u|url}}]', { u: 'http\u017f://x.com' });
+    tok('url: the scheme is matched without case', '[{{u|url}}]', { u: 'HTTPS://x.com/a' });
+    tok('url: mailto is not allowed', '[{{u|url}}]', { u: 'mailto:a@b.c' });
+    tok('minus zero prints 0', '{{n}}', { n: -0 });
+    tok('1.0 prints 1', '{{n}}', { n: 1.0 });
+    tok('an integer beyond 2^53 prints the digits of the nearest double', '{{n}}', { n: 12345678901234567890 });
+    tok('a lone surrogate in a value is U+FFFD, as text and as a segment', '{{title}}|{{title|seg}}|{{title|text}}|{{title|md}}', { title: 'a\ud83db' });
+    tok('a lone surrogate in a list item', '{{tags}}', { tags: ['\udc00'] });
+    tok('text: lines made of spaces are not breaks', '{{title|text}}', { title: 'a\n \nb' });
+    tok('text: U+2028 and U+00A0 are not blanks', '{{title|text}}', { title: '\u00a0a\u2028\n\n\u00a0' });
+    tok('text: a long run of spaces', '{{title|text}}', { title: ' '.repeat(30) + 'a' + ' '.repeat(30) + 'b' + ' '.repeat(30) });
     tok('a number is its shortest decimal text', '{{n}}', { n: 0.1 + 0.2 });
     tok('a large number has no exponent', '{{n}}', { n: 1e21 });
     tok('a small number has no exponent', '{{n}}', { n: 1e-7 });

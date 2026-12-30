@@ -43,7 +43,12 @@ export function token(ctx: RenderCtx, name: string, mod?: string): string {
 
 /** Puts the trusted fragments in and writes every other `{{` as `&#123;&#123;`. */
 export function finalizeHtml(html: string, ctx: RenderCtx): string {
-    return html.replace(/\{\{/g, '&#123;&#123;').replace(/\uE000(\d+)\uE001/g, (_m, i: string) => ctx.raws[+i] ?? '');
+    const out = html.replace(/\{\{/g, '&#123;&#123;').replace(/\uE000(\d+)\uE001/g, (_m, i: string) => ctx.raws[+i] ?? '');
+    // A placeholder that survives would put a private character in a file (or in a marker's JSON): that is a bug, never output.
+    if (/[\uE000\uE001]/.test(out)) {
+        throw new Error(`site-engine: an internal placeholder survived in the output of page ${ctx.page.path}`);
+    }
+    return out;
 }
 
 export function warn(ctx: RenderCtx, blockId: string | null, message: string): void {

@@ -45,6 +45,8 @@ export interface Field {
     maxItems?: number;
     /** `list`: the field shown as the row title. */
     itemLabel?: string;
+    /** `false`: `{{field}}` tokens are never made in this setting, on any page (it holds an address, or a setting the server reads). */
+    tokens?: false;
     /** `datafield`: the name of the field of the same block that holds the collection; absent: the collection of the item page. */
     collectionFrom?: string;
     /** `datafield`: only fields of these collection field types are accepted. */

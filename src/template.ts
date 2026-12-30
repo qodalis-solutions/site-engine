@@ -4,6 +4,7 @@ import { compareCodePoints, formatNumber, queryRows, rowValue, valueText } from 
 import type { DataFilter, DataSort } from './data';
 import { isLiteUrl, renderMarkdownLite } from './mdlite';
 import type { DataRow } from './types';
+import { scrub } from './scrub';
 import { utf8Bytes } from './util';
 
 export const ENGLISH_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -35,19 +36,38 @@ type Scope = (name: string) => Value;
 
 /** Paragraphs and line breaks of plain text, escaped: runs of two or more line feeds separate paragraphs, a single one is `<br>`; each paragraph loses spaces, tabs and line feeds at both ends and empty ones are dropped. */
 export function plainTextHtml(s: string): string {
-    return s
-        .replace(/\r\n?/g, '\n')
-        .split(/\n{2,}/)
-        .map((p) => p.replace(/^[ \t\n]+|[ \t\n]+$/g, ''))
-        .filter((p) => p !== '')
-        .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
-        .join('');
+    const text = scrub(s).replace(/\r\n?/g, '\n');
+    let out = '';
+    let i = 0;
+    while (i < text.length) {
+        // One paragraph: up to the next run of two or more line feeds (or the end).
+        let j = i;
+        while (j < text.length && !(text.charAt(j) === '\n' && text.charAt(j + 1) === '\n')) {
+            j++;
+        }
+        let a = i;
+        let b = j;
+        while (a < b && ' \t\n'.includes(text.charAt(a))) {
+            a++;
+        }
+        while (b > a && ' \t\n'.includes(text.charAt(b - 1))) {
+            b--;
+        }
+        if (b > a) {
+            out += `<p>${esc(text.slice(a, b)).replace(/\n/g, '<br>')}</p>`;
+        }
+        while (text.charAt(j) === '\n') {
+            j++;
+        }
+        i = j;
+    }
+    return out;
 }
 
 /** Percent-encodes the UTF-8 bytes of a string except the RFC 3986 unreserved characters `A-Z a-z 0-9 - . _ ~`; capital hex digits. */
 export function encodeSegment(s: string): string {
     let out = '';
-    for (const b of utf8Bytes(s)) {
+    for (const b of utf8Bytes(scrub(s))) {
         out += (b >= 0x30 && b <= 0x39) || (b >= 0x41 && b <= 0x5a) || (b >= 0x61 && b <= 0x7a) || b === 0x2d || b === 0x2e || b === 0x5f || b === 0x7e
             ? String.fromCharCode(b)
             : '%' + (b < 16 ? '0' : '') + b.toString(16).toUpperCase();
@@ -76,7 +96,7 @@ function civilFromDays(z0: number): [number, number, number] {
     return [yoe + era * 400 + (m <= 2 ? 1 : 0), m, d];
 }
 
-const DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+const DATE = /^([0-9]{4})-([0-9]{2})-([0-9]{2})(?:[T ]([0-9]{2}):([0-9]{2})(?::([0-9]{2})(?:\.[0-9]+)?)?(Z|[+-][0-9]{2}:?[0-9]{2})?)?$/;
 
 const leap = (y: number): boolean => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const monthDays = (y: number, m: number): number => (m === 2 ? (leap(y) ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31);
@@ -162,8 +182,9 @@ function tokens(s: string, scope: Scope, months: string[]): string {
 function scoped(s: string, scope: Scope, months: string[]): string {
     let out = '';
     let i = 0;
+    let closeless = false;
     while (i < s.length) {
-        const at = s.indexOf('<!--qs:if ', i);
+        const at = closeless ? -1 : s.indexOf('<!--qs:if ', i);
         if (at === -1) {
             out += tokens(s.slice(i), scope, months);
             break;
@@ -171,6 +192,9 @@ function scoped(s: string, scope: Scope, months: string[]): string {
         IF_OPEN.lastIndex = at;
         const m = IF_OPEN.exec(s);
         const end = m ? s.indexOf(IF_CLOSE, at + m[0].length) : -1;
+        if (m && end === -1) {
+            closeless = true;
+        }
         if (!m || end === -1) {
             out += tokens(s.slice(i, at + 1), scope, months);
             i = at + 1;

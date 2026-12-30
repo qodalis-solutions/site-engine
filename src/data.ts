@@ -1,5 +1,6 @@
 // Reference implementation of the rules for rows of a collection (`queryRows`, number formatting). Pure: no
 // dependency, no locale, nothing that depends on the JavaScript runtime. Vectors: vectors/data/*.json.
+import { scrub } from './scrub';
 import type { DataRow } from './types';
 
 export interface DataFilter {
@@ -36,14 +37,17 @@ export function rowValue(row: unknown, name: string): string | number | boolean 
         return null;
     }
     const v = (row as Record<string, unknown>)[name];
-    if (typeof v === 'string' || typeof v === 'boolean') {
+    if (typeof v === 'string') {
+        return scrub(v);
+    }
+    if (typeof v === 'boolean') {
         return v;
     }
     if (typeof v === 'number') {
         return Number.isFinite(v) ? v : null;
     }
     if (Array.isArray(v)) {
-        return v.filter((x): x is string => typeof x === 'string');
+        return v.filter((x): x is string => typeof x === 'string').map(scrub);
     }
     return null;
 }
@@ -54,7 +58,7 @@ export function formatNumber(n: number): string {
         return '';
     }
     const s = String(n);
-    const m = /^(-?)(\d)(?:\.(\d+))?e([+-]\d+)$/.exec(s);
+    const m = /^(-?)([0-9])(?:\.([0-9]+))?e([+-][0-9]+)$/.exec(s);
     if (!m) {
         return s;
     }
@@ -103,7 +107,7 @@ export function compareCodePoints(a: string, b: string): number {
 const fold = (s: string): string => s.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
 
 function parseNumber(s: string): number | null {
-    return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+    return /^-?[0-9]+(\.[0-9]+)?$/.test(s) ? Number(s) : null;
 }
 
 const isEmptyValue = (v: ReturnType<typeof rowValue>): boolean => v === null || v === '' || (Array.isArray(v) && v.length === 0);
@@ -205,7 +209,7 @@ export function queryRows(rows: DataRow[], options: QueryOptions = {}): { items:
             if (!f || typeof f.field !== 'string' || !OPS.includes(f.op) || (allowed && !allowed.has(f.field))) {
                 return false;
             }
-            return matches(rowValue(row, f.field), f.op, typeof f.value === 'string' ? f.value : '');
+            return matches(rowValue(row, f.field), f.op, typeof f.value === 'string' ? scrub(f.value) : '');
         }),
     );
     const total = list.length;

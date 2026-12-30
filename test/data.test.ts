@@ -36,8 +36,13 @@ describe('queryRows', () => {
 });
 
 describe('formatNumber, formatDate, encodeSegment', () => {
-    for (const c of read<Array<{ name: string; value: number; text: string }>>('data/numbers.json')) {
-        it(`number: ${c.name}`, () => expect(formatNumber(c.value)).toBe(c.text));
+    for (const c of read<Array<{ name: string; json?: string; value: number; text: string }>>('data/numbers.json')) {
+        it(`number: ${c.name}`, () => {
+            expect(formatNumber(c.value)).toBe(c.text);
+            if (c.json !== undefined) {
+                expect(formatNumber(JSON.parse(c.json) as number)).toBe(c.text);
+            }
+        });
     }
     it('a number that is not finite is empty', () => {
         expect(formatNumber(Infinity)).toBe('');

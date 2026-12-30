@@ -292,6 +292,16 @@ Also exported: `formatNumber`, `formatDate(value, months)`, `encodeSegment`, `pa
   else as plain escaped text); any other `{{...}}` there, `{{name|mod}}` included, and every `{{` on any other page and in
   any other place (menus, titles, media text...) is plain text, written as `&#123;&#123;`. No validation error for either.
   Tokens in a link or select setting do not exist (those fields are not text).
+- **Where tokens exist.** Only in settings that are prose. A catalogue field with `tokens: false` is never tokenized, on
+  any page: `{{...}}` there is literal text. The flag is on every `string` that ends up in an address or that the server
+  reads: `video.url`, and in `data-list` the `heading`, `emptyText`, the `value` of a filter and the `label` of a column.
+  (A test walks the catalogue and fails when a tokenizable field can reach an `href`, `src` or `action`.) In a **markdown**
+  setting a `{{name}}` inside the address of a link or an image (`](` up to the next `)`), inside `<...>` or on a line that
+  defines a reference (`[label]: address`) is not a token either: it stays text, and markdown writes the address with the
+  literal characters (`/p/%7B%7Bslug%7D%7D`); the label and the rest of the text keep their tokens.
+- The canonical address of an item page is `<baseUrl><path>/{{key|seg}}` (no `<link rel="canonical">` when the site has no
+  `baseUrl`); the page's own `seo.canonicalUrl` is ignored on item pages, since one file serves every row.
+- A build fails with an error when a private placeholder character (U+E000, U+E001) is left in any output file.
 
 ### Regions in a built file
 
@@ -337,6 +347,37 @@ A list is `<!--qs:list {json}-->` ... `<!--/qs:list-->`, with `collection`, `fil
   backslash, space or control character, is `/`; a fragment is cut; other parameters are kept in order unless empty, named
   `p`, or holding a character outside `A-Z a-z 0-9 . _ ~ % + , ; : @ / = ! $ ' ( ) * -`.
 
+### Portability rules for ports
+
+The vectors pin the results; these rules say how to get them in Python or C# without surprises.
+
+- **Linear time.** Every function is a single forward scan: no regular expression that can backtrack over the rest of the
+  line or the text (`[^\]]*` from every `[`, `^[ \t]+|[ \t]+$`, nested quantifiers). `renderMarkdownLite` finds the end
+  of a label and of an address once and remembers it for the next opener; trimming is two plain loops. A value of 1 MB
+  of `[`, `![`, `[a](`, `a` + spaces + `b`, backticks or `*` must be filled through `|md` and `|text` in well under 200 ms
+  (`test/linear.test.ts` holds the reference to it; hold a port to the same inputs).
+- **Characters are explicit and ASCII.** Blank = U+0020 and U+0009 (and the line feed between lines); no other character is
+  white space (not U+00A0, U+FEFF, U+2028, U+2029, U+3000 or U+001C..U+001F). Digits are `0-9`, letters of schemes, names
+  and escapes `A-Z a-z` (no Unicode `\d`, `\w`, `\s`). `.` means any character but a line feed (U+2028 and U+2029 are
+  ordinary characters). Case folding is ASCII only: `A-Z` become `a-z`, nothing else changes case (the Kelvin sign U+212A,
+  U+0130 and the long s U+017F are not letters of the ASCII alphabet, so `[a](httpſ://x)` is no link and `contains`
+  `k` does not match U+212A). No flag such as `re.I`, `RegexOptions.IgnoreCase` or `CultureInfo`.
+- **Line breaks.** The only line break is `\n`, after `\r\n` and a lone `\r` have been turned into `\n`. A regular
+  expression that matches a whole text must match to the very end (`\Z` in Python, `\z` in .NET: not `$`, which also
+  matches before a final line feed; `"5\n"` is not a number, `"2026-01-05\n"` is not a date).
+- **Surrogates.** A lone surrogate (a high one without a low one after it, or a low one without a high one before it) in a
+  row value, a list item, a filter value or any text given to `renderMarkdownLite`, `plainTextHtml` or `encodeSegment` is
+  replaced by U+FFFD before anything else happens. So `contains` with half of a pair never matches a whole emoji, and
+  `encodeSegment` of it is `%EF%BF%BD`. (Python and .NET strings cannot hold one when read from UTF-8; JSON `\ud800` can
+  produce one: scrub it the same way.) Strings are compared by code point.
+- **Numbers are IEEE doubles.** A port must convert every JSON number to a double before anything else, an integer
+  too: `-0.0` and `-0` are `0`, `1.0` is `1`, `1e2` is `100`, `12345678901234567890` is `12345678901234567000` (the shortest digits that read back as
+  the same double, padded with zeros, never an exponent), `9007199254740993` is `9007199254740992`. Python must not keep
+  an `int` of arbitrary size nor print `-0.0`, .NET must not use `decimal`. A filter value is a number only when it is
+  exactly `-?[0-9]+(\.[0-9]+)?`; `5\n`, ` 5`, `1e1` and Arabic-Indic digits are not numbers.
+- **Dates.** Integer division floors (an offset can move a date to the day before; C# `/` truncates toward zero: use
+  floor division). Years 1 to 9999 only, also after the offset is applied.
+
 `queryRows`: filters are ANDed; `eq`, `ne`, `contains`, `gt`, `lt`, `empty` (null, '' or an empty list), `notEmpty`. Strings
 compare by code point, numbers as numbers (a filter value is a number only when it is `-?digits[.digits]`), dates are
 ISO text. `contains` folds ASCII letters only. `eq` on a list matches an item, `contains` an item that contains the text,
@@ -377,7 +418,7 @@ shows the first row; a collection without rows is "not available").
 - `validation.json` cases of dynamic data also carry `page` (`{ kind?, itemCollection? }`, the page that holds the
   document) and `refs.collections` / `refs.itemPages`; see "Dynamic data".
 - `data/query.json` `[{ name, rows, options, items, total }]`: `queryRows(rows, options)`; `data/numbers.json`
-  `[{ name, value, text }]`: `formatNumber`; `data/dates.json` `[{ name, value, months?, text }]`: `formatDate(value, months)`
+  `[{ name, json?, value, text }]`: `formatNumber` (when `json` is present it is the number as written in the JSON text: read it as a double and compare, `value` is what JavaScript read); `data/dates.json` `[{ name, value, months?, text }]`: `formatDate(value, months)`
   (`text` is `null` for a refused date; no `months` means the English names); `data/segments.json` `[{ name, value, text }]`:
   `encodeSegment`; `markdown-lite.json` `[{ name, markdown, html }]`: `renderMarkdownLite`;
   `template/{regions,tokens,pager,item,security}.json` `[{ name, html, context, output }]`: `fillTemplate(html, ...)`

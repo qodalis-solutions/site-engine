@@ -8972,5 +8972,239 @@
       }
     ],
     "total": 1
+  },
+  {
+    "name": "contains: the Kelvin sign is not k",
+    "rows": [
+      {
+        "v": "K"
+      },
+      {
+        "v": "K"
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "v",
+          "op": "contains",
+          "value": "k"
+        }
+      ]
+    },
+    "items": [
+      {
+        "v": "K"
+      }
+    ],
+    "total": 1
+  },
+  {
+    "name": "contains: a dotted capital I is not i",
+    "rows": [
+      {
+        "v": "İ"
+      },
+      {
+        "v": "I"
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "v",
+          "op": "contains",
+          "value": "i"
+        }
+      ]
+    },
+    "items": [
+      {
+        "v": "I"
+      }
+    ],
+    "total": 1
+  },
+  {
+    "name": "contains: the long s is not s",
+    "rows": [
+      {
+        "v": "ſ"
+      },
+      {
+        "v": "S"
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "v",
+          "op": "contains",
+          "value": "s"
+        }
+      ]
+    },
+    "items": [
+      {
+        "v": "S"
+      }
+    ],
+    "total": 1
+  },
+  {
+    "name": "eq on a number: a value with a final line feed is not a number",
+    "rows": [
+      {
+        "n": 5
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "n",
+          "op": "eq",
+          "value": "5\n"
+        }
+      ]
+    },
+    "items": [],
+    "total": 0
+  },
+  {
+    "name": "eq on a number: a value with surrounding spaces is not a number",
+    "rows": [
+      {
+        "n": 5
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "n",
+          "op": "eq",
+          "value": " 5"
+        }
+      ]
+    },
+    "items": [],
+    "total": 0
+  },
+  {
+    "name": "gt on a number: Arabic-Indic digits are not digits",
+    "rows": [
+      {
+        "n": 5
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "n",
+          "op": "gt",
+          "value": "١"
+        }
+      ]
+    },
+    "items": [],
+    "total": 0
+  },
+  {
+    "name": "a lone surrogate in a needle is U+FFFD: half of an emoji does not match the whole one",
+    "rows": [
+      {
+        "v": "😀"
+      },
+      {
+        "v": "x"
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "v",
+          "op": "contains",
+          "value": "\ud83d"
+        }
+      ]
+    },
+    "items": [],
+    "total": 0
+  },
+  {
+    "name": "a lone surrogate in a value is U+FFFD: it matches U+FFFD",
+    "rows": [
+      {
+        "v": "a\ud83dz"
+      },
+      {
+        "v": "x"
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "v",
+          "op": "contains",
+          "value": "�"
+        }
+      ]
+    },
+    "items": [
+      {
+        "v": "a\ud83dz"
+      }
+    ],
+    "total": 1
+  },
+  {
+    "name": "a lone surrogate in a value is U+FFFD in the rows returned",
+    "rows": [
+      {
+        "v": "a\udc00b"
+      }
+    ],
+    "options": {
+      "fields": [
+        "v"
+      ]
+    },
+    "items": [
+      {
+        "v": "a�b"
+      }
+    ],
+    "total": 1
+  },
+  {
+    "name": "a lone surrogate in a list item",
+    "rows": [
+      {
+        "v": [
+          "\ud800"
+        ]
+      },
+      {
+        "v": [
+          "x"
+        ]
+      }
+    ],
+    "options": {
+      "filters": [
+        {
+          "field": "v",
+          "op": "eq",
+          "value": "�"
+        }
+      ]
+    },
+    "items": [
+      {
+        "v": [
+          "\ud800"
+        ]
+      }
+    ],
+    "total": 1
   }
 ]

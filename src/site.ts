@@ -130,7 +130,8 @@ function headHtml(ctx: RenderCtx, page: BundlePage, title: string, opts: { notFo
     const abs = base && opts.itemKey ? `${base}/${opts.itemKey}` : base;
     let canonical = '';
     if (!opts.notFound) {
-        canonical = typeof seo.canonicalUrl === 'string' && /^https?:\/\//i.test(seo.canonicalUrl) ? seo.canonicalUrl : abs;
+        // An item page has one file for many rows: an author's canonical address would be every row's, so it is ignored.
+        canonical = !opts.itemKey && typeof seo.canonicalUrl === 'string' && /^https?:\/\//i.test(seo.canonicalUrl) ? seo.canonicalUrl : abs;
     }
     const noindex = opts.notFound || seo.noindex === true || !site.indexable;
     const origin = /^(https?:\/\/[^/]+)/i.exec(site.baseUrl || '')?.[1] ?? '';

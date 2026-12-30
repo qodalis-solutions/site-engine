@@ -73,5 +73,25 @@
     "name": "a tilde and a dash",
     "value": "~-",
     "text": "~-"
+  },
+  {
+    "name": "a lone high surrogate is U+FFFD",
+    "value": "\ud800",
+    "text": "%EF%BF%BD"
+  },
+  {
+    "name": "a lone low surrogate is U+FFFD",
+    "value": "a\udc00b",
+    "text": "a%EF%BF%BDb"
+  },
+  {
+    "name": "a pair is one character",
+    "value": "😀",
+    "text": "%F0%9F%98%80"
+  },
+  {
+    "name": "a reversed pair is two replacements",
+    "value": "\ude00\ud83d",
+    "text": "%EF%BF%BD%EF%BF%BD"
   }
 ]

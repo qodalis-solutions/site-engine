@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { block, COLLECTIONS, doc, makeBundle, makePage, MEDIA, page, renderBundles, SAMPLE_ROWS } from '../scripts/fixtures';
-import { buildSite, catalog, fillTemplate, renderPreview, validateDocument } from '../src';
+import { block, COLLECTIONS, doc, FORM, makeBundle, makePage, MEDIA, page, renderBundles, SAMPLE_ROWS } from '../scripts/fixtures';
+import { buildSite, catalog, fillTemplate, newBlock, renderPreview, validateDocument } from '../src';
 import type { BlockNode, DataRow, SiteBundle } from '../src';
+import { finalizeHtml } from '../src/context';
+import type { RenderCtx } from '../src/context';
 import { assertSafeHtml } from './helpers';
 
 const dynamic = (): SiteBundle => renderBundles().dynamic;
@@ -293,5 +295,128 @@ describe('the catalogue and validation of data blocks', () => {
         for (const p of b.pages) {
             expect(validateDocument(p.document, catalog, refs, { kind: p.kind, itemCollection: p.itemCollection }), p.id).toEqual([]);
         }
+    });
+});
+
+describe('tokens never reach an address', () => {
+    const ITEM = (blocks: BlockNode[], seo?: Record<string, unknown>) =>
+        makeBundle({}, [makePage('P1', '/', 'Home', doc()), makePage('P2', '/blog', 'Post', doc(...blocks), { kind: 'item', itemCollection: 'content/articles', ...(seo ? { seo: seo as never } : {}) })], {
+            collections: COLLECTIONS,
+            media: { ...MEDIA },
+            forms: [FORM],
+        });
+    const ADDRESS_ATTRIBUTE = /\s(?:href|src|action|srcset|poster)="[^"]*\{\{title/;
+
+    it('walks the catalogue: no string, text or markdown field that can tokenize reaches an href, src or action', () => {
+        const checked: string[] = [];
+        for (const def of catalog.blocks) {
+            const fieldsOf = (fields: typeof def.fields, path: string[]): Array<{ path: string[]; tokenizable: boolean }> =>
+                fields.flatMap((f) => [
+                    ...(f.type === 'string' || f.type === 'text' || f.type === 'markdown' ? [{ path: [...path, f.name], tokenizable: f.tokens !== false }] : []),
+                    ...(f.type === 'list' && f.itemFields ? fieldsOf(f.itemFields, [...path, f.name]) : []),
+                ]);
+            for (const target of fieldsOf(def.fields, [])) {
+                const node = newBlock(def.type);
+                for (const f of def.fields) {
+                    if (f.required && (f.type === 'string' || f.type === 'markdown' || f.type === 'text')) node.settings[f.name] = 'x';
+                    if (f.required && f.type === 'media') node.settings[f.name] = 'M1';
+                    if (f.required && f.type === 'form') node.settings[f.name] = 'F1';
+                    if (f.required && f.type === 'collection') node.settings[f.name] = 'content/articles';
+                    if ((f.required || f.requiredWhen) && f.type === 'datafield') node.settings[f.name] = 'title';
+                    if (f.type === 'list' && f.itemFields) {
+                        const row: Record<string, unknown> = {};
+                        for (const g of f.itemFields) {
+                            if (g.type === 'string' || g.type === 'markdown' || g.type === 'text') row[g.name] = 'x';
+                            if (g.type === 'media') row[g.name] = 'M1';
+                            if (g.type === 'datafield') row[g.name] = 'title';
+                            if (g.type === 'link') row[g.name] = { type: 'url', url: 'https://example.org' };
+                        }
+                        node.settings[f.name] = [row];
+                    }
+                }
+                const value = 'https://www.youtube.com/watch?v=abc{{title}} https://x.example/{{title}}';
+                const [first, second] = target.path;
+                if (second) {
+                    (node.settings[first] as Array<Record<string, unknown>>)[0][second] = value;
+                } else {
+                    node.settings[first] = value;
+                }
+                if (def.type === 'video' && first === 'url') {
+                    expect(target.tokenizable, 'video url').toBe(false);
+                    node.settings.url = 'https://www.youtube.com/watch?v=abc{{title}}';
+                }
+                const children = def.container ? [newBlock('spacer')] : undefined;
+                if (children) node.children = children;
+                const html = byPath(ITEM([node]))['/blog/[key]'];
+                expect(html, `${def.type}.${target.path.join('.')}`).not.toMatch(ADDRESS_ATTRIBUTE);
+                checked.push(`${def.type}.${target.path.join('.')}`);
+            }
+        }
+        expect(checked.length).toBeGreaterThan(40);
+        expect(checked).toContain('video.url');
+    });
+
+    it('a video address with a token is the literal text, never a token', () => {
+        const html = byPath(ITEM([block('v', 'video', { url: 'https://example.com{{title}}', title: 'T' })]))['/blog/[key]'];
+        expect(html).not.toContain('{{title}}');
+        const preview = renderPreview(ITEM([block('v', 'video', { url: 'https://example.com{{title}}', title: 'T' })]), 'P2', { data: { 'content/articles': [{ title: '@evil.com/x' }] } });
+        expect(preview).not.toContain('evil.com');
+    });
+
+    it('the marked fields are the address and data-list ones, and the rest of the catalogue can tokenize', () => {
+        const off: string[] = [];
+        for (const def of catalog.blocks) {
+            for (const f of def.fields) {
+                if (f.tokens === false) off.push(`${def.type}.${f.name}`);
+                for (const g of f.itemFields ?? []) if (g.tokens === false) off.push(`${def.type}.${f.name}.${g.name}`);
+            }
+        }
+        expect(off.sort()).toEqual(['data-list.columns.label', 'data-list.emptyText', 'data-list.filters.value', 'data-list.heading', 'video.url']);
+    });
+
+    it('data-list settings are literal text on an item page: no placeholder in the marker, the empty text is not a token', () => {
+        const node = block('l', 'data-list', {
+            collection: 'content/articles', layout: 'table', columns: [{ field: 'title', label: 'About {{title}}' }], heading: 'More {{title}}', emptyText: 'No more like {{title}}',
+            filters: [{ field: 'slug', op: 'ne', value: '{{slug}}' }],
+        });
+        const html = byPath(ITEM([node]))['/blog/[key]'];
+        expect(html).not.toMatch(/[\uE000\uE001]/);
+        expect(html).toContain('"value":"{{slug}}"');
+        expect(html).toContain('About &#123;&#123;title}}');
+        expect(html).toContain('More &#123;&#123;title}}');
+        expect(html).toContain('No more like &#123;&#123;title}}');
+    });
+
+    it('a token in the address of a markdown link or image is literal text; the label and the rest are tokens', () => {
+        const body = 'See [{{title}}](/p/{{slug}}) and [x](https://a.com{{title}}) and ![i](/i/{{slug}}.png) <https://a.com/{{slug}}>\n\n[ref]: /r/{{slug}}\n\nAfter {{title}}.';
+        const file = byPath(ITEM([block('r', 'richText', { body })]))['/blog/[key]'];
+        const html = /<main[\s\S]*<\/main>/.exec(file)![0];
+        expect(file).not.toMatch(/[\uE000\uE001]/);
+        expect(html).not.toMatch(/%EE%80/);
+        expect(html).toContain('>{{title}}</a>');
+        expect(html).toContain('After {{title}}.');
+        expect(html).not.toMatch(/href="[^"]*\{\{/);
+        expect(html).not.toMatch(/\{\{slug/);
+        expect(html).toContain('href="/p/%7B%7Bslug%7D%7D"');
+    });
+
+    it('the canonical address of an item page is the key address, whatever the author wrote', () => {
+        const bundle = (base: string) => ({ ...ITEM([], { title: '', description: '', ogImageMediaId: null, canonicalUrl: 'https://evil.example/one', noindex: false }), site: { ...ITEM([]).site, baseUrl: base } });
+        const html = byPath(bundle('https://example.com'))['/blog/[key]'];
+        expect(html).toContain('<link rel="canonical" href="https://example.com/blog/{{slug|seg}}">');
+        expect(html).not.toContain('evil.example');
+        const none = byPath(bundle(''))['/blog/[key]'];
+        expect(none).not.toContain('rel="canonical"');
+        expect(none).not.toContain('evil.example');
+    });
+
+    it('an internal placeholder that survives makes the build fail loudly', () => {
+        const ctx = { raws: ['x'], page: { path: '/p' } } as unknown as RenderCtx;
+        expect(finalizeHtml('a \uE0000\uE001 b', ctx)).toBe('a x b');
+        expect(() => finalizeHtml('a \uE000 b', ctx)).toThrow(/placeholder/);
+        expect(() => finalizeHtml('a \uE001 b', ctx)).toThrow(/placeholder/);
+        // The cleaner removes them from the bundle first, so a bundle cannot make a build fail with them.
+        const b = makeBundle({}, [makePage('P1', '/', 'Home', doc(block('h', 'heading', { text: 'a\uE0000\uE001b', level: '2' })))]);
+        expect(byPath(b)['/']).not.toMatch(/[\uE000\uE001]/);
     });
 });

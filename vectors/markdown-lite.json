@@ -560,6 +560,156 @@
     "html": "<p>Привет 😀 <strong>мир</strong></p>"
   },
   {
+    "name": "a heading text may hold U+2028",
+    "markdown": "# a b",
+    "html": "<h2>a b</h2>"
+  },
+  {
+    "name": "a bullet text may hold U+2028",
+    "markdown": "- a b",
+    "html": "<ul><li>a b</li></ul>"
+  },
+  {
+    "name": "a numbered item may hold U+2029",
+    "markdown": "1. a b",
+    "html": "<ol><li>a b</li></ol>"
+  },
+  {
+    "name": "U+001C is not a blank after the hashes",
+    "markdown": "# \u001cx",
+    "html": "<h2>\u001cx</h2>"
+  },
+  {
+    "name": "U+FEFF is not a blank after the hashes",
+    "markdown": "# ﻿x",
+    "html": "<h2>﻿x</h2>"
+  },
+  {
+    "name": "U+00A0 is not a blank after the hashes",
+    "markdown": "#  x",
+    "html": "<h2> x</h2>"
+  },
+  {
+    "name": "U+00A0 is not a space for a bullet",
+    "markdown": "- a",
+    "html": "<p>- a</p>"
+  },
+  {
+    "name": "U+3000 is not trimmed from a line",
+    "markdown": "　a　",
+    "html": "<p>　a　</p>"
+  },
+  {
+    "name": "a tab after the hashes is not a space",
+    "markdown": "#\tx",
+    "html": "<p>#\tx</p>"
+  },
+  {
+    "name": "a tab and spaces before the text",
+    "markdown": "#  \t x",
+    "html": "<p>#  \t x</p>"
+  },
+  {
+    "name": "a line made of U+00A0 is not blank",
+    "markdown": " ",
+    "html": "<p> </p>"
+  },
+  {
+    "name": "only ASCII digits make a numbered list",
+    "markdown": "١. a",
+    "html": "<p>١. a</p>"
+  },
+  {
+    "name": "ten digits are not a numbered list",
+    "markdown": "1234567890. a",
+    "html": "<p>1234567890. a</p>"
+  },
+  {
+    "name": "nine digits are",
+    "markdown": "123456789. a",
+    "html": "<ol><li>a</li></ol>"
+  },
+  {
+    "name": "the scheme is matched without case",
+    "markdown": "[a](HTTPS://x.com) [b](HtTp://x.com) [c](MAILTO:a@b.c)",
+    "html": "<p><a href=\"HTTPS://x.com\" rel=\"noopener\">a</a> <a href=\"HtTp://x.com\" rel=\"noopener\">b</a> <a href=\"MAILTO:a@b.c\">c</a></p>"
+  },
+  {
+    "name": "the long s is not an s in a scheme",
+    "markdown": "[a](httpſ://x.com)",
+    "html": "<p>[a](httpſ://x.com)</p>"
+  },
+  {
+    "name": "the Kelvin sign is not a k",
+    "markdown": "[a](mailtoK:x)",
+    "html": "<p>[a](mailtoK:x)</p>"
+  },
+  {
+    "name": "an image scheme is matched without case",
+    "markdown": "![a](HTTP://x.com/a.png)",
+    "html": "<p><img src=\"HTTP://x.com/a.png\" alt=\"a\" loading=\"lazy\" decoding=\"async\"></p>"
+  },
+  {
+    "name": "a lone surrogate is U+FFFD",
+    "markdown": "a\ud800b \udc00 \ud83d",
+    "html": "<p>a�b � �</p>"
+  },
+  {
+    "name": "a pair is kept",
+    "markdown": "😀",
+    "html": "<p>😀</p>"
+  },
+  {
+    "name": "a link needs text",
+    "markdown": "[](/x)",
+    "html": "<p>[](/x)</p>"
+  },
+  {
+    "name": "a link address may not hold a space",
+    "markdown": "[a](/x y)",
+    "html": "<p>[a](/x y)</p>"
+  },
+  {
+    "name": "a link label ends at the first closing bracket",
+    "markdown": "[a]b](/x)",
+    "html": "<p>[a]b](/x)</p>"
+  },
+  {
+    "name": "an opening bracket in a label is text",
+    "markdown": "[[a](/x)",
+    "html": "<p><a href=\"/x\">[a</a></p>"
+  },
+  {
+    "name": "an empty address is refused: the text stays",
+    "markdown": "[a]()",
+    "html": "<p>[a]()</p>"
+  },
+  {
+    "name": "only a scheme is refused",
+    "markdown": "[a](https://) [b](mailto:)",
+    "html": "<p>[a](https://) [b](mailto:)</p>"
+  },
+  {
+    "name": "a long unclosed link opener is text",
+    "markdown": "[a](xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "html": "<p>[a](xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>"
+  },
+  {
+    "name": "many openers",
+    "markdown": "[[[[[[ ![![![ [a](",
+    "html": "<p>[[[[[[ ![![![ [a](</p>"
+  },
+  {
+    "name": "a long run of spaces inside a paragraph is kept",
+    "markdown": "a                                        b",
+    "html": "<p>a                                        b</p>"
+  },
+  {
+    "name": "a long run of tabs and spaces around a line",
+    "markdown": " \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t a \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t  \t ",
+    "html": "<p>a</p>"
+  },
+  {
     "name": "a long mixed document",
     "markdown": "# Title\n\nIntro with **bold**, *em*, `code` and [a link](https://example.org).\n\n- one\n- two\n\n1. first\n2. second\n\n> quote\n\n```\ncode\n```\n\n---\n\n![pic](/a.png)",
     "html": "<h2>Title</h2><p>Intro with <strong>bold</strong>, <em>em</em>, <code>code</code> and <a href=\"https://example.org\" rel=\"noopener\">a link</a>.</p><ul><li>one</li><li>two</li></ul><ol><li>first</li><li>second</li></ol><blockquote><p>quote</p></blockquote><pre><code>code</code></pre><hr><p><img src=\"/a.png\" alt=\"pic\" loading=\"lazy\" decoding=\"async\"></p>"

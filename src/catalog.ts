@@ -170,7 +170,7 @@ const blocks: BlockDefinition[] = [
         title: 'Video',
         category: 'media',
         fields: [
-            str('url', 'Video address (YouTube or Vimeo)', { required: true, maxLength: 500 }),
+            str('url', 'Video address (YouTube or Vimeo)', { required: true, maxLength: 500, tokens: false }),
             str('title', 'Title (for screen readers)', { required: true }),
             str('caption', 'Caption'),
         ],
@@ -342,7 +342,7 @@ const blocks: BlockDefinition[] = [
             list(
                 'columns',
                 'Table columns',
-                [datafield('field', 'Field', { collectionFrom: 'collection', required: true }), str('label', 'Label', { required: true, maxLength: 60 })],
+                [datafield('field', 'Field', { collectionFrom: 'collection', required: true }), str('label', 'Label', { required: true, maxLength: 60, tokens: false })],
                 'label',
                 { maxItems: 8, requiredWhen: { field: 'layout', values: ['table'] } },
             ),
@@ -355,7 +355,7 @@ const blocks: BlockDefinition[] = [
                 [
                     datafield('field', 'Field', { collectionFrom: 'collection', required: true }),
                     select('op', 'Operator', [['eq', 'Equals'], ['ne', 'Does not equal'], ['contains', 'Contains'], ['gt', 'Greater than'], ['lt', 'Less than'], ['empty', 'Is empty'], ['notEmpty', 'Is not empty']], 'eq'),
-                    str('value', 'Value', { maxLength: 200 }),
+                    str('value', 'Value', { maxLength: 200, tokens: false }),
                 ],
                 'field',
                 { maxItems: 5 },
@@ -364,8 +364,8 @@ const blocks: BlockDefinition[] = [
             select('sortDir', 'Sort direction', [['asc', 'Ascending'], ['desc', 'Descending']], 'asc'),
             { name: 'size', label: 'Rows per page', type: 'number', min: 1, max: 50, default: 10 },
             bool('paged', 'Split into pages'),
-            str('heading', 'Heading'),
-            str('emptyText', 'Text when there are no rows', { maxLength: 200 }),
+            str('heading', 'Heading', { tokens: false }),
+            str('emptyText', 'Text when there are no rows', { maxLength: 200, tokens: false }),
         ],
     },
     {

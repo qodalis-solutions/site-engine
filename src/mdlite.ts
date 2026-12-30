@@ -1,3 +1,5 @@
+import { scrub } from './scrub';
+
 // Reference implementation of `renderMarkdownLite`: the small Markdown dialect for values of collections. Pure, no
 // dependency. It emits only its own tags and escapes everything else. Vectors: vectors/markdown-lite.json.
 
@@ -5,7 +7,24 @@
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '{': '&#123;' };
 const esc = (s: string): string => s.replace(/[&<>"'{]/g, (c) => ESC[c]);
 
-/** http(s) and root-relative addresses (not `//`, not `/\`), and mailto when `mail`; no space, control character or backslash. */
+/** True when `u` starts with `prefix`, comparing ASCII letters without case (only A-Z fold to a-z; no other character equals a letter). */
+function startsAscii(u: string, prefix: string): boolean {
+    if (u.length < prefix.length) {
+        return false;
+    }
+    for (let i = 0; i < prefix.length; i++) {
+        let c = u.charCodeAt(i);
+        if (c >= 0x41 && c <= 0x5a) {
+            c += 32;
+        }
+        if (c !== prefix.charCodeAt(i)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/** http(s) and root-relative addresses (not `//`, not `/\`), and mailto when `mail`; no space, control character or backslash. The schemes are matched without case, ASCII letters only. */
 export function isLiteUrl(u: string, mail: boolean): boolean {
     for (let i = 0; i < u.length; i++) {
         const c = u.charCodeAt(i);
@@ -16,17 +35,50 @@ export function isLiteUrl(u: string, mail: boolean): boolean {
     if (u.charAt(0) === '/') {
         return u.charAt(1) !== '/';
     }
-    const m = /^(https?:\/\/|mailto:)/i.exec(u);
-    return m !== null && u.length > m[0].length && (mail || m[0].toLowerCase() !== 'mailto:');
+    for (const prefix of mail ? ['http://', 'https://', 'mailto:'] : ['http://', 'https://']) {
+        if (startsAscii(u, prefix)) {
+            return u.length > prefix.length;
+        }
+    }
+    return false;
 }
 
 const ESCAPABLE = '\\`*[]()!#_>~';
-const IMAGE = /!\[([^\]\n]*)\]\(([^)\u0000-\u0020\u007f]*)\)/y;
-const LINK = /\[([^\]\n]*)\]\(([^)\u0000-\u0020\u007f]*)\)/y;
+
+/** The index of the first stop character at or after `p` (or the length), remembering the last answer: asking for growing positions scans the text once in all. */
+function stopper(s: string, isStop: (c: number) => boolean): (p: number) => number {
+    let from = -1;
+    let stop = -1;
+    return (p) => {
+        if (from !== -1 && p >= from && p <= stop) {
+            return stop;
+        }
+        let i = p;
+        while (i < s.length && !isStop(s.charCodeAt(i))) {
+            i++;
+        }
+        from = p;
+        stop = i;
+        return i;
+    };
+}
+
+/** `[label](url)` at `at` (the `[`): where the label ends (the `]`) and the address ends (the `)`), or null. Label: no `]` and no line feed; address: no `)`, no character at or below U+0020, no U+007F. */
+type Span = { labelEnd: number; urlEnd: number };
 
 function inline(s: string, depth: number, links: boolean): string {
     let out = '';
     let i = 0;
+    const labelStop = stopper(s, (c) => c === 0x5d || c === 0x0a);
+    const urlStop = stopper(s, (c) => c === 0x29 || c <= 0x20 || c === 0x7f);
+    const span = (open: number): Span | null => {
+        const le = labelStop(open + 1);
+        if (s.charAt(le) !== ']' || s.charAt(le + 1) !== '(') {
+            return null;
+        }
+        const ue = urlStop(le + 2);
+        return s.charAt(ue) === ')' ? { labelEnd: le, urlEnd: ue } : null;
+    };
     while (i < s.length) {
         const c = s.charAt(i);
         if (c === '\\' && i + 1 < s.length && ESCAPABLE.includes(s.charAt(i + 1))) {
@@ -60,49 +112,111 @@ function inline(s: string, depth: number, links: boolean): string {
                 i++;
             }
         } else if (c === '!' && s.charAt(i + 1) === '[') {
-            IMAGE.lastIndex = i;
-            const m = IMAGE.exec(s);
-            if (m && isLiteUrl(m[2], false)) {
-                out += `<img src="${esc(m[2])}" alt="${esc(m[1])}" loading="lazy" decoding="async">`;
-                i += m[0].length;
+            const m = span(i + 1);
+            if (m && isLiteUrl(s.slice(m.labelEnd + 2, m.urlEnd), false)) {
+                out += `<img src="${esc(s.slice(m.labelEnd + 2, m.urlEnd))}" alt="${esc(s.slice(i + 2, m.labelEnd))}" loading="lazy" decoding="async">`;
+                i = m.urlEnd + 1;
             } else if (m) {
-                out += esc(m[0]);
-                i += m[0].length;
+                out += esc(s.slice(i, m.urlEnd + 1));
+                i = m.urlEnd + 1;
             } else {
                 out += '!';
                 i++;
             }
         } else if (c === '[' && links) {
-            LINK.lastIndex = i;
-            const m = LINK.exec(s);
-            if (m && m[1] !== '' && isLiteUrl(m[2], true)) {
-                const external = /^https?:/i.test(m[2]);
-                out += `<a href="${esc(m[2])}"${external ? ' rel="noopener"' : ''}>${inline(m[1], depth + 1, false)}</a>`;
-                i += m[0].length;
+            const m = span(i);
+            const url = m ? s.slice(m.labelEnd + 2, m.urlEnd) : '';
+            if (m && m.labelEnd > i + 1 && isLiteUrl(url, true)) {
+                const external = startsAscii(url, 'http:') || startsAscii(url, 'https:');
+                out += `<a href="${esc(url)}"${external ? ' rel="noopener"' : ''}>${inline(s.slice(i + 1, m.labelEnd), depth + 1, false)}</a>`;
+                i = m.urlEnd + 1;
             } else if (m) {
-                out += esc(m[0]);
-                i += m[0].length;
+                out += esc(s.slice(i, m.urlEnd + 1));
+                i = m.urlEnd + 1;
             } else {
                 out += '[';
                 i++;
             }
         } else {
-            out += esc(c);
-            i++;
+            // A run of characters that start nothing, escaped at once.
+            let j = i + 1;
+            while (j < s.length && !'\\`*!['.includes(s.charAt(j))) {
+                j++;
+            }
+            out += esc(s.slice(i, j));
+            i = j;
         }
     }
     return out;
 }
 
-const trimLine = (s: string): string => s.replace(/^[ \t]+|[ \t]+$/g, '');
-const FENCE = /^```/;
-const HEADING = /^(#{1,6}) +(\S.*)$/;
-const RULE = /^(?:-{3,}|\*{3,}|_{3,})[ \t]*$/;
-const BULLET = /^[-*+] (.*)$/;
-const ORDERED = /^\d{1,9}\. (.*)$/;
-const blank = (l: string): boolean => /^[ \t]*$/.test(l);
+const isBlank = (c: string): boolean => c === ' ' || c === '\t';
+/** Cuts spaces and tabs (U+0020, U+0009 only) from both ends: two plain loops. */
+function trimLine(s: string): string {
+    let a = 0;
+    let b = s.length;
+    while (a < b && isBlank(s.charAt(a))) {
+        a++;
+    }
+    while (b > a && isBlank(s.charAt(b - 1))) {
+        b--;
+    }
+    return s.slice(a, b);
+}
+const allBlank = (l: string): boolean => {
+    for (let i = 0; i < l.length; i++) {
+        if (!isBlank(l.charAt(i))) {
+            return false;
+        }
+    }
+    return true;
+};
+const isFence = (l: string): boolean => l.startsWith('```');
+const isFenceEnd = (l: string): boolean => isFence(l) && allBlank(l.slice(3));
+
+/** `#`..`######`, one or more spaces, then a character that is not a space, a tab or a line feed: the level (1-6) and the rest of the line. */
+function headingOf(l: string): { level: number; text: string } | null {
+    let n = 0;
+    while (l.charAt(n) === '#') {
+        n++;
+    }
+    let k = n;
+    while (l.charAt(k) === ' ') {
+        k++;
+    }
+    if (n < 1 || n > 6 || k === n || k >= l.length || isBlank(l.charAt(k))) {
+        return null;
+    }
+    return { level: n, text: l.slice(k) };
+}
+
+/** Three or more of `-`, `*` or `_` (one kind) and nothing else but spaces and tabs. */
+function isRule(l: string): boolean {
+    const c = l.charAt(0);
+    if (c !== '-' && c !== '*' && c !== '_') {
+        return false;
+    }
+    let n = 0;
+    while (l.charAt(n) === c) {
+        n++;
+    }
+    return n >= 3 && allBlank(l.slice(n));
+}
+
+/** `- `, `* ` or `+ `: the rest of the line. */
+const bulletOf = (l: string): string | null => ((l.charAt(0) === '-' || l.charAt(0) === '*' || l.charAt(0) === '+') && l.charAt(1) === ' ' ? l.slice(2) : null);
+
+/** One to nine ASCII digits, `.`, a space: the rest of the line. */
+function orderedOf(l: string): string | null {
+    let n = 0;
+    while (n < l.length && l.charCodeAt(n) >= 0x30 && l.charCodeAt(n) <= 0x39) {
+        n++;
+    }
+    return n >= 1 && n <= 9 && l.charAt(n) === '.' && l.charAt(n + 1) === ' ' ? l.slice(n + 2) : null;
+}
+
 const startsBlock = (l: string): boolean =>
-    FENCE.test(l) || HEADING.test(l) || RULE.test(l) || l.charAt(0) === '>' || BULLET.test(l) || ORDERED.test(l);
+    isFence(l) || headingOf(l) !== null || isRule(l) || l.charAt(0) === '>' || bulletOf(l) !== null || orderedOf(l) !== null;
 
 /**
  * Markdown-lite to HTML. Blocks (no separator between them): paragraphs (a line break inside stays a line break
@@ -114,34 +228,34 @@ const startsBlock = (l: string): boolean =>
  * HTML included, is escaped text; a link or image with a refused address stays as escaped text.
  */
 export function renderMarkdownLite(text: string): string {
-    const lines = (typeof text === 'string' ? text : '').replace(/\r\n?/g, '\n').split('\n');
+    const lines = scrub(typeof text === 'string' ? text : '').replace(/\r\n?/g, '\n').split('\n');
     let out = '';
     let i = 0;
     while (i < lines.length) {
         const line = lines[i];
-        if (blank(line)) {
+        const head = headingOf(line);
+        if (allBlank(line)) {
             i++;
-        } else if (FENCE.test(line)) {
+        } else if (isFence(line)) {
             const body: string[] = [];
             i++;
-            while (i < lines.length && !/^```[ \t]*$/.test(lines[i])) {
+            while (i < lines.length && !isFenceEnd(lines[i])) {
                 body.push(lines[i++]);
             }
             i++;
             out += `<pre><code>${esc(body.join('\n'))}</code></pre>`;
-        } else if (HEADING.test(line)) {
-            const m = HEADING.exec(line) as RegExpExecArray;
-            const level = Math.min(m[1].length + 1, 6);
-            out += `<h${level}>${inline(trimLine(m[2]), 0, true)}</h${level}>`;
+        } else if (head) {
+            const level = Math.min(head.level + 1, 6);
+            out += `<h${level}>${inline(trimLine(head.text), 0, true)}</h${level}>`;
             i++;
-        } else if (RULE.test(line)) {
+        } else if (isRule(line)) {
             out += '<hr>';
             i++;
         } else if (line.charAt(0) === '>') {
             const paras: string[][] = [[]];
             while (i < lines.length && lines[i].charAt(0) === '>') {
                 const inner = lines[i].slice(lines[i].charAt(1) === ' ' ? 2 : 1);
-                if (blank(inner)) {
+                if (allBlank(inner)) {
                     paras.push([]);
                 } else {
                     paras[paras.length - 1].push(trimLine(inner));
@@ -149,18 +263,18 @@ export function renderMarkdownLite(text: string): string {
                 i++;
             }
             out += `<blockquote>${paras.filter((p) => p.length > 0).map((p) => `<p>${inline(p.join('\n'), 0, true)}</p>`).join('')}</blockquote>`;
-        } else if (BULLET.test(line) || ORDERED.test(line)) {
-            const re = BULLET.test(line) ? BULLET : ORDERED;
-            const tag = re === BULLET ? 'ul' : 'ol';
+        } else if (bulletOf(line) !== null || orderedOf(line) !== null) {
+            const of = bulletOf(line) !== null ? bulletOf : orderedOf;
+            const tag = of === bulletOf ? 'ul' : 'ol';
             let items = '';
-            while (i < lines.length && re.test(lines[i])) {
-                items += `<li>${inline(trimLine((re.exec(lines[i]) as RegExpExecArray)[1]), 0, true)}</li>`;
+            for (let item = of(lines[i]); i < lines.length && item !== null; item = i < lines.length ? of(lines[i]) : null) {
+                items += `<li>${inline(trimLine(item), 0, true)}</li>`;
                 i++;
             }
             out += `<${tag}>${items}</${tag}>`;
         } else {
             const para: string[] = [];
-            while (i < lines.length && !blank(lines[i]) && (para.length === 0 || !startsBlock(lines[i]))) {
+            while (i < lines.length && !allBlank(lines[i]) && (para.length === 0 || !startsBlock(lines[i]))) {
                 para.push(trimLine(lines[i++]));
             }
             out += `<p>${inline(para.join('\n'), 0, true)}</p>`;

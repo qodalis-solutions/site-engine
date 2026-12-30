@@ -108,10 +108,22 @@ export function queryCases(): QueryCase[] {
     q('values that are not strings, numbers, booleans or lists of strings are null', { fields: ['a', 'b', 'c', 'd'] }, [{ a: { x: 1 }, b: [1, 'x', null], c: undefined, d: 1e999 }] as unknown as Rows);
     q('a list keeps only its string items', { filters: [f('v', 'eq', 'x')] }, [{ v: [1, 'x'] }, { v: [2] }] as unknown as Rows);
     q('a huge number is a number', { filters: [f('n', 'gt', '1000000')] });
+    // ASCII-only folding and exact number syntax: a port's regex flags must not change these.
+    q('contains: the Kelvin sign is not k', { filters: [f('v', 'contains', 'k')] }, [{ v: '\u212a' }, { v: 'K' }]);
+    q('contains: a dotted capital I is not i', { filters: [f('v', 'contains', 'i')] }, [{ v: '\u0130' }, { v: 'I' }]);
+    q('contains: the long s is not s', { filters: [f('v', 'contains', 's')] }, [{ v: '\u017f' }, { v: 'S' }]);
+    q('eq on a number: a value with a final line feed is not a number', { filters: [f('n', 'eq', '5\n')] }, [{ n: 5 }]);
+    q('eq on a number: a value with surrounding spaces is not a number', { filters: [f('n', 'eq', ' 5')] }, [{ n: 5 }]);
+    q('gt on a number: Arabic-Indic digits are not digits', { filters: [f('n', 'gt', '\u0661')] }, [{ n: 5 }]);
+    q('a lone surrogate in a needle is U+FFFD: half of an emoji does not match the whole one', { filters: [f('v', 'contains', '\ud83d')] }, [{ v: '\ud83d\ude00' }, { v: 'x' }]);
+    q('a lone surrogate in a value is U+FFFD: it matches U+FFFD', { filters: [f('v', 'contains', '\ufffd')] }, [{ v: 'a\ud83dz' }, { v: 'x' }]);
+    q('a lone surrogate in a value is U+FFFD in the rows returned', { fields: ['v'] }, [{ v: 'a\udc00b' }]);
+    q('a lone surrogate in a list item', { filters: [f('v', 'eq', '\ufffd')] }, [{ v: ['\ud800'] }, { v: ['x'] }]);
     return out;
 }
 
-export interface NumberCase { name: string; value: number; text: string }
+/** `json`, when present, is how the number is written in the JSON text of a row (a port reads it as an IEEE double first). */
+export interface NumberCase { name: string; json?: string; value: number; text: string }
 export function numberCases(): NumberCase[] {
     const values: Array<[string, number]> = [
         ['zero', 0], ['one', 1], ['negative', -7], ['a fraction', 0.5], ['0.1 + 0.2 shows the shortest digits that read back', 0.1 + 0.2],
@@ -121,7 +133,11 @@ export function numberCases(): NumberCase[] {
         ['1e300 written out', 1e300], ['the smallest positive', 5e-324], ['0.000001', 0.000001], ['123456.789', 123456.789],
         ['-123456.789', -123456.789], ['100000000000000000000', 1e20], ['1.7976931348623157e308 written out', 1.7976931348623157e308],
     ];
-    return values.map(([name, value]) => ({ name, value, text: formatNumber(value) }));
+    const written: Array<[string, string]> = [
+        ['minus zero is 0', '-0.0'], ['minus zero written -0', '-0'], ['1.0 is 1', '1.0'], ['1e2 is 100', '1e2'], ['an integer beyond 2^53 has the digits of the nearest double', '12345678901234567890'],
+        ['an integer beyond 2^53, odd', '9007199254740993'], ['2.50 is 2.5', '2.50'], ['1E+21', '1E+21'], ['0.1e-6', '0.1e-6'],
+    ];
+    return [...values.map(([name, value]) => ({ name, value, text: formatNumber(value) })), ...written.map(([name, json]) => ({ name, json, value: JSON.parse(json) as number, text: formatNumber(JSON.parse(json)) }))];
 }
 
 export interface DateCase { name: string; value: string; months?: string[]; text: string | null }
@@ -182,6 +198,15 @@ export function dateCases(): DateCase[] {
     d('a number as text', '1767052800');
     d('Arabic-Indic digits are not digits here', '٢٠٢٦-١٢-٣٠');
     d('with month names of another language', '2026-03-09', RO);
+    d('an offset that crosses the month start goes back a day (floor, not truncation)', '2024-03-01T00:30+01:00');
+    d('an offset that crosses the year start', '2026-01-01T00:10+01:00');
+    d('an offset that crosses the month end', '2026-02-28T23:30-01:00');
+    d('the year before 0001 is refused', '0001-01-01T00:00+00:01');
+    d('the year 0001 is fine', '0001-01-01T00:01+00:01');
+    d('year 9999 end is fine', '9999-12-31T23:59Z');
+    d('year 9999 pushed over by an offset is refused', '9999-12-31T23:59-00:01');
+    d('the long s does not make T', '2026-01-01\u017f00:00');
+    d('Arabic-Indic digits are refused', '\u0662\u0660\u0662\u0666-01-01');
     d('month names are escaped', '2026-03-09', ['j', 'f', '<b>', 'a', 'm', 'j', 'j', 'a', 's', 'o', 'n', 'd']);
     d('twelve names are needed: eleven fall back to English', '2026-03-09', RO.slice(0, 11));
     d('names must be strings: a number falls back to English', '2026-03-09', [...RO.slice(0, 11), 5 as unknown as string]);
@@ -194,7 +219,7 @@ export function segmentCases(): SegmentCase[] {
         ['unreserved characters stay', 'AZaz09-._~'], ['a space', 'a b'], ['a slash', 'a/b'], ['reserved characters', ":/?#[]@!$&'()*+,;="],
         ['a percent sign', '50%'], ['a quote and angle brackets', '"<>'], ['non-ASCII letters (UTF-8, capital hex)', 'café'],
         ['a character beyond the first plane', '😀'], ['the empty string', ''], ['a backslash', 'a\\b'], ['a line feed', 'a\nb'],
-        ['a dot segment is kept as it is', '..'], ['a plus sign', 'a+b'], ['Cyrillic', 'Привет'], ['a tilde and a dash', '~-'],
+        ['a dot segment is kept as it is', '..'], ['a plus sign', 'a+b'], ['Cyrillic', 'Привет'], ['a tilde and a dash', '~-'], ['a lone high surrogate is U+FFFD', '\ud800'], ['a lone low surrogate is U+FFFD', 'a\udc00b'], ['a pair is one character', '\ud83d\ude00'], ['a reversed pair is two replacements', '\ude00\ud83d'],
     ];
     return values.map(([name, value]) => ({ name, value, text: encodeSegment(value) }));
 }
@@ -317,6 +342,37 @@ export function markdownCases(): MarkdownCase[] {
     m('a template token in the text is text', '{{title}} <!--qs:each--> {{body|md}}');
     m('a comment close inside the text is escaped', 'a --> b <!-- c');
     m('unicode is kept', 'Привет 😀 **мир**');
+    // Character classes: only the ASCII space, tab and line feed are blanks; `.` is any character but a line feed.
+    m('a heading text may hold U+2028', '# a\u2028b');
+    m('a bullet text may hold U+2028', '- a\u2028b');
+    m('a numbered item may hold U+2029', '1. a\u2029b');
+    m('U+001C is not a blank after the hashes', '# \u001cx');
+    m('U+FEFF is not a blank after the hashes', '# \ufeffx');
+    m('U+00A0 is not a blank after the hashes', '# \u00a0x');
+    m('U+00A0 is not a space for a bullet', '-\u00a0a');
+    m('U+3000 is not trimmed from a line', '\u3000a\u3000');
+    m('a tab after the hashes is not a space', '#\tx');
+    m('a tab and spaces before the text', '#  \t x');
+    m('a line made of U+00A0 is not blank', '\u00a0');
+    m('only ASCII digits make a numbered list', '\u0661. a');
+    m('ten digits are not a numbered list', '1234567890. a');
+    m('nine digits are', '123456789. a');
+    m('the scheme is matched without case', '[a](HTTPS://x.com) [b](HtTp://x.com) [c](MAILTO:a@b.c)');
+    m('the long s is not an s in a scheme', '[a](http\u017f://x.com)');
+    m('the Kelvin sign is not a k', '[a](mailto\u212a:x)');
+    m('an image scheme is matched without case', '![a](HTTP://x.com/a.png)');
+    m('a lone surrogate is U+FFFD', 'a\ud800b \udc00 \ud83d');
+    m('a pair is kept', '\ud83d\ude00');
+    m('a link needs text', '[](/x)');
+    m('a link address may not hold a space', '[a](/x y)');
+    m('a link label ends at the first closing bracket', '[a]b](/x)');
+    m('an opening bracket in a label is text', '[[a](/x)');
+    m('an empty address is refused: the text stays', '[a]()');
+    m('only a scheme is refused', '[a](https://) [b](mailto:)');
+    m('a long unclosed link opener is text', '[a](' + 'x'.repeat(50));
+    m('many openers', '[[[[[[ ![![![ [a](');
+    m('a long run of spaces inside a paragraph is kept', 'a' + ' '.repeat(40) + 'b');
+    m('a long run of tabs and spaces around a line', ' \t '.repeat(20) + 'a' + ' \t '.repeat(20));
     m('a long mixed document', '# Title\n\nIntro with **bold**, *em*, `code` and [a link](https://example.org).\n\n- one\n- two\n\n1. first\n2. second\n\n> quote\n\n```\ncode\n```\n\n---\n\n![pic](/a.png)');
     return out;
 }
