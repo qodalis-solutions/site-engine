@@ -23,7 +23,7 @@ export function safeAssetUrl(url: unknown): string | null {
     if (typeof url !== 'string' || url === '') {
         return null;
     }
-    if (!isValidUrl(url) || /^(mailto:|tel:|#)/i.test(url)) {
+    if (!isValidUrl(url) || url.includes('\\') || /^(mailto:|tel:|#)/i.test(url)) {
         return null;
     }
     return url;

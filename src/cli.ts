@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { buildSite } from './site';
 import type { SiteBundle, SiteFile } from './types';
@@ -8,6 +8,8 @@ export interface CliIo {
     out: (line: string) => void;
     err: (line: string) => void;
     fetch: typeof fetch;
+    /** Environment variables (`QD_URL`, `QD_TOKEN`). */
+    env?: Record<string, string | undefined>;
 }
 
 const USAGE = `site-engine ${ENGINE_VERSION}
@@ -15,9 +17,11 @@ const USAGE = `site-engine ${ENGINE_VERSION}
 Usage:
   site-engine build <bundle.json> --out <dir>
   site-engine publish --server <url> --token <qd_pat_...> --site <id> [--note <text>]
+                      [--publish <pageId,pageId>] [--unpublish <pageId,pageId>]
 
 build    renders a site bundle to a folder of static files.
-publish  fetches the bundle of a site from a Qodalis server, renders it here and uploads the result as a new
+publish  (--server and --token may come from QD_URL and QD_TOKEN; prefer QD_TOKEN: a flag shows in the process list)
+         fetches the bundle of a site from a Qodalis server, renders it here and uploads the result as a new
          version (for servers that cannot render: Python and .NET).`;
 
 function parseArgs(argv: string[]): { positional: string[]; flags: Record<string, string> } {
@@ -54,6 +58,18 @@ export function filePathFor(file: SiteFile): string {
     return p.slice(1);
 }
 
+/** Throws when `target` or a folder between `root` (not included) and it is a symbolic link. */
+function refuseSymlinks(root: string, target: string): void {
+    let current = root;
+    for (const part of target.slice(root.length + 1).split(sep)) {
+        current = join(current, part);
+        const st = lstatSync(current, { throwIfNoEntry: false });
+        if (st?.isSymbolicLink()) {
+            throw new Error(`Refusing to write through the symbolic link ${current}`);
+        }
+    }
+}
+
 export function writeBuild(files: SiteFile[], outDir: string): void {
     const root = resolve(outDir);
     for (const f of files) {
@@ -64,6 +80,7 @@ export function writeBuild(files: SiteFile[], outDir: string): void {
         if (target !== root && !target.startsWith(root + sep)) {
             throw new Error(`Refusing to write outside the output folder: ${f.path}`);
         }
+        refuseSymlinks(root, target);
         mkdirSync(dirname(target), { recursive: true });
         writeFileSync(target, f.content, 'utf8');
     }
@@ -111,16 +128,25 @@ async function readError(res: Response): Promise<string> {
 
 async function publish(args: string[], io: CliIo): Promise<number> {
     const { flags } = parseArgs(args);
-    if (!flags.server || !flags.token || !flags.site) {
-        io.err('Usage: site-engine publish --server <url> --token <qd_pat_...> --site <id> [--note <text>]');
+    const env = io.env ?? {};
+    const server = flags.server || env.QD_URL;
+    const token = flags.token || env.QD_TOKEN;
+    if (!server || !token || !flags.site) {
+        io.err(
+            'Usage: site-engine publish --server <url> --token <qd_pat_...> --site <id> [--note <text>] [--publish <ids>] [--unpublish <ids>]\n' +
+                '(--server and --token may come from QD_URL and QD_TOKEN)',
+        );
         return 1;
     }
-    const base = `${flags.server.replace(/\/+$/, '')}/api/v1/qd/site/sites/${encodeURIComponent(flags.site)}`;
-    const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${flags.token}` };
+    const ids = (v: string | undefined): string[] => (v ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '');
+    const publishIds = ids(flags.publish);
+    const unpublishIds = ids(flags.unpublish);
+    const base = `${server.replace(/\/+$/, '')}/api/v1/qd/site/sites/${encodeURIComponent(flags.site)}`;
+    const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
     const post = (path: string, body: unknown) =>
         io.fetch(base + path, { method: 'POST', headers, body: JSON.stringify(body) });
     try {
-        const bundleRes = await post('/bundle', { publish: [], unpublish: [] });
+        const bundleRes = await post('/bundle', { publish: publishIds, unpublish: unpublishIds });
         if (!bundleRes.ok) {
             io.err(`Error: ${await readError(bundleRes)}`);
             return 1;
@@ -130,8 +156,8 @@ async function publish(args: string[], io: CliIo): Promise<number> {
         result.warnings.forEach((w) => io.err(`warning: ${w}`));
         const versionRes = await post('/versions', {
             stamp,
-            publish: [],
-            unpublish: [],
+            publish: publishIds,
+            unpublish: unpublishIds,
             note: flags.note ?? '',
             files: result.files,
             routes: result.routes,

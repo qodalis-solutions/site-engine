@@ -1,0 +1,145 @@
+import { resolveTheme } from './theme';
+import type { BundleForm, BundleMedia, BundlePage, MenuItem, SiteBundle } from './types';
+import { isObject } from './util';
+
+export const BASE_PATH = /^(\/[a-z0-9][a-z0-9-]{0,62}){0,3}$/;
+const BASE_URL = /^https?:\/\/[^\s/?#\u0000-\u001f\u007f]+(?:\/[^\s?#\u0000-\u001f\u007f]*)?$/i;
+
+const own = (o: Record<string, unknown>, k: string): unknown =>
+    Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
+const str = (o: Record<string, unknown>, k: string, fallback = ''): string => {
+    const v = own(o, k);
+    return typeof v === 'string' ? v : fallback;
+};
+const idOrNull = (o: Record<string, unknown>, k: string): string | null => {
+    const v = own(o, k);
+    return typeof v === 'string' && v !== '' ? v : null;
+};
+const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+/**
+ * Makes a complete bundle out of a possibly incomplete one: missing texts are '', `menus`, `forms` and `media`
+ * are empty, the theme falls back token by token to `defaultTheme`. Throws an `Error` when the bundle is unusable:
+ * not an object, `engine` is not 1, no `site` object, no `pages` list, or an invalid `basePath`. An invalid
+ * `baseUrl` is ignored with a warning.
+ */
+export function prepareBundle(input: unknown): { bundle: SiteBundle; warnings: string[] } {
+    const warnings: string[] = [];
+    if (!isObject(input)) {
+        throw new Error('The site bundle must be an object.');
+    }
+    if (input.engine !== 1) {
+        throw new Error(`Unsupported site bundle: engine must be 1, not ${JSON.stringify(input.engine)}.`);
+    }
+    const site = own(input, 'site');
+    if (!isObject(site)) {
+        throw new Error('The site bundle has no "site" object.');
+    }
+    const pagesIn = own(input, 'pages');
+    if (!Array.isArray(pagesIn)) {
+        throw new Error('The site bundle has no "pages" list.');
+    }
+    const basePath = own(site, 'basePath') ?? '';
+    if (typeof basePath !== 'string' || !BASE_PATH.test(basePath)) {
+        throw new Error(`Invalid basePath ${JSON.stringify(basePath)}: use '' or up to three segments like '/site' (a-z, 0-9, -).`);
+    }
+    let baseUrl = str(site, 'baseUrl');
+    if (baseUrl !== '') {
+        if (BASE_URL.test(baseUrl)) {
+            baseUrl = baseUrl.replace(/\/+$/, '');
+        } else {
+            warnings.push('The site\'s baseUrl is not an absolute http(s) address and is ignored');
+            baseUrl = '';
+        }
+    }
+    const language = str(site, 'language');
+
+    const pages: BundlePage[] = [];
+    for (const p of pagesIn) {
+        if (!isObject(p)) {
+            warnings.push('A page that is not an object is skipped');
+            continue;
+        }
+        const seo = own(p, 'seo');
+        const so = isObject(seo) ? seo : {};
+        const layout = own(p, 'layout');
+        pages.push({
+            id: str(p, 'id'),
+            path: str(p, 'path'),
+            title: str(p, 'title'),
+            layout: layout === 'narrow' || layout === 'landing' ? layout : 'default',
+            document: (own(p, 'document') ?? { version: 1, blocks: [] }) as BundlePage['document'],
+            seo: {
+                title: str(so, 'title'),
+                description: str(so, 'description'),
+                ogImageMediaId: idOrNull(so, 'ogImageMediaId'),
+                canonicalUrl: str(so, 'canonicalUrl'),
+                noindex: own(so, 'noindex') === true,
+            },
+            inSitemap: own(p, 'inSitemap') === true,
+            updatedAt: str(p, 'updatedAt'),
+        });
+    }
+
+    const menusIn = own(input, 'menus');
+    const menus = (Array.isArray(menusIn) ? menusIn : []).filter(isObject).map((m) => ({
+        id: str(m, 'id'),
+        items: (Array.isArray(own(m, 'items')) ? (own(m, 'items') as unknown[]) : []) as MenuItem[],
+    }));
+
+    const formsIn = own(input, 'forms');
+    const forms: BundleForm[] = (Array.isArray(formsIn) ? formsIn : []).filter(isObject).map((f) => ({
+        id: str(f, 'id'),
+        action: str(f, 'action'),
+        fields: (Array.isArray(own(f, 'fields')) ? own(f, 'fields') : []) as BundleForm['fields'],
+        submitLabel: str(f, 'submitLabel'),
+        successMessage: str(f, 'successMessage'),
+        errorMessage: str(f, 'errorMessage'),
+        consentLabel: idOrNull(f, 'consentLabel'),
+    }));
+
+    const mediaIn = own(input, 'media');
+    const media: Record<string, BundleMedia> = Object.create(null);
+    if (isObject(mediaIn)) {
+        for (const id of Object.keys(mediaIn)) {
+            const m = mediaIn[id];
+            if (isObject(m)) {
+                media[id] = {
+                    url: str(m, 'url'),
+                    alt: str(m, 'alt'),
+                    width: num(own(m, 'width')),
+                    height: num(own(m, 'height')),
+                    contentType: str(m, 'contentType'),
+                };
+            }
+        }
+    }
+
+    return {
+        warnings,
+        bundle: {
+            engine: 1,
+            site: {
+                id: str(site, 'id'),
+                name: str(site, 'name'),
+                language: language || 'en',
+                baseUrl,
+                basePath,
+                title: str(site, 'title'),
+                description: str(site, 'description'),
+                logoMediaId: idOrNull(site, 'logoMediaId'),
+                faviconMediaId: idOrNull(site, 'faviconMediaId'),
+                headerMenuId: idOrNull(site, 'headerMenuId'),
+                footerMenuId: idOrNull(site, 'footerMenuId'),
+                footerText: str(site, 'footerText'),
+                indexable: own(site, 'indexable') === true,
+                theme: resolveTheme(own(site, 'theme')),
+                homePageId: str(site, 'homePageId'),
+            },
+            pages,
+            menus,
+            forms,
+            media,
+        },
+    };
+}

@@ -170,6 +170,63 @@ export function contrastRatio(a: string, b: string): number {
     return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
+const hasOwn = (o: unknown, k: string): boolean => isObject(o) && Object.prototype.hasOwnProperty.call(o, k);
+
+function ownString(o: unknown, k: string): string | undefined {
+    return hasOwn(o, k) && typeof (o as Record<string, unknown>)[k] === 'string' ? ((o as Record<string, unknown>)[k] as string) : undefined;
+}
+
+function resolvePalette(value: unknown, fallback: Palette): Palette {
+    const out = {} as Palette;
+    for (const k of PALETTE_KEYS) {
+        const v = ownString(value, k);
+        out[k] = v !== undefined && COLOR.test(v) ? v : fallback[k];
+    }
+    return out;
+}
+
+function resolveNumber(value: unknown, key: string, min: number, max: number, fallback: number): number {
+    const v = hasOwn(value, key) ? (value as Record<string, unknown>)[key] : undefined;
+    return typeof v === 'number' && Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : fallback;
+}
+
+function resolveOption<T extends string>(value: unknown, key: string, options: readonly T[], fallback: T): T {
+    const v = ownString(value, key);
+    return v !== undefined && (options as readonly string[]).includes(v) ? (v as T) : fallback;
+}
+
+/**
+ * The tokens with every missing or invalid token replaced by the one of `defaultTheme` (own properties only; a
+ * number outside its range is clamped). `compileTheme` and the renderer use it, so a partial theme never crashes.
+ */
+export function resolveTheme(tokens: unknown): ThemeTokens {
+    const d = defaultTheme;
+    const t = isObject(tokens) ? tokens : {};
+    const get = (k: string): unknown => (hasOwn(t, k) ? (t as Record<string, unknown>)[k] : undefined);
+    return {
+        colors: resolvePalette(get('colors'), d.colors),
+        darkMode: resolveOption(t, 'darkMode', ['off', 'auto'] as const, d.darkMode),
+        darkColors: resolvePalette(get('darkColors'), d.darkColors),
+        fontBody: resolveOption(t, 'fontBody', FONT_KEYS, d.fontBody),
+        fontHeading: resolveOption(t, 'fontHeading', FONT_KEYS, d.fontHeading),
+        scale: resolveOption(t, 'scale', SCALES, d.scale),
+        radius: resolveNumber(t, 'radius', 0, 24, d.radius),
+        containerWidth: resolveNumber(t, 'containerWidth', 960, 1440, d.containerWidth),
+        buttonStyle: resolveOption(t, 'buttonStyle', ['solid', 'outline'] as const, d.buttonStyle),
+    };
+}
+
+/** A border for form controls: `muted`, moved towards `text` until it has at least 3:1 contrast with the background. */
+function fieldBorder(muted: string, text: string, bg: string): string {
+    for (let i = 0; i <= 10; i++) {
+        const c = mix(muted, text, i / 10);
+        if (contrastRatio(c, bg) >= 3) {
+            return c;
+        }
+    }
+    return text;
+}
+
 function paletteVars(p: Palette, buttonStyle: 'solid' | 'outline', indent: string): string {
     const bg = normalizeColor(p.background);
     const surface = normalizeColor(p.surface);
@@ -179,6 +236,7 @@ function paletteVars(p: Palette, buttonStyle: 'solid' | 'outline', indent: strin
     const primaryText = normalizeColor(p.primaryText);
     const border = normalizeColor(p.border);
     const soft = mix(bg, primary, 0.12);
+    const field = fieldBorder(muted, text, bg);
     const hover = mix(primary, text, 0.18);
     const solid = buttonStyle === 'solid';
     const lines: Array<[string, string]> = [
@@ -191,6 +249,7 @@ function paletteVars(p: Palette, buttonStyle: 'solid' | 'outline', indent: strin
         ['--qs-border', border],
         ['--qs-primary-soft', soft],
         ['--qs-primary-hover', hover],
+        ['--qs-field-border', field],
         ['--qs-btn-bg', solid ? primary : 'transparent'],
         ['--qs-btn-fg', solid ? primaryText : primary],
         ['--qs-btn-border', primary],
@@ -207,16 +266,16 @@ function num(n: number): string {
 
 /**
  * The theme as CSS: `:root` custom properties, and a `prefers-color-scheme: dark` block when `darkMode` is
- * `auto`. The tokens are expected to be valid (`validateTheme`); unknown values fall back to the defaults.
+ * `auto`. Missing or invalid tokens fall back, one by one, to `defaultTheme` (see `resolveTheme`).
  */
 export function compileTheme(tokens: ThemeTokens): string {
-    const t = tokens;
-    const sc = SCALE_VALUES[t.scale] ?? SCALE_VALUES.regular;
-    const body = FONT_STACKS[t.fontBody] ?? FONT_STACKS['system-sans'];
-    const heading = FONT_STACKS[t.fontHeading] ?? FONT_STACKS['system-sans'];
-    const radius = Number.isFinite(t.radius) ? Math.max(0, Math.min(24, t.radius)) : 10;
-    const width = Number.isFinite(t.containerWidth) ? Math.max(960, Math.min(1440, t.containerWidth)) : 1120;
-    const style = t.buttonStyle === 'outline' ? 'outline' : 'solid';
+    const t = resolveTheme(tokens);
+    const sc = SCALE_VALUES[t.scale];
+    const body = FONT_STACKS[t.fontBody];
+    const heading = FONT_STACKS[t.fontHeading];
+    const radius = t.radius;
+    const width = t.containerWidth;
+    const style = t.buttonStyle;
     const auto = t.darkMode === 'auto';
     let css = ':root {\n';
     css += paletteVars(t.colors, style, '  ') + '\n';

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { validationCases } from '../scripts/validation-cases';
-import { validationVectorFile } from '../scripts/vector-files';
+import { normalizeVectorFile, validationVectorFile } from '../scripts/vector-files';
 import { allBlocksDocument, ALL_BLOCKS_REFS, block, doc } from '../scripts/fixtures';
 import { catalog, normalizeDocument, templates, validateDocument } from '../src';
 import type { Catalog } from '../src';
@@ -25,7 +25,7 @@ describe('vectors/validation.json', () => {
         for (const code of [
             'invalid_document', 'unknown_block', 'duplicate_id', 'invalid_id', 'not_container', 'child_not_allowed',
             'too_deep', 'too_many_blocks', 'required', 'invalid_type', 'too_long', 'out_of_range', 'invalid_option',
-            'invalid_link', 'too_many_items', 'unknown_media', 'unknown_form', 'unknown_page',
+            'invalid_link', 'too_many_items', 'unknown_media', 'unknown_form', 'unknown_page', 'invalid_anchor', 'duplicate_anchor',
         ]) {
             expect(codes.has(code), code).toBe(true);
         }
@@ -39,7 +39,7 @@ describe('vectors/validation.json', () => {
         }));
         visit(catalog);
         vectors.forEach((v) => v.catalog && visit(v.catalog));
-        expect([...used].sort()).toEqual(['boolean', 'form', 'link', 'list', 'markdown', 'media', 'number', 'select', 'string', 'text']);
+        expect([...used].sort()).toEqual(['anchor', 'boolean', 'form', 'link', 'list', 'markdown', 'media', 'number', 'select', 'string', 'text']);
     });
 
     it('has a valid case for each template', () => {
@@ -125,4 +125,23 @@ describe('normalizeDocument', () => {
         const d = allBlocksDocument();
         expect(normalizeDocument(d, catalog)).toEqual(d);
     });
+});
+
+describe('vectors/normalize.json', () => {
+    const file = join(__dirname, '..', 'vectors', 'normalize.json');
+    const cases = JSON.parse(readFileSync(file, 'utf8')) as Array<{ name: string; document: never; normalized: unknown; errors: Array<{ path: string; code: string }> }>;
+
+    it('is up to date (run `npm run vectors`)', () => {
+        expect(readFileSync(file, 'utf8')).toBe(normalizeVectorFile());
+        expect(cases.length).toBeGreaterThanOrEqual(10);
+    });
+
+    for (const c of cases) {
+        it(c.name, () => {
+            const out = normalizeDocument(c.document, catalog);
+            expect(out).toStrictEqual(c.normalized);
+            expect(validateDocument(out, catalog).map((e) => ({ path: e.path, code: e.code }))).toEqual(c.errors);
+            expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+        });
+    }
 });

@@ -19,7 +19,7 @@ afterEach(() => {
 function io() {
     const out: string[] = [];
     const err: string[] = [];
-    return { out, err, io: { out: (l: string) => out.push(l), err: (l: string) => err.push(l), fetch: globalThis.fetch } };
+    return { out, err, io: { out: (l: string) => out.push(l), err: (l: string) => err.push(l), fetch: globalThis.fetch, env: {} as Record<string, string | undefined> } };
 }
 
 describe('site-engine build', () => {
@@ -134,6 +134,21 @@ describe('site-engine publish', () => {
         expect(await main(['publish', '--server', s.url, '--token', 't', '--site', 'S1'], c.io)).toBe(1);
         expect(c.err).toEqual(['Error: The site changed (stale)']);
         expect(c.out).toEqual([]);
+    });
+
+    it('takes the token and the server from QD_TOKEN and QD_URL, and sends --publish and --unpublish', async () => {
+        const s = await start((c) => (c.url.endsWith('/bundle') ? { status: 200, body: { bundle: renderBundles().minimal, stamp: 's' } } : { status: 201, body: { number: 2 } }));
+        const c = io();
+        c.io.env = { QD_URL: s.url, QD_TOKEN: 'qd_pat_env' };
+        expect(await main(['publish', '--site', 'S1', '--publish', 'A1, B2', '--unpublish', 'C3'], c.io)).toBe(0);
+        expect(s.calls.every((x) => x.auth === 'Bearer qd_pat_env')).toBe(true);
+        expect(s.calls[0].body).toEqual({ publish: ['A1', 'B2'], unpublish: ['C3'] });
+        expect(s.calls[1].body.publish).toEqual(['A1', 'B2']);
+        expect(s.calls[1].body.unpublish).toEqual(['C3']);
+        const f = io();
+        f.io.env = { QD_TOKEN: 'from-env' };
+        await main(['publish', '--server', s.url, '--token', 'from-flag', '--site', 'S1'], f.io);
+        expect(s.calls[s.calls.length - 1].auth).toBe('Bearer from-flag');
     });
 
     it('needs --server, --token and --site, and reports an unreachable server', async () => {

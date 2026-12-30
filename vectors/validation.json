@@ -7103,64 +7103,6 @@
     ]
   },
   {
-    "name": "invalid_option: anchor with a space",
-    "document": {
-      "version": 1,
-      "blocks": [
-        {
-          "id": "a",
-          "type": "section",
-          "settings": {
-            "anchor": "Has Space"
-          }
-        }
-      ]
-    },
-    "errors": [
-      {
-        "path": "blocks[0].settings.anchor",
-        "code": "invalid_option"
-      }
-    ]
-  },
-  {
-    "name": "valid: anchor",
-    "document": {
-      "version": 1,
-      "blocks": [
-        {
-          "id": "a",
-          "type": "section",
-          "settings": {
-            "anchor": "my-anchor-1"
-          }
-        }
-      ]
-    },
-    "errors": []
-  },
-  {
-    "name": "too_long: anchor of 65 characters is too_long, not a pattern error",
-    "document": {
-      "version": 1,
-      "blocks": [
-        {
-          "id": "a",
-          "type": "section",
-          "settings": {
-            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-          }
-        }
-      ]
-    },
-    "errors": [
-      {
-        "path": "blocks[0].settings.anchor",
-        "code": "too_long"
-      }
-    ]
-  },
-  {
     "name": "invalid_type: boolean given text",
     "document": {
       "version": 1,
@@ -8424,6 +8366,642 @@
       {
         "path": "blocks[0].children[0].settings.title",
         "code": "required"
+      }
+    ]
+  },
+  {
+    "name": "valid: anchors",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "intro"
+          }
+        },
+        {
+          "id": "b",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": "my-anchor-1"
+          }
+        },
+        {
+          "id": "c",
+          "type": "section",
+          "settings": {
+            "anchor": "sent"
+          }
+        },
+        {
+          "id": "d",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": "-"
+          }
+        },
+        {
+          "id": "e",
+          "type": "section",
+          "settings": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "valid: an empty or null anchor is absent",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": ""
+          }
+        },
+        {
+          "id": "b",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": null
+          }
+        },
+        {
+          "id": "c",
+          "type": "section",
+          "settings": {
+            "anchor": ""
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "valid: the same anchor text is not a duplicate when it is empty",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": ""
+          }
+        },
+        {
+          "id": "b",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": ""
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "invalid_anchor: a space",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "Has Space"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: capital letters",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "Intro"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: an underscore",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "my_anchor"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: 65 characters",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: main",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "main"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: ends with -sent",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "contact-sent"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: ends with -error",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "x-error"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: -sent alone",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "-sent"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: a trailing line break (the whole value must match)",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "intro\n"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_anchor: a non-ASCII letter",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "café"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_type: an anchor that is not text",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": 5
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "duplicate_anchor: a section and a heading",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "x"
+          }
+        },
+        {
+          "id": "b",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": "x"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[1].settings.anchor",
+        "code": "duplicate_anchor"
+      }
+    ]
+  },
+  {
+    "name": "duplicate_anchor: three uses, two errors",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "x"
+          }
+        },
+        {
+          "id": "b",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": "x"
+          }
+        },
+        {
+          "id": "c",
+          "type": "section",
+          "settings": {
+            "anchor": "x"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[1].settings.anchor",
+        "code": "duplicate_anchor"
+      },
+      {
+        "path": "blocks[2].settings.anchor",
+        "code": "duplicate_anchor"
+      }
+    ]
+  },
+  {
+    "name": "duplicate_anchor: invalid anchors are not remembered",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {
+            "anchor": "main"
+          }
+        },
+        {
+          "id": "b",
+          "type": "heading",
+          "settings": {
+            "text": "T",
+            "anchor": "main"
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.anchor",
+        "code": "invalid_anchor"
+      },
+      {
+        "path": "blocks[1].settings.anchor",
+        "code": "invalid_anchor"
+      }
+    ]
+  },
+  {
+    "name": "duplicate_anchor: a nested heading repeats its section",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "s",
+          "type": "section",
+          "settings": {
+            "anchor": "top"
+          },
+          "children": [
+            {
+              "id": "h",
+              "type": "heading",
+              "settings": {
+                "text": "T",
+                "anchor": "top"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].children[0].settings.anchor",
+        "code": "duplicate_anchor"
+      }
+    ]
+  },
+  {
+    "name": "invalid_id: a trailing line break",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "ab\n",
+          "type": "spacer",
+          "settings": {}
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].id",
+        "code": "invalid_id"
+      }
+    ]
+  },
+  {
+    "name": "invalid_document: version true is not 1",
+    "document": {
+      "version": true,
+      "blocks": []
+    },
+    "errors": [
+      {
+        "path": "version",
+        "code": "invalid_document"
+      }
+    ]
+  },
+  {
+    "name": "invalid_document: version \"1\" is not 1",
+    "document": {
+      "version": "1",
+      "blocks": []
+    },
+    "errors": [
+      {
+        "path": "version",
+        "code": "invalid_document"
+      }
+    ]
+  },
+  {
+    "name": "valid: a url with U+2028 and U+00A0 inside",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "b1",
+          "type": "image",
+          "settings": {
+            "image": "M1",
+            "link": {
+              "type": "url",
+              "url": "https://example.org/a b c"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "valid: the urls # and /",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "b1",
+          "type": "cards",
+          "settings": {
+            "items": [
+              {
+                "title": "a",
+                "link": {
+                  "type": "url",
+                  "url": "#"
+                }
+              },
+              {
+                "title": "b",
+                "link": {
+                  "type": "url",
+                  "url": "/"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "invalid_link: a url with a tab",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "b1",
+          "type": "image",
+          "settings": {
+            "image": "M1",
+            "link": {
+              "type": "url",
+              "url": "https://example.org/a\tb"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.link.url",
+        "code": "invalid_link"
+      }
+    ]
+  },
+  {
+    "name": "invalid_link: a url with DEL",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "b1",
+          "type": "image",
+          "settings": {
+            "image": "M1",
+            "link": {
+              "type": "url",
+              "url": "https://example.org/ab"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.link.url",
+        "code": "invalid_link"
+      }
+    ]
+  },
+  {
+    "name": "invalid_link: a leading space",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "b1",
+          "type": "image",
+          "settings": {
+            "image": "M1",
+            "link": {
+              "type": "url",
+              "url": " /a"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].settings.link.url",
+        "code": "invalid_link"
       }
     ]
   },

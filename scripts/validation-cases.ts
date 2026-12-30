@@ -220,9 +220,6 @@ export function validationCases(): ValidationCase[] {
     add({ name: 'too_long: markdown over 20000', document: doc(block('a', 'richText', { body: rep('a', 20001) })), errors: [e('blocks[0].settings.body', 'too_long')] });
     add({ name: 'invalid_type: markdown is a number', document: doc(block('a', 'richText', { body: 5 })), errors: [e('blocks[0].settings.body', 'invalid_type')] });
     add({ name: 'too_long: hero text has its own maxLength (2000)', document: doc(block('a', 'hero', { title: 'T', text: rep('a', 2001) })), errors: [e('blocks[0].settings.text', 'too_long')] });
-    add({ name: 'invalid_option: anchor with a space', document: doc(block('a', 'section', { anchor: 'Has Space' })), errors: [e('blocks[0].settings.anchor', 'invalid_option')] });
-    add({ name: 'valid: anchor', document: doc(block('a', 'section', { anchor: 'my-anchor-1' })), errors: [] });
-    add({ name: 'too_long: anchor of 65 characters is too_long, not a pattern error', document: doc(block('a', 'section', { anchor: rep('a', 65) })), errors: [e('blocks[0].settings.anchor', 'too_long')] });
 
     // boolean, select, media, form
     add({ name: 'invalid_type: boolean given text', document: doc(block('a', 'spacer', { divider: 'yes' })), errors: [e('blocks[0].settings.divider', 'invalid_type')] });
@@ -317,6 +314,47 @@ export function validationCases(): ValidationCase[] {
             e('blocks[0].children[0].settings.title', 'required'),
         ],
     });
+
+
+    // anchors
+    const anc = (name: string, anchors: Array<[string, unknown]>, errors: ValidationCase['errors']) =>
+        add({
+            name,
+            document: doc(...anchors.map(([id, a], i) => block(id, i % 2 === 0 ? 'section' : 'heading', i % 2 === 0 ? { anchor: a } : { text: 'T', anchor: a }))),
+            errors,
+        });
+    anc('valid: anchors', [['a', 'intro'], ['b', 'my-anchor-1'], ['c', 'sent'], ['d', '-'], ['e', rep('a', 64)]], []);
+    anc('valid: an empty or null anchor is absent', [['a', ''], ['b', null], ['c', '']], []);
+    anc('valid: the same anchor text is not a duplicate when it is empty', [['a', ''], ['b', '']], []);
+    anc('invalid_anchor: a space', [['a', 'Has Space']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: capital letters', [['a', 'Intro']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: an underscore', [['a', 'my_anchor']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: 65 characters', [['a', rep('a', 65)]], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: main', [['a', 'main']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: ends with -sent', [['a', 'contact-sent']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: ends with -error', [['a', 'x-error']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: -sent alone', [['a', '-sent']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: a trailing line break (the whole value must match)', [['a', 'intro\n']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_anchor: a non-ASCII letter', [['a', 'caf\u00e9']], [e('blocks[0].settings.anchor', 'invalid_anchor')]);
+    anc('invalid_type: an anchor that is not text', [['a', 5]], [e('blocks[0].settings.anchor', 'invalid_type')]);
+    anc('duplicate_anchor: a section and a heading', [['a', 'x'], ['b', 'x']], [e('blocks[1].settings.anchor', 'duplicate_anchor')]);
+    anc('duplicate_anchor: three uses, two errors', [['a', 'x'], ['b', 'x'], ['c', 'x']], [e('blocks[1].settings.anchor', 'duplicate_anchor'), e('blocks[2].settings.anchor', 'duplicate_anchor')]);
+    anc('duplicate_anchor: invalid anchors are not remembered', [['a', 'main'], ['b', 'main']], [e('blocks[0].settings.anchor', 'invalid_anchor'), e('blocks[1].settings.anchor', 'invalid_anchor')]);
+    add({
+        name: 'duplicate_anchor: a nested heading repeats its section',
+        document: doc(block('s', 'section', { anchor: 'top' }, [block('h', 'heading', { text: 'T', anchor: 'top' })])),
+        errors: [e('blocks[0].children[0].settings.anchor', 'duplicate_anchor')],
+    });
+
+    // exact edge cases
+    add({ name: 'invalid_id: a trailing line break', document: doc(block('ab\n', 'spacer')), errors: [e('blocks[0].id', 'invalid_id')] });
+    add({ name: 'invalid_document: version true is not 1', document: { version: true, blocks: [] }, errors: [e('version', 'invalid_document')] });
+    add({ name: 'invalid_document: version "1" is not 1', document: { version: '1', blocks: [] }, errors: [e('version', 'invalid_document')] });
+    add({ name: 'valid: a url with U+2028 and U+00A0 inside', document: doc(block('b1', 'image', { image: 'M1', link: url('https://example.org/a\u2028b\u00a0c') })), errors: [] });
+    add({ name: 'valid: the urls # and /', document: doc(block('b1', 'cards', { items: [{ title: 'a', link: url('#') }, { title: 'b', link: url('/') }] })), errors: [] });
+    add({ name: 'invalid_link: a url with a tab', document: doc(block('b1', 'image', { image: 'M1', link: url('https://example.org/a\tb') })), errors: [e('blocks[0].settings.link.url', 'invalid_link')] });
+    add({ name: 'invalid_link: a url with DEL', document: doc(block('b1', 'image', { image: 'M1', link: url('https://example.org/a\u007fb') })), errors: [e('blocks[0].settings.link.url', 'invalid_link')] });
+    add({ name: 'invalid_link: a leading space', document: doc(block('b1', 'image', { image: 'M1', link: url(' /a') })), errors: [e('blocks[0].settings.link.url', 'invalid_link')] });
 
     // custom catalogue: number, required lists, maxLength, allowedChildren
     const c = (name: string, document: unknown, errors: ValidationCase['errors']) =>

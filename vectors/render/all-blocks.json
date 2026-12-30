@@ -670,12 +670,12 @@
     }
   },
   "files": {
-    "/": "16be92ba529d3236f24c502dd0473353ca3aadf845ae9c8adb70308278c39435",
-    "/about": "7457d4e5db3ff189e81d98dd9f67910b42f4b767eebd4f3c86f85266652524b6",
-    "/about/team": "c71e5d9076e31e3f9e905cabcf97c58ee3ecfd9132fd0fe05271c516160206fc",
-    "/404": "77a53309c7a02079df9fe40a700670326c5d2c86b0b72a54a0c400a5bda7f4d6",
+    "/": "89becb6bd7fd964cdda86e9aecdf640b034754fcbd75a38cacb05c05424124c3",
+    "/about": "1f40ca225928562b357b6545baf47f76efb7f5e3784bf035419d4a6f3f8ad99a",
+    "/about/team": "81fb6f72a19dbc80b2c0ae9dd11ef6e23b88aadda6efa9fa01a3c81413f2bd05",
+    "/404": "fe03d31c85cd1cbf48af7616f056d4c16cdf54a993d0210b4f84bd3c6b98ab37",
     "/sitemap.xml": "36d2744401a0d47b830a65eb92957abfbde79b22801c9c40c79bf09d82f5efb8",
     "/robots.txt": "316d29a60270c66b7555f0e80fcb9a039458be20c576cfe3c6cd73b5d68a67a2",
-    "/assets/site.6925dfc51de5.css": "6925dfc51de53023371b4cc21c53649cf3639e1ae0363bf7d0a2ae99068eb1bd"
+    "/assets/site.d5bd86e43918.css": "d5bd86e43918f899e4beb31f73ff0cd849ae11a4cf5fe49c42ccda5ace67e179"
   }
 }

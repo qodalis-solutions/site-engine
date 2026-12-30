@@ -2,6 +2,7 @@ import { catalog } from './catalog';
 import { findH1Block, renderBlock } from './blocks';
 import { pageHref, linkAttrs, resolveLink, toLink, imageHtml } from './context';
 import type { RenderCtx } from './context';
+import { prepareBundle } from './bundle';
 import { buildCss } from './css';
 import { esc, safeAssetUrl } from './html';
 import { sha256Hex } from './sha256';
@@ -10,7 +11,7 @@ import { validateDocument } from './validate';
 import { isObject } from './util';
 
 const PAGE_PATH = /^(?:\/|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)$/;
-const BLOCK_ORDER = catalog.blocks.map((b) => b.type);
+const BLOCK_ORDER = [...catalog.blocks.map((b) => b.type), 'placeholder'];
 const MENU_ICON =
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" ' +
     'stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
@@ -20,19 +21,6 @@ interface Rendered {
     /** The whole document, given the stylesheet's `<link>` or `<style>` element. */
     html: (stylesheet: string) => string;
     used: Set<string>;
-}
-
-function checkBundle(bundle: SiteBundle): void {
-    if (!isObject(bundle) || bundle.engine !== 1 || !isObject(bundle.site) || !Array.isArray(bundle.pages)) {
-        throw new Error('Unsupported site bundle: expected { engine: 1, site, pages, menus, forms, media }.');
-    }
-}
-
-function cleanBasePath(v: unknown): string {
-    if (typeof v !== 'string' || v === '' || v === '/') {
-        return '';
-    }
-    return ('/' + v.replace(/^\/+|\/+$/g, '')).replace(/[^A-Za-z0-9/_.~-]/g, '');
 }
 
 function absolute(bundle: SiteBundle, basePath: string, path: string): string {
@@ -197,7 +185,7 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
         defs: new Map(catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
-        basePath: cleanBasePath(bundle.site.basePath),
+        basePath: bundle.site.basePath,
         firstImage: true,
         h1Block: null,
     };
@@ -226,7 +214,7 @@ function renderPage(
     const header = layout === 'landing' ? '' : headerHtml(ctx);
     const main =
         `<main id="main" class="qs-main${layout === 'narrow' ? ' qs-main-narrow' : ''}">` +
-        (ctx.h1Block ? '' : `<h1 class="qs-sr">${esc(page.title)}</h1>`) +
+        (ctx.h1Block ? '' : `<h1 class="qs-sr">${esc(page.title || siteTitle)}</h1>`) +
         blocks.map((b) => renderBlock(b, ctx, false, 1)).join('') +
         '</main>';
     const footer = layout === 'landing' ? '' : footerHtml(ctx);
@@ -288,10 +276,9 @@ function xml(s: string): string {
 }
 
 /** Renders the whole site to files (see the README for the list). Deterministic: same bundle, same bytes. */
-export function buildSite(bundle: SiteBundle): BuildResult {
-    checkBundle(bundle);
-    const warnings: string[] = [];
-    const basePath = cleanBasePath(bundle.site.basePath);
+export function buildSite(input: SiteBundle): BuildResult {
+    const { bundle, warnings } = prepareBundle(input);
+    const basePath = bundle.site.basePath;
     const pages = collectPages(bundle, warnings);
     const pagesById = new Map(pages.map((p) => [p.id, p]));
     const rendered = pages.map((p) => renderPage(bundle, p, false, warnings, pagesById));
@@ -340,13 +327,13 @@ export function buildSite(bundle: SiteBundle): BuildResult {
 }
 
 /** One HTML document for the page: stylesheet inline, `data-block-id` on every block's root element. */
-export function renderPreview(bundle: SiteBundle, pageId: string): string {
-    checkBundle(bundle);
-    const page = bundle.pages.find((p) => isObject(p) && p.id === pageId);
+export function renderPreview(input: SiteBundle, pageId: string): string {
+    const { bundle } = prepareBundle(input);
+    const page = bundle.pages.find((p) => p.id === pageId);
     if (!page) {
         throw new Error(`The bundle has no page ${pageId}.`);
     }
-    const pagesById = new Map(bundle.pages.filter(isObject).map((p) => [p.id, p]));
+    const pagesById = new Map(bundle.pages.map((p) => [p.id, p]));
     const r = renderPage(bundle, page, true, [], pagesById);
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER);
     return r.html(`<style>\n${css}</style>`);

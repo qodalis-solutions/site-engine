@@ -1,7 +1,9 @@
 import type { BlockDefinition, Catalog, Field, PageDocument } from './types';
 import { isObject, removeNul } from './util';
 
-/** Removes NUL characters from every string, deep. */
+const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+/** Removes NUL characters from every string, deep. Never copies `__proto__`, `constructor` or `prototype`. */
 function clean(value: unknown): unknown {
     if (typeof value === 'string') {
         return removeNul(value);
@@ -12,7 +14,9 @@ function clean(value: unknown): unknown {
     if (isObject(value)) {
         const out: Record<string, unknown> = {};
         for (const k of Object.keys(value)) {
-            out[removeNul(k)] = clean(value[k]);
+            if (!FORBIDDEN_KEYS.has(k)) {
+                out[removeNul(k)] = clean(value[k]);
+            }
         }
         return out;
     }
@@ -44,6 +48,9 @@ function normalizeBlock(node: unknown, defs: Map<string, BlockDefinition>): unkn
     const out: Record<string, unknown> = {};
     const def = typeof node.type === 'string' ? defs.get(node.type) : undefined;
     for (const k of Object.keys(node)) {
+        if (FORBIDDEN_KEYS.has(k)) {
+            continue;
+        }
         const v = node[k];
         if (k === 'settings' && isObject(v) && def) {
             out[k] = normalizeFields(v, def.fields);
@@ -67,6 +74,9 @@ export function normalizeDocument(doc: PageDocument, catalog: Catalog): PageDocu
     const defs = new Map(catalog.blocks.map((b) => [b.type, b]));
     const out: Record<string, unknown> = {};
     for (const k of Object.keys(doc)) {
+        if (FORBIDDEN_KEYS.has(k)) {
+            continue;
+        }
         const v = (doc as unknown as Record<string, unknown>)[k];
         out[removeNul(k)] = k === 'blocks' && Array.isArray(v) ? v.map((b) => normalizeBlock(b, defs)) : clean(v);
     }

@@ -4,7 +4,7 @@ import type { ThemeTokens } from './types';
 const BASE = `*,*::before,*::after{box-sizing:border-box}
 :root{--qs-gutter:clamp(1rem,4vw,2rem);--qs-y-sm:calc(1.25rem*var(--qs-scale));--qs-y-md:calc(clamp(1.75rem,4vw,2.75rem)*var(--qs-scale));--qs-y-lg:calc(clamp(2.5rem,6vw,4.5rem)*var(--qs-scale));--qs-y-xl:calc(clamp(3.5rem,9vw,7rem)*var(--qs-scale));--qs-shadow:0 1px 2px rgba(15,18,30,.06),0 8px 24px rgba(15,18,30,.08)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--qs-bg);color:var(--qs-text);font-family:var(--qs-font-body);font-size:var(--qs-fs);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;overflow-wrap:anywhere;min-height:100vh;display:flex;flex-direction:column;background:var(--qs-bg);color:var(--qs-text);font-family:var(--qs-font-body);font-size:var(--qs-fs);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .qs-main{flex:1 0 auto;width:100%}
 .qs-main-narrow{--qs-container:46rem}
 img,svg,video,iframe{max-width:100%}
@@ -74,7 +74,7 @@ a:hover{text-decoration-thickness:2px}
 .qs-prose code{padding:.1em .35em;border-radius:4px;background:var(--qs-surface);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
 .qs-prose pre{overflow:auto;margin:1.25em 0;padding:1rem;border-radius:var(--qs-radius);background:var(--qs-surface)}
 .qs-prose pre code{padding:0;background:none}
-.qs-prose table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.25em 0}
+.qs-prose table{overflow-wrap:normal;display:block;width:100%;overflow-x:auto;border-collapse:collapse;margin:1.25em 0}
 .qs-prose th,.qs-prose td{padding:.5rem .75rem;border:1px solid var(--qs-border);text-align:left}
 .qs-prose th{background:var(--qs-surface)}
 .qs-prose hr{margin:2em 0;border:0;border-top:1px solid var(--qs-border)}
@@ -105,6 +105,8 @@ const BLOCKS: Record<string, string> = {
 .qs-section-inner.qs-w-wide{max-width:calc(var(--qs-container)*1.2 + 2*var(--qs-gutter))}
 .qs-section-inner.qs-w-full{max-width:none;padding-inline:0}
 .qs-section-inner>.qs-b+.qs-b{margin-top:var(--qs-y-md)}
+`,
+    placeholder: `.qs-placeholder{--qs-b-y:var(--qs-y-sm);padding:1rem;border:2px dashed var(--qs-field-border);border-radius:var(--qs-radius);background:var(--qs-surface);color:var(--qs-muted);font-size:.9rem;text-align:center}
 `,
     columns: `.qs-columns{--qs-b-y:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
 .qs-columns.qs-gap-small{gap:.75rem}
@@ -164,7 +166,7 @@ const BLOCKS: Record<string, string> = {
 .qs-card-img img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .qs-card-body{padding:1.25rem}
 .qs-cards-plain .qs-card-body{padding-inline:0}
-.qs-card-title{margin-bottom:.35em}
+.qs-card-title{margin-bottom:.35em;font-size:1.25rem}
 .qs-card-title a{color:inherit;text-decoration:none}
 .qs-card-title a:hover{color:var(--qs-primary)}
 .qs-card-text{color:var(--qs-muted)}
@@ -174,7 +176,7 @@ const BLOCKS: Record<string, string> = {
     features: `.qs-feature{padding:.25rem 0}
 .qs-icon{display:inline-flex;align-items:center;justify-content:center;width:3rem;height:3rem;margin-bottom:1rem;border-radius:calc(var(--qs-radius)*1.2);background:var(--qs-primary-soft);color:var(--qs-primary)}
 .qs-svg{width:1.5rem;height:1.5rem}
-.qs-feature-title{margin-bottom:.35em}
+.qs-feature-title{margin-bottom:.35em;font-size:1.25rem}
 .qs-feature-text{color:var(--qs-muted)}
 .qs-feature-text>:last-child{margin-bottom:0}
 `,
@@ -237,7 +239,7 @@ const BLOCKS: Record<string, string> = {
 .qs-form-el{display:grid;gap:1rem;margin-top:1.25rem}
 .qs-field label{display:block;margin-bottom:.35rem;font-weight:600}
 .qs-req{color:var(--qs-primary)}
-.qs-field input:not([type=checkbox]),.qs-field select,.qs-field textarea{display:block;width:100%;padding:.7rem .85rem;border:1px solid var(--qs-border);border-radius:var(--qs-radius);background:var(--qs-bg);color:var(--qs-text);font:inherit}
+.qs-field input:not([type=checkbox]),.qs-field select,.qs-field textarea{display:block;width:100%;padding:.7rem .85rem;border:1px solid var(--qs-field-border);border-radius:var(--qs-radius);background:var(--qs-bg);color:var(--qs-text);font:inherit}
 .qs-field textarea{min-height:8rem;resize:vertical}
 .qs-field input:not([type=checkbox]):focus-visible,.qs-field select:focus-visible,.qs-field textarea:focus-visible{outline:3px solid var(--qs-primary);outline-offset:1px}
 .qs-check{display:flex;align-items:flex-start;gap:.6rem;margin:0;font-weight:400}

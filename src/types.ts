@@ -20,6 +20,7 @@ export type FieldType =
     | 'markdown'
     | 'number'
     | 'boolean'
+    | 'anchor'
     | 'select'
     | 'media'
     | 'link'
@@ -34,8 +35,6 @@ export interface Field {
     maxLength?: number;
     min?: number;
     max?: number;
-    /** `string` fields: a regular expression (source, matched against the whole value). */
-    pattern?: string;
     /** `select`. */
     options?: Array<{ value: string; label: string }>;
     default?: unknown;

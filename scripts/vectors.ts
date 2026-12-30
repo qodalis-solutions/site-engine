@@ -2,14 +2,14 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { renderVectorFiles, validationVectorFile } from './vector-files';
+import { normalizeVectorFile, renderVectorFiles, validationVectorFile } from './vector-files';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'vectors');
 mkdirSync(join(root, 'render'), { recursive: true });
 for (const f of readdirSync(join(root, 'render'))) {
     rmSync(join(root, 'render', f));
 }
-const files = { 'validation.json': validationVectorFile(), ...renderVectorFiles() };
+const files = { 'validation.json': validationVectorFile(), 'normalize.json': normalizeVectorFile(), ...renderVectorFiles() };
 for (const [name, content] of Object.entries(files)) {
     writeFileSync(join(root, name), content);
 }

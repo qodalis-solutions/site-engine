@@ -350,8 +350,8 @@ describe('the form block', () => {
         const form = /<form[\s\S]*<\/form>/.exec(html)![0];
         expect(form).toContain('<form class="qs-form-el" method="post" action="/api/qd/site/public/forms/F1">');
         expect(form).toContain('<label for="form1-name">Your name<span class="qs-req" aria-hidden="true"> *</span></label><input type="text" id="form1-name" name="name" maxlength="100" placeholder="Ana Pop" required>');
-        expect(form).toContain('<input type="email" id="form1-email" name="email" autocomplete="email" required>');
-        expect(form).toContain('<input type="tel" id="form1-phone" name="phone" autocomplete="tel">');
+        expect(form).toContain('<input type="email" id="form1-email" name="email" maxlength="2000" autocomplete="email" required>');
+        expect(form).toContain('<input type="tel" id="form1-phone" name="phone" maxlength="2000" autocomplete="tel">');
         expect(form).toContain('<select id="form1-topic" name="topic" required><option value="">Choose one</option><option value="Sales">Sales</option>');
         expect(form).toContain('<textarea id="form1-message" name="message" rows="5" maxlength="2000" required></textarea>');
         expect(form).toContain('<input type="checkbox" id="form1-newsletter" name="newsletter" value="1">');

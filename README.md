@@ -43,8 +43,8 @@ const html = renderPreview(bundle, pageId);               // one document, style
 | `validateTheme(tokens)` | `ValidationError[]` for `ThemeTokens`. |
 | `compileTheme(tokens)` | The `:root` custom properties (and the `prefers-color-scheme: dark` set when `darkMode` is `auto`) as CSS. |
 | `contrastRatio(a, b)` | WCAG contrast ratio of two `#rgb` / `#rrggbb` colors (1 for an invalid color). |
-| `buildSite(bundle)` | `{ files: SiteFile[]; routes; warnings }`. Throws when `bundle.engine !== 1`. |
-| `renderPreview(bundle, pageId)` | One HTML document for the page. Throws when the page is not in the bundle. |
+| `buildSite(bundle)` | `{ files: SiteFile[]; routes; warnings }`. Throws an `Error` for an unusable bundle (see below). |
+| `renderPreview(bundle, pageId)` | One HTML document for the page. Every block has an element with `data-block-id`: a block that renders nothing in a build (a missing form or image, an unknown type) shows a small placeholder saying what is missing ("Form: choose a form"). Throws when the page is not in the bundle. |
 | `newBlock(type)` | `{ id, type, settings: <catalogue defaults>, children?: [] }` with a fresh id. |
 | `templates` | `blank`, `landing`, `about`, `pricing`, `contact`, `faq`: `{ id, name, description, document }`. All are valid. |
 
@@ -74,17 +74,33 @@ image of a page is `loading="eager" fetchpriority="high"`; videos are embedded o
 posts to the bundle form's `action` with a honeypot `website`, hidden `_page` (the page path) and `_block` (the block
 id), and `<blockId>-sent` / `<blockId>-error` messages shown with `:target`.
 
+### Incomplete bundles
+
+`buildSite` and `renderPreview` accept an incomplete bundle: a missing or partial `site.theme` falls back to
+`defaultTheme` token by token (own properties only; a number outside its range is clamped), missing `media`, `menus`
+and `forms` are empty, missing texts are `''`. They throw an `Error` with a clear message when the bundle is
+unusable: not an object, `engine !== 1`, no `site` object, no `pages` list, or a `basePath` that does not match
+`^(/[a-z0-9][a-z0-9-]{0,62}){0,3}$` (it is never "cleaned"). A `baseUrl` that is not an absolute http(s) address
+without whitespace or control characters is treated as `''` with a warning (a trailing `/` is removed). A form whose
+`action` is not a root-relative path (one leading `/`, not `//`, no backslash, no whitespace or control characters)
+renders nothing in a build, with a warning; media URLs must be root-relative (same rule, no backslash) or http(s).
+Form fields whose `name` is not `[a-z][a-z0-9_]{0,39}` (or is `website`, `_page`, `_block`, `_consent`) are skipped
+with a warning; text controls get `maxlength` 2000 (`textarea` 5000) when the field has none.
+
 ### Command line
 
 ```sh
 site-engine build bundle.json --out ./site
-site-engine publish --server https://example.com --token qd_pat_... --site <siteId> [--note "text"]
+site-engine publish --server https://example.com --token qd_pat_... --site <siteId> [--note "text"] [--publish id,id] [--unpublish id,id]
 ```
 
 `build` writes `/` as `index.html`, `/about` as `about/index.html`, `/404` as `404.html` and every other file at its
 path. `publish` is what the Console does on a server that cannot render (Python, .NET): `POST
 /api/v1/qd/site/sites/{id}/bundle`, `buildSite`, `POST /api/v1/qd/site/sites/{id}/versions` with `{ stamp, publish,
 unpublish, note, files, routes }`; it prints `Published version <n>` or the server's error and exits 1.
+`--publish` and `--unpublish` take comma-separated page ids and are sent in both requests. `--server` and `--token`
+can also come from the environment variables `QD_URL` and `QD_TOKEN`: **prefer `QD_TOKEN`**, a `--token` flag is
+visible in the process list. `build` refuses to write through an existing symbolic link below the output folder.
 
 ## The document
 
@@ -99,7 +115,7 @@ interface BlockNode {
 }
 ```
 
-Limits: 300 blocks in all (nested ones count), nesting depth 3 (`section` → `columns` → leaf), serialized size 512 KB.
+Limits: 300 blocks in all (nested ones count), nesting depth 3 (`section` → `columns` → leaf, or `columns` in `columns`), a stored size of 512 KB.
 
 ## The catalogue
 
@@ -108,13 +124,12 @@ Limits: 300 blocks in all (nested ones count), nesting depth 3 (`section` → `c
 ```ts
 interface BlockDefinition { type; title; category: 'layout'|'content'|'media'|'marketing'|'form';
                             container?: boolean; allowedChildren?: string[]; fields: Field[] }
-interface Field { name; label; type: 'string'|'text'|'markdown'|'number'|'boolean'|'select'|'media'|'link'|'form'|'list';
-                  required?; maxLength?; min?; max?; pattern?; options?: {value,label}[]; default?;
+interface Field { name; label; type: 'string'|'text'|'markdown'|'number'|'boolean'|'anchor'|'select'|'media'|'link'|'form'|'list';
+                  required?; maxLength?; min?; max?; options?: {value,label}[]; default?;
                   itemFields?: Field[]; maxItems?; itemLabel? }
 ```
 
-`pattern` is an addition to the design: for `string` fields, a regular expression the whole value must match
-(`[a-z0-9-]+` for `anchor`). The 18 blocks: `section`, `columns`, `spacer`, `hero`, `richText`, `image`, `gallery`,
+`anchor` (used by `section.anchor` and `heading.anchor`) is the type of an element id a visitor can link to. The 18 blocks: `section`, `columns`, `spacer`, `hero`, `richText`, `image`, `gallery`,
 `video`, `cards`, `features`, `cta`, `pricing`, `faq`, `testimonials`, `logos`, `stats`, `heading`, `form`.
 **Select values are always strings**, also for numbers (`columns.count` is `"2"`, `"3"` or `"4"`).
 
@@ -123,6 +138,8 @@ interface Field { name; label; type: 'string'|'text'|'markdown'|'number'|'boolea
 Everything a validator in another language needs. Errors are `{ path, code }` (+ `blockId`, `message` in the
 engine); the order is the order below, which is **document order, then field order of the catalogue**.
 `vectors/validation.json` pins all of it (see "Vectors").
+
+**Every pattern below is a full match.** Anchor the whole value: use `\A...\z` in .NET (`\z`, not `$`: `$` also matches before a final `\n`) and `re.fullmatch` in Python (not `re.match` with `$`, which also accepts a trailing `\n`). Block ids, anchors and URLs are tested like this: `"ab\n"` is an invalid id. JavaScript's `$` (no `m` flag) is already strict.
 
 **Strings count Unicode code points**, not UTF-16 code units (an emoji is 1 character), for `maxLength` and every
 other length. JSON numbers are compared as numbers.
@@ -139,7 +156,7 @@ document; inside a link `...settings.link.url`, `...settings.link.pageId`, `...s
 1. Not an object → `invalid_document` at `''`, stop.
 2. `version !== 1` → `invalid_document` at `version` (and go on).
 3. `blocks` not an array → `invalid_document` at `blocks`, stop.
-4. Compact JSON serialization longer than 512 KB (524288 UTF-8 bytes) → `too_long` at `''`, stop. (Not in the vectors: it depends on the serializer.)
+4. Each implementation refuses a document whose own stored JSON is over 512 KB → `too_long` at `''`, stop. The exact byte count near the limit may differ between implementations (the engine counts the UTF-8 bytes of the compact JSON: 524288). No vector.
 5. More than 300 blocks counting every nested block → `too_many_blocks` at `blocks`, stop (no block is checked).
 6. Every top-level block, in order, is validated as below.
 
@@ -167,7 +184,8 @@ In this order:
 
 | type | rule |
 |---|---|
-| `string` | must be a string (else `invalid_type`), without `\n` or `\r` (else `invalid_type`), at most `maxLength` code points, default 300 (else `too_long`); if the field has `pattern`, the whole value must match it (else `invalid_option`) |
+| `string` | must be a string (else `invalid_type`), without `\n` or `\r` (else `invalid_type`), at most `maxLength` code points, default 300 (else `too_long`) |
+| `anchor` | a string (else `invalid_type`); must fully match `[a-z0-9-]{1,64}`, not be `main` and not end with `-sent` or `-error` (else `invalid_anchor`); a valid anchor already used by an earlier field of the document (document order, then field order) → `duplicate_anchor`. Invalid anchors are not remembered. |
 | `text` | string, `maxLength` default 2000, line breaks allowed |
 | `markdown` | string, `maxLength` default 20000, line breaks allowed |
 | `number` | a finite number (else `invalid_type`); below `min` or above `max` → `out_of_range` |
@@ -182,9 +200,25 @@ at `.pageId`); with `refs`, in `pageIds` (else `unknown_page`). `type: 'url'`: `
 address (else `invalid_link` at `.url`), and at most 2000 code points (else `too_long` at `.url`). Any other
 `type` → `invalid_type` at `.type`.
 
-A valid address contains no character at or below U+0020 and no U+007F, and: starts with `#`; or starts with `/` and
+A valid address (so `#` and `/` alone are valid; U+2028 and U+00A0 inside are fine) contains no character at or below U+0020 and no U+007F, and: starts with `#`; or starts with `/` and
 the next character is neither `/` nor `\`; or starts, in any letter case, with `http://`, `https://`, `mailto:` or
 `tel:` followed by at least one character.
+
+### All codes
+
+`invalid_document`, `unknown_block`, `duplicate_id`, `invalid_id`, `not_container`, `child_not_allowed`, `too_deep`,
+`too_many_blocks`, `required`, `invalid_type`, `too_long`, `out_of_range`, `invalid_option`, `invalid_link`,
+`too_many_items`, `unknown_media`, `unknown_form`, `unknown_page`, `invalid_anchor`, `duplicate_anchor`.
+
+### Normalization (run it before validating)
+
+Servers run `normalizeDocument` first and validate its result. For every block of a catalogue type the `settings`
+keep only the keys of the catalogue's fields (list rows only the keys of `itemFields`; everything inside a value,
+for instance a link object, is kept as is); other keys of a block (`id`, `type`, `hideOn`, `children`, ...) are kept
+and `children` are normalized the same way; a block of an unknown type keeps its settings. Every string (values and
+keys) loses its NUL characters (U+0000), which happens before any check, so `"sma\u0000ll"` is the valid option
+`small`. The keys `__proto__`, `constructor` and `prototype` are never copied, at any level. Nothing else is
+changed: invalid values stay for the validator. `vectors/normalize.json` pins this.
 
 ### Themes
 
@@ -198,11 +232,14 @@ the next character is neither `/` nor `\`; or starts, in any letter case, with `
 
 `vectors/` is committed and shipped in the package.
 
-- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 130+ cases: every code, every
+- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 160+ cases: every code, every
   field type, containers and nesting, refs present and absent, valid documents (each template and one of every
   block). A case without `catalog` runs against `dist/catalog.json`; the few with `catalog` carry their own (to test
   `number`, required lists and `allowedChildren`, which the standard catalogue does not use). Compare `path` and
   `code` of every error, in order.
+- `normalize.json`: `[{ name, document, normalized, errors }]`: `normalizeDocument(document)` must equal `normalized`
+  (compare as JSON; some `document`s hold a plain `__proto__` key, so read the file with a parser that keeps it
+  as an ordinary key), and validating `normalized` against the standard catalogue without refs gives `errors`.
 - `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for four bundles
   (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`).
 

@@ -4,6 +4,7 @@ main(process.argv.slice(2), {
     out: (l) => console.log(l),
     err: (l) => console.error(l),
     fetch: globalThis.fetch,
+    env: process.env,
 }).then(
     (code) => {
         process.exitCode = code;

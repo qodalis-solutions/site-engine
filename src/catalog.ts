@@ -25,6 +25,7 @@ const str = (name: string, label: string, extra: Partial<Field> = {}): Field => 
     type: 'string',
     ...extra,
 });
+const anchor = (name: string, label: string): Field => ({ name, label, type: 'anchor' });
 const text = (name: string, label: string, extra: Partial<Field> = {}): Field => ({
     name,
     label,
@@ -84,7 +85,7 @@ const blocks: BlockDefinition[] = [
             select('background', 'Background', ['none', 'surface', 'primary'], 'none'),
             select('width', 'Width', ['normal', 'wide', 'full'], 'normal'),
             select('padding', 'Padding', ['none', 'small', 'medium', 'large'], 'medium'),
-            str('anchor', 'Anchor', { maxLength: 64, pattern: '[a-z0-9-]+' }),
+            anchor('anchor', 'Anchor'),
         ],
     },
     {
@@ -313,7 +314,7 @@ const blocks: BlockDefinition[] = [
             str('text', 'Text', { required: true }),
             select('level', 'Level', [['2', 'Heading 2'], ['3', 'Heading 3'], ['4', 'Heading 4']], '2'),
             select('align', 'Alignment', ['left', 'center'], 'left'),
-            str('anchor', 'Anchor', { maxLength: 64, pattern: '[a-z0-9-]+' }),
+            anchor('anchor', 'Anchor'),
         ],
     },
     {

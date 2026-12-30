@@ -5,6 +5,7 @@ import { cls, esc, safeAssetUrl, textHtml } from './html';
 import { iconSvg } from './icons';
 import { renderMarkdown } from './markdown';
 import type { BlockDefinition, BlockNode, FormField, LinkValue } from './types';
+import { isValidAnchor } from './links';
 import { isObject } from './util';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
@@ -24,7 +25,7 @@ function open(
         : [];
     const c = cls('qs-b', `qs-${node.type === 'richText' ? 'rich-text' : node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...hide);
     let h = `<${tag} class="${c}"`;
-    if (anchor && /^[a-z0-9-]{1,64}$/.test(anchor)) {
+    if (anchor && isValidAnchor(anchor)) {
         h += ` id="${anchor}"`;
     }
     if (ctx.preview) {
@@ -69,6 +70,11 @@ function prose(ctx: RenderCtx, md: string, extra = ''): string {
     return `<div class="qs-prose${extra ? ' ' + extra : ''}">${renderMarkdown(md, ctx.basePath)}</div>`;
 }
 
+function placeholder(ctx: RenderCtx, id: string, text: string, nested: boolean): string {
+    ctx.usedTypes.add('placeholder');
+    return `<div class="qs-b qs-placeholder ${nested ? 'qs-nested' : 'qs-top'}" data-block-id="${esc(id)}" role="note">${esc(text)}</div>`;
+}
+
 function renderChildren(node: BlockNode, ctx: RenderCtx, depth: number, wrapCols: boolean): string {
     if (!Array.isArray(node.children) || depth >= MAX_DEPTH) {
         return '';
@@ -77,6 +83,9 @@ function renderChildren(node: BlockNode, ctx: RenderCtx, depth: number, wrapCols
     for (const child of node.children) {
         if (isObject(child) && child.type === 'section') {
             warn(ctx, node.id, 'a section cannot be nested in another block');
+            if (ctx.preview && typeof child.id === 'string') {
+                out += wrapCols ? `<div class="qs-col">${placeholder(ctx, child.id, 'Section: a section cannot be placed inside another block', true)}</div>` : placeholder(ctx, child.id, 'Section: a section cannot be placed inside another block', true);
+            }
             continue;
         }
         const html = renderBlock(child, ctx, true, depth + 1);
@@ -221,6 +230,7 @@ const video: Renderer = (node, r, ctx, nested) => {
 };
 
 const cards: Renderer = (node, r, ctx, nested) => {
+    const h = r.str('title') ? 'h3' : 'h2';
     let items = '';
     for (const it of r.list('items')) {
         const img = it.str('image') ? imageHtml(ctx, node.id, it.str('image')) : null;
@@ -237,7 +247,7 @@ const cards: Renderer = (node, r, ctx, nested) => {
             '<li class="qs-card">' +
             (img ? `<div class="qs-card-img">${img}</div>` : '') +
             '<div class="qs-card-body">' +
-            `<h3 class="qs-card-title">${titleHtml}</h3>` +
+            `<${h} class="qs-card-title">${titleHtml}</${h}>` +
             (text ? `<div class="qs-card-text">${textHtml(text)}</div>` : '') +
             (resolved && label ? `<p class="qs-card-link"><a${linkAttrs(resolved)}>${esc(label)}</a></p>` : '') +
             '</div></li>';
@@ -250,6 +260,7 @@ const cards: Renderer = (node, r, ctx, nested) => {
 };
 
 const features: Renderer = (node, r, ctx, nested) => {
+    const h = r.str('title') ? 'h3' : 'h2';
     let items = '';
     for (const it of r.list('items')) {
         const icon = it.sel('icon');
@@ -257,7 +268,7 @@ const features: Renderer = (node, r, ctx, nested) => {
         items +=
             '<li class="qs-feature">' +
             (icon !== 'none' && iconSvg(icon) ? `<span class="qs-icon">${iconSvg(icon)}</span>` : '') +
-            `<h3 class="qs-feature-title">${esc(it.str('title'))}</h3>` +
+            `<${h} class="qs-feature-title">${esc(it.str('title'))}</${h}>` +
             (text ? `<div class="qs-feature-text">${textHtml(text)}</div>` : '') +
             '</li>';
     }
@@ -283,6 +294,7 @@ const cta: Renderer = (node, r, ctx, nested) => {
 
 const pricing: Renderer = (node, r, ctx, nested) => {
     const plans = r.list('plans');
+    const h = r.str('title') ? 'h3' : 'h2';
     let items = '';
     for (const p of plans) {
         const period = p.str('period');
@@ -295,7 +307,7 @@ const pricing: Renderer = (node, r, ctx, nested) => {
         const btn = button(ctx, node.id, p.str('buttonLabel'), p.link('buttonLink'), p.bool('highlighted') ? 'primary' : 'secondary');
         items +=
             `<li class="${cls('qs-plan', p.bool('highlighted') && 'qs-plan-hl')}">` +
-            `<h3 class="qs-plan-name">${esc(p.str('name'))}</h3>` +
+            `<${h} class="qs-plan-name">${esc(p.str('name'))}</${h}>` +
             `<p class="qs-plan-price"><span class="qs-price">${esc(p.str('price'))}</span>` +
             (period ? ` <span class="qs-period">${esc(period)}</span>` : '') +
             '</p>' +
@@ -357,6 +369,9 @@ const logos: Renderer = (node, r, ctx, nested) => {
         }
         const link = it.link('link');
         const resolved = link ? resolveLink(ctx, link) : null;
+        if (link && !resolved) {
+            warn(ctx, node.id, 'a logo links to a page that is not in the site');
+        }
         items += `<li>${resolved ? `<a${linkAttrs(resolved)}>${img}</a>` : img}</li>`;
     }
     return (
@@ -385,6 +400,15 @@ const heading: Renderer = (node, r, ctx, nested) => {
     );
 };
 
+const FIELD_NAME = /^[a-z][a-z0-9_]{0,39}$/;
+const RESERVED_FIELDS = ['website', '_page', '_block', '_consent'];
+const TEXT_TYPES = ['text', 'email', 'tel', 'url', 'textarea'];
+
+/** A form action must be a root-relative path: one leading `/`, no backslash, no whitespace or control character. */
+function safeFormAction(a: string): boolean {
+    return /^\/(?![/\\])[^\s\u0000-\u001f\u007f\\]*$/.test(a);
+}
+
 const FIELD_AUTOCOMPLETE: Record<string, string> = { email: 'email', tel: 'tel', url: 'url' };
 
 function formField(f: FormField, blockId: string): string {
@@ -397,7 +421,9 @@ function formField(f: FormField, blockId: string): string {
     }
     const lbl = `<label for="${id}">${label}${f.required ? '<span class="qs-req" aria-hidden="true"> *</span>' : ''}</label>`;
     const ph = f.placeholder ? ` placeholder="${esc(f.placeholder)}"` : '';
-    const max = typeof f.maxLength === 'number' && f.maxLength > 0 ? ` maxlength="${Math.round(f.maxLength)}"` : '';
+    const limit =
+        typeof f.maxLength === 'number' && f.maxLength > 0 ? Math.round(f.maxLength) : f.type === 'textarea' ? 5000 : 2000;
+    const max = TEXT_TYPES.includes(f.type) ? ` maxlength="${limit}"` : '';
     let control: string;
     if (f.type === 'textarea') {
         control = `<textarea id="${id}" name="${name}" rows="5"${max}${ph}${req}></textarea>`;
@@ -419,9 +445,23 @@ const formBlock: Renderer = (node, r, ctx, nested) => {
         warn(ctx, node.id, `form ${r.str('form') || '(none)'} is not in the bundle`);
         return '';
     }
-    const fields = (Array.isArray(form.fields) ? form.fields : []).filter(
-        (f) => isObject(f) && typeof f.name === 'string' && FORM_FIELD_TYPES.includes(f.type),
-    );
+    if (!safeFormAction(form.action)) {
+        warn(ctx, node.id, `form ${form.id} has an action that is not a root-relative path`);
+        return '';
+    }
+    const fields = (Array.isArray(form.fields) ? form.fields : []).filter((f) => {
+        const ok =
+            isObject(f) &&
+            typeof f.name === 'string' &&
+            FIELD_NAME.test(f.name) &&
+            !RESERVED_FIELDS.includes(f.name) &&
+            FORM_FIELD_TYPES.includes(f.type) &&
+            typeof f.label === 'string';
+        if (!ok) {
+            warn(ctx, node.id, `a field of form ${form.id} is skipped (name, type or label is not valid)`);
+        }
+        return ok;
+    });
     const title = r.str('title');
     const text = r.str('text');
     const id = esc(node.id);
@@ -468,26 +508,41 @@ const RENDERERS: Record<string, Renderer> = {
     form: formBlock,
 };
 
-/** Renders one block node (any input shape: invalid nodes are skipped with a warning). */
+function missingText(def: BlockDefinition, r: Reader, added: string[]): string {
+    for (const f of def.fields) {
+        if (f.required && (f.type === 'media' || f.type === 'form') && r.str(f.name) === '') {
+            return `${def.title}: choose ${f.type === 'media' ? 'an image' : 'a form'}`;
+        }
+    }
+    const last = added[added.length - 1];
+    return `${def.title}: ${last ? last.replace(/^Page [^:]*?, block [^:]*: /, '') : 'nothing to show yet'}`;
+}
+
+/** Renders one block node (any input shape: invalid nodes are skipped with a warning). In preview mode a block that renders nothing gets a placeholder, so every block has an element with `data-block-id`. */
 export function renderBlock(node: unknown, ctx: RenderCtx, nested: boolean, depth: number): string {
     if (!isObject(node) || typeof node.type !== 'string' || typeof node.id !== 'string') {
         warn(ctx, null, 'a block is not an object with an id and a type');
-        return '';
+        return isObject(node) && typeof node.id === 'string' && ctx.preview ? placeholder(ctx, node.id, 'This block has no type', nested) : '';
     }
     const def: BlockDefinition | undefined = ctx.defs.get(node.type);
     const render = def ? RENDERERS[node.type] : undefined;
     if (!def || !render) {
         warn(ctx, node.id, `unknown block type "${node.type}"`);
-        return '';
+        return ctx.preview ? placeholder(ctx, node.id, `Unknown block type "${node.type}"`, nested) : '';
     }
     if (depth > MAX_DEPTH) {
         warn(ctx, node.id, 'blocks are nested too deep');
-        return '';
+        return ctx.preview ? placeholder(ctx, node.id, `${def.title}: nested too deep`, nested) : '';
     }
     ctx.usedTypes.add(def.type);
     const block = node as unknown as BlockNode;
     const reader = new Reader(isObject(block.settings) ? block.settings : {}, def.fields);
-    return render(block, reader, ctx, nested, depth);
+    const before = ctx.warnings.length;
+    const html = render(block, reader, ctx, nested, depth);
+    if (html === '' && ctx.preview) {
+        return placeholder(ctx, block.id, missingText(def, reader, ctx.warnings.slice(before)), nested);
+    }
+    return html;
 }
 
 /** The id of the first hero (document order) with a title: it carries the page's h1. */

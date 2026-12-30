@@ -38,7 +38,9 @@ const BAD_LINKS: Array<Record<string, string>> = [
 function fieldValue(f: Field, n: number): unknown {
     switch (f.type) {
         case 'string':
-            return f.pattern ? 'x' : TEXT_PAYLOADS[n % TEXT_PAYLOADS.length];
+            return TEXT_PAYLOADS[n % TEXT_PAYLOADS.length];
+        case 'anchor':
+            return n % 2 ? 'a"><script>' : 'ok-' + n;
         case 'text':
             return TEXT_PAYLOADS.join('\n\n');
         case 'markdown':

@@ -1,5 +1,5 @@
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES } from './catalog';
-import { isValidUrl, urlTooLong } from './links';
+import { isValidAnchor, isValidUrl, urlTooLong } from './links';
 import type { BlockDefinition, Catalog, Field, Refs, ValidationError } from './types';
 import { codePointLength, isObject, toSet, utf8Bytes } from './util';
 
@@ -11,6 +11,7 @@ interface Ctx {
     catalog: Map<string, BlockDefinition>;
     errors: ValidationError[];
     ids: Set<string>;
+    anchors: Set<string>;
     media?: Set<string>;
     forms?: Set<string>;
     pages?: Set<string>;
@@ -34,6 +35,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs): V
         catalog: new Map(catalog.blocks.map((b) => [b.type, b])),
         errors: [],
         ids: new Set(),
+        anchors: new Set(),
     };
     if (refs) {
         ctx.media = toSet(refs.mediaIds);
@@ -171,8 +173,17 @@ function validateField(ctx: Ctx, field: Field, value: unknown, path: string, blo
                 add(ctx, path, 'too_long', `${field.label} has at most ${max} characters.`, blockId);
                 return;
             }
-            if (field.pattern !== undefined && !new RegExp(`^(?:${field.pattern})$`).test(value)) {
-                add(ctx, path, 'invalid_option', `${field.label} has characters that are not allowed.`, blockId);
+            return;
+        }
+        case 'anchor': {
+            if (typeof value !== 'string') {
+                add(ctx, path, 'invalid_type', `${field.label} must be text.`, blockId);
+            } else if (!isValidAnchor(value)) {
+                add(ctx, path, 'invalid_anchor', `${field.label} has 1 to 64 characters of a-z, 0-9 and -, and is not "main" or a name ending in -sent or -error.`, blockId);
+            } else if (ctx.anchors.has(value)) {
+                add(ctx, path, 'duplicate_anchor', `The anchor "${value}" is used twice.`, blockId);
+            } else {
+                ctx.anchors.add(value);
             }
             return;
         }

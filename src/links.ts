@@ -32,3 +32,11 @@ export function urlTooLong(url: string): boolean {
 export function isExternalUrl(url: string): boolean {
     return /^https?:\/\//i.test(url);
 }
+
+/**
+ * An anchor (an element id the visitor can link to): 1 to 64 of `a-z`, `0-9`, `-`, the whole value; not `main`
+ * (the page's main landmark), and not ending in `-sent` or `-error` (the ids of form messages).
+ */
+export function isValidAnchor(value: string): boolean {
+    return /^[a-z0-9-]{1,64}$/.test(value) && value !== 'main' && !value.endsWith('-sent') && !value.endsWith('-error');
+}

@@ -2,6 +2,7 @@
 import { buildSite } from '../src/site';
 import { sha256Hex } from '../src/sha256';
 import { renderBundles } from './fixtures';
+import { normalizeCases } from './normalize-cases';
 import { validationCases } from './validation-cases';
 
 export function validationVectorFile(): string {
@@ -19,4 +20,8 @@ export function renderVectorFiles(): Record<string, string> {
         out[`render/${name}.json`] = JSON.stringify({ bundle, files }, null, 2) + '\n';
     }
     return out;
+}
+
+export function normalizeVectorFile(): string {
+    return JSON.stringify(normalizeCases(), null, 2) + '\n';
 }
