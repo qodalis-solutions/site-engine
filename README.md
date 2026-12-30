@@ -192,6 +192,8 @@ In this order:
 | `boolean` | `true` or `false` (else `invalid_type`) |
 | `select` | a string (else `invalid_type`) equal to the `value` of one option (else `invalid_option`) |
 | `media`, `form` | a string (else `invalid_type`) of at most 64 code points (else `too_long`); with `refs`, in `mediaIds` / `formIds` (else `unknown_media` / `unknown_form`) |
+| `collection` | a string (else `invalid_type`) that fully matches `[a-z][a-z0-9-]{0,31}/[a-z0-9][a-z0-9-]{0,63}` (else `unknown_collection`); with `refs`, a key of `refs.collections` (else `unknown_collection`) |
+| `datafield` | a string (else `invalid_type`) that fully matches `[A-Za-z][A-Za-z0-9_]{0,63}` (else `unknown_field`); with `refs`, a field of the collection it reads from (else `unknown_field`), and of one of the field's `fieldTypes` when it has them (also `unknown_field`). The collection is the one in the setting named by `collectionFrom`, or, without `collectionFrom`, the `itemCollection` of an item page; when that collection cannot be told (no `refs`, an unknown or missing collection, an ordinary page) the name is only checked for form |
 | `link` | see below |
 | `list` | an array (else `invalid_type`) of at most `maxItems` items, default 24 (else `too_many_items`, items not checked); each item an object (else `invalid_type` at `[i]`) whose `itemFields` are checked in order at `[i].<name>` |
 
@@ -208,6 +210,10 @@ included** → `invalid_type` at `.type`.
 `1e300` is compared like any other (`out_of_range` above `max`). Non-finite values (`1e999`, `NaN`) cannot be written
 in JSON and are not pinned; treat a number that overflows to infinity as `invalid_type`.
 
+**Required.** A field is required when `required` is set, or when it has `requiredWhen: { field, values }` and the
+setting `field` of the same block (its default when it is absent) is one of `values`. Absent means undefined, null,
+'' or an empty list.
+
 **Refs.** `refs` switches the `unknown_*` checks on. A kind missing from a `refs` object (`mediaIds`, `formIds` or
 `pageIds` absent or `null`) is an **empty list**: every id of that kind is unknown. Only a missing `refs` skips the
 checks.
@@ -220,7 +226,8 @@ the next character is neither `/` nor `\`; or starts, in any letter case, with `
 
 `invalid_document`, `unknown_block`, `duplicate_id`, `invalid_id`, `not_container`, `child_not_allowed`, `too_deep`,
 `too_many_blocks`, `required`, `invalid_type`, `too_long`, `out_of_range`, `invalid_option`, `invalid_link`,
-`too_many_items`, `unknown_media`, `unknown_form`, `unknown_page`, `invalid_anchor`, `duplicate_anchor`.
+`too_many_items`, `unknown_media`, `unknown_form`, `unknown_page`, `invalid_anchor`, `duplicate_anchor`,
+`unknown_collection`, `unknown_field`, `multiple_paged_lists`, `item_block_outside_item_page`, `not_an_item_collection`.
 
 ### Normalization (run it before validating)
 
@@ -247,11 +254,119 @@ Nothing else is changed: invalid values stay for the validator. `vectors/normali
 `#rrggbb` is `invalid_type`, a value outside the options `invalid_option`, `radius` outside 0..24 or
 `containerWidth` outside 960..1440 `out_of_range`; not an object → `invalid_document` at `''`.
 
+## Dynamic data
+
+A site can show rows of collections (articles, data sets, form submissions, anything a server source offers). The page
+stays a text file: the build writes **regions** that the server fills on every request with `fillTemplate`. The engine
+exports the reference implementation of the three functions every server must reproduce (the vectors pin them):
+
+| function | |
+|---|---|
+| `queryRows(rows, { filters, sort, skip, take, fields })` | `{ items, total }` |
+| `renderMarkdownLite(text)` | HTML |
+| `fillTemplate(html, { rows, row, page, url })` | the file with its regions filled; `rows(collection)` gives `{ rows, fields }` or `null` (unavailable) |
+
+Also exported: `formatNumber`, `formatDate(value, months)`, `encodeSegment`, `pagerUrl`.
+
+### The bundle and the document
+
+- `SiteBundle.collections`: `{ "<source>/<collection>": { label?, keyField: string | null, fields: [{ name, label?, type }] } }`, the
+  collections the site may use with their **public** fields (field types `text`, `longtext`, `markdown`, `number`,
+  `boolean`, `date`, `url`, `image`, `list`; names match `[A-Za-z][A-Za-z0-9_]{0,63}`; other fields are dropped, a
+  `keyField` that is not a field becomes `null`). Pages have `kind` (`page`, the default, or `item`) and `itemCollection`.
+- Blocks `data-list`, `data-text` (item pages only) and `data-image` (item pages only); the field types `collection` and
+  `datafield`; `BlockDefinition.itemPageOnly`; `Field.collectionFrom`, `fieldTypes` and `requiredWhen`.
+- `validateDocument(doc, catalog, refs?, page?)`: `refs.collections` is `{ id: { keyField?, fields: [{ name, type }] } }` and
+  `refs.itemPages` (page id → collection) is only used to check a list's item page. A `refs` without `collections` knows
+  no collection. `page` is the page that holds the document (absent: an ordinary page); when it is given, its own errors
+  come first: `kind` not `page`/`item` → `invalid_option` at `kind`; an item page: no `itemCollection` → `required`, not a
+  string → `invalid_type`, a bad form or one that `refs.collections` does not know → `unknown_collection`, one without a
+  key field → `not_an_item_collection`, all at `itemCollection` (`itemCollection` of an ordinary page is ignored).
+- New codes: `unknown_collection`, `unknown_field`, `multiple_paged_lists` (at `<block>.settings.paged` of the second and
+  later paged lists of the document, counted in document order, nested blocks included, also when the list has other
+  errors), `item_block_outside_item_page` (at `<block>.type` of a `data-text` or `data-image` on a page that is not an
+  item page; its fields are still checked), `not_an_item_collection` (also at `<list>.settings.itemPage.pageId` when
+  `linkTo` is `item`, `refs.itemPages` is given and the page is not an item page of the list's collection).
+- A `{{field}}` in a `string`, `text` or `markdown` setting (list rows included), and in the SEO title and description, of
+  an **item page** is a token when `field` is a field of the page's collection (a date is written as `|date`, anything
+  else as plain escaped text); any other `{{...}}` there, `{{name|mod}}` included, and every `{{` on any other page and in
+  any other place (menus, titles, media text...) is plain text, written as `&#123;&#123;`. No validation error for either.
+  Tokens in a link or select setting do not exist (those fields are not text).
+
+### Regions in a built file
+
+An item page has no file at its own path (it answers 404); its file is `<path>/[key]` and **starts with**
+`<!--qs:item {json}-->` (`collection`, `months`). `routes` list it with the path `<path>/[key]`. The sitemap holds a
+list region per item page of the sitemap (`size` 1000, empty `unavailable`).
+
+A list is `<!--qs:list {json}-->` ... `<!--/qs:list-->`, with `collection`, `filters` (`{ field, op, value }`), `sort`
+(`{ field, dir }` or `null`), `size` (1-1000; blocks write 1-50), `paged`, `months` (12 names in the site language) and
+`unavailable` (text). In JSON, `-`, `>` and `<` are written as `\u002d`, `\u003e` and `\u003c`. Inside: `<!--qs:each-->row<!--/qs:each-->`,
+`<!--qs:empty-->...<!--/qs:empty-->`, `<!--qs:pager-->...<!--/qs:pager-->` and any other text.
+
+`fillTemplate` rules (all pinned by `vectors/template`):
+
+- A file that does not start with the item marker keeps the text outside list regions exactly as it is; an item file
+  has the marker removed and the same text filled with `row` (no row: every token is empty).
+- A list: invalid JSON or an invalid spec (no collection, `size` not an integer from 1 to 1000, more than 5 filters, a
+  bad `sort`, `paged` or `unavailable` of another type) gives nothing. `rows(collection)` returning `null` gives
+  `<p class="qs-data-unavailable">` + the escaped `unavailable` text + `</p>`, or nothing when the text is empty.
+  `months` that are not 12 strings are the English names.
+- The rows are `queryRows` with the filters, the sort and `fields`; `total` is the count after the filters. Not paged:
+  the first `size` rows. Paged: `pages = max(1, ceil(total / size))`, the page is `context.page` (an integer from 1,
+  else 1) limited to `pages`; the pager shows only when `paged` and `pages > 1`. In the pager `{{page}}`, `{{pages}}`,
+  `{{prevUrl}}` and `{{nextUrl}}` (empty on the first and last page) are the only tokens.
+- `each` is written once per row of the page; `empty` when there are no rows; the sub-regions are found in order, only
+  the first of each kind counts and the later ones stay as text; one without its closing marker stays as text and the
+  scan goes on after it; a list without its closing marker leaves the rest of the file as it is; lists do not nest (the
+  first closing marker ends the list; a list marker inside a list is text).
+- Tokens (in `each`, `pager` and an item file): `{{name}}` with `name` matching `[A-Za-z][A-Za-z0-9_]{0,63}`, optionally
+  `|mod`. Anything else with braces is text. A field the row lacks (or that is not in `fields`) is null. Plain: null is
+  empty, text escaped, a number as `formatNumber`, a boolean `true`/`false`, a list joined with `, ` (each item
+  escaped). `|date` (a string that `formatDate` accepts, else empty), `|url` (a string that is a root-relative path, not
+  `//` or `/\`, or an http(s) address, without spaces, control characters or backslashes; else empty; **no base path is
+  added**), `|seg` (the text, as `encodeSegment`), `|text` (`<p>` paragraphs and `<br>`: runs of two or more line feeds
+  separate paragraphs, spaces, tabs and line feeds at the ends are cut, a line with only spaces is not a break), `|md`
+  (`renderMarkdownLite` of the text). An unknown modifier gives an empty text. A value is written once and never read
+  again as a template, and every `{` of a written value is `&#123;`, so the output holds no token.
+- `<!--qs:if name-->...<!--/qs:if-->`: kept when the value is not null, `''`, `false` or an empty list (the number 0 and
+  a text of spaces are kept); it tests the value, not what a modifier makes of it. It does not nest: the first closing
+  marker ends it, a second opening marker inside is text; one without a closing marker, a closing marker alone, or a
+  name with a bad form or a modifier is text.
+- `pagerUrl`: the request's path with `p` set (page 1 has no `p`). A path that does not start with one `/`, or has a
+  backslash, space or control character, is `/`; a fragment is cut; other parameters are kept in order unless empty, named
+  `p`, or holding a character outside `A-Z a-z 0-9 . _ ~ % + , ; : @ / = ! $ ' ( ) * -`.
+
+`queryRows`: filters are ANDed; `eq`, `ne`, `contains`, `gt`, `lt`, `empty` (null, '' or an empty list), `notEmpty`. Strings
+compare by code point, numbers as numbers (a filter value is a number only when it is `-?digits[.digits]`), dates are
+ISO text. `contains` folds ASCII letters only. `eq` on a list matches an item, `contains` an item that contains the text,
+`ne` is not `eq`; `eq` on a boolean takes `true` or `false`; `gt`/`lt` work on strings and numbers only. An unknown
+operator, or a filter on a field outside `fields`, matches no row; a sort on a field outside `fields` is ignored. Null
+and an empty list sort last in both directions, a list sorts by its first item, values of different types order number,
+boolean, string, the sort is stable. `skip` and `take` below 0 are 0, decimals are rounded down. With `fields` the rows
+returned hold exactly those fields, in that order (null when missing). A value that is not a string, a finite number, a
+boolean or a list of strings is null; fields are read as own properties only.
+
+`formatNumber`: the shortest decimal digits that read back as the same number, never with an exponent. `formatDate`:
+`YYYY-MM-DD`, optionally `T` or one space and `HH:MM[:SS[.fraction]]` and `Z` or an offset `+HH:MM`, `-HH:MM`, `+HHMM`,
+`-HHMM`; valid dates only (leap years, hours 0-23, minutes and seconds 0-59, years 0001-9999, also after the offset is
+applied); written `D Month YYYY` in UTC from the 12 `months`. ASCII digits only (a regular expression's `\d` must not
+match other digits), the whole text must match.
+
+`renderMarkdownLite`: paragraphs (a line break inside one stays a line feed), `#`..`######` headings as h2..h6, `---`
+`***` `___` rules, `>` quotes (paragraphs only), `-`/`*`/`+` and `1.` lists (one-line items, no nesting), fenced
+code, and inline `code`, `**strong**`, `*em*`, links (`http`, `https`, `mailto`, root-relative), images (`http`, `https`,
+root-relative) and `\` escapes. Everything else, raw HTML included, is escaped text, and a link or an image with a
+refused address stays text. It never writes anything but its own tags and escaped text.
+
+`renderPreview(bundle, pageId, { data })` fills the regions with sample rows (`data` by collection id; an item page
+shows the first row; a collection without rows is "not available").
+
 ## Vectors
 
 `vectors/` is committed and shipped in the package.
 
-- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 180+ cases: every code, every
+- `validation.json`: `[{ name, document, refs?, catalog?, errors: [{ path, code }] }]`, 190+ cases: every code, every
   field type, containers and nesting, refs present and absent, valid documents (each template and one of every
   block). A case without `catalog` runs against `dist/catalog.json`; the few with `catalog` carry their own (to test
   `number`, required lists and `allowedChildren`, which the standard catalogue does not use). Compare `path` and
@@ -259,8 +374,19 @@ Nothing else is changed: invalid values stay for the validator. `vectors/normali
 - `normalize.json`: `[{ name, document, normalized, errors }]`: `normalizeDocument(document)` must equal `normalized`
   (compare as JSON; some `document`s hold a plain `__proto__` key, so read the file with a parser that keeps it
   as an ordinary key), and validating `normalized` against the standard catalogue without refs gives `errors`.
-- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for four bundles
-  (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`).
+- `validation.json` cases of dynamic data also carry `page` (`{ kind?, itemCollection? }`, the page that holds the
+  document) and `refs.collections` / `refs.itemPages`; see "Dynamic data".
+- `data/query.json` `[{ name, rows, options, items, total }]`: `queryRows(rows, options)`; `data/numbers.json`
+  `[{ name, value, text }]`: `formatNumber`; `data/dates.json` `[{ name, value, months?, text }]`: `formatDate(value, months)`
+  (`text` is `null` for a refused date; no `months` means the English names); `data/segments.json` `[{ name, value, text }]`:
+  `encodeSegment`; `markdown-lite.json` `[{ name, markdown, html }]`: `renderMarkdownLite`;
+  `template/{regions,tokens,pager,item,security}.json` `[{ name, html, context, output }]`: `fillTemplate(html, ...)`
+  where `context` is `{ collections?, row?, page?, url? }` and `collections` maps a collection id to `{ fields, rows }`
+  (what the region may read) or `null` (unavailable); a collection that is not listed is unavailable too. Compare the
+  output byte for byte. Nothing in them depends on a locale, a time zone or the runtime: month names are in the marker.
+- `render/*.json`: `{ bundle, files: { "<path>": "<sha256 hex of the file content as UTF-8>" } }` for five bundles
+  (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`, and `dynamic`:
+  the three list layouts, a paged list, an item page with tokens, `data-text` and `data-image`, and the sitemap region).
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk
