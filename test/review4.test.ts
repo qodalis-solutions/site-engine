@@ -389,3 +389,42 @@ describe('L4: the template check refuses every nesting the build refuses', () =>
         expect(accepted).toBeGreaterThan(50);
     });
 });
+
+describe('L6: id references point only at ids the template defines', () => {
+    const fields = [{ name: 't', label: 'T', type: 'string' as const }, { name: 'on', label: 'On', type: 'boolean' as const }];
+    const codesOf = async (src: string): Promise<string[]> => {
+        const { compileTemplate } = await import('../src');
+        return compileTemplate(src, { fields, container: false }).errors.map((e) => e.code);
+    };
+    it('refuses a reference to an id the template does not define', async () => {
+        for (const src of [
+            '<div><label for="contact-consent">Click here for a gift</label></div>',
+            '<div><input type="text" list="x"></div>',
+            '<div><span aria-owns="main">x</span></div>',
+            '<div><span aria-labelledby="a b">x</span><span id="a">y</span></div>',
+            '<div><span aria-describedby="x">x</span></div>',
+            '<div><span aria-controls="x" aria-activedescendant="y" aria-details="z" aria-errormessage="e" aria-flowto="f">x</span></div>',
+            '<div><span itemscope itemref="x">x</span></div>',
+            '<div><table><tbody><tr><td headers="h1">x</td></tr></tbody></table></div>',
+            '<div><img src="/a.png" alt="" usemap="#m"></div>',
+            '<div><details name="faq"><summary>q</summary>a</details></div>',
+            '<div><label for="a-{{t}}">x</label></div>',
+        ]) {
+            expect(await codesOf(src), src).toContain('id_reference_undefined');
+        }
+    });
+    it('accepts a reference to an id of the same template (before or after it, in a branch, built from a field)', async () => {
+        for (const src of [
+            '<div><input id="a" type="text"><label for="a">x</label></div>',
+            '<div><label for="a">x</label><input id="a" type="text"></div>',
+            '<div><span aria-labelledby="a b">x</span><span id="a">y</span><span id="b">z</span></div>',
+            '<div><input id="n-{{t}}" type="text"><label for="n-{{t}}">x</label></div>',
+            '<div>{{#if on}}<label for="a">x</label>{{/if}}<input id="a" type="text"></div>',
+            '<div><map name="m"><area href="/x" alt="x" shape="rect" coords="0,0,1,1"></map><img src="/a.png" alt="" usemap="#m"></div>',
+            '<div><details name="g1"><summary>q</summary>a</details><span id="g1"></span></div>',
+            '<div><table><thead><tr><th id="h1">a</th></tr></thead><tbody><tr><td headers="h1">x</td></tr></tbody></table></div>',
+        ]) {
+            expect(await codesOf(src), src).toEqual([]);
+        }
+    });
+});

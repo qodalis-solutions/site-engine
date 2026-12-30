@@ -554,7 +554,16 @@ interface HtmlResult {
  * `PH` where a value tag stood and `CTRL` where a `{{#if}}`/`{{#each}}` block stood. Every run starts and ends in element
  * content, and its elements must close inside it.
  */
-function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number): HtmlResult {
+/** The ids a template defines and the references to ids it holds (of all its runs), checked together at the end. */
+interface IdSink {
+    defs: Set<string>;
+    refs: Array<{ key: string; attr: string; line: number }>;
+}
+
+/** The attributes whose value names the id of another element (space separated for most): they may only point at ids the same template defines. */
+const ID_REFERENCES = new Set(['for', 'list', 'headers', 'itemref', 'usemap', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-owns', 'aria-activedescendant', 'aria-details', 'aria-errormessage', 'aria-flowto']);
+
+function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number, ids: IdSink): HtmlResult {
     const errors: TplIssue[] = [];
     const tokens: HtmlToken[] = [];
     const spans: UrlSpan[] = [];
@@ -643,6 +652,18 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
                 const fixed = parts.map((p) => ('s' in p ? p.s : '')).join('').toLowerCase();
                 if (RESERVED_DOM_NAMES.has(fixed) || RESERVED_DOM_PREFIX.test(fixed) && fixed !== '') {
                     err('reserved_dom_name', `The ${lname} "${fixed.slice(0, 30)}" is the name of something that scripts read from the document or the window (or starts with qs-, qd-, __, which are the engine's): choose another one.`, at);
+                }
+            }
+        }
+        {
+            const key = (list: Part[]): string => list.map((p) => ('s' in p ? p.s : `\uE100${(phs[p.ph]?.node as { helper?: string; name?: string } | undefined)?.helper ?? ''}:${(phs[p.ph]?.node as { name?: string } | undefined)?.name ?? ''}\uE100`)).join('');
+            if (lname === 'id' || (lname === 'name' && local === 'map')) {
+                ids.defs.add(key(parts));
+            } else if (ID_REFERENCES.has(lname) || (lname === 'name' && local === 'details')) {
+                const k = key(parts);
+                const names = tags.length === 0 ? k.split(/[ \t\n\f\r]+/).filter((x) => x !== '') : [k];
+                for (const nm of names) {
+                    ids.refs.push({ key: lname === 'usemap' ? nm.replace(/^#/, '') : nm, attr: lname, line: lineOf(at) });
                 }
             }
         }
@@ -1043,6 +1064,7 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
 
     const fieldOf = (name: string): Field | undefined => o.fields.find((f) => f.name === name);
     const later: Array<() => void> = [];
+    const ids: IdSink = { defs: new Set(), refs: [] };
     const checkRun = (nodes: TplNode[], inEach: boolean, where: RunPlace): void => {
         // the elements the run stands in (outermost first): for the first run, the wrapper <div> the engine writes around a block
         const base = where.stack;
@@ -1086,7 +1108,7 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
             }
             return seg.node ? seg.line + countNewlines(text, seg.start, Math.min(offset, seg.start + seg.node.text.length)) : seg.line;
         };
-        const html = checkHtml(text, phs, lineOf);
+        const html = checkHtml(text, phs, lineOf, ids);
         errors.push(...html.errors);
         const parentOf = new Map<TplNode, RunPlace>();
         if (html.errors.length === 0) {
@@ -1231,6 +1253,11 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
     };
     if (errors.every((e) => e.code !== 'template_syntax' && e.code !== 'template_unbalanced' && e.code !== 'template_raw_output')) {
         checkRun(parsed.nodes, false, { stack: ['div'], atRoot: true });
+        for (const ref of ids.refs) {
+            if (!ids.defs.has(ref.key) && errors.length < 100) {
+                errors.push({ code: 'id_reference_undefined', message: `${ref.attr} points at "${ref.key.replace(/\uE100/g, '').slice(0, 30)}", which no id of this template defines: a block may only refer to its own elements (a theme could aim a label at a control of the site's own forms).`, line: ref.line });
+            }
+        }
     }
     if (o.container && out.children === 0 && errors.length === 0) {
         warnings.push({ code: 'children_unused', message: 'The block is a container but the template has no {{children}}: its child blocks are never shown.', line: 1 });

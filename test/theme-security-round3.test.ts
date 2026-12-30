@@ -138,7 +138,7 @@ describe('N3: attributes that carry an address are checked, and an attribute the
         expect(codes('<div><img src="/a.png" alt="" width="1" height="1" loading="lazy" decoding="async" srcset="/a.png 1x" sizes="1px"></div>', false)).toEqual([]);
         expect(codes('<div><a href="/x" rel="nofollow" hreflang="en" download>x</a></div>', false)).toEqual([]);
         expect(codes('<div><img src="/a.png" alt="" colspan="2"></div>', false)).toContain('unknown_attribute');
-        expect(codes('<div><table><tbody><tr><th colspan="2" rowspan="1" headers="a" scope="col">x</th></tr></tbody></table></div>', false)).toEqual([]);
+        expect(codes('<div><table><tbody><tr><th id="a">y</th><th colspan="2" rowspan="1" headers="a" scope="col">x</th></tr></tbody></table></div>', false)).toEqual([]);
     });
     it('referrerpolicy and crossorigin may not widen what the engine sends', () => {
         for (const v of ['unsafe-url', 'no-referrer-when-downgrade', 'origin', 'origin-when-cross-origin', '{{x}}']) {
