@@ -14,7 +14,7 @@ import type { FillContext, RowSource } from './template';
 import { sha256Hex } from './sha256';
 import type { BlockNode, BuildResult, BundlePage, BundlePart, DataRow, SiteBundle, SiteFile } from './types';
 import { validateDocument } from './validate';
-import { ThemeView } from './theme-view';
+import { HASH_LENGTH, ThemeView } from './theme-view';
 import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
 
@@ -399,11 +399,25 @@ export function buildSite(input: SiteBundle): BuildResult {
     });
     // one stylesheet for the site: the engine's rules, then the theme's, then the CSS of every pack a page uses
     const packs = view.packsUsed(used);
-    const css = buildCss(bundle.site.theme, used, BLOCK_ORDER, styles, bundle.media) + view.themeCss() + view.packCss(packs);
+    const css = buildCss(bundle.site.theme, used, BLOCK_ORDER, styles, bundle.media) + view.themeCss();
     const cssPath = `/assets/site.${sha256Hex(css).slice(0, 12)}.css`;
     const link = `<link rel="stylesheet" href="${esc(basePath + cssPath)}">`;
+    // the CSS of a pack is a file of its own (`/assets/pack.<id>.<hash>.css`), linked only by the pages that use one of its blocks
+    const packFiles: SiteFile[] = [];
+    const packLinks = new Map<string, string>();
+    for (const id of [...packs].sort()) {
+        const packCss = view.packCss([id]);
+        if (packCss !== '') {
+            const path = `/assets/pack.${id}.${sha256Hex(packCss).slice(0, HASH_LENGTH)}.css`;
+            packFiles.push({ path, contentType: 'text/css', content: packCss });
+            packLinks.set(id, `<link rel="stylesheet" href="${esc(basePath + path)}">`);
+        }
+    }
     // the scripts of the theme go on every page, those of a pack only on the pages that use one of its blocks
-    const head = (r: Rendered): string => [link, ...view.scriptTags(view.packsUsed(r.used))].join('\n');
+    const head = (r: Rendered): string => {
+        const usedPacks = view.packsUsed(r.used);
+        return [link, ...[...usedPacks].sort().flatMap((id) => packLinks.get(id) ?? []), ...view.scriptTags(usedPacks)].join('\n');
+    };
     if (bundle.theme && bundle.theme.js.length > 0) {
         for (const type of used) {
             const def = view.own.get(type)?.def;
@@ -455,6 +469,7 @@ export function buildSite(input: SiteBundle): BuildResult {
     }
     files.push({ path: '/robots.txt', contentType: 'text/plain', content: robots });
     files.push({ path: cssPath, contentType: 'text/css', content: css });
+    files.push(...packFiles);
     files.push(...view.files());
     warnings.push(...view.warnings);
 
@@ -498,10 +513,39 @@ function previewPage(input: SiteBundle, pageId: string, capture: { id: string; p
  * filled with `options.data`.
  */
 export function renderPreview(input: SiteBundle, pageId: string, options: PreviewOptions = {}): string {
+    return renderPreviewDocument(input, pageId, options).html;
+}
+
+/**
+ * `renderPreview` and the `Content-Security-Policy` the Console must apply to the frame that shows it (as a header, or in the
+ * `<meta>` of a `srcdoc` frame without `frame-ancestors`): nothing is loaded from another site but what a published site may load
+ * (images and media over https), styles are inline, scripts and fonts come only from the origins of the addresses `options.assets`
+ * gave (`'self'` for a relative one), no request is made by script, no form is sent, no `<base>`.
+ */
+export function renderPreviewDocument(input: SiteBundle, pageId: string, options: PreviewOptions = {}): { html: string; csp: string } {
     const { bundle, page, rendered: r, view } = previewPage(input, pageId, null, options.assets);
     const packs = view.packsUsed(r.used);
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media) + view.themeCss() + view.packCss(packs);
-    return fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...view.scriptTags(packs)].join('\n')), previewSources(bundle, page, options));
+    const html = fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...view.scriptTags(packs)].join('\n')), previewSources(bundle, page, options));
+    return { html, csp: previewCsp([...view.assetOrigins].sort()) };
+}
+
+/** The policy of a preview frame for assets served from `origins` (`'self'` or `https://host`). */
+export function previewCsp(origins: string[]): string {
+    const own = origins.length > 0 ? origins.join(' ') : "'none'";
+    return [
+        "default-src 'none'",
+        `script-src ${own}`,
+        `style-src 'unsafe-inline' ${origins.join(' ')}`.trim(),
+        "img-src 'self' data: https:",
+        `font-src ${own} data:`,
+        "media-src 'self' https:",
+        'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
+        "connect-src 'none'",
+        "form-action 'none'",
+        "base-uri 'none'",
+        "frame-ancestors 'self'",
+    ].join('; ');
 }
 
 /**

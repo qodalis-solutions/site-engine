@@ -61,7 +61,11 @@ describe('block packs', () => {
         expect(out.files.find((f) => f.path === '/')!.content).toContain('<h2>Shelf</h2>');
         expect(out.files.find((f) => f.path === '/two')!.content).not.toContain('<script');
         expect(out.files.find((f) => f.path === '/404')!.content).not.toContain('<script');
-        expect(out.files.find((f) => f.path.startsWith('/assets/site.'))!.content).toContain('.grid{display:grid}');
+        const packCss = out.files.find((f) => /^\/assets\/pack\.shop\.[0-9a-f]{20}\.css$/.test(f.path))!;
+        expect(packCss.content).toContain('.grid{display:grid}');
+        expect(out.files.find((f) => f.path.startsWith('/assets/site.'))!.content).not.toContain('.grid');
+        expect(out.files.find((f) => f.path === '/')!.content).toContain(`href="${packCss.path}"`);
+        expect(out.files.find((f) => f.path === '/two')!.content).not.toContain('pack.shop');
         expect(checkBuiltScripts(out.files.find((f) => f.path === '/')!.content, [js[0].path]).ok).toBe(true);
         // no page uses it: nothing of the pack is emitted
         const unused = buildSite(makeBundle({ homePageId: 'P2' }, [pages[1]], { packs: [shop()] }));

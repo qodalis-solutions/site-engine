@@ -91,6 +91,8 @@ export class ThemeView {
     readonly warnings: string[] = [];
     /** The work the templates of the whole build or preview may do together (see `renderTemplate`). */
     readonly budget: RenderBudget = newRenderBudget();
+    /** The origins of the addresses the caller gave a preview (`'self'` for a relative one): what its policy lets scripts and fonts load from. */
+    readonly assetOrigins = new Set<string>();
     readonly packs = new Map<string, Owner>();
     readonly theme: Owner | null;
     readonly themeVersion: string | null;
@@ -148,6 +150,15 @@ export class ThemeView {
         }
     }
 
+    private noteOrigin(address: string): void {
+        const m = /^[A-Za-z][A-Za-z0-9+.-]*:\/\/[^/?#\s;,'"]+/.exec(address);
+        if (m) {
+            this.assetOrigins.add(m[0]);
+        } else if (address.startsWith('/') && !address.startsWith('//')) {
+            this.assetOrigins.add("'self'");
+        }
+    }
+
     /** The first 20 hex characters (80 bits) of the SHA-256 of a file: the name of a built file. */
     protected hash(content: Uint8Array | string): string {
         return sha256Hex(content).slice(0, HASH_LENGTH);
@@ -185,6 +196,7 @@ export class ThemeView {
         if (this.mode.kind === 'preview') {
             const given = this.mode.resolve?.({ owner: owner.kind, id: owner.id, path, kind: 'asset' });
             if (typeof given === 'string') {
+                this.noteOrigin(given);
                 return given;
             }
             // no address from the caller: the file travels inside the page
@@ -211,6 +223,11 @@ export class ThemeView {
     private cssOf(owner: Owner, label: string): string {
         let out = '';
         for (const f of owner.fonts) {
+            // checked again here: this class is exported with its bundle, and what it writes goes straight into the stylesheet
+            if (!/^[A-Za-z0-9 ._-]{1,40}$/.test(f.family) || !/^[1-9]00(?: [1-9]00)?$/.test(f.weight) || (f.style !== 'normal' && f.style !== 'italic')) {
+                this.warnings.push(`${label}: the font ${String(f.family).slice(0, 40)} has a family, weight or style that is not valid: the font is left out`);
+                continue;
+            }
             const address = this.assetUrl(owner, f.file);
             if (address) {
                 out += `@font-face{font-family:${cssQuote(f.family)};src:url(${cssQuote(cssUrl(address))}) format("woff2");font-weight:${f.weight};font-style:${f.style};font-display:swap}\n`;
@@ -263,7 +280,11 @@ export class ThemeView {
     private scriptAddress(owner: Owner, js: { path: string; content: string }): string | null {
         if (this.mode.kind === 'preview') {
             const given = this.mode.resolve?.({ owner: owner.kind, id: owner.id, path: js.path, kind: 'script' });
-            return typeof given === 'string' ? given : null;
+            if (typeof given === 'string') {
+                this.noteOrigin(given);
+                return given;
+            }
+            return null;
         }
         const file = `/assets/${owner.prefix}.${this.hash(js.content)}.js`;
         this.emit(file, { path: file, contentType: 'text/javascript', content: js.content });

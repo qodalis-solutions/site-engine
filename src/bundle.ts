@@ -68,9 +68,13 @@ function prepareTheme(v: unknown, warnings: string[]): BundleTheme | undefined {
         .filter((f) => typeof f.family === 'string' && /^[A-Za-z0-9 ._-]{1,40}$/.test(f.family) && typeof f.file === 'string' && /^fonts\/[a-z0-9._-]+\.woff2$/.test(f.file) && typeof f.weight === 'string' && /^[1-9]00(?: [1-9]00)?$/.test(f.weight) && (f.style === 'normal' || f.style === 'italic'))
         .slice(0, 16)
         .map((f) => ({ family: f.family as string, file: f.file as string, weight: f.weight as string, style: f.style as 'normal' | 'italic' }));
-    const js = (Array.isArray(v.js) ? v.js : [])
-        .filter(isObject)
-        .filter((j) => typeof j.path === 'string' && typeof j.content === 'string' && (j.content as string).length <= MAX_STYLE_BYTES)
+    const jsIn = (Array.isArray(v.js) ? v.js : []).filter(isObject);
+    const jsOk = (j: Record<string, unknown>): boolean => typeof j.path === 'string' && pathProblem(j.path) === null && /^js\/[a-z0-9._-]+\.js$/.test(j.path);
+    if (jsIn.some((j) => !jsOk(j))) {
+        warnings.push('theme_invalid: a script of the theme has a path that is not js/<name>.js and is left out');
+    }
+    const js = jsIn
+        .filter((j) => typeof j.path === 'string' && pathProblem(j.path) === null && /^js\/[a-z0-9._-]+\.js$/.test(j.path) && typeof j.content === 'string' && (j.content as string).length <= MAX_STYLE_BYTES)
         .slice(0, 8)
         .map((j) => ({ path: j.path as string, content: j.content as string }));
     return {

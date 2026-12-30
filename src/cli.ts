@@ -183,20 +183,29 @@ async function publish(args: string[], io: CliIo): Promise<number> {
     }
 }
 
-/** The files of a folder as a package: paths relative to it with `/`, symbolic links refused, `.DS_Store` ignored. */
-function readFolder(root: string): PackageFile[] {
+/**
+ * The files of a folder as a package: paths relative to it with `/`, symbolic links refused. Entries whose name starts with `.`
+ * (`.git`, `.DS_Store`), `node_modules` and `*.zip` files are left out and named in `skipped`.
+ */
+function readFolder(root: string, skipped: string[] = []): PackageFile[] {
     const files: PackageFile[] = [];
     let total = 0;
     const walk = (dir: string, prefix: string): void => {
         for (const name of readdirSync(dir).sort()) {
             const full = join(dir, name);
             const st = lstatSync(full);
+            if (name.startsWith('.') || name === 'node_modules' || (name.endsWith('.zip') && !st.isDirectory())) {
+                if (skipped.length < 20) {
+                    skipped.push(`${prefix}${name}${st.isDirectory() ? '/' : ''}`);
+                }
+                continue;
+            }
             if (st.isSymbolicLink()) {
                 throw new ZipError('invalid_path', `${prefix}${name} is a symbolic link.`);
             }
             if (st.isDirectory()) {
                 walk(full, `${prefix}${name}/`);
-            } else if (st.isFile() && name !== '.DS_Store') {
+            } else if (st.isFile()) {
                 total += st.size;
                 if (files.length >= PACKAGE_LIMITS.files * 2 || total > PACKAGE_LIMITS.unpackedBytes * 2) {
                     throw new ZipError('too_many_files', 'The folder holds too many files or too much data for a theme.');
@@ -209,10 +218,11 @@ function readFolder(root: string): PackageFile[] {
     return files;
 }
 
-function loadPackage(target: string): { files: PackageFile[]; packedSize?: number } {
+function loadPackage(target: string): { files: PackageFile[]; packedSize?: number; skipped?: string[] } {
     const st = lstatSync(target);
     if (st.isDirectory()) {
-        return { files: readFolder(target) };
+        const skipped: string[] = [];
+        return { files: readFolder(target, skipped), skipped };
     }
     return readZip(new Uint8Array(readFileSync(target)));
 }
@@ -230,7 +240,7 @@ async function theme(args: string[], io: CliIo): Promise<number> {
         io.err('Usage: site-engine theme check <folder|file.zip>\n       site-engine theme pack <folder> [--out <dir>]');
         return 1;
     }
-    let loaded: { files: PackageFile[]; packedSize?: number };
+    let loaded: { files: PackageFile[]; packedSize?: number; skipped?: string[] };
     try {
         if (sub === 'pack' && !lstatSync(target).isDirectory()) {
             io.err('theme pack takes a folder.');
@@ -241,6 +251,9 @@ async function theme(args: string[], io: CliIo): Promise<number> {
         const code = e instanceof ZipError ? e.code : 'invalid_archive';
         io.err(`error (package) ${code}: ${e instanceof ZipError ? e.message : `Cannot read ${target}: ${(e as Error).message}`}`);
         return 1;
+    }
+    if (loaded.skipped && loaded.skipped.length > 0) {
+        io.err(`note: skipped ${loaded.skipped.join(', ')} (hidden entries, node_modules and .zip files are not part of a theme)`);
     }
     const result = readThemePackage(loaded.files, { packedSize: loaded.packedSize });
     result.warnings.forEach((w) => io.err(formatIssue('warning', w)));
