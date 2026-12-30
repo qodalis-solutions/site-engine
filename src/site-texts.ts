@@ -1,7 +1,7 @@
 import { DEFAULT_MAX_LENGTH } from './catalog';
 import { tableTooBig } from './table';
 import type { Field, ValidationError } from './types';
-import { isObject } from './util';
+import { hasLoneSurrogate, isObject } from './util';
 
 export const MAX_SITE_TEXTS = 100;
 export const MAX_SITE_TEXT_LENGTH = 2000;
@@ -27,7 +27,7 @@ export function validateSiteTexts(texts: unknown): ValidationError[] {
             continue;
         }
         const v = texts[name];
-        if (typeof v !== 'string' || [...v].length > MAX_SITE_TEXT_LENGTH || CONTROL.test(v)) {
+        if (typeof v !== 'string' || [...v].length > MAX_SITE_TEXT_LENGTH || CONTROL.test(v) || hasLoneSurrogate(v)) {
             errors.push({ path: `texts.${name}`, code: 'invalid_text_value', message: `A text is at most ${MAX_SITE_TEXT_LENGTH} characters, without control characters.` });
         }
     }

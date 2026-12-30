@@ -33,6 +33,7 @@ export function actionsValidationCases(): ActionsValidationCase[] {
         c('a bad flow id', [act({ flowId: 'a b' })], [['actions[0].flowId', 'invalid_flow_id']]),
         c('input that is not an object', [act({ input: [] })], [['actions[0].input', 'invalid_input']]),
         c('input over 4 KB', [act({ input: { a: 'x'.repeat(5000) } })], [['actions[0].input', 'input_too_large']]),
+        c('L8: a lone surrogate in the name', [act({ name: 'a\ud800b' })], [['actions[0].name', 'invalid_action_name']]),
         c('a reserved field name', [act({ fields: [{ name: 'website', type: 'text', maxLength: 5 }] })], [['actions[0].fields[0].name', 'invalid_field_name']]),
         c('a field named like a property of the form (action)', [act({ fields: [{ name: 'action', type: 'text', maxLength: 5 }] })], [['actions[0].fields[0].name', 'invalid_field_name']]),
         c('a field named submit', [act({ fields: [{ name: 'submit', type: 'text', maxLength: 5 }] })], [['actions[0].fields[0].name', 'invalid_field_name']]),

@@ -863,12 +863,12 @@ blocks: **`bundle.site.scripts`** is a list of at most 20 entries `{ id, name, e
 `validateSiteScripts(scripts, { pageIds? })` returns `{ path, code, message }[]` (`path` like `scripts[2].values.measurementId`); codes: `invalid_type`, `too_many_scripts`,
 `invalid_script`, `invalid_script_id`, `duplicate_script_id`, `invalid_script_name`, `invalid_placement`, `invalid_consent`, `invalid_pages`, `unknown_page`, `invalid_kind`,
 `unexpected_field`, `unknown_preset`, `unknown_preset_value`, `missing_preset_value`, `invalid_preset_value`, `invalid_src`, `invalid_script_attribute`, `invalid_integrity`,
-`invalid_code`, `code_too_large`. A host should run it when it saves the list. The build itself is lenient: an invalid entry is skipped with the warning
+`invalid_code`, `code_too_large`. `code`, names, attribute values and the site's texts and action names may hold no lone surrogate (half of a UTF-16 pair: it has no UTF-8 form, so the hash of the file would differ between languages), and `code` does not start with a byte order mark. A host should run it when it saves the list. The build itself is lenient: an invalid entry is skipped with the warning
 `site_script_invalid: scripts[i] is skipped (<code>)`.
 
 **`siteScriptPresets`** (catalogue): `{ id, label, description, values: [{ name, label, pattern, example, required, default? }], hosts, hostFrom?, suggestedConsent }` for Google
 Analytics 4 (`ga4`), Google Tag Manager (`gtm`), Plausible, Matomo, Umami, Fathom, Microsoft Clarity (`clarity`), Meta Pixel (`meta-pixel`), Hotjar and Cloudflare Web Analytics
-(`cloudflare`). Every value must match its `pattern` (whole value), which is what makes it safe to write into the vendor's snippet. `hostFrom` names the value that is an `https` address
+(`cloudflare`). Every value must match its `pattern` as a **whole value, with no line break: `$` stands for the end of the text** (a port uses `\A…\z` or `fullmatch`; Python's `$` would let a trailing `\n` through, which is a vector case), which is what makes it safe to write into the vendor's snippet. `hostFrom` names the value that is an `https` address
 whose host is added to the hosts (a self-hosted Matomo or Umami).
 
 **Rendering** (`buildSite`): a built page never holds an inline script. An `external` script is a `<script src>`; `code` and the inline part of a preset are written to

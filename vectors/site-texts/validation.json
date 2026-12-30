@@ -23,6 +23,25 @@
     ]
   },
   {
+    "name": "L8: a lone surrogate",
+    "texts": {
+      "phone": "a\ud800b"
+    },
+    "errors": [
+      {
+        "path": "texts.phone",
+        "code": "invalid_text_value"
+      }
+    ]
+  },
+  {
+    "name": "L8: a pair of surrogates is one character",
+    "texts": {
+      "phone": "a 😀 b"
+    },
+    "errors": []
+  },
+  {
     "name": "a list",
     "texts": [],
     "errors": [

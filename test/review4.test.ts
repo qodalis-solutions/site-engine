@@ -482,3 +482,37 @@ describe('L7: a bound text keeps the limits of its field, and a bound hero title
         expect(r.errors.map((e) => e.code)).toContain('text_in_theme');
     });
 });
+
+describe('L8: values that a port could read differently', () => {
+    it('a preset value with a line break at the end (or anywhere) is invalid', async () => {
+        const { validateSiteScripts, siteScriptPresets } = await import('../src');
+        for (const p of siteScriptPresets) {
+            const values: Record<string, string> = {};
+            for (const f of p.values) {
+                values[f.name] = f.example;
+            }
+            expect(validateSiteScripts([{ id: 'p', name: 'P', kind: 'preset', preset: p.id, values, ...base }]), p.id).toEqual([]);
+            for (const f of p.values) {
+                for (const tail of ['\n', '\r\n', '\r', '\u2028', ' ', '\u0000']) {
+                    const errs = validateSiteScripts([{ id: 'p', name: 'P', kind: 'preset', preset: p.id, values: { ...values, [f.name]: f.example + tail }, ...base }]);
+                    expect(errs.map((e) => e.code), `${p.id}.${f.name} + ${JSON.stringify(tail)}`).toContain('invalid_preset_value');
+                }
+            }
+        }
+    });
+    it('lone surrogates and a leading BOM are refused in code, names and texts', async () => {
+        const { validateSiteScripts, validateSiteTexts, validateSiteActions } = await import('../src');
+        const lone = ['a\ud800b', '\udc00', 'x\ud83d', '\ud83dx'];
+        for (const s of lone) {
+            expect(validateSiteScripts([code(s)]).map((e) => e.code), JSON.stringify(s)).toEqual(['invalid_code']);
+            expect(validateSiteScripts([ext({ name: s })]).map((e) => e.code)).toEqual(['invalid_script_name']);
+            expect(validateSiteScripts([ext({ attributes: { 'data-x': s } })]).map((e) => e.code)).toEqual(['invalid_script_attribute']);
+            expect(validateSiteTexts({ phone: s }).map((e) => e.code)).toEqual(['invalid_text_value']);
+            expect(validateSiteActions([{ id: 'a', name: s, enabled: true }]).map((e) => e.code)).toEqual(['invalid_action_name']);
+        }
+        expect(validateSiteScripts([code('\uFEFFx=1')]).map((e) => e.code)).toEqual(['invalid_code']);
+        // a pair is one character, a BOM inside the code is just text
+        expect(validateSiteScripts([code('x="\ud83d\ude00"; // \uFEFF')])).toEqual([]);
+        expect(validateSiteTexts({ phone: 'a \ud83d\ude00 b' })).toEqual([]);
+    });
+});

@@ -98,3 +98,7 @@ export function utf8Bytes(s: string): number[] {
 export function toSet(values: Iterable<string> | undefined): Set<string> {
     return new Set(values ?? []);
 }
+
+/** A UTF-16 surrogate that is not half of a pair: it has no UTF-8 form, so ports (Python `str.encode`, .NET) read or refuse it differently. */
+export const LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+export const hasLoneSurrogate = (s: string): boolean => LONE_SURROGATE.test(s);

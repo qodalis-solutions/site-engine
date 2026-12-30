@@ -1,7 +1,7 @@
 import { presetHosts, presetValueOk, renderPreset, siteScriptPresets } from './site-script-presets';
 import { sha256Hex } from './sha256';
 import type { ConsentCategory, SiteConsentTexts, SiteScript, ValidationError } from './types';
-import { isObject } from './util';
+import { hasLoneSurrogate, isObject } from './util';
 
 export const MAX_SITE_SCRIPTS = 20;
 export const MAX_SITE_SCRIPT_CODE = 64 * 1024;
@@ -17,7 +17,7 @@ const PAGE_ID = /^[A-Za-z0-9_-]{1,64}$/;
 
 /** Whether `src` is an address a site script may load from. */
 export function isSiteScriptSrc(src: unknown): src is string {
-    return typeof src === 'string' && src.length <= 2000 && HTTPS_SRC.test(src);
+    return typeof src === 'string' && src.length <= 2000 && HTTPS_SRC.test(src) && !hasLoneSurrogate(src);
 }
 
 /**
@@ -44,7 +44,7 @@ export function siteScriptAttributeProblem(name: string, value: unknown): string
         return `${name} belongs to the engine (it writes it on a script that waits for consent)`;
     }
     if (DATA_NAME.test(name)) {
-        return value.length <= 500 && !CONTROL.test(value) ? null : `${name} is text of at most 500 characters without control characters`;
+        return value.length <= 500 && !CONTROL.test(value) && !hasLoneSurrogate(value) ? null : `${name} is text of at most 500 characters without control characters or lone surrogates`;
     }
     return `the attribute ${name.slice(0, 30)} is not allowed (async, defer, type, crossorigin, integrity and data-* are)`;
 }
@@ -84,7 +84,7 @@ export function validateSiteScripts(scripts: unknown, ctx: { pageIds?: Iterable<
         } else {
             seen.add(raw.id);
         }
-        if (typeof raw.name !== 'string' || [...raw.name.trim()].length < 1 || [...raw.name].length > 80 || CONTROL.test(raw.name)) {
+        if (typeof raw.name !== 'string' || [...raw.name.trim()].length < 1 || [...raw.name].length > 80 || CONTROL.test(raw.name) || hasLoneSurrogate(raw.name)) {
             add(`${at}.name`, 'invalid_script_name', 'The name has 1 to 80 characters.');
         }
         if (typeof raw.enabled !== 'boolean') {
@@ -168,8 +168,8 @@ export function validateSiteScripts(scripts: unknown, ctx: { pageIds?: Iterable<
                 add(`${at}.code`, 'invalid_code', 'code is JavaScript text.');
             } else if (new TextEncoder().encode(raw.code).length > MAX_SITE_SCRIPT_CODE) {
                 add(`${at}.code`, 'code_too_large', `The code is at most ${MAX_SITE_SCRIPT_CODE / 1024} KB.`);
-            } else if (raw.code.trim() === '' || raw.code.includes('\u0000')) {
-                add(`${at}.code`, 'invalid_code', 'The code is not empty and has no NUL character.');
+            } else if (raw.code.trim() === '' || raw.code.includes('\u0000') || hasLoneSurrogate(raw.code) || raw.code.startsWith('\uFEFF')) {
+                add(`${at}.code`, 'invalid_code', 'The code is not empty, has no NUL character, no lone surrogate (a half of a pair has no UTF-8 form) and does not start with a byte order mark.');
             }
         } else {
             add(`${at}.kind`, 'invalid_kind', 'kind is "preset", "external" or "code".');

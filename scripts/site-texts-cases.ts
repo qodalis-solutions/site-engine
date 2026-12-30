@@ -19,6 +19,8 @@ export function textsValidationCases(): TextsValidationCase[] {
         c('no texts', undefined),
         c('some texts', { phone: '0123 456', hours: 'Mon-Fri\n9-17', t_1: 'x' }),
         c('not an object', 'x', [['texts', 'invalid_type']]),
+        c('L8: a lone surrogate', { phone: 'a\ud800b' }, [['texts.phone', 'invalid_text_value']]),
+        c('L8: a pair of surrogates is one character', { phone: 'a \ud83d\ude00 b' }),
         c('a list', [], [['texts', 'invalid_type']]),
         c('100 texts', many(100)),
         c('101 texts', many(101), [['texts', 'too_many_texts']]),

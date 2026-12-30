@@ -1,5 +1,5 @@
 import type { LinkValue, RowValue, SiteAction, ValidationError } from './types';
-import { isObject } from './util';
+import { hasLoneSurrogate, isObject } from './util';
 
 export const MAX_SITE_ACTIONS = 50;
 const ID = /^[A-Za-z0-9_-]{1,32}$/;
@@ -17,7 +17,7 @@ export const RESERVED_ACTION_FIELDS = [
 ];
 const CONTROL = /[\u0000-\u001f\u007f]/;
 
-const text = (v: unknown, max: number, min = 1): v is string => typeof v === 'string' && [...v.trim()].length >= min && [...v].length <= max && !CONTROL.test(v);
+const text = (v: unknown, max: number, min = 1): v is string => typeof v === 'string' && [...v.trim()].length >= min && [...v].length <= max && !CONTROL.test(v) && !hasLoneSurrogate(v);
 
 /**
  * Checks `site.actions`. `ctx.pageIds`: the site's pages (a `success` page must be one of them). Errors have `path` like

@@ -743,6 +743,27 @@
     ]
   },
   {
+    "name": "L8: a lone surrogate in the name",
+    "actions": [
+      {
+        "id": "a1",
+        "name": "a\ud800b",
+        "enabled": true,
+        "flowId": "F1",
+        "success": {
+          "message": "Thanks"
+        },
+        "failure": "Try later"
+      }
+    ],
+    "errors": [
+      {
+        "path": "actions[0].name",
+        "code": "invalid_action_name"
+      }
+    ]
+  },
+  {
     "name": "a reserved field name",
     "actions": [
       {

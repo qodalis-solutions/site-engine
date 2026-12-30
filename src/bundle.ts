@@ -4,7 +4,7 @@ import type { BlockPack, BundleForm, BundleMedia, BundlePage, BundlePart, Bundle
 import { usableSiteTexts } from './site-texts';
 import { usableSiteActions } from './site-actions';
 import { usableSiteScripts } from './site-scripts';
-import { isObject, sortedKeys } from './util';
+import { isObject, LONE_SURROGATE, sortedKeys } from './util';
 
 export const BASE_PATH = /^(\/[a-z0-9][a-z0-9-]{0,62}){0,3}$/;
 const BASE_URL = /^https?:\/\/[^\s/?#\u0000-\u001f\u007f]+(?:\/[^\s?#\u0000-\u001f\u007f]*)?$/i;
@@ -122,7 +122,7 @@ function consentTexts(c: Record<string, unknown>): { text?: string; accept?: str
     for (const k of ['text', 'accept', 'reject'] as const) {
         const v = own(c, k);
         if (typeof v === 'string' && v.trim() !== '') {
-            out[k] = [...v].slice(0, k === 'text' ? 400 : 40).join('').replace(/[\u0000-\u001f\u007f]/g, ' ');
+            out[k] = [...v].slice(0, k === 'text' ? 400 : 40).join('').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(new RegExp(LONE_SURROGATE.source, 'g'), '\uFFFD');
         }
     }
     return out;
