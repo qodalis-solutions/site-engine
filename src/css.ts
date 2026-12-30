@@ -1,8 +1,10 @@
+import { safeAssetUrl } from './html';
+import { bgiClass, styleCss } from './styles';
 import { compileTheme } from './theme';
-import type { ThemeTokens } from './types';
+import type { BundleMedia, ThemeTokens } from './types';
 
 const BASE = `*,*::before,*::after{box-sizing:border-box}
-:root{--qs-gutter:clamp(1rem,4vw,2rem);--qs-y-sm:calc(1.25rem*var(--qs-scale));--qs-y-md:calc(clamp(1.75rem,4vw,2.75rem)*var(--qs-scale));--qs-y-lg:calc(clamp(2.5rem,6vw,4.5rem)*var(--qs-scale));--qs-y-xl:calc(clamp(3.5rem,9vw,7rem)*var(--qs-scale));--qs-shadow:0 1px 2px rgba(15,18,30,.06),0 8px 24px rgba(15,18,30,.08)}
+:root{--qs-gutter:clamp(1rem,4vw,2rem);--qs-y-sm:calc(1.25rem*var(--qs-scale));--qs-y-md:calc(clamp(1.75rem,4vw,2.75rem)*var(--qs-scale));--qs-y-lg:calc(clamp(2.5rem,6vw,4.5rem)*var(--qs-scale));--qs-y-xl:calc(clamp(3.5rem,9vw,7rem)*var(--qs-scale));--qs-shadow:0 1px 2px rgba(15,18,30,.06),0 8px 24px rgba(15,18,30,.08);--qs-shadow-sm:0 1px 2px rgba(15,18,30,.08);--qs-shadow-md:var(--qs-shadow);--qs-shadow-lg:0 4px 8px rgba(15,18,30,.08),0 24px 56px rgba(15,18,30,.16);--qs-dark:#101420;--qs-s-xs:.25rem;--qs-s-sm:.75rem;--qs-s-md:1.5rem;--qs-s-lg:clamp(2rem,5vw,3.25rem);--qs-s-xl:clamp(3rem,8vw,5.5rem);--qs-s-2xl:clamp(4rem,12vw,8rem)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;overflow-wrap:anywhere;min-height:100vh;display:flex;flex-direction:column;background:var(--qs-bg);color:var(--qs-text);font-family:var(--qs-font-body);font-size:var(--qs-fs);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .qs-main{flex:1 0 auto;width:100%}
@@ -86,9 +88,9 @@ a:hover{text-decoration-thickness:2px}
 .qs-notfound{text-align:center;--qs-b-y:var(--qs-y-xl)}
 @media(min-width:640px){.qs-g2,.qs-g3,.qs-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:960px){.qs-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.qs-g4{grid-template-columns:repeat(4,minmax(0,1fr))}.qs-nav-desktop{display:block}.qs-mobile{display:none}}
-@media(max-width:639px){.qs-hide-mobile{display:none!important}}
-@media(min-width:640px) and (max-width:959px){.qs-hide-tablet{display:none!important}}
-@media(min-width:960px){.qs-hide-desktop{display:none!important}}
+@media(max-width:640px){.qs-hide-mobile{display:none!important}}
+@media(min-width:641px) and (max-width:1024px){.qs-hide-tablet{display:none!important}}
+@media(min-width:1025px){.qs-hide-desktop{display:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.qs-header,.qs-footer,.qs-skip{display:none}}
 `;
@@ -104,7 +106,7 @@ const BLOCKS: Record<string, string> = {
 .qs-section-inner{max-width:calc(var(--qs-container) + 2*var(--qs-gutter));margin-inline:auto;padding-inline:var(--qs-gutter)}
 .qs-section-inner.qs-w-wide{max-width:calc(var(--qs-container)*1.2 + 2*var(--qs-gutter))}
 .qs-section-inner.qs-w-full{max-width:none;padding-inline:0}
-.qs-section-inner>.qs-b+.qs-b{margin-top:var(--qs-y-md)}
+:where(.qs-section-inner>.qs-b+.qs-b){margin-top:var(--qs-y-md)}
 `,
     placeholder: `.qs-placeholder{--qs-b-y:var(--qs-y-sm);padding:1rem;border:2px dashed var(--qs-field-border);border-radius:var(--qs-radius);background:var(--qs-surface);color:var(--qs-muted);font-size:.9rem;text-align:center}
 `,
@@ -146,7 +148,7 @@ const BLOCKS: Record<string, string> = {
 .qs-columns.qs-gap-small{gap:.75rem}
 .qs-columns.qs-gap-large{gap:3rem}
 .qs-columns.qs-align-center{align-items:center}
-.qs-col>.qs-b+.qs-b{margin-top:var(--qs-y-sm)}
+:where(.qs-col>.qs-b+.qs-b){margin-top:var(--qs-y-sm)}
 @media(min-width:640px){.qs-stack-mobile.qs-n2,.qs-stack-mobile.qs-n3,.qs-stack-mobile.qs-n4{grid-template-columns:repeat(var(--qs-cols,2),minmax(0,1fr))}.qs-stack-mobile.qs-n3{--qs-cols:3}.qs-stack-mobile.qs-n4{--qs-cols:4}}
 @media(min-width:960px){.qs-stack-tablet.qs-n2{grid-template-columns:repeat(2,minmax(0,1fr))}.qs-stack-tablet.qs-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.qs-stack-tablet.qs-n4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 `,
@@ -288,14 +290,36 @@ const BLOCKS: Record<string, string> = {
 `,
 };
 
-/** The styles for the block types in `used` (catalogue order), after the theme and the base styles. */
-export function buildCss(theme: ThemeTokens, used: Iterable<string>, order: string[]): string {
+/** What the blocks of a site ask of the stylesheet: style class names and media ids used as background images. */
+export interface StyleBag {
+    used: Set<string>;
+    media: Set<string>;
+}
+
+/** The styles for the block types in `used` (catalogue order), after the theme and the base styles, then the rules of the style classes in `styles`. */
+export function buildCss(
+    theme: ThemeTokens,
+    used: Iterable<string>,
+    order: string[],
+    styles?: StyleBag,
+    media: Record<string, BundleMedia> = {},
+): string {
     const set = new Set(used);
     let css = compileTheme(theme) + BASE;
     for (const type of order) {
         if (set.has(type) && BLOCKS[type]) {
             css += BLOCKS[type];
         }
+    }
+    if (styles) {
+        const images = new Map<string, string>();
+        for (const id of styles.media) {
+            const url = Object.prototype.hasOwnProperty.call(media, id) ? safeAssetUrl(media[id].url) : null;
+            if (url) {
+                images.set(bgiClass(id), url);
+            }
+        }
+        css += styleCss(styles.used, images);
     }
     return css;
 }

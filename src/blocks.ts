@@ -8,11 +8,10 @@ import { siteTexts } from './i18n';
 import { renderMarkdown } from './markdown';
 import type { BlockDefinition, BlockNode, CollectionFieldType, CollectionInfo, FormField, LinkValue } from './types';
 import { isValidAnchor } from './links';
+import { DEFAULT_STYLES, styleClasses } from './styles';
 import { isObject } from './util';
 
 type Renderer = (node: BlockNode, r: Reader, ctx: RenderCtx, nested: boolean, depth: number) => string;
-
-const HIDE_ON = ['mobile', 'tablet', 'desktop'];
 
 function open(
     tag: string,
@@ -22,10 +21,11 @@ function open(
     classes: Array<string | false | undefined>,
     anchor = '',
 ): string {
-    const hide = Array.isArray(node.hideOn)
-        ? HIDE_ON.filter((h) => (node.hideOn as unknown[]).includes(h)).map((h) => `qs-hide-${h}`)
-        : [];
-    const c = cls('qs-b', `qs-${node.type === 'richText' ? 'rich-text' : node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...hide);
+    const use = styleClasses(node, ctx.defs.get(node.type)?.styles ?? DEFAULT_STYLES);
+    use.classes.forEach((c) => ctx.styleUsed.add(c));
+    use.media.forEach((m) => ctx.styleMedia.add(m));
+    use.palette.forEach((p) => ctx.stylePalette.add(p));
+    const c = cls('qs-b', `qs-${node.type === 'richText' ? 'rich-text' : node.type}`, ...classes, nested === null ? '' : nested ? 'qs-nested' : 'qs-top', ...use.classes);
     let h = `<${tag} class="${c}"`;
     if (anchor && isValidAnchor(anchor)) {
         h += ` id="${anchor}"`;

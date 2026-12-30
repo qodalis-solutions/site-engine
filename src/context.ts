@@ -13,6 +13,11 @@ export interface RenderCtx {
     formsById: Map<string, BundleForm>;
     defs: Map<string, BlockDefinition>;
     usedTypes: Set<string>;
+    /** Style classes (`qs-pt-lg`, `qs-t:bg-primary`...) the blocks of the page use: the stylesheet gets their rules. */
+    styleUsed: Set<string>;
+    /** Media ids used as background images, and palette ids named by styles. */
+    styleMedia: Set<string>;
+    stylePalette: Set<string>;
     basePath: string;
     /** `true` until the first content image of the page is rendered. */
     firstImage: boolean;

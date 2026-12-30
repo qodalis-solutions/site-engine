@@ -1,4 +1,5 @@
 import { ICON_NAMES } from './icons';
+import { CONTAINER_STYLES, DEFAULT_STYLES } from './styles';
 import type { BlockDefinition, Catalog, Field } from './types';
 
 type Opt = string | [string, string];
@@ -396,6 +397,14 @@ const blocks: BlockDefinition[] = [
         ],
     },
 ];
+
+/** The style keys of a block: all of them for containers, all but `gap` for content blocks, a few for the small ones. */
+const STYLES_BY_TYPE: Record<string, string[]> = {
+    spacer: ['marginTop', 'marginBottom', 'hidden'],
+};
+for (const b of blocks) {
+    b.styles = STYLES_BY_TYPE[b.type] ?? (b.container ? CONTAINER_STYLES : DEFAULT_STYLES);
+}
 
 export const catalog: Catalog = { version: 1, blocks };
 

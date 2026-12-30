@@ -4,6 +4,7 @@ import { itemParent, joinKey, pageHref, linkAttrs, resolveLink, toLink, imageHtm
 import type { RenderCtx } from './context';
 import { prepareBundle } from './bundle';
 import { buildCss } from './css';
+import type { StyleBag } from './css';
 import { collectionInfo, markerJson, tokenizeDocument, tokenizeString } from './dynamic';
 import { esc, safeAssetUrl } from './html';
 import { siteTexts } from './i18n';
@@ -25,6 +26,7 @@ interface Rendered {
     /** The whole document, given the stylesheet's `<link>` or `<style>` element. */
     html: (stylesheet: string) => string;
     used: Set<string>;
+    styles: StyleBag;
 }
 
 function absolute(bundle: SiteBundle, basePath: string, path: string): string {
@@ -191,6 +193,9 @@ function makeCtx(bundle: SiteBundle, page: BundlePage, preview: boolean, warning
         formsById: new Map((Array.isArray(bundle.forms) ? bundle.forms : []).filter(isObject).map((f) => [f.id, f])),
         defs: new Map(catalog.blocks.map((b) => [b.type, b])),
         usedTypes: new Set(),
+        styleUsed: new Set(),
+        styleMedia: new Set(),
+        stylePalette: new Set(),
         basePath: bundle.site.basePath,
         firstImage: true,
         h1Block: null,
@@ -242,6 +247,7 @@ function renderPage(
     return {
         page,
         used: ctx.usedTypes,
+        styles: { used: ctx.styleUsed, media: ctx.styleMedia },
         html: (stylesheet) =>
             finalizeHtml(
                 (ctx.item ? raw(ctx, `<!--qs:item ${markerJson({ collection: ctx.item.id, months: siteTexts(bundle.site.language).months })}-->`) : '') +
@@ -274,6 +280,7 @@ function renderNotFound(bundle: SiteBundle, warnings: string[], pagesById: Map<s
     return {
         page,
         used: new Set(),
+        styles: { used: new Set(), media: new Set() },
         html: (stylesheet) =>
             finalizeHtml(
                 headHtml(ctx, page, `Page not found · ${siteTitle}`, { notFound: true }, raw(ctx, stylesheet)) +
@@ -331,8 +338,13 @@ export function buildSite(input: SiteBundle): BuildResult {
     const notFound = renderNotFound(bundle, warnings, pagesById);
 
     const used = new Set<string>();
-    rendered.forEach((r) => r.used.forEach((t) => used.add(t)));
-    const css = buildCss(bundle.site.theme, used, BLOCK_ORDER);
+    const styles: StyleBag = { used: new Set(), media: new Set() };
+    rendered.forEach((r) => {
+        r.used.forEach((t) => used.add(t));
+        r.styles.used.forEach((c) => styles.used.add(c));
+        r.styles.media.forEach((m) => styles.media.add(m));
+    });
+    const css = buildCss(bundle.site.theme, used, BLOCK_ORDER, styles, bundle.media);
     const cssPath = `/assets/site.${sha256Hex(css).slice(0, 12)}.css`;
     const link = `<link rel="stylesheet" href="${esc(basePath + cssPath)}">`;
 
@@ -396,7 +408,7 @@ export function renderPreview(input: SiteBundle, pageId: string, options: Previe
     }
     const pagesById = new Map(bundle.pages.map((p) => [p.id, p]));
     const r = renderPage(bundle, page, true, [], pagesById);
-    const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER);
+    const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media);
     const html = r.html(`<style>\n${css}</style>`);
     const data = isObject(options.data) ? options.data : {};
     const known = (id: string): boolean => Object.prototype.hasOwnProperty.call(data, id);

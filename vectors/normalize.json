@@ -283,7 +283,7 @@
     ]
   },
   {
-    "name": "children and hideOn are kept, nested settings are normalized",
+    "name": "children are kept, nested settings are normalized, hideOn moves into style",
     "document": {
       "version": 1,
       "blocks": [
@@ -316,9 +316,11 @@
           "id": "s",
           "type": "section",
           "settings": {},
-          "hideOn": [
-            "mobile"
-          ],
+          "style": {
+            "mobile": {
+              "hidden": true
+            }
+          },
           "children": [
             {
               "id": "b",
@@ -332,6 +334,524 @@
       ]
     },
     "errors": []
+  },
+  {
+    "name": "hideOn mobile: mobile hidden",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "mobile": {
+              "hidden": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn tablet: tablet hidden, mobile shown again",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "tablet"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "hidden": true
+            },
+            "mobile": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn desktop: base hidden, tablet shown again",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "desktop"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": true
+            },
+            "tablet": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn mobile and tablet: tablet hidden (mobile follows it)",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "mobile",
+            "tablet"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "hidden": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn tablet and desktop: base hidden, mobile shown again",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "tablet",
+            "desktop"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": true
+            },
+            "mobile": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn mobile and desktop: base hidden, tablet shown, mobile hidden",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "mobile",
+            "desktop"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": true
+            },
+            "tablet": {
+              "hidden": false
+            },
+            "mobile": {
+              "hidden": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn all three: only base is needed",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "mobile",
+            "tablet",
+            "desktop"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn in any order and with duplicates is the same",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "desktop",
+            "desktop",
+            "mobile",
+            "tablet"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "an empty hideOn is dropped and no style is made",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": []
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {}
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "a hideOn with an unknown name stays for the validator",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "phone"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": [
+            "phone"
+          ]
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].hideOn[0]",
+        "code": "invalid_option"
+      }
+    ]
+  },
+  {
+    "name": "a hideOn that is not a list stays",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": "mobile"
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": "mobile"
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].hideOn",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "a null hideOn stays",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": null
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "hideOn": null
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].hideOn",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "a style that already says hidden wins over hideOn",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "mobile": {
+              "hidden": false
+            }
+          },
+          "hideOn": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "mobile": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "hideOn keys are added to the style that exists",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "lg"
+            }
+          },
+          "hideOn": [
+            "tablet"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "lg"
+            },
+            "tablet": {
+              "hidden": true
+            },
+            "mobile": {
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "a style that is not an object keeps hideOn for the validator",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": 5,
+          "hideOn": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    "normalized": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": 5,
+          "hideOn": [
+            "mobile"
+          ]
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style",
+        "code": "invalid_type"
+      }
+    ]
   },
   {
     "name": "an unknown block type keeps its settings (NUL removed) and is reported by the validator",

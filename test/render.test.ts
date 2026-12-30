@@ -333,7 +333,7 @@ describe('links, images and video', () => {
 describe('hideOn, anchors and gallery', () => {
     it('adds a hide class per device', () => {
         const b = singlePage([{ ...block('a', 'spacer'), hideOn: ['mobile', 'desktop'] } as BlockNode]);
-        expect(buildSite(b).files[0].content).toMatch(/class="qs-b qs-spacer qs-sp-medium qs-top qs-hide-mobile qs-hide-desktop"/);
+        expect(buildSite(b).files[0].content).toMatch(/class="qs-b qs-spacer qs-sp-medium qs-top qs-hide-desktop qs-hide-mobile"/);
     });
     it('writes valid anchors as ids and ignores the others', () => {
         const ok = buildSite(singlePage([block('a', 'heading', { text: 'T', anchor: 'my-id' })])).files[0].content;

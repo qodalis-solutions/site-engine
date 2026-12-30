@@ -108,7 +108,7 @@ describe('normalizeDocument', () => {
         expect(JSON.stringify(input)).toContain('bogus');
     });
 
-    it('keeps children, hideOn and unknown block types, and applies nothing else', () => {
+    it('keeps children and unknown block types, moves hideOn into style, and applies nothing else', () => {
         const input = {
             version: 1 as const,
             blocks: [
@@ -117,7 +117,7 @@ describe('normalizeDocument', () => {
             ],
         };
         const out = normalizeDocument(input, catalog);
-        expect(out.blocks[0]).toEqual({ id: 'a', type: 'section', settings: { padding: 'huge' }, hideOn: ['mobile'], children: [block('b', 'spacer', { size: 'small' })] });
+        expect(out.blocks[0]).toEqual({ id: 'a', type: 'section', settings: { padding: 'huge' }, style: { mobile: { hidden: true } }, children: [block('b', 'spacer', { size: 'small' })] });
         expect(out.blocks[1]).toEqual({ id: 'c', type: 'nope', settings: { x: 'a' } });
     });
 

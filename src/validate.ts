@@ -1,5 +1,6 @@
 import { DEFAULT_MAX_ITEMS, DEFAULT_MAX_LENGTH, MAX_BLOCKS, MAX_DEPTH, MAX_DOCUMENT_BYTES } from './catalog';
 import { isValidAnchor, isValidUrl, urlTooLong } from './links';
+import { BREAKPOINTS, STYLE_SPEC, styleValueOk } from './styles';
 import type { BlockDefinition, Catalog, CollectionInfo, Field, PageContext, Refs, ValidationError } from './types';
 import { codePointLength, isObject, toSet, utf8Bytes } from './util';
 
@@ -13,6 +14,7 @@ interface Ctx {
     ids: Set<string>;
     anchors: Set<string>;
     media?: Set<string>;
+    palette?: Set<string>;
     forms?: Set<string>;
     pages?: Set<string>;
     collections?: Record<string, CollectionInfo>;
@@ -60,6 +62,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, refs?: Refs, pa
         ctx.collections = isObject(refs.collections) ? refs.collections : {};
         ctx.itemPages = isObject(refs.itemPages) ? refs.itemPages : undefined;
         ctx.media = toSet(refs.mediaIds);
+        ctx.palette = refs.paletteIds === undefined || refs.paletteIds === null ? undefined : toSet(refs.paletteIds);
         ctx.forms = toSet(refs.formIds);
         ctx.pages = toSet(refs.pageIds);
     }
@@ -175,6 +178,10 @@ function validateBlock(
         }
     }
 
+    if (node.style !== undefined && node.style !== null) {
+        validateStyle(ctx, node.style, `${path}.style`, def, blockId);
+    }
+
     if (!isObject(node.settings)) {
         add(ctx, `${path}.settings`, 'invalid_document', 'A block must have settings (an object).', blockId);
     } else {
@@ -202,6 +209,53 @@ function validateBlock(
                 node.children.forEach((c, k) =>
                     validateBlock(ctx, c, `${path}.children[${k}]`, depth + 1, def),
                 );
+            }
+        }
+    }
+}
+
+/**
+ * `style`: an object whose keys are `base`, `tablet` and `mobile` (any other key: `unknown_style`), each a set whose keys
+ * are style keys the block takes (any other key, one the block does not take included: `unknown_style`) with a value of the
+ * key (else `invalid_style`; `backgroundImage` only in `base`, and a media id the site does not have is `unknown_media`).
+ * A value that is `null` or `''` counts as absent. Keys are checked in the order of the object.
+ */
+function validateStyle(ctx: Ctx, style: unknown, path: string, def: BlockDefinition, blockId?: string): void {
+    if (!isObject(style)) {
+        add(ctx, path, 'invalid_type', 'The style must be an object.', blockId);
+        return;
+    }
+    const allowed = def.styles ?? Object.keys(STYLE_SPEC);
+    for (const bp of Object.keys(style)) {
+        if (!(BREAKPOINTS as readonly string[]).includes(bp)) {
+            add(ctx, `${path}.${bp}`, 'unknown_style', 'A style has base, tablet and mobile.', blockId);
+            continue;
+        }
+        const set = style[bp];
+        if (set === undefined || set === null) {
+            continue;
+        }
+        if (!isObject(set)) {
+            add(ctx, `${path}.${bp}`, 'invalid_type', 'A style set must be an object.', blockId);
+            continue;
+        }
+        for (const key of Object.keys(set)) {
+            const p = `${path}.${bp}.${key}`;
+            const value = set[key];
+            if (!has(STYLE_SPEC, key) || !allowed.includes(key)) {
+                add(ctx, p, 'unknown_style', `${def.title} has no style "${key}".`, blockId);
+            } else if (isEmpty(value)) {
+                continue;
+            } else if (!styleValueOk(key, value)) {
+                add(ctx, p, 'invalid_style', `Not a value of "${key}".`, blockId);
+            } else if (key === 'backgroundImage') {
+                if (bp !== 'base') {
+                    add(ctx, p, 'invalid_style', 'A background image is set for every width, not for tablet or mobile.', blockId);
+                } else if (ctx.media && !ctx.media.has(value as string)) {
+                    add(ctx, p, 'unknown_media', 'The background image does not exist.', blockId);
+                }
+            } else if (typeof value === 'string' && value.startsWith('palette:') && ctx.palette && !ctx.palette.has(value.slice(8))) {
+                add(ctx, p, 'invalid_style', 'The theme has no palette colour with that id.', blockId);
             }
         }
     }

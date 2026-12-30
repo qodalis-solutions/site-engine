@@ -9,9 +9,41 @@ export interface BlockNode {
     /** A catalogue block type. */
     type: string;
     settings: Record<string, unknown>;
+    /** Legacy: `normalizeDocument` turns it into `style` (see the README). Still accepted and rendered. */
     hideOn?: Array<'mobile' | 'tablet' | 'desktop'>;
+    /** Enumerated styles: `base` for every width, `tablet` (1024 px and below) and `mobile` (640 px and below) override it key by key. */
+    style?: BlockStyle;
     /** Only for container blocks. */
     children?: BlockNode[];
+}
+
+export interface StyleSet {
+    paddingTop?: string;
+    paddingBottom?: string;
+    paddingX?: string;
+    marginTop?: string;
+    marginBottom?: string;
+    gap?: string;
+    width?: string;
+    align?: string;
+    background?: string;
+    textColor?: string;
+    borderColor?: string;
+    /** A media id; `base` only. */
+    backgroundImage?: string;
+    overlay?: string;
+    textSize?: string;
+    radius?: string;
+    border?: string;
+    shadow?: string;
+    minHeight?: string;
+    hidden?: boolean;
+}
+
+export interface BlockStyle {
+    base?: StyleSet;
+    tablet?: StyleSet;
+    mobile?: StyleSet;
 }
 
 export type FieldType =
@@ -80,6 +112,8 @@ export interface BlockDefinition {
     fields: Field[];
     /** Only valid on an item page. */
     itemPageOnly?: boolean;
+    /** The style keys the block takes (the Console shows only these controls; the validator refuses others with `unknown_style`). */
+    styles?: string[];
 }
 
 export interface Catalog {
@@ -100,6 +134,8 @@ export interface Refs {
     mediaIds: Iterable<string>;
     formIds: Iterable<string>;
     pageIds: Iterable<string>;
+    /** Ids of the theme's palette colours (`palette:<id>` in a style); absent: not checked. */
+    paletteIds?: Iterable<string>;
     /** Collection id (`<source>/<collection>`) → what the site may use. A missing object means no collection is known. */
     collections?: Record<string, CollectionInfo>;
     /** Page id → the collection of that item page; only for the `not_an_item_collection` check of a list's item page. */

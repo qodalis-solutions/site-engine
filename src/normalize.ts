@@ -1,4 +1,5 @@
 import type { BlockDefinition, Catalog, Field, PageDocument } from './types';
+import { hideOnToStyle } from './styles';
 import { isObject, removeNul } from './util';
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -61,7 +62,48 @@ function strip(node: unknown, defs: Map<string, BlockDefinition>): unknown {
             out[k] = v;
         }
     }
-    return out;
+    return moveHideOn(out);
+}
+
+/**
+ * `hideOn` becomes `style` when it is a list of `mobile`, `tablet` and `desktop` (otherwise it stays, for the validator).
+ * The cascade is base (desktop), then tablet, then mobile: `base.hidden: true` when `desktop` is listed, `tablet.hidden`
+ * when `tablet` differs from `desktop`, `mobile.hidden` when `mobile` differs from `tablet` (so `["mobile"]` is
+ * `{mobile: {hidden: true}}`, `["tablet"]` is `{tablet: {hidden: true}, mobile: {hidden: false}}`, `["desktop"]` is
+ * `{base: {hidden: true}, tablet: {hidden: false}}`). A `hidden` the style already has wins. The key `hideOn` is removed.
+ */
+function moveHideOn(node: Record<string, unknown>): Record<string, unknown> {
+    if (!Object.prototype.hasOwnProperty.call(node, 'hideOn')) {
+        return node;
+    }
+    const legacy = hideOnToStyle(node.hideOn);
+    if (!legacy) {
+        return node;
+    }
+    const { hideOn: _drop, ...rest } = node;
+    if (Object.keys(legacy).length === 0) {
+        return rest;
+    }
+    const style: Record<string, unknown> = isObject(rest.style) ? { ...rest.style } : {};
+    if (rest.style !== undefined && !isObject(rest.style)) {
+        return node;
+    }
+    for (const bp of ['base', 'tablet', 'mobile'] as const) {
+        const h = legacy[bp];
+        if (!h) {
+            continue;
+        }
+        const existing = style[bp];
+        if (existing !== undefined && !isObject(existing)) {
+            continue;
+        }
+        const set: Record<string, unknown> = isObject(existing) ? { ...existing } : {};
+        if (!Object.prototype.hasOwnProperty.call(set, 'hidden')) {
+            set.hidden = h.hidden;
+        }
+        style[bp] = set;
+    }
+    return { ...rest, style };
 }
 
 /**

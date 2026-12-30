@@ -13,6 +13,39 @@ export interface NormalizeCase {
 
 const parse = (json: string): unknown => JSON.parse(json);
 
+function hideOnCases(): NormalizeCase[] {
+    const one = (name: string, hideOn: string, style: string | null, extra = ''): NormalizeCase => ({
+        name,
+        document: parse(`{"version":1,"blocks":[{"id":"a","type":"spacer","settings":{}${extra ? ',' + extra : ''},"hideOn":${hideOn}}]}`),
+        normalized: parse(`{"version":1,"blocks":[{"id":"a","type":"spacer","settings":{}${extra && style === null ? ',' + extra : ''}${style === null ? ',"hideOn":' + hideOn : style === '' ? '' : ',"style":' + style}}]}`),
+        errors:
+            hideOn === '["phone"]'
+                ? [{ path: 'blocks[0].hideOn[0]', code: 'invalid_option' }]
+                : hideOn === '"mobile"' || hideOn === 'null'
+                  ? [{ path: 'blocks[0].hideOn', code: 'invalid_type' }]
+                  : extra === '"style":5'
+                    ? [{ path: 'blocks[0].style', code: 'invalid_type' }]
+                    : [],
+    });
+    return [
+        one('hideOn mobile: mobile hidden', '["mobile"]', '{"mobile":{"hidden":true}}'),
+        one('hideOn tablet: tablet hidden, mobile shown again', '["tablet"]', '{"tablet":{"hidden":true},"mobile":{"hidden":false}}'),
+        one('hideOn desktop: base hidden, tablet shown again', '["desktop"]', '{"base":{"hidden":true},"tablet":{"hidden":false}}'),
+        one('hideOn mobile and tablet: tablet hidden (mobile follows it)', '["mobile","tablet"]', '{"tablet":{"hidden":true}}'),
+        one('hideOn tablet and desktop: base hidden, mobile shown again', '["tablet","desktop"]', '{"base":{"hidden":true},"mobile":{"hidden":false}}'),
+        one('hideOn mobile and desktop: base hidden, tablet shown, mobile hidden', '["mobile","desktop"]', '{"base":{"hidden":true},"tablet":{"hidden":false},"mobile":{"hidden":true}}'),
+        one('hideOn all three: only base is needed', '["mobile","tablet","desktop"]', '{"base":{"hidden":true}}'),
+        one('hideOn in any order and with duplicates is the same', '["desktop","desktop","mobile","tablet"]', '{"base":{"hidden":true}}'),
+        one('an empty hideOn is dropped and no style is made', '[]', ''),
+        one('a hideOn with an unknown name stays for the validator', '["phone"]', null),
+        one('a hideOn that is not a list stays', '"mobile"', null),
+        one('a null hideOn stays', 'null', null),
+        one('a style that already says hidden wins over hideOn', '["mobile"]', '{"mobile":{"hidden":false}}', '"style":{"mobile":{"hidden":false}}'),
+        one('hideOn keys are added to the style that exists', '["tablet"]', '{"base":{"marginTop":"lg"},"tablet":{"hidden":true},"mobile":{"hidden":false}}', '"style":{"base":{"marginTop":"lg"}}'),
+        one('a style that is not an object keeps hideOn for the validator', '["mobile"]', null, '"style":5'),
+    ];
+}
+
 export function normalizeCases(): NormalizeCase[] {
     return [
         {
@@ -64,11 +97,12 @@ export function normalizeCases(): NormalizeCase[] {
             errors: [{ path: 'blocks[0].settings.size', code: 'invalid_option' }, { path: 'blocks[0].settings.divider', code: 'invalid_type' }],
         },
         {
-            name: 'children and hideOn are kept, nested settings are normalized',
+            name: 'children are kept, nested settings are normalized, hideOn moves into style',
             document: parse('{"version":1,"blocks":[{"id":"s","type":"section","settings":{"zzz":1},"hideOn":["mobile"],"children":[{"id":"b","type":"spacer","settings":{"q":1,"size":"small"}}]}]}'),
-            normalized: parse('{"version":1,"blocks":[{"id":"s","type":"section","settings":{},"hideOn":["mobile"],"children":[{"id":"b","type":"spacer","settings":{"size":"small"}}]}]}'),
+            normalized: parse('{"version":1,"blocks":[{"id":"s","type":"section","settings":{},"style":{"mobile":{"hidden":true}},"children":[{"id":"b","type":"spacer","settings":{"size":"small"}}]}]}'),
             errors: [],
         },
+        ...hideOnCases(),
         {
             name: 'an unknown block type keeps its settings (NUL removed) and is reported by the validator',
             document: doc(block('a', 'nope', { x: 'a\u0000b' })),

@@ -18306,6 +18306,1121 @@
     }
   },
   {
+    "name": "style: absent is fine",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {}
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: null is absent",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": null
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: an empty object",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {}
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: empty sets",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {},
+            "tablet": {},
+            "mobile": {}
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every key at the base",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "lg",
+              "paddingBottom": "2xl",
+              "paddingX": "none",
+              "marginTop": "xs",
+              "marginBottom": "md",
+              "gap": "sm",
+              "width": "wide",
+              "align": "center",
+              "background": "surface",
+              "textColor": "muted",
+              "borderColor": "primary",
+              "overlay": "dark",
+              "textSize": "xl",
+              "radius": "full",
+              "border": "thick",
+              "shadow": "lg",
+              "minHeight": "screen",
+              "hidden": false
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: tablet and mobile override",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "lg"
+            },
+            "tablet": {
+              "paddingTop": "md",
+              "hidden": true
+            },
+            "mobile": {
+              "paddingTop": "sm",
+              "textSize": "sm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: every colour name",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "gradient",
+              "textColor": "onPrimary",
+              "borderColor": "default"
+            },
+            "tablet": {
+              "background": "dark",
+              "textColor": "light"
+            },
+            "mobile": {
+              "background": "muted",
+              "textColor": "dark"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: a palette colour",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "palette:brand-2",
+              "textColor": "palette:a",
+              "borderColor": "palette:z9"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: a style that is not an object",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": "big"
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "style: a style that is a list",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": []
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "style: a number",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": 5
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "style: an unknown breakpoint",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "desktop": {
+              "hidden": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.desktop",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a set that is not an object",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": "x",
+            "mobile": []
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base",
+        "code": "invalid_type"
+      },
+      {
+        "path": "blocks[0].style.mobile",
+        "code": "invalid_type"
+      }
+    ]
+  },
+  {
+    "name": "style: a null set is absent",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": null
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: an unknown key",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "colour": "red"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.colour",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: free css is an unknown key",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "padding-top": "3px",
+              "css": "color:red"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.padding-top",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.css",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: an unknown key in a narrower set",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "zIndex": 5
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.zIndex",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a value that is not in the list",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "huge"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.paddingTop",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a value of another type",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": 3,
+              "hidden": "yes",
+              "width": true
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.paddingTop",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.hidden",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.width",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a css length is not a value",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "12px",
+              "minHeight": "100vh"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.paddingTop",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.minHeight",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a raw colour is not a value",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "#ff0000",
+              "textColor": "red"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.background",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.textColor",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a palette reference with a bad id",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "palette:",
+              "textColor": "palette:A",
+              "borderColor": "palette:a b"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.background",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.textColor",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.borderColor",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a palette reference where only names make sense (border width)",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "border": "palette:a"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.border",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: the empty string and null are absent",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "paddingTop": "",
+              "gap": null
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: keys are checked in the order of the object",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "hidden": "x",
+              "nope": 1,
+              "width": "x"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.hidden",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.nope",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.width",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: base, tablet and mobile in the order of the object",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "mobile": {
+              "hidden": 1
+            },
+            "base": {
+              "hidden": 2
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.mobile.hidden",
+        "code": "invalid_style"
+      },
+      {
+        "path": "blocks[0].style.base.hidden",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a background image at the base",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "M1",
+              "overlay": "light"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ]
+    }
+  },
+  {
+    "name": "style: a background image that does not exist",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "M99"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.backgroundImage",
+        "code": "unknown_media"
+      }
+    ],
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ]
+    }
+  },
+  {
+    "name": "style: a background image without refs is not checked",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "M99"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: a background image in tablet is refused",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "tablet": {
+              "backgroundImage": "M1"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.tablet.backgroundImage",
+        "code": "invalid_style"
+      }
+    ],
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ]
+    }
+  },
+  {
+    "name": "style: a background image that is not text",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": 5
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.backgroundImage",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a background image longer than 64 characters",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "backgroundImage": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.backgroundImage",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a palette colour the theme has",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "palette:brand"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "paletteIds": [
+        "brand"
+      ]
+    }
+  },
+  {
+    "name": "style: a palette colour the theme does not have",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "palette:other"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.background",
+        "code": "invalid_style"
+      }
+    ],
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ],
+      "paletteIds": [
+        "brand"
+      ]
+    }
+  },
+  {
+    "name": "style: palette ids are not checked without paletteIds",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "style": {
+            "base": {
+              "background": "palette:other"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "refs": {
+      "mediaIds": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ],
+      "formIds": [
+        "F1"
+      ],
+      "pageIds": [
+        "P1",
+        "P2"
+      ]
+    }
+  },
+  {
+    "name": "style: gap belongs to containers only",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "hero",
+          "settings": {
+            "title": "T"
+          },
+          "style": {
+            "base": {
+              "gap": "md"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.gap",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: gap on a columns block",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "columns",
+          "settings": {},
+          "style": {
+            "base": {
+              "gap": "lg"
+            }
+          }
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "name": "style: a spacer takes margins and hidden only",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "spacer",
+          "settings": {},
+          "style": {
+            "base": {
+              "marginTop": "lg",
+              "hidden": true,
+              "paddingTop": "lg",
+              "background": "primary"
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].style.base.paddingTop",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].style.base.background",
+        "code": "unknown_style"
+      }
+    ]
+  },
+  {
+    "name": "style: a style on a nested block",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "section",
+          "settings": {},
+          "children": [
+            {
+              "id": "b",
+              "type": "richText",
+              "settings": {
+                "body": "x"
+              },
+              "style": {
+                "mobile": {
+                  "textSize": "huge"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].children[0].style.mobile.textSize",
+        "code": "invalid_style"
+      }
+    ]
+  },
+  {
+    "name": "style: comes after hideOn and before settings",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "hero",
+          "settings": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          },
+          "style": {
+            "base": {
+              "gap": "md"
+            }
+          },
+          "hideOn": [
+            "phone"
+          ]
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].hideOn[0]",
+        "code": "invalid_option"
+      },
+      {
+        "path": "blocks[0].style.base.gap",
+        "code": "unknown_style"
+      },
+      {
+        "path": "blocks[0].settings.title",
+        "code": "too_long"
+      }
+    ]
+  },
+  {
+    "name": "style: not checked on a block of unknown type",
+    "document": {
+      "version": 1,
+      "blocks": [
+        {
+          "id": "a",
+          "type": "nope",
+          "settings": {},
+          "style": {
+            "base": {
+              "zzz": 1
+            }
+          }
+        }
+      ]
+    },
+    "errors": [
+      {
+        "path": "blocks[0].type",
+        "code": "unknown_block"
+      }
+    ]
+  },
+  {
     "name": "catalog: number in range",
     "document": {
       "version": 1,

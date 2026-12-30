@@ -227,7 +227,7 @@ the next character is neither `/` nor `\`; or starts, in any letter case, with `
 `invalid_document`, `unknown_block`, `duplicate_id`, `invalid_id`, `not_container`, `child_not_allowed`, `too_deep`,
 `too_many_blocks`, `required`, `invalid_type`, `too_long`, `out_of_range`, `invalid_option`, `invalid_link`,
 `too_many_items`, `unknown_media`, `unknown_form`, `unknown_page`, `invalid_anchor`, `duplicate_anchor`,
-`unknown_collection`, `unknown_field`, `multiple_paged_lists`, `item_block_outside_item_page`, `not_an_item_collection`.
+`unknown_style`, `invalid_style`, `unknown_collection`, `unknown_field`, `multiple_paged_lists`, `item_block_outside_item_page`, `not_an_item_collection`.
 
 ### Normalization (run it before validating)
 
@@ -242,6 +242,9 @@ Servers run `normalizeDocument` first and validate its result. It has two steps,
    the catalogue's fields (list rows only the keys of `itemFields`; everything inside a value, for instance a link
    object, is kept as is). Other keys of a block (`id`, `type`, `hideOn`, `children`, unknown ones) are kept, and
    `children` are normalized the same way; a block of an unknown type keeps all its settings.
+
+3. **Move `hideOn` into `style`.** A `hideOn` that is a list of `mobile`, `tablet` and `desktop` (any order, duplicates
+   allowed) is removed and written as `style` (see "Styles"); one that is not such a list stays for the validator.
 
 Nothing else is changed: invalid values stay for the validator. `vectors/normalize.json` pins all of this
 (the order of keys in those files matters for the "later key wins" cases).
@@ -409,6 +412,56 @@ refused address stays text. It never writes anything but its own tags and escape
 
 `renderPreview(bundle, pageId, { data })` fills the regions with sample rows (`data` by collection id; an item page
 shows the first row; a collection without rows is "not available").
+
+## Styles
+
+`BlockNode.style` is `{ base?, tablet?, mobile? }`, each a `StyleSet`. `base` applies at every width, `tablet` at 1024 px
+and below, `mobile` at 640 px and below; a narrower set overrides a wider one key by key. A set holds only the keys
+below, each with a value of a fixed list (never CSS):
+
+| key | values |
+|---|---|
+| `paddingTop`, `paddingBottom`, `paddingX`, `marginTop`, `marginBottom`, `gap` | `none xs sm md lg xl 2xl` |
+| `width` | `narrow normal wide full` |
+| `align` | `left center right` (text alignment) |
+| `background` | `none default surface muted primary dark gradient`, or `palette:<id>` |
+| `textColor` | `default muted primary onPrimary light dark`, or `palette:<id>` |
+| `borderColor` | `default muted primary`, or `palette:<id>` |
+| `backgroundImage` | a media id, in `base` only |
+| `overlay` | `none light dark` (over the background image) |
+| `textSize` | `sm md lg xl` |
+| `radius` | `none sm md lg full` |
+| `border` | `none thin thick` |
+| `shadow` | `none sm md lg` |
+| `minHeight` | `none sm md lg screen` |
+| `hidden` | `true` or `false` |
+
+A palette id is `[a-z0-9-]{1,32}`.
+
+**Which block takes which key.** `BlockDefinition.styles` lists the keys of the block (the Console shows only those
+controls): every key for containers, every key but `gap` for the other blocks, and `marginTop`, `marginBottom`,
+`hidden` for `spacer`.
+
+**Validation** (at `blocks[i].style`, after `hideOn` and before the settings): not an object → `invalid_type`; a key that is
+not `base`, `tablet` or `mobile` → `unknown_style` at `.style.<key>`; a set that is not an object → `invalid_type` (`null` is
+absent); in a set, a key that is not a style key or that the block does not take → `unknown_style` at
+`.style.<set>.<key>`; a value that is `null` or `''` is absent; any other value that the key does not take →
+`invalid_style` (a `backgroundImage` in `tablet` or `mobile` is `invalid_style`; one that is not a media id the site
+has, with `refs`, is `unknown_media`; with `refs.paletteIds` given, a `palette:<id>` the theme does not have is
+`invalid_style`). Keys are checked in the order of the object, sets in the order of the object.
+
+**`hideOn`** stays accepted. `normalizeDocument` writes it as `style` with the cascade base (desktop), tablet, mobile: `base.hidden: true`
+when `desktop` is listed, `tablet.hidden` when `tablet` differs from `desktop`, `mobile.hidden` when `mobile` differs from `tablet`.
+So `["mobile"]` is `{ mobile: { hidden: true } }`, `["tablet"]` is `{ tablet: { hidden: true }, mobile: { hidden: false } }`, `["desktop"]` is
+`{ base: { hidden: true }, tablet: { hidden: false } }`, all three is `{ base: { hidden: true } }`. A `hidden` the style already
+sets wins; an empty list is just removed. The renderer reads an un-normalized `hideOn` the same way, so both render alike.
+(The widths changed with the style system: tablet is now 641 to 1024 px, mobile up to 640 px, desktop above 1024 px; the
+old widths were 640 to 959 and 959 and up.)
+
+**Output** is classes only: `qs-pt-lg` (base), `qs-t:pt-md` (tablet), `qs-m:pt-sm` (mobile), `qs-bg-palette-<id>`,
+`qs-bgi-<10 hex>` (a background image), and for `hidden` after the cascade `qs-hide-desktop`, `qs-hide-tablet`, `qs-hide-mobile`.
+No inline style and no per-page stylesheet: the site stylesheet gets the rules of the classes the site uses (only those),
+and a background image is a rule with the media address.
 
 ## Vectors
 

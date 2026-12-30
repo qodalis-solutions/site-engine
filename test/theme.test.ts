@@ -70,7 +70,7 @@ describe('compileTheme', () => {
         expect(css).toContain(':root {');
         expect(css).toContain('--qs-primary: #2f5bea;');
         expect(css).toContain('--qs-radius: 10px;');
-        expect(css).toContain('--qs-container: 1120px;');
+        expect(css).toContain('--qs-cw: 1120px;');
         expect(css).toContain('color-scheme: light dark;');
         expect(css).toContain('@media (prefers-color-scheme: dark)');
         expect(css).toContain('--qs-bg: #0f1218;');

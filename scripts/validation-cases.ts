@@ -13,6 +13,7 @@ export interface ValidationCase {
         pageIds: string[];
         collections?: Record<string, CollectionInfo>;
         itemPages?: Record<string, string>;
+        paletteIds?: string[];
     };
     /** The page that holds the document; its own errors (`kind`, `itemCollection`) come first. */
     page?: PageContext;
@@ -23,6 +24,7 @@ export interface ValidationCase {
 
 const e = (path: string, code: string) => ({ path, code });
 const rep = (s: string, n: number) => s.repeat(n);
+const styled = (b: BlockNode, v: unknown): BlockNode => ({ ...b, style: v } as unknown as BlockNode);
 const hide = (b: BlockNode, v: unknown): BlockNode => ({ ...b, hideOn: v } as unknown as BlockNode);
 
 const custom: Catalog = {
@@ -555,6 +557,52 @@ export function validationCases(): ValidationCase[] {
     d('{{field}} tokens are plain text in settings, valid or not, on any page', doc(block('a', 'heading', { text: 'About {{title}} and {{nope}} {{' })), [], withRefs);
     d('{{field}} tokens on an item page are not checked either', doc(block('a', 'heading', { text: '{{title}} {{nope}}' })), [], { refs: dataRefs(), page: itemPage });
     d('a data block is unknown to a catalogue that does not have it', doc(block('a', 'data-list', {})), [e('blocks[0].type', 'unknown_block')], { catalog: custom });
+
+    // ---- styles
+    const sec = (style: unknown) => doc(styled(block('a', 'section'), style));
+    const st = (name: string, style: unknown, errors: ValidationCase['errors'], extra: Partial<ValidationCase> = {}) =>
+        add({ name: `style: ${name}`, document: sec(style), errors, ...extra });
+    st('absent is fine', undefined, []);
+    st('null is absent', null, []);
+    st('an empty object', {}, []);
+    st('empty sets', { base: {}, tablet: {}, mobile: {} }, []);
+    st('every key at the base', { base: { paddingTop: 'lg', paddingBottom: '2xl', paddingX: 'none', marginTop: 'xs', marginBottom: 'md', gap: 'sm', width: 'wide', align: 'center', background: 'surface', textColor: 'muted', borderColor: 'primary', overlay: 'dark', textSize: 'xl', radius: 'full', border: 'thick', shadow: 'lg', minHeight: 'screen', hidden: false } }, []);
+    st('tablet and mobile override', { base: { paddingTop: 'lg' }, tablet: { paddingTop: 'md', hidden: true }, mobile: { paddingTop: 'sm', textSize: 'sm' } }, []);
+    st('every colour name', { base: { background: 'gradient', textColor: 'onPrimary', borderColor: 'default' }, tablet: { background: 'dark', textColor: 'light' }, mobile: { background: 'muted', textColor: 'dark' } }, []);
+    st('a palette colour', { base: { background: 'palette:brand-2', textColor: 'palette:a', borderColor: 'palette:z9' } }, []);
+    st('a style that is not an object', 'big', [e('blocks[0].style', 'invalid_type')]);
+    st('a style that is a list', [], [e('blocks[0].style', 'invalid_type')]);
+    st('a number', 5, [e('blocks[0].style', 'invalid_type')]);
+    st('an unknown breakpoint', { desktop: { hidden: true } }, [e('blocks[0].style.desktop', 'unknown_style')]);
+    st('a set that is not an object', { base: 'x', mobile: [] }, [e('blocks[0].style.base', 'invalid_type'), e('blocks[0].style.mobile', 'invalid_type')]);
+    st('a null set is absent', { base: null }, []);
+    st('an unknown key', { base: { colour: 'red' } }, [e('blocks[0].style.base.colour', 'unknown_style')]);
+    st('free css is an unknown key', { base: { 'padding-top': '3px', css: 'color:red' } }, [e('blocks[0].style.base.padding-top', 'unknown_style'), e('blocks[0].style.base.css', 'unknown_style')]);
+    st('an unknown key in a narrower set', { tablet: { zIndex: 5 } }, [e('blocks[0].style.tablet.zIndex', 'unknown_style')]);
+    st('a value that is not in the list', { base: { paddingTop: 'huge' } }, [e('blocks[0].style.base.paddingTop', 'invalid_style')]);
+    st('a value of another type', { base: { paddingTop: 3, hidden: 'yes', width: true } }, [e('blocks[0].style.base.paddingTop', 'invalid_style'), e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.base.width', 'invalid_style')]);
+    st('a css length is not a value', { base: { paddingTop: '12px', minHeight: '100vh' } }, [e('blocks[0].style.base.paddingTop', 'invalid_style'), e('blocks[0].style.base.minHeight', 'invalid_style')]);
+    st('a raw colour is not a value', { base: { background: '#ff0000', textColor: 'red' } }, [e('blocks[0].style.base.background', 'invalid_style'), e('blocks[0].style.base.textColor', 'invalid_style')]);
+    st('a palette reference with a bad id', { base: { background: 'palette:', textColor: 'palette:A', borderColor: 'palette:a b' } }, [e('blocks[0].style.base.background', 'invalid_style'), e('blocks[0].style.base.textColor', 'invalid_style'), e('blocks[0].style.base.borderColor', 'invalid_style')]);
+    st('a palette reference where only names make sense (border width)', { base: { border: 'palette:a' } }, [e('blocks[0].style.base.border', 'invalid_style')]);
+    st('the empty string and null are absent', { base: { paddingTop: '', gap: null } }, []);
+    st('keys are checked in the order of the object', { base: { hidden: 'x', nope: 1, width: 'x' } }, [e('blocks[0].style.base.hidden', 'invalid_style'), e('blocks[0].style.base.nope', 'unknown_style'), e('blocks[0].style.base.width', 'invalid_style')]);
+    st('base, tablet and mobile in the order of the object', { mobile: { hidden: 1 }, base: { hidden: 2 } }, [e('blocks[0].style.mobile.hidden', 'invalid_style'), e('blocks[0].style.base.hidden', 'invalid_style')]);
+    st('a background image at the base', { base: { backgroundImage: 'M1', overlay: 'light' } }, [], { refs: ALL_BLOCKS_REFS });
+    st('a background image that does not exist', { base: { backgroundImage: 'M99' } }, [e('blocks[0].style.base.backgroundImage', 'unknown_media')], { refs: ALL_BLOCKS_REFS });
+    st('a background image without refs is not checked', { base: { backgroundImage: 'M99' } }, []);
+    st('a background image in tablet is refused', { tablet: { backgroundImage: 'M1' } }, [e('blocks[0].style.tablet.backgroundImage', 'invalid_style')], { refs: ALL_BLOCKS_REFS });
+    st('a background image that is not text', { base: { backgroundImage: 5 } }, [e('blocks[0].style.base.backgroundImage', 'invalid_style')]);
+    st('a background image longer than 64 characters', { base: { backgroundImage: rep('m', 65) } }, [e('blocks[0].style.base.backgroundImage', 'invalid_style')]);
+    st('a palette colour the theme has', { base: { background: 'palette:brand' } }, [], { refs: { ...ALL_BLOCKS_REFS, paletteIds: ['brand'] } });
+    st('a palette colour the theme does not have', { base: { background: 'palette:other' } }, [e('blocks[0].style.base.background', 'invalid_style')], { refs: { ...ALL_BLOCKS_REFS, paletteIds: ['brand'] } });
+    st('palette ids are not checked without paletteIds', { base: { background: 'palette:other' } }, [], { refs: ALL_BLOCKS_REFS });
+    add({ name: 'style: gap belongs to containers only', document: doc(styled(block('a', 'hero', { title: 'T' }), { base: { gap: 'md' } })), errors: [e('blocks[0].style.base.gap', 'unknown_style')] });
+    add({ name: 'style: gap on a columns block', document: doc(styled(block('a', 'columns'), { base: { gap: 'lg' } })), errors: [] });
+    add({ name: 'style: a spacer takes margins and hidden only', document: doc(styled(block('a', 'spacer'), { base: { marginTop: 'lg', hidden: true, paddingTop: 'lg', background: 'primary' } })), errors: [e('blocks[0].style.base.paddingTop', 'unknown_style'), e('blocks[0].style.base.background', 'unknown_style')] });
+    add({ name: 'style: a style on a nested block', document: doc(block('a', 'section', {}, [styled(block('b', 'richText', { body: 'x' }), { mobile: { textSize: 'huge' } })])), errors: [e('blocks[0].children[0].style.mobile.textSize', 'invalid_style')] });
+    add({ name: 'style: comes after hideOn and before settings', document: doc(hide(styled(block('a', 'hero', { title: rep('x', 201) }), { base: { gap: 'md' } }), ['phone'])), errors: [e('blocks[0].hideOn[0]', 'invalid_option'), e('blocks[0].style.base.gap', 'unknown_style'), e('blocks[0].settings.title', 'too_long')] });
+    add({ name: 'style: not checked on a block of unknown type', document: doc(styled(block('a', 'nope'), { base: { zzz: 1 } })), errors: [e('blocks[0].type', 'unknown_block')] });
 
     // custom catalogue: number, required lists, maxLength, allowedChildren
     const c = (name: string, document: unknown, errors: ValidationCase['errors']) =>

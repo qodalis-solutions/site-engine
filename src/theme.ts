@@ -249,6 +249,7 @@ function paletteVars(p: Palette, buttonStyle: 'solid' | 'outline', indent: strin
         ['--qs-border', border],
         ['--qs-primary-soft', soft],
         ['--qs-primary-hover', hover],
+        ['--qs-bg-muted', mix(surface, text, 0.06)],
         ['--qs-field-border', field],
         ['--qs-btn-bg', solid ? primary : 'transparent'],
         ['--qs-btn-fg', solid ? primaryText : primary],
@@ -284,7 +285,8 @@ export function compileTheme(tokens: ThemeTokens): string {
     css += `  --qs-fs: ${sc.fs};\n`;
     css += `  --qs-scale: ${sc.scale};\n`;
     css += `  --qs-radius: ${num(radius)}px;\n`;
-    css += `  --qs-container: ${num(width)}px;\n`;
+    css += `  --qs-cw: ${num(width)}px;\n`;
+    css += '  --qs-container: var(--qs-cw);\n';
     css += `  color-scheme: ${auto ? 'light dark' : 'light'};\n`;
     css += '}\n';
     if (auto) {
