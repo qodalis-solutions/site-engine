@@ -25,7 +25,7 @@ describe('processCss: accepted', () => {
     it('keeps selectors with escapes and attribute selectors working', () => {
         const r = run('.md\\:flex>a[href^="https"]:hover::before{content:"\\201C";--x:1}@media (max-width:600px){.a{width:calc(100% - 2px)}}');
         expect(r.errors).toEqual([]);
-        expect(r.css).toContain('.md\\:flex>a[href^="https"]:hover::before');
+        expect(r.css).toContain('.md\\3a flex>a[href^="https"]:hover::before');
         expect(r.css).toContain('--x:1');
     });
     it('output never holds < (it can sit in a style element)', () => {

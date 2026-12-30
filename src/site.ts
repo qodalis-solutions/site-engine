@@ -504,12 +504,12 @@ export function renderPreview(input: SiteBundle, pageId: string, options: Previe
     return fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...view.scriptTags(packs)].join('\n')), previewSources(bundle, page, options));
 }
 
-/** The stylesheet for the inline `<style>` of a preview. Never holds `</`: refuses (throws) when it does, instead of letting the element close early. */
+/**
+ * The stylesheet for the inline `<style>` of a preview. The checked CSS never holds `<` (the checker writes it as a hex escape), so
+ * this is a belt for the braces: any `<` that got here is written as `\3c ` and the element cannot be closed early.
+ */
 function inlineCss(css: string): string {
-    if (css.includes('</') || css.includes('<!--')) {
-        throw new Error('The stylesheet holds markup characters and cannot be inlined.');
-    }
-    return css;
+    return css.replace(/</g, '\\3c ');
 }
 
 export interface PreviewBlockOptions extends PreviewOptions {

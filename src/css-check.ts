@@ -53,8 +53,6 @@ function escapeIdent(value: string, hash = false): string {
             out += ch;
         } else if (isDigit(ch) || ch === '-') {
             out += '\\' + code.toString(16) + ' ';
-        } else if (code >= 0x21 && code <= 0x7e && !isHex(ch)) {
-            out += '\\' + ch;
         } else {
             out += '\\' + code.toString(16) + ' ';
         }
@@ -284,9 +282,23 @@ export function processCss(input: string, options: CssOptions): { css: string; e
         out.push(`url(${cssQuote(cssUrl(address))})`);
     };
 
-    // a stack of the open parentheses: true for an `attr(` function
-    const parens: boolean[] = [];
+    // the open brackets: `(` (true for an `attr(` function), `[` and `{`; a stylesheet must close all it opens, and nothing else
+    const open: Array<{ c: '(' | '[' | '{'; attr: boolean; at: number }> = [];
     let attrDepth = 0;
+    const OPENER: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+    // the brackets are judged last, and only when nothing else is wrong: one mistake (a malformed url(...)) does not report twice
+    let imbalance: { at: number; message: string } | null = null;
+    const closeBracket = (c: string, at: number): void => {
+        const top = open[open.length - 1];
+        if (!top || top.c !== OPENER[c]) {
+            imbalance ??= { at, message: `A ${c} closes nothing that this stylesheet opened: every {, [ and ( is closed in the same file.` };
+            return;
+        }
+        open.pop();
+        if (top.attr) {
+            attrDepth--;
+        }
+    };
 
     while (i < n && errors.length < MAX_ERRORS) {
         const ch = s[i];
@@ -418,7 +430,7 @@ export function processCss(input: string, options: CssOptions): { css: string; e
                 if (FORBIDDEN_FUNCTIONS.has(bare)) {
                     fail(i, bare === 'expression' ? 'css_expression' : 'css_forbidden_function', `${bare}() is not allowed.`);
                 }
-                parens.push(bare === 'attr');
+                open.push({ c: '(', attr: bare === 'attr', at: i });
                 if (bare === 'attr') {
                     attrDepth++;
                 }
@@ -436,15 +448,13 @@ export function processCss(input: string, options: CssOptions): { css: string; e
                 out.push(escapeIdent(name.value));
                 i = name.next;
             }
-        } else if (ch === '(') {
-            parens.push(false);
-            out.push('(');
+        } else if (ch === '(' || ch === '[' || ch === '{') {
+            open.push({ c: ch, attr: false, at: i });
+            out.push(ch);
             i++;
-        } else if (ch === ')') {
-            if (parens.pop() === true) {
-                attrDepth--;
-            }
-            out.push(')');
+        } else if (ch === ')' || ch === ']' || ch === '}') {
+            closeBracket(ch, i);
+            out.push(ch);
             i++;
         } else if (isDigit(ch)) {
             let j = i;
@@ -463,6 +473,12 @@ export function processCss(input: string, options: CssOptions): { css: string; e
             out.push(ch);
             i++;
         }
+    }
+    if (errors.length === 0 && imbalance) {
+        fail((imbalance as { at: number }).at, 'css_unbalanced', (imbalance as { message: string }).message);
+    } else if (errors.length === 0 && open.length > 0) {
+        const top = open[open.length - 1];
+        fail(top.at, 'css_unbalanced', `A ${top.c} is never closed: every {, [ and ( is closed in the same file, so one stylesheet cannot change the next one.`);
     }
     return { css: errors.length === 0 ? out.join('') : '', errors };
 }

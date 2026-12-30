@@ -108,7 +108,7 @@
     "output": ".a::after{content:\"\\3c /style>\"}"
   },
   {
-    "name": "escapes in names are written plainly",
+    "name": "every character that is not a letter, digit, - or _ in a name is written as a hex escape",
     "css": ".md\\:flex{color:red}",
     "baseDir": "css",
     "files": [
@@ -117,7 +117,132 @@
       "fonts/f.woff2"
     ],
     "errors": [],
-    "output": ".md\\:flex{color:red}"
+    "output": ".md\\3a flex{color:red}"
+  },
+  {
+    "name": "an escaped < or > in a name is hex: the output never holds <",
+    "css": ".a\\3c/style\\3e{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a\\3c /style\\3e {color:red}"
+  },
+  {
+    "name": "an escaped <!-- in a name",
+    "css": ".a\\3c!--{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a\\3c !--{color:red}"
+  },
+  {
+    "name": "a backslash-escaped < in a name",
+    "css": ".a\\<b>.c{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a\\3c b>.c{color:red}"
+  },
+  {
+    "name": "an escaped & in an id",
+    "css": "#a\\&b{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": "#a\\26 b{color:red}"
+  },
+  {
+    "name": "brackets inside strings and comments are not counted",
+    "css": ".a::after{content:\"}{)(\";}/* { */",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a::after{content:\"}{)(\";}/**/"
+  },
+  {
+    "name": "a block that is never closed",
+    "css": "@media print{.a{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unbalanced"
+    ]
+  },
+  {
+    "name": "a block closed too often",
+    "css": ".a{color:red}}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unbalanced"
+    ]
+  },
+  {
+    "name": "a parenthesis that is never closed",
+    "css": ".a{width:calc(1px + 2px}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unbalanced"
+    ]
+  },
+  {
+    "name": "a bracket closed by a brace",
+    "css": ".a[href}{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unbalanced"
+    ]
+  },
+  {
+    "name": "a stray )",
+    "css": ".a{color:red)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unbalanced"
+    ]
   },
   {
     "name": "@import",
