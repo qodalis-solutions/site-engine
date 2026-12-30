@@ -17,6 +17,7 @@ import { validateDocument } from './validate';
 import { HASH_LENGTH, ThemeView } from './theme-view';
 import type { AssetResolver } from './theme-view';
 import { isObject } from './util';
+import { scanBuilt } from './script-forms';
 
 const PAGE_PATH = /^(?:\/|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)$/;
 const views = new WeakMap<SiteBundle, ThemeView>();
@@ -38,6 +39,17 @@ interface Rendered {
     captured?: string | null;
     used: Set<string>;
     styles: StyleBag;
+}
+
+/** Defence in depth: a page of a site with a theme or packs is scanned once more, whole, when it is written. */
+function assertPageSafe(view: ThemeView, label: string, html: string, allowed: string[], strict: boolean): void {
+    if (!view.hasThemeOrPacks) {
+        return;
+    }
+    const r = scanBuilt(html, allowed, strict);
+    if (!r.ok) {
+        throw new Error(`built_page_unsafe: the page ${label} holds markup that is not safe to publish (${r.code}: ${r.message})`);
+    }
 }
 
 function absolute(bundle: SiteBundle, basePath: string, path: string): string {
@@ -427,13 +439,17 @@ export function buildSite(input: SiteBundle): BuildResult {
         }
     }
 
-    const files: SiteFile[] = rendered.map((r) => ({
+    const pageFile = (r: Rendered, path: string): string => {
+        const content = r.html(head(r));
+        assertPageSafe(view, path, content, view.scriptAddresses(view.packsUsed(r.used)), true);
+        return content;
+    };
+    const files: SiteFile[] = rendered.map((r) => {
         // An item page has no file of its own and is addressed under its parent: its file is `<parent>/[key]`, filled for every row.
-        path: r.page.kind === 'item' ? joinKey(itemParent(r.page.path), '[key]') : r.page.path,
-        contentType: 'text/html',
-        content: r.html(head(r)),
-    }));
-    files.push({ path: '/404', contentType: 'text/html', content: notFound.html(head(notFound)), status: 404 });
+        const path = r.page.kind === 'item' ? joinKey(itemParent(r.page.path), '[key]') : r.page.path;
+        return { path, contentType: 'text/html', content: pageFile(r, path) };
+    });
+    files.push({ path: '/404', contentType: 'text/html', content: pageFile(notFound, '/404'), status: 404 });
 
     const baseUrl = bundle.site.baseUrl;
     if (baseUrl) {
@@ -526,7 +542,9 @@ export function renderPreviewDocument(input: SiteBundle, pageId: string, options
     const { bundle, page, rendered: r, view } = previewPage(input, pageId, null, options.assets);
     const packs = view.packsUsed(r.used);
     const css = buildCss(bundle.site.theme, r.used, BLOCK_ORDER, r.styles, bundle.media) + view.themeCss() + view.packCss(packs);
-    const html = fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...view.scriptTags(packs)].join('\n')), previewSources(bundle, page, options));
+    const entries = view.scriptEntries(packs);
+    const html = fillTemplate(r.html([`<style>\n${inlineCss(css)}</style>`, ...entries.map((e) => e.tag)].join('\n')), previewSources(bundle, page, options));
+    assertPageSafe(view, page.path, html, entries.map((e) => e.address), false);
     return { html, csp: previewCsp([...view.assetOrigins].sort()) };
 }
 
@@ -571,5 +589,7 @@ export function renderPreviewBlock(input: SiteBundle, pageId: string, blockId: s
     if (rendered.captured === null || rendered.captured === undefined) {
         throw new Error(`The page ${pageId} has no block ${blockId}.`);
     }
-    return fillTemplate(rendered.captured, previewSources(bundle, page, options));
+    const html = fillTemplate(rendered.captured, previewSources(bundle, page, options));
+    assertPageSafe(viewOf(bundle), `${page.path} (block ${blockId})`, html, [], false);
+    return html;
 }

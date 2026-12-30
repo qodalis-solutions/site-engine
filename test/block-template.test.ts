@@ -117,7 +117,7 @@ describe('HTML rules', () => {
         expect(codes('<a data-{{title}}="x">x</a>')).toContain('template_tag_in_markup');
         expect(codes('<a title="x" {{#if on}}hidden{{/if}}>x</a>')).toContain('control_tag_outside_content');
         expect(codes('<a title="x"{{title}}>x</a>')).toContain('template_tag_in_markup');
-        expect(codes('< {{title}}>')).toEqual([]);
+        expect(codes('< {{title}}>')).toContain('bare_less_than');
         expect(codes('<{{title}}')).toContain('template_tag_in_markup');
         expect(codes('<textarea><{{title}}</textarea>')).toContain('rcdata_markup');
         expect(codes('<a title="{{title}}>x</a>')).toContain('unterminated_tag');

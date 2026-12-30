@@ -14,6 +14,7 @@ import { styleClasses } from './styles';
 import { isObject, utf8Length } from './util';
 import { validateDocument } from './validate';
 import { TemplateLimitError, renderTemplate } from './block-template';
+import { checkBlockMarkup, scanBuilt } from './script-forms';
 import type { TemplateEnv } from './block-template';
 import { OWN_TYPE } from './theme-blocks';
 import type { OwnRuntime } from './theme-view';
@@ -152,7 +153,14 @@ function ownRenderer(own: OwnRuntime): Renderer {
             }
             throw e;
         }
-        return open('div', node, ctx, nested, []) + inner + '</div>';
+        const html = open('div', node, ctx, nested, []) + inner + '</div>';
+        // Defence in depth: the checker of the template should make this impossible. The output of the block is read again, once: it
+        // must be one balanced element with the wrapper the engine wrote, and hold nothing that runs or loads code.
+        const problem = checkBlockMarkup(html) ?? scanBuilt(html, [], false).message ?? null;
+        if (problem !== null) {
+            throw new Error(`block_output_unsafe: the block ${node.type} (${node.id}) on page ${ctx.page.path} wrote output that is not safe to publish: ${problem}`);
+        }
+        return html;
     };
 }
 

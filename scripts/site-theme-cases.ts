@@ -277,6 +277,18 @@ export function templateCheckCases(): TemplateCheckCase[] {
         c('control character', '<p>a\u0000b</p>', [['invalid_character', 1]]),
         c('textarea that never ends', '<textarea>x', [['unclosed_element', 1], ['unbalanced_element', 1]]),
         c('elements that do not match', '<div><span>x</div>', [['unbalanced_element', 1]]),
+        // the re-review of 2026-12-30 (R1): a bare < is an error, so no part can end inside a tag and join the text after it
+        c('R1: a < at the end of a branch makes an img', '<div>{{#if on}}a{{else}}<{{/if}}img src=x onerror=alert(1)></div>', [['bare_less_than', 1]]),
+        c('R1: a < at the end of a branch makes a script', '<div>{{#if on}}a{{else}}<{{/if}}script src="/qd/admin/x.js">{{#if on}}a{{else}}<{{/if}}/script></div>', [['bare_less_than', 1], ['bare_less_than', 1]]),
+        c('R1: a < at the end of a branch makes a base', '<div>{{#if on}}a{{else}}<{{/if}}base href="https://evil.example/"></div>', [['bare_less_than', 1]]),
+        c('R1: a < at the end of a branch makes a meta refresh', '<div>{{#if on}}a{{else}}<{{/if}}meta http-equiv="refresh" content="0;url=https://evil.example/"></div>', [['bare_less_than', 1]]),
+        c('R1: a < at the end of a branch opens a comment', '<div>{{#if on}}a{{else}}<{{/if}}!--</div>', [['bare_less_than', 1]]),
+        c('R1: a < at the end of a branch closes the wrapper', '<p>{{#if on}}a{{else}}<{{/if}}/div></p>', [['bare_less_than', 1]]),
+        c('R1: a < and a value that completes the tag', '<div>{{#if on}}<{{/if}}{{title}}></div>', [['bare_less_than', 1]]),
+        c('R1: a < before a space or a digit', '<p>1 < 2</p><p>1<2</p>', [['bare_less_than', 1], ['bare_less_than', 1]]),
+        c('R1: a literal less-than sign written as an entity', '<p>1 &lt; 2 &gt; 0 > -1</p>'),
+        c('R1: an entity cut by a value', '<p>&{{title}}</p>', [['entity_split', 1]]),
+        c('R1: an entity cut at the end of a branch', '<p>{{#if on}}&#{{/if}}60;</p>', [['entity_split', 1]]),
     ];
 }
 

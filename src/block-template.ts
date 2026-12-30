@@ -739,7 +739,15 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             }
             i += 1;
         } else {
+            err('bare_less_than', 'A < in text must start a complete tag or end tag inside the same part of the template: write &lt; for a literal less-than sign (a part is the whole template, one {{#if}} branch or one {{#each}} body, so a < at the end of one would join the text after it).', i);
             i++;
+        }
+    }
+    // a part may not end inside an entity: the text next to it (a value, the other branch) would complete it
+    {
+        const split = /&#?[A-Za-z0-9]*(?=[\uE100\uE101]|$)/.exec(text);
+        if (split) {
+            err('entity_split', 'A character reference (&amp; &lt; &#60; ...) must be complete, with its ; , inside the same part of the template: write &amp; for a literal ampersand next to a {{ }} tag or at the end of a branch.', split.index);
         }
     }
 

@@ -219,9 +219,11 @@ function addressOf(value: string): string {
     return lower(plain);
 }
 
-function checkAddress(value: string): void {
+/** `data:image/...` is a picture only where a picture is loaded: the `src` and `srcset` of `img` and `source`. */
+function checkAddress(value: string, tag: string, attr: string): void {
     const a = addressOf(value);
-    if (a.startsWith('javascript:') || a.startsWith('vbscript:') || (a.startsWith('data:') && !a.startsWith('data:image/'))) {
+    const picture = (tag === 'img' || tag === 'source') && (attr === 'src' || attr === 'srcset');
+    if (a.startsWith('javascript:') || a.startsWith('vbscript:') || (a.startsWith('data:') && !(picture && a.startsWith('data:image/')))) {
         throw new Refusal('script_not_allowed', 'An address runs script or is a page of its own (javascript:, vbscript:, data:).');
     }
 }
@@ -252,7 +254,7 @@ function checkTag(tag: StartTag): void {
                 for (const ch of `${a.value},`) {
                     if (ch === ',' || isWs(ch)) {
                         if (part !== '') {
-                            checkAddress(part);
+                            checkAddress(part, tag.name, a.name);
                             part = '';
                         }
                     } else {
@@ -260,7 +262,7 @@ function checkTag(tag: StartTag): void {
                     }
                 }
             } else {
-                checkAddress(a.value);
+                checkAddress(a.value, tag.name, a.name);
             }
         }
     }
@@ -278,9 +280,14 @@ function checkTag(tag: StartTag): void {
 
 /** `allowed`: the addresses of the scripts of the version (`/site/assets/theme.0123456789abcdef0123.js`). */
 export function checkBuiltScripts(html: string, allowed: Iterable<string>): ScriptCheck {
+    return scanBuilt(html, allowed, true);
+}
+
+/** The same scan; `strictAddresses` false lets the allowed addresses be any (a preview's, given by its host). */
+export function scanBuilt(html: string, allowed: Iterable<string>, strictAddresses: boolean): ScriptCheck {
     const addresses = new Set(allowed);
     for (const a of addresses) {
-        if (!ADDRESS.test(a)) {
+        if (strictAddresses && !ADDRESS.test(a)) {
             return { ok: false, code: 'invalid_script_address', message: `${a} is not the address of a theme or pack script.`, scripts: [] };
         }
     }
@@ -332,4 +339,99 @@ export function checkBuiltScripts(html: string, allowed: Iterable<string>): Scri
         throw e;
     }
     return { ok: true, scripts };
+}
+
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+const OPTIONAL_END = new Set(['p', 'li', 'dt', 'dd', 'tr', 'td', 'th', 'thead', 'tbody', 'tfoot', 'option', 'optgroup', 'colgroup', 'caption', 'rt', 'rp']);
+const TEXT_ELEMENTS = new Set(['textarea', 'title']);
+const MARKER = /^<!--\/?qs:/;
+
+/**
+ * The output of one own block, `<div ...>...</div>`, re-read with the tokenizer of `checkBuiltScripts`: it must be one balanced
+ * element (the wrapper the engine wrote, closed once, at the very end), with no comment but the engine's `<!--qs:...-->` markers.
+ * One linear pass. Returns the problem, or null.
+ */
+export function checkBlockMarkup(html: string): string | null {
+    const stack: string[] = [];
+    let i = html.indexOf('<');
+    let first = true;
+    try {
+        while (i !== -1) {
+            const c = html[i + 1] ?? '';
+            if (first && !(c === 'd' && html.startsWith('<div', i) && /[\s>/]/.test(html[i + 4] ?? ''))) {
+                return 'the output does not start with the wrapper <div>';
+            }
+            if (isLetter(c)) {
+                const tag = readStartTag(html, i);
+                if (!VOID.has(tag.name)) {
+                    if (tag.slash) {
+                        return `<${tag.name}/> is not a self-closing element`;
+                    }
+                    stack.push(tag.name);
+                    first = false;
+                    if (TEXT_ELEMENTS.has(tag.name)) {
+                        const close = new RegExp(`</${tag.name}(?=[\\s/>])`, 'i').exec(html.slice(tag.end));
+                        if (!close) {
+                            return `<${tag.name}> is never closed`;
+                        }
+                        i = html.indexOf('<', tag.end + close.index);
+                        continue;
+                    }
+                }
+                first = false;
+                i = html.indexOf('<', tag.end);
+            } else if (c === '/' && isLetter(html[i + 2] ?? '')) {
+                let j = i + 2;
+                while (j < html.length && !isWs(html[j]) && html[j] !== '/' && html[j] !== '>') {
+                    j++;
+                }
+                const name = lower(html.slice(i + 2, j));
+                while (j < html.length && isWs(html[j])) {
+                    j++;
+                }
+                if (html[j] !== '>') {
+                    return `the end tag </${name.slice(0, 30)} is malformed`;
+                }
+                let at = -1;
+                for (let s = stack.length - 1; s >= 0; s--) {
+                    if (stack[s] === name) {
+                        at = s;
+                        break;
+                    }
+                }
+                if (at === -1) {
+                    return `</${name.slice(0, 30)}> closes nothing the block opened`;
+                }
+                for (const skipped of stack.splice(at).slice(1)) {
+                    if (!OPTIONAL_END.has(skipped)) {
+                        return `<${skipped}> is not closed before </${name}>`;
+                    }
+                }
+                if (stack.length === 0 && html.slice(j + 1) !== '') {
+                    return 'the wrapper <div> is closed before the end of the output';
+                }
+                i = html.indexOf('<', j + 1);
+            } else if (c === '!') {
+                const m = MARKER.exec(html.slice(i, i + 12));
+                const close = m ? html.indexOf('-->', i + 4) : -1;
+                if (close === -1) {
+                    return 'a comment that is not an engine marker (or is never closed)';
+                }
+                i = html.indexOf('<', close + 3);
+            } else if (c === '?') {
+                return 'a processing instruction';
+            } else {
+                i = html.indexOf('<', i + 1);
+            }
+        }
+    } catch (e) {
+        if (e instanceof Refusal) {
+            return e.message;
+        }
+        throw e;
+    }
+    if (first) {
+        return 'the output does not start with the wrapper <div>';
+    }
+    return stack.length === 0 ? null : `<${stack[0]}> is never closed`;
 }

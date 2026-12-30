@@ -291,15 +291,15 @@ export class ThemeView {
         return this.bundle.site.basePath + file;
     }
 
-    /** The `<script src defer>` tags of a page: the scripts of the theme, then of the packs whose blocks the page uses. */
-    scriptTags(usedPacks: Iterable<string>): string[] {
-        const tags: string[] = [];
+    /** The scripts of a page: those of the theme, then of the packs whose blocks the page uses (`address` and its `<script src defer>` tag). */
+    scriptEntries(usedPacks: Iterable<string>): Array<{ address: string; tag: string }> {
+        const entries: Array<{ address: string; tag: string }> = [];
         const add = (owner: Owner | undefined): void => {
             for (const js of owner?.js ?? []) {
                 const address = this.scriptAddress(owner as Owner, js);
                 const tag = address === null ? null : `<script src="${esc(address)}" defer></script>`;
-                if (tag && !tags.includes(tag)) {
-                    tags.push(tag);
+                if (address !== null && tag && !entries.some((e) => e.tag === tag)) {
+                    entries.push({ address, tag });
                 }
             }
         };
@@ -307,7 +307,22 @@ export class ThemeView {
         for (const id of [...usedPacks].sort()) {
             add(this.packs.get(id));
         }
-        return tags;
+        return entries;
+    }
+
+    /** The `<script src defer>` tags of a page. */
+    scriptTags(usedPacks: Iterable<string>): string[] {
+        return this.scriptEntries(usedPacks).map((e) => e.tag);
+    }
+
+    /** The addresses of the scripts of a page. */
+    scriptAddresses(usedPacks: Iterable<string>): string[] {
+        return this.scriptEntries(usedPacks).map((e) => e.address);
+    }
+
+    /** Whether the bundle has a theme or packs: their pages are scanned once more when they are written. */
+    get hasThemeOrPacks(): boolean {
+        return this.theme !== null || this.packs.size > 0;
     }
 
     /** Files a build adds for the theme and packs: images, fonts and scripts, by path. */
