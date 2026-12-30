@@ -11,6 +11,7 @@
         "title": "Nothing to prepare except yourself",
         "text": "We will take care of the forms, the questions and the kettle. This page shows what happens from the moment you book to the moment you leave.",
         "image": "assets/waiting-room.svg",
+        "imageAlt": "Soft illustration of a calm waiting room with three rounded chairs, a clock, a low table with tea and a large plant",
         "primaryLabel": "Book your first visit",
         "primaryLink": {
           "type": "page",

@@ -24,6 +24,7 @@
                 "title": "Consultation rooms",
                 "text": "Daylight, a real sofa and a plant that is always watered.",
                 "image": "assets/room-consult.svg",
+                "imageAlt": "Soft illustration of a calm consultation room with a sofa, a round lamp, a framed picture and a tall plant",
                 "linkLabel": "Meet the doctors",
                 "link": {
                   "type": "page",
@@ -34,6 +35,7 @@
                 "title": "Movement room",
                 "text": "Space for the physiotherapist to show you the exercises, not just describe them.",
                 "image": "assets/room-physio.svg",
+                "imageAlt": "Soft illustration of a bright physiotherapy room with a treatment bed, an exercise ball, a window and plants",
                 "linkLabel": "See physiotherapy",
                 "link": {
                   "type": "page",
@@ -44,6 +46,7 @@
                 "title": "Waiting room",
                 "text": "Tea, picture books and chairs you can get out of easily.",
                 "image": "assets/waiting-room.svg",
+                "imageAlt": "Soft illustration of a calm waiting room with three rounded chairs, a clock, a low table with tea and a large plant",
                 "linkLabel": "Plan your visit",
                 "link": {
                   "type": "page",

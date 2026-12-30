@@ -19,22 +19,28 @@
             "title": "Insurers we bill directly",
             "items": [
               {
-                "image": "assets/mark-1.svg"
+                "image": "assets/mark-1.svg",
+                "imageAlt": "Insurer mark: a circle beside two lines"
               },
               {
-                "image": "assets/mark-2.svg"
+                "image": "assets/mark-2.svg",
+                "imageAlt": "Insurer mark: a leaf beside two lines"
               },
               {
-                "image": "assets/mark-3.svg"
+                "image": "assets/mark-3.svg",
+                "imageAlt": "Insurer mark: a rounded square beside two lines"
               },
               {
-                "image": "assets/mark-4.svg"
+                "image": "assets/mark-4.svg",
+                "imageAlt": "Insurer mark: a heart beside two lines"
               },
               {
-                "image": "assets/mark-5.svg"
+                "image": "assets/mark-5.svg",
+                "imageAlt": "Insurer mark: a drop beside two lines"
               },
               {
-                "image": "assets/mark-6.svg"
+                "image": "assets/mark-6.svg",
+                "imageAlt": "Insurer mark: three dots beside two lines"
               }
             ],
             "grayscale": false

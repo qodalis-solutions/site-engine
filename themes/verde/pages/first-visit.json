@@ -18,6 +18,7 @@
           "title": "Nothing to prepare except yourself",
           "text": "We will take care of the forms, the questions and the kettle. This page shows what happens from the moment you book to the moment you leave.",
           "image": "assets/waiting-room.svg",
+          "imageAlt": "Soft illustration of a calm waiting room with three rounded chairs, a clock, a low table with tea and a large plant",
           "primaryLabel": "Book your first visit",
           "primaryLink": {
             "type": "page",
@@ -98,6 +99,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/bag-checklist.svg",
+                  "imageAlt": "A tote bag with a clipboard, glasses case, water bottle and card: what to bring to a first visit",
                   "caption": "Everything fits in one bag.",
                   "width": "normal",
                   "rounded": true
@@ -181,14 +183,17 @@
               "images": [
                 {
                   "image": "assets/room-consult.svg",
+                  "imageAlt": "Soft illustration of a calm consultation room with a sofa, a round lamp, a framed picture and a tall plant",
                   "caption": "The consultation room, with the good sofa"
                 },
                 {
                   "image": "assets/room-physio.svg",
+                  "imageAlt": "Soft illustration of a bright physiotherapy room with a treatment bed, an exercise ball, a window and plants",
                   "caption": "The physiotherapy room"
                 },
                 {
                   "image": "assets/plants-shelf.svg",
+                  "imageAlt": "Soft illustration of a wooden shelf with five potted plants in warm colours against a sage wall",
                   "caption": "The plant shelf by reception"
                 }
               ]

@@ -18,6 +18,7 @@
           "title": "Care that feels like a friendly hello",
           "text": "A neighbourhood clinic for the whole family: doctors, nurses, physiotherapy and dental care under one calm, green roof. Same-week visits, no rushing, and a cup of tea in the waiting room.",
           "image": "assets/hero-reception.svg",
+          "imageAlt": "A bright clinic reception with an arched window, a round wooden desk, a large plant and a rug",
           "primaryLabel": "Book a visit",
           "primaryLink": {
             "type": "page",
@@ -400,6 +401,7 @@
                   "title": "Consultation rooms",
                   "text": "A real sofa, a plant that is always watered and a desk that does not sit between you and the doctor.",
                   "image": "assets/room-consult.svg",
+                  "imageAlt": "Soft illustration of a calm consultation room with a sofa, a round lamp, a framed picture and a tall plant",
                   "linkLabel": "Meet the doctors",
                   "link": {
                     "type": "page",
@@ -410,6 +412,7 @@
                   "title": "Movement room",
                   "text": "Space for the physiotherapist to show you the exercises, not just describe them.",
                   "image": "assets/room-physio.svg",
+                  "imageAlt": "Soft illustration of a bright physiotherapy room with a treatment bed, an exercise ball, a window and plants",
                   "linkLabel": "See physiotherapy",
                   "link": {
                     "type": "page",
@@ -420,6 +423,7 @@
                   "title": "Waiting room",
                   "text": "Tea, picture books and a clock you can actually see.",
                   "image": "assets/waiting-room.svg",
+                  "imageAlt": "Soft illustration of a calm waiting room with three rounded chairs, a clock, a low table with tea and a large plant",
                   "linkLabel": "Plan your first visit",
                   "link": {
                     "type": "page",

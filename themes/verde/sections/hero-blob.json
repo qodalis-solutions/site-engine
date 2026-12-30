@@ -11,6 +11,7 @@
         "title": "Care that feels like a friendly hello",
         "text": "A neighbourhood clinic for the whole family: doctors, nurses, physiotherapy and dental care under one calm, green roof. Same-week visits, no rushing, and a cup of tea in the waiting room.",
         "image": "assets/hero-reception.svg",
+        "imageAlt": "A bright clinic reception with an arched window, a round wooden desk, a large plant and a rug",
         "primaryLabel": "Book a visit",
         "primaryLink": {
           "type": "page",

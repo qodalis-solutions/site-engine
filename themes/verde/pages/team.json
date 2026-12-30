@@ -213,6 +213,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/hands-care.svg",
+                  "imageAlt": "Soft illustration of two open hands gently holding a green sprout under a warm sun",
                   "caption": "Care is mostly listening.",
                   "width": "normal",
                   "rounded": true

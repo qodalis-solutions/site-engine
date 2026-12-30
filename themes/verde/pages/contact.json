@@ -153,6 +153,7 @@
                 "type": "image",
                 "settings": {
                   "image": "assets/map-clinic.svg",
+                  "imageAlt": "Map of Orchard Lane with Verde Family Clinic, a small park, the 14 bus stop and the pharmacy",
                   "caption": "Orchard Lane, with the clinic pin, the park and the 14 bus stop.",
                   "width": "normal",
                   "rounded": true

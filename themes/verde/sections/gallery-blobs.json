@@ -20,14 +20,17 @@
             "images": [
               {
                 "image": "assets/room-consult.svg",
+                "imageAlt": "Soft illustration of a calm consultation room with a sofa, a round lamp, a framed picture and a tall plant",
                 "caption": "The consultation room, with the good sofa"
               },
               {
                 "image": "assets/room-physio.svg",
+                "imageAlt": "Soft illustration of a bright physiotherapy room with a treatment bed, an exercise ball, a window and plants",
                 "caption": "The physiotherapy room"
               },
               {
                 "image": "assets/plants-shelf.svg",
+                "imageAlt": "Soft illustration of a wooden shelf with five potted plants in warm colours against a sage wall",
                 "caption": "The plant shelf by reception"
               }
             ]
