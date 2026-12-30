@@ -2932,6 +2932,1701 @@
     "warnings": []
   },
   {
+    "name": "L4: button in a link, any depth",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><a href=\"/x\"><span>{{button cta}}</span></a></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "button_in_restricted_element",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: button in a button, any depth",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><button type=\"button\"><span>{{button cta}}</span></button></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "button_in_restricted_element",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: button in a paragraph, any depth",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><p><span>{{button cta}}</span></p></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: button in a span in a div is fine",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><span>{{button cta}}</span></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "L4: md in a paragraph, any depth",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<p><span>{{md body}}</span></p>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: children in a span in a paragraph",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": true,
+    "template": "<div><p><span>{{children}}</span></p></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "children_in_restricted_element",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: an end tag left out where the parser closes the open element",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<ul><li>a<li>b</ul>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: an end tag left out at the end of the parent",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<ul><li>a</li><li>b</ul>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "name": "L4: a div in a paragraph",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><p><div>x</div></p></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a col in a div",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><col></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a row in a div",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><tr><td>x</td></tr></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a caption in a div",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><caption>x</caption></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a row straight in a table",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><table><tr><td>x</td></tr></table></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a div in a table",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><table><div>x</div></table></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: text in a table body",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><table><tbody>x<tr><td>y</td></tr></tbody></table></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a value in a table body",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><table><tbody>{{title}}<tr><td>y</td></tr></tbody></table></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a heading in a heading",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><h1><h2>x</h2></h1></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a link in a link",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><a href=\"/x\"><a href=\"/y\">x</a></a></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "html_content_model",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "L4: a table the parser keeps as written",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div><table><thead><tr><th>{{title}}</th></tr></thead><tbody>{{#if on}}<tr><td>x</td></tr>{{/if}}</tbody></table></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
     "name": "A1: button of a field that is not a link",
     "fields": [
       {

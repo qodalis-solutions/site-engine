@@ -171,7 +171,10 @@ describe('HTML rules', () => {
         expect(codes('<div/>')).toContain('unbalanced_element');
         expect(codes('<b><i>x</b></i>')).toContain('unbalanced_element');
         expect(codes('<br></br>')).toContain('unbalanced_element');
-        expect(codes('<ul><li>a<li>b</ul><br><img src="a.png" alt="">')).toEqual([]);
+        // an end tag that may be left out is fine where the HTML parser keeps the tree as written: at the end of the parent
+        expect(codes('<ul><li>a</li><li>b</ul><br><img src="a.png" alt="">')).toEqual([]);
+        // ... and not where it would close the open element (the build refuses that output): a second <li> in an open <li>
+        expect(codes('<ul><li>a<li>b</ul><br><img src="a.png" alt="">')).toEqual(['html_content_model']);
     });
     it('size limits', () => {
         expect(codes('a'.repeat(70 * 1024))).toContain('template_too_large');

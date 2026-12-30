@@ -476,7 +476,7 @@ const SPECIAL = new Set([
     'li', 'link', 'listing', 'main', 'marquee', 'menu', 'meta', 'nav', 'noembed', 'noframes', 'noscript', 'object', 'ol', 'p', 'param', 'plaintext', 'pre', 'script', 'search', 'section', 'select',
     'source', 'style', 'summary', 'table', 'tbody', 'td', 'template', 'textarea', 'tfoot', 'th', 'thead', 'title', 'tr', 'track', 'ul', 'wbr', 'xmp',
 ]);
-const TABLE_CONTEXT: Record<string, ReadonlySet<string>> = {
+export const TABLE_CONTEXT: Record<string, ReadonlySet<string>> = {
     table: new Set(['caption', 'colgroup', 'thead', 'tbody', 'tfoot']),
     thead: new Set(['tr']),
     tbody: new Set(['tr']),
@@ -508,7 +508,7 @@ const BREAKOUT = new Set([
 const INTEGRATION_POINTS = new Set(['foreignobject', 'desc', 'title']);
 
 /** The problem with a start tag at this place of the stack (the HTML parser would close, move, ignore or rename something), or null. */
-function parserProblem(name: string, stack: string[], svgOpen: number): string | null {
+export function parserProblem(name: string, stack: string[], svgOpen: number): string | null {
     if (svgOpen > 0) {
         if (BREAKOUT.has(name) || INTEGRATION_POINTS.has(name)) {
             return `<${name}> inside <svg> leaves the svg for a browser`;

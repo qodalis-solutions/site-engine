@@ -298,3 +298,94 @@ describe('L5: the consent choice is kept per site', () => {
         expect(tag).toContain('data-qs-site="a&quot;b"');
     });
 });
+
+describe('L4: the template check refuses every nesting the build refuses', () => {
+    const fields = [{ name: 'l', label: 'L', type: 'link' as const }, { name: 'x', label: 'X', type: 'markdown' as const }, { name: 't', label: 'T', type: 'string' as const }];
+    const errorsOf = async (src: string, container = true): Promise<string[]> => {
+        const { compileTemplate } = await import('../src');
+        return compileTemplate(src, { fields, container }).errors.map((e) => e.code);
+    };
+    it('refuses what the build refuses, below the root and the direct parent', async () => {
+        for (const src of [
+            '<div><p><span>{{button l}}</span></p></div>',
+            '<div><button type="button"><span>{{button l}}</span></button></div>',
+            '<div><a href="/x"><span>{{button l}}</span></a></div>',
+            '<div><label><span>{{button l}}</span></label></div>',
+            '<div><form><div>{{button l}}</div></form></div>',
+            '<p><span>{{md x}}</span></p>',
+            '<div><p><span>{{children}}</span></p></div>',
+            '<div><col></div>',
+            '<div><tr><td>x</td></tr></div>',
+            '<div><caption>x</caption></div>',
+            '<div><u>x<table><u>y</u></table></u></div>',
+            '<div><table><div>x</div></table></div>',
+            '<div><table><tr><td>x</td></tr></table></div>',
+            '<div><table><tbody>x<tr><td>y</td></tr></tbody></table></div>',
+            '<div><table><tbody>{{t}}<tr><td>y</td></tr></tbody></table></div>',
+            '<div><p><div>x</div></p></div>',
+            '<div><select><div>x</div></select></div>',
+            '<div><h1><h2>x</h2></h1></div>',
+            '<div><button><button>x</button></button></div>',
+            '<div><li>a<li>b</li></li></div>',
+        ]) {
+            expect((await errorsOf(src)).length, src).toBeGreaterThan(0);
+        }
+    });
+    it('keeps the specific codes for the direct parent', async () => {
+        expect(await errorsOf('<div><a href="/x">{{button l}}</a></div>')).toContain('button_in_restricted_element');
+        expect(await errorsOf('<div><a href="/x"><span>{{button l}}</span></a></div>')).toContain('button_in_restricted_element');
+        expect(await errorsOf('<div><p><span>{{button l}}</span></p></div>')).toContain('html_content_model');
+        expect(await errorsOf('<td>x</td>')).toEqual(['root_needs_parent']);
+        expect(await errorsOf('<div><td>x</td></div>')).toEqual(['html_content_model']);
+    });
+    it('accepts the structures the engine writes', async () => {
+        for (const src of [
+            '<div class="a"><span>{{button l}}</span></div>',
+            '<section><div><h2>{{t}}</h2><div>{{md x}}</div></div><div>{{children}}</div></section>',
+            '<table><thead><tr><th>{{t}}</th></tr></thead><tbody>{{#if t}}<tr><td>x</td></tr>{{/if}}</tbody></table>',
+            '<ul><li>{{t}}</li><li><div>{{button l}}</div></li></ul>',
+            '<p><a href="/x">{{t}}</a></p>',
+            '<dl><dt>{{t}}</dt><dd><div>{{md x}}</div></dd></dl>',
+        ]) {
+            expect(await errorsOf(src), src).toEqual([]);
+        }
+    });
+    it('differential fuzz: a template the check accepts, the build\'s reader accepts (placeholders as form, p, div)', async () => {
+        const { compileTemplate } = await import('../src');
+        const { checkBlockMarkup } = await import('../src/script-forms');
+        const names = ['div', 'p', 'span', 'a', 'b', 'i', 'ul', 'li', 'table', 'tbody', 'tr', 'td', 'th', 'caption', 'col', 'select', 'option', 'form', 'button', 'h1', 'h2', 'label', 'section', 'dl', 'dt', 'dd', 'u', 'nobr', 'details', 'summary', 'pre', 'figure'];
+        const voids = new Set(['col']);
+        let seed = 12345;
+        const rnd = (n: number): number => {
+            seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+            return seed % n;
+        };
+        const gen = (depth: number): string => {
+            let out = '';
+            const n = 1 + rnd(3);
+            for (let k = 0; k < n; k++) {
+                const r = rnd(10);
+                if (r < 2) {
+                    out += ['{{button l}}', '{{md x}}', '{{children}}', '{{t}}', 'x'][rnd(5)];
+                } else if (depth > 0) {
+                    const name = names[rnd(names.length)];
+                    out += voids.has(name) ? `<${name}>` : `<${name}>${gen(depth - 1)}</${name}>`;
+                } else {
+                    out += 'x';
+                }
+            }
+            return out;
+        };
+        const skeleton = (src: string): string => src.replace(/\{\{button l\}\}/g, '<form></form>').replace(/\{\{md x\}\}/g, '<p>x</p>').replace(/\{\{children\}\}/g, '<div></div>').replace(/\{\{t\}\}/g, 'x');
+        let accepted = 0;
+        for (let i = 0; i < 3000; i++) {
+            const src = `<div>${gen(3)}</div>`;
+            const compiled = compileTemplate(src, { fields, container: true });
+            if (compiled.errors.length === 0) {
+                accepted++;
+                expect(checkBlockMarkup(`<div class="w">${skeleton(src)}</div>`), src).toBeNull();
+            }
+        }
+        expect(accepted).toBeGreaterThan(50);
+    });
+});

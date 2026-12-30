@@ -1,6 +1,7 @@
 import type { Reader } from './context';
 import { esc } from './html';
 import { isValidAnchor } from './links';
+import { parserProblem, TABLE_CONTEXT } from './script-forms';
 import type { Field, FieldType, LinkValue } from './types';
 
 /**
@@ -378,6 +379,8 @@ const MAX_ELEMENT_DEPTH = 64;
 const CHILDREN_PARENTS = new Set(['div', 'section', 'article', 'li', 'td', 'figure', 'main', 'aside', 'header', 'footer', 'nav', 'form', 'fieldset', 'details', 'blockquote']);
 /** Where `{{md}}` (paragraphs, lists, headings, tables) would be moved, closed or foster-parented by the HTML parser. */
 /** Where `{{button f}}` (a form with a button) cannot stand besides the parents of markdown: inside a link, a label or another form. */
+/** `{{button}}` writes a form: it may not stand inside an element of these at any depth (a link, a control, a label or another form). */
+const BUTTON_BAD_ANCESTORS = new Set(['a', 'button', 'label', 'form']);
 const BUTTON_BAD_PARENTS = new Set(['a', 'label', 'form', 'dt', 'figcaption', 'legend', 'address']);
 const MARKDOWN_BAD_PARENTS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'menu', 'dl', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'colgroup', 'select', 'optgroup', 'datalist', 'option', 'button', 'summary', 'caption']);
 /** Elements that are not allowed as a root of a template: they need a parent of their own (a list, a table, a select), and in a `div` the parser would move or drop them. */
@@ -998,6 +1001,12 @@ interface Seg {
 
 type Op = { at: number } & ({ k: 'marker'; field: string; gt: number } | { k: 'rel' } | { k: 'url'; span: UrlSpan });
 
+/** Where a run of a template stands: the elements around it (outermost first) and whether the only one is the wrapper the engine writes. */
+interface RunPlace {
+    stack: string[];
+    atRoot: boolean;
+}
+
 type TextNode = Extract<TplNode, { t: 'text' }>;
 
 /** Splits a text node at `p`; markers go with their characters (a marker at `p` goes to the right half). */
@@ -1034,7 +1043,9 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
 
     const fieldOf = (name: string): Field | undefined => o.fields.find((f) => f.name === name);
     const later: Array<() => void> = [];
-    const checkRun = (nodes: TplNode[], inEach: boolean, outer: string | null): void => {
+    const checkRun = (nodes: TplNode[], inEach: boolean, where: RunPlace): void => {
+        // the elements the run stands in (outermost first): for the first run, the wrapper <div> the engine writes around a block
+        const base = where.stack;
         const offsets = new Map<TplNode, number>();
         // flatten: text as it is, every value tag as one private character, every block as another; the blocks are checked as runs of their own
         let text = '';
@@ -1077,25 +1088,40 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
         };
         const html = checkHtml(text, phs, lineOf);
         errors.push(...html.errors);
-        const parentOf = new Map<TplNode, string | null>();
+        const parentOf = new Map<TplNode, RunPlace>();
         if (html.errors.length === 0) {
             // the content model: the element a slot stands in, and the elements this run starts with
             const probes = nodes.filter((nd) => nd.t === 'children' || nd.t === 'if' || nd.t === 'each' || (nd.t === 'var' && (nd.helper === 'md' || nd.helper === 'button')));
-            const stack: string[] = [];
+            const stack: string[] = [...base];
+            const root = base.length;
             let ti = 0;
+            let prevEnd = 0;
+            const svgOpen = (): number => stack.filter((x) => x === 'svg').length;
+            const top = (): string => stack[stack.length - 1] ?? '';
             const sweep = (upTo: number): void => {
                 while (ti < html.tokens.length && html.tokens[ti].start < upTo) {
                     const t = html.tokens[ti++];
+                    const between = text.slice(prevEnd, t.start);
+                    prevEnd = t.end;
+                    if (TABLE_CONTEXT[top()] && svgOpen() === 0 && /[^ \t\n\f\r\u0001]/.test(between.replace(CTRL, ''))) {
+                        errors.push({ code: 'html_content_model', message: `Text or a value inside <${top()}> is moved out of the table by the HTML parser: only rows and cells stand there.`, line: lineOf(t.start) });
+                    }
                     if (t.kind === 'open') {
-                        if (stack.length === 0 && outer === null && ROOT_NEEDS_PARENT.has(t.name)) {
+                        const rootNeedsParent = stack.length === root && where.atRoot && ROOT_NEEDS_PARENT.has(t.name);
+                        if (rootNeedsParent) {
                             errors.push({ code: 'root_needs_parent', message: `<${t.name}> cannot be the outermost element of a block: it needs a parent of its own (a list, a table, a select). Wrap it in a <ul>, <table> or <div>.`, line: lineOf(t.start) });
+                        } else {
+                            const problem = parserProblem(t.name, stack, svgOpen());
+                            if (problem !== null) {
+                                errors.push({ code: 'html_content_model', message: `${problem}. Write the markup the way the HTML parser keeps it.`, line: lineOf(t.start) });
+                            }
                         }
                         if (!VOID_ELEMENTS.has(t.name)) {
                             stack.push(t.name);
                         }
                     } else {
                         const at = stack.lastIndexOf(t.name);
-                        if (at !== -1) {
+                        if (at >= root) {
                             stack.length = at;
                         }
                     }
@@ -1103,14 +1129,25 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
             };
             for (const nd of probes) {
                 sweep(offsets.get(nd) ?? 0);
-                const parent = stack.length > 0 ? stack[stack.length - 1] : outer;
-                parentOf.set(nd, parent);
+                const atRoot = where.atRoot && stack.length === root;
+                const parent = atRoot ? null : top();
+                parentOf.set(nd, { stack: [...stack], atRoot });
+                const isButton = nd.t === 'var' && nd.helper === 'button';
+                const isMd = nd.t === 'var' && nd.helper === 'md';
                 if (nd.t === 'children' && parent !== null && !CHILDREN_PARENTS.has(parent)) {
                     errors.push({ code: 'children_in_restricted_element', message: `{{children}} cannot stand directly inside <${parent}>: the HTML parser would move the child blocks out of it. Put it in a <div>, <section>, <article>, <li>, <td>, <figure>, <main>, <aside>, <header>, <footer>, <nav>, <fieldset>, <details> or <blockquote>.`, line: nd.line });
-                } else if (nd.t === 'var' && nd.helper === 'button' && parent !== null && (MARKDOWN_BAD_PARENTS.has(parent) || BUTTON_BAD_PARENTS.has(parent))) {
+                } else if (nd.t === 'var' && isButton && parent !== null && (MARKDOWN_BAD_PARENTS.has(parent) || BUTTON_BAD_PARENTS.has(parent))) {
                     errors.push({ code: 'button_in_restricted_element', message: `{{button ${nd.name}}} writes a small form, which cannot stand inside <${parent}>: put it in a <div>, <li>, <td> or <section>.`, line: nd.line });
-                } else if (nd.t === 'var' && nd.helper === 'md' && parent !== null && MARKDOWN_BAD_PARENTS.has(parent)) {
+                } else if (nd.t === 'var' && isButton && stack.some((e) => BUTTON_BAD_ANCESTORS.has(e))) {
+                    errors.push({ code: 'button_in_restricted_element', message: `{{button ${nd.name}}} writes a small form, which cannot stand inside <${stack.filter((e) => BUTTON_BAD_ANCESTORS.has(e))[0]}>, at any depth: put it where a form may stand.`, line: nd.line });
+                } else if (nd.t === 'var' && isMd && parent !== null && MARKDOWN_BAD_PARENTS.has(parent)) {
                     errors.push({ code: 'markdown_in_restricted_element', message: `{{md ${nd.name}}} writes paragraphs, lists and headings, which cannot stand directly inside <${parent}>: put it in a <div> or <section>.`, line: nd.line });
+                } else if (nd.t === 'children' || isButton || isMd) {
+                    // the slot as the element it writes: {{button}} a <form>, {{md}} a <p> (paragraphs, lists, headings), {{children}} a <div>
+                    const problem = parserProblem(isButton ? 'form' : isMd ? 'p' : 'div', stack, svgOpen());
+                    if (problem !== null) {
+                        errors.push({ code: 'html_content_model', message: `${nd.t === 'children' ? '{{children}}' : `{{${isButton ? 'button' : 'md'} ${nd.t === 'var' ? nd.name : ''}}}`} stands where ${problem}. Put it where its output may stand.`, line: nd.line });
+                    }
                 }
             }
             sweep(Infinity);
@@ -1185,15 +1222,15 @@ export function compileTemplate(source: string, o: CompileOptions): { template: 
         }
         for (const node of nodes) {
             if (node.t === 'if') {
-                checkRun(node.then, inEach, parentOf.get(node) ?? outer);
-                checkRun(node.else, inEach, parentOf.get(node) ?? outer);
+                checkRun(node.then, inEach, parentOf.get(node) ?? where);
+                checkRun(node.else, inEach, parentOf.get(node) ?? where);
             } else if (node.t === 'each') {
-                checkRun(node.body, true, parentOf.get(node) ?? outer);
+                checkRun(node.body, true, parentOf.get(node) ?? where);
             }
         }
     };
     if (errors.every((e) => e.code !== 'template_syntax' && e.code !== 'template_unbalanced' && e.code !== 'template_raw_output')) {
-        checkRun(parsed.nodes, false, null);
+        checkRun(parsed.nodes, false, { stack: ['div'], atRoot: true });
     }
     if (o.container && out.children === 0 && errors.length === 0) {
         warnings.push({ code: 'children_unused', message: 'The block is a container but the template has no {{children}}: its child blocks are never shown.', line: 1 });
