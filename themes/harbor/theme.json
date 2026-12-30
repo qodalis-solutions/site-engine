@@ -4,7 +4,7 @@
   "name": "Harbor",
   "version": "3.1.1",
   "author": "Qodalis Solutions",
-  "description": "A calm, roomy, photo-led theme for services and local businesses: a practice, a studio, a charter, a consultancy. Fonts: Fraunces (headings) and Hanken Grotesk (text), SIL Open Font License 1.1, self-hosted from @fontsource-variable.",
+  "description": "A calm, roomy, photo-led theme for services and local businesses: a practice, a studio, a charter, a consultancy. Fonts: Fraunces (headings) and Hanken Grotesk (text), SIL Open Font License 1.1 (texts in licenses/), self-hosted from @fontsource-variable.",
   "license": "MIT",
   "engine": "^3.1.0",
   "tokens": {
