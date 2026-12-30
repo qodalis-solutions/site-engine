@@ -44,3 +44,48 @@ describe('gap 2: the originals of the palette survive .qs-on-dark and .qs-on-pri
         expect(get('--qs-brand')).toBe(get('--qs-primary'));
     });
 });
+
+import { exampleFiles } from '../scripts/site-theme-cases';
+import { packageMediaAlt, readThemePackage } from '../src';
+import type { PackageFile } from '../src/types';
+
+const files = (edit: (page: any) => void): PackageFile[] => {
+    const all: PackageFile[] = exampleFiles().map((f) => ({ path: f.path, content: f.base64 !== undefined ? new Uint8Array(Buffer.from(f.base64, 'base64')) : (f.text as string) }));
+    const home = all.find((f) => f.path === 'pages/home.json')!;
+    const page = JSON.parse(home.content as string);
+    edit(page);
+    return all.map((f) => (f === home ? { path: f.path, content: JSON.stringify(page) } : f));
+};
+const heroOf = (page: any): any => page.document.blocks[0];
+const issues = (edit: (page: any) => void) => {
+    const r = readThemePackage(files(edit));
+    return { errors: r.errors.map((e) => e.code), warnings: r.warnings.map((w) => `${w.code}@${w.path}`) };
+};
+
+describe('gap 3: a picture named by a package path carries its alt text as <field>Alt', () => {
+    it('the example theme has its alt and gives no warning', () => {
+        expect(issues(() => undefined)).toEqual({ errors: [], warnings: [] });
+        expect(heroOf(JSON.parse(files(() => undefined).find((f) => f.path === 'pages/home.json')!.content as string)).settings.imageAlt).toBeTruthy();
+    });
+    it('a picture without alt is a warning (missing_alt), not an error', () => {
+        const r = issues((p) => delete heroOf(p).settings.imageAlt);
+        expect(r.errors).toEqual([]);
+        expect(r.warnings).toEqual(['missing_alt@pages/home.json']);
+    });
+    it('an explicit empty alt marks the picture as decorative: no warning', () => {
+        expect(issues((p) => (heroOf(p).settings.imageAlt = ''))).toEqual({ errors: [], warnings: [] });
+    });
+    it('an alt that is not text, is too long or holds a control character is an error (invalid_alt)', () => {
+        for (const alt of [5, null, ['a'], 'x'.repeat(301), 'a\u0000b']) {
+            expect(issues((p) => (heroOf(p).settings.imageAlt = alt)).errors, String(alt)).toContain('invalid_alt');
+        }
+    });
+    it('the alt of a picture in a list item and in a section', () => {
+        const r = readThemePackage(files((p) => (p.document.blocks[0].settings.image = 'assets/logo.svg')));
+        expect(r.errors).toEqual([]);
+        expect(packageMediaAlt({ image: 'assets/logo.svg', imageAlt: 'A logo' }, 'image')).toBe('A logo');
+        expect(packageMediaAlt({ image: 'assets/logo.svg', imageAlt: '' }, 'image')).toBe('');
+        expect(packageMediaAlt({ image: 'assets/logo.svg' }, 'image')).toBeNull();
+        expect(packageMediaAlt({ imageAlt: 5 }, 'image')).toBeNull();
+    });
+});

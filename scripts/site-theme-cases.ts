@@ -80,6 +80,11 @@ export function packageCases(): PackageCase[] {
         c('package.json says another kind', [json('package.json', (j) => (j.qodalis.kind = 'dashboard'))], [e('package.json', 'invalid_kind')]),
         c('versions disagree', [json('package.json', (j) => (j.version = '1.0.1'))], [e(T, 'version_mismatch')]),
         c('package.json has no keyword', [json('package.json', (j) => delete j.keywords)], [], [e('package.json', 'missing_keyword')]),
+        // the alt text of a picture named by a package path (gap 3): <field>Alt next to the media field
+        c('a picture without alt text', [page((j) => delete j.document.blocks[0].settings.imageAlt)], [], [e('pages/home.json', 'missing_alt')]),
+        c('a decorative picture (empty alt)', [page((j) => (j.document.blocks[0].settings.imageAlt = ''))], [], []),
+        c('an alt that is not text', [page((j) => (j.document.blocks[0].settings.imageAlt = 5))], [e('pages/home.json', 'invalid_alt')]),
+        c('an alt that is too long', [page((j) => (j.document.blocks[0].settings.imageAlt = 'x'.repeat(301)))], [e('pages/home.json', 'invalid_alt')]),
         // files
         c('no cover', [del('screenshots/cover.png')], [e('screenshots/cover.png', 'missing_cover')]),
         c('cover of the wrong size', [coverWith(999)], [e('screenshots/cover.png', 'cover_size')]),

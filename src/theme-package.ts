@@ -217,6 +217,18 @@ function checkFileContent(r: Report, path: string, kind: Kind, content: Uint8Arr
     return null;
 }
 
+/**
+ * The alt text of a picture of a theme document, which names its file by its package path. A site's picture has its alt text on the
+ * media item; a package's picture has it on the block, in the setting next to the media field: the field `image` has `imageAlt`.
+ * `''` marks a decorative picture. Returns the text, `''` for a decoration, or null when there is none (or it is not valid).
+ */
+export const MEDIA_ALT_SUFFIX = 'Alt';
+export const MEDIA_ALT_MAX = 300;
+export function packageMediaAlt(values: Record<string, unknown>, field: string): string | null {
+    const v = isObject(values) ? own(values, field + MEDIA_ALT_SUFFIX) : undefined;
+    return typeof v === 'string' && [...v].length <= MEDIA_ALT_MAX && !CONTROL.test(v) ? v : null;
+}
+
 /** A document file (`document` or `blocks`) checked against the catalogue the package gives; errors are written to `r`. */
 function checkDocument(r: Report, path: string, field: string, doc: unknown, cat: Catalog, pageIds: Set<string>, assets: Set<string>, part?: 'header' | 'footer' | 'shared'): void {
     const defs = new Map(cat.blocks.map((b) => [b.type, b]));
@@ -234,6 +246,14 @@ function checkDocument(r: Report, path: string, field: string, doc: unknown, cat
             const v = own(values, f.name);
             if (f.type === 'media') {
                 checkMedia(v, `${at}.${f.name}`);
+                if (typeof v === 'string' && v !== '' && assets.has(v)) {
+                    const alt = own(values, f.name + MEDIA_ALT_SUFFIX);
+                    if (alt === undefined) {
+                        r.warn(path, 'missing_alt', `The picture ${v} has no alt text: write ${f.name}${MEDIA_ALT_SUFFIX} next to ${f.name} (an empty text, "", marks the picture as decoration).`, { field: `${at}.${f.name}${MEDIA_ALT_SUFFIX}` });
+                    } else if (packageMediaAlt(values, f.name) === null) {
+                        r.err(path, 'invalid_alt', `${f.name}${MEDIA_ALT_SUFFIX} is the alt text of the picture: text of at most ${MEDIA_ALT_MAX} characters, without control characters ("" for a decoration).`, { field: `${at}.${f.name}${MEDIA_ALT_SUFFIX}` });
+                    }
+                }
             } else if (f.type === 'link' && isObject(v) && v.type === 'page' && typeof v.pageId === 'string' && !pageIds.has(v.pageId)) {
                 r.err(path, 'unknown_page', `The link goes to the page "${v.pageId}", which is not a page of the package.`, { field: `${at}.${f.name}` });
             } else if (f.type === 'list' && Array.isArray(v) && f.itemFields) {

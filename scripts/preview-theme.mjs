@@ -73,15 +73,25 @@ for (const f of files.filter((x) => x.path.startsWith('assets/'))) {
     media[id] = { url: `/media/${name}`, alt, width: size ? +size[1] : null, height: size ? +size[2] : null, contentType: /\.svg$/.test(name) ? 'image/svg+xml' : 'application/octet-stream' };
     mediaId[f.path] = id;
 }
-const swapMedia = (value) => {
-    if (typeof value === 'string') {
-        return mediaId[value] ?? value;
+// A picture named by its package path carries its alt text in the setting next to it (`image` has `imageAlt`): the site's
+// media item gets that alt, as the server does when it applies the theme.
+const altMedia = {};
+const mediaFor = (path, alt) => {
+    if (typeof alt !== 'string') {
+        return mediaId[path];
     }
+    const id = `${mediaId[path]}-alt-${Object.keys(altMedia).length}`;
+    const key = `${path}\n${alt}`;
+    altMedia[key] ??= id;
+    media[altMedia[key]] = { ...media[mediaId[path]], alt };
+    return altMedia[key];
+};
+const swapMedia = (value) => {
     if (Array.isArray(value)) {
         return value.map(swapMedia);
     }
     if (value && typeof value === 'object') {
-        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, swapMedia(v)]));
+        return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, typeof v === 'string' && mediaId[v] ? mediaFor(v, value[`${k}Alt`]) : swapMedia(v)]));
     }
     return value;
 };

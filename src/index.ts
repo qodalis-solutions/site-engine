@@ -12,7 +12,7 @@ export { validateTheme, resolveTheme, compileTheme, contrastRatio, defaultTheme 
 export { buildSite, renderPreview, renderPreviewDocument, previewCsp, renderPreviewBlock } from './site';
 export type { PreviewOptions, PreviewBlockOptions } from './site';
 export type { AssetRef, AssetResolver } from './theme-view';
-export { readThemePackage, checkBlockPack, PACKAGE_LIMITS } from './theme-package';
+export { readThemePackage, checkBlockPack, packageMediaAlt, MEDIA_ALT_SUFFIX, MEDIA_ALT_MAX, PACKAGE_LIMITS } from './theme-package';
 export type { PackageIssue, ThemePackageResult } from './theme-package';
 export { compileTemplate, renderTemplate, parseTemplate, TemplateLimitError, MAX_SITE_NODES, MAX_SITE_BYTES, MAX_PAGE_NODES, MAX_PAGE_BYTES } from './block-template';
 export type { CompiledTemplate, CompileOptions, TemplateEnv, TplIssue } from './block-template';

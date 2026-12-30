@@ -12,7 +12,8 @@
         "settings": {
           "title": "Hello from the example theme",
           "text": "A **small** theme.",
-          "image": "assets/logo.svg"
+          "image": "assets/logo.svg",
+          "imageAlt": "The logo of the example theme"
         }
       },
       {
