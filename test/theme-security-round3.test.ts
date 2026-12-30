@@ -3,7 +3,7 @@ import { compileTemplate } from '../src/block-template';
 import { checkBlockMarkup, checkBuiltScripts } from '../src/script-forms';
 import type { BlockNode, BlockPack, Field, SiteBundle } from '../src/types';
 import { block, doc, renderBundles } from '../scripts/fixtures';
-import { buildSite } from '../src';
+import { buildSite, processCss } from '../src';
 import { blockMarkupCases } from '../scripts/site-theme-security-cases';
 import { catalog } from '../src/catalog';
 
@@ -155,5 +155,26 @@ describe('N3: attributes that carry an address are checked, and an attribute the
             expect(checkBuiltScripts(page(a), []).ok, a).toBe(false);
         }
         expect(checkBuiltScripts(page('<a href="/x" referrerpolicy="no-referrer" rel="noopener">x</a><img src="/a.png" crossorigin="anonymous" alt="">'), []).ok).toBe(true);
+    });
+});
+
+describe('N4: a stylesheet ends at the top level, after a rule or an at-rule statement', () => {
+    const run = (css: string) => processCss(css, { baseDir: 'css', resolve: () => null });
+    it('the reviewer inputs end in a prelude', () => {
+        for (const css of ['a{b:c}\nhtml body;', 'a{b:c}\nb;', 'a{b:c} a{b:c}x;', 'a;', ';', 'a{b:c};x;', 'a{b:c};', 'a{b:c} .x, .y;']) {
+            const r = run(css);
+            expect(r.errors.map((e) => e.code), css).toContain('css_unfinished');
+            expect(r.css, css).toBe('');
+        }
+    });
+    it('a trailing prelude of any kind is unfinished', () => {
+        for (const css of ['a{b:c} .x', 'a{b:c} @media print', 'a{b:c} @media print and (min-width:1px)', 'a{b:c}\n.x /* c */']) {
+            expect(run(css).errors.map((e) => e.code), css).toContain('css_unfinished');
+        }
+    });
+    it('rules, at-rule statements, comments and empty files are finished', () => {
+        for (const css of ['', '/* only a comment */', 'a{b:c}', 'a{b:c}\n', 'a{b:c} /* end */', '@media print{a{b:c}}', '@charset "utf-8";', '@font-face{font-family:x;src:local(x)}', '@layer base;', 'a{b:c}\n@layer x;\n/* c */']) {
+            expect(run(css).errors.map((e) => e.code), css).not.toContain('css_unfinished');
+        }
     });
 });

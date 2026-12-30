@@ -334,6 +334,96 @@
     "output": "/**/"
   },
   {
+    "name": "N4: a stylesheet that ends in a selector and ;",
+    "css": "a{b:c}\nhtml body;",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "N4: a short selector and ;",
+    "css": "a{b:c}\nb;",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "N4: a rule, then a selector and ; with no space",
+    "css": "a{b:c} a{b:c}x;",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "N4: a lone ;",
+    "css": ";",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "N4: a ; after a rule starts a prelude",
+    "css": "a{b:c};",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "N4: a selector list at the end",
+    "css": "a{b:c} .x, .y",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unfinished"
+    ]
+  },
+  {
+    "name": "N4: an at-rule statement after a rule",
+    "css": "a{b:c}\n@layer x;\n/* c */",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": "a{b:c}\n@layer x;\n/**/"
+  },
+  {
     "name": "@import in capitals",
     "css": "@IMPORT \"a\";",
     "baseDir": "css",

@@ -285,6 +285,8 @@ export function processCss(input: string, options: CssOptions): { css: string; e
     // the open brackets: `(` (true for an `attr(` function), `[` and `{`; a stylesheet must close all it opens, and nothing else
     const open: Array<{ c: '(' | '[' | '{'; attr: boolean; at: number }> = [];
     let attrDepth = 0;
+    // where the top level is: `start` (between rules), `at` (inside an at-rule that a `;` ends) or `rule` (inside a prelude, which a `;` does not end)
+    let stmt: 'start' | 'at' | 'rule' = 'start';
     const OPENER: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
     // the brackets are judged last, and only when nothing else is wrong: one mistake (a malformed url(...)) does not report twice
     let imbalance: { at: number; message: string } | null = null;
@@ -302,6 +304,9 @@ export function processCss(input: string, options: CssOptions): { css: string; e
 
     while (i < n && errors.length < MAX_ERRORS) {
         const ch = s[i];
+        if (stmt === 'start' && open.length === 0 && !isWs(ch) && !(ch === '/' && s[i + 1] === '*')) {
+            stmt = ch === '@' ? 'at' : 'rule';
+        }
         if (isWs(ch)) {
             let j = i;
             while (j < n && isWs(s[j])) {
@@ -454,6 +459,15 @@ export function processCss(input: string, options: CssOptions): { css: string; e
             i++;
         } else if (ch === ')' || ch === ']' || ch === '}') {
             closeBracket(ch, i);
+            if (ch === '}' && open.length === 0) {
+                stmt = 'start';
+            }
+            out.push(ch);
+            i++;
+        } else if (ch === ';') {
+            if (open.length === 0 && stmt === 'at') {
+                stmt = 'start';
+            }
             out.push(ch);
             i++;
         } else if (isDigit(ch)) {
@@ -481,22 +495,10 @@ export function processCss(input: string, options: CssOptions): { css: string; e
         fail(top.at, 'css_unbalanced', `A ${top.c} is never closed: every {, [ and ( is closed in the same file, so one stylesheet cannot change the next one.`);
     }
     if (errors.length === 0) {
-        // the last token must end a rule (`}`) or a statement (`;`): an at-rule prelude left open would swallow the first rule of the
-        // next stylesheet when the two are put in one <style> (the preview)
-        const text = out.join('');
-        let end = text.length;
-        for (;;) {
-            while (end > 0 && isWs(text[end - 1])) {
-                end--;
-            }
-            if (end >= 4 && text.slice(end - 4, end) === '/**/') {
-                end -= 4;
-            } else {
-                break;
-            }
-        }
-        if (end > 0 && text[end - 1] !== '}' && text[end - 1] !== ';') {
-            fail(Math.max(0, n - 1), 'css_unfinished', 'A stylesheet ends with a rule (}) or a statement (;): this one ends in the middle of something, which would swallow the first rule of the next stylesheet.');
+        // the top level must be between rules: a prelude left open (an at-rule without its block or `;`, a selector, a lone `;`) would
+        // swallow the first rule of the next stylesheet when the two are put in one <style> (the preview)
+        if (stmt !== 'start') {
+            fail(Math.max(0, n - 1), 'css_unfinished', 'A stylesheet ends after a rule ({...}) or an at-rule statement (@layer a;): this one ends inside a selector, an at-rule or a lone ;, which would swallow the first rule of the next stylesheet.');
         }
     }
     return { css: errors.length === 0 ? out.join('') : '', errors };
