@@ -136,11 +136,11 @@ describe('R3: the render budget is per page, with one large ceiling for the whol
         expect(out.files.filter((f) => f.contentType === 'text/html')).toHaveLength(41);
         expect(out.warnings).toEqual([]);
     });
-    it('the site-wide ceiling is only a guard: a 20,000-page site with its own header and footer fits under it', () => {
+    it('the site-wide ceiling is only a guard: a 20,000-page site with its own header and footer fits under it (lowered in round 3)', () => {
         // generous per-page estimate: 2 own blocks of 150 parts and 3 KB each
         expect(20_000 * 2 * 150 * 4).toBeLessThan(MAX_SITE_NODES);
         expect(20_000 * 2 * 3 * 1024 * 4).toBeLessThan(MAX_SITE_BYTES);
-        expect(MAX_PAGE_NODES).toBe(2_000_000);
+        expect(MAX_PAGE_NODES).toBe(200_000);
     });
 });
 

@@ -1196,11 +1196,14 @@ export interface RenderBudget {
     totalBytes?: number;
 }
 /** What the templates of one page may do (own blocks, header and footer included). */
-export const MAX_PAGE_NODES = 2_000_000;
+export const MAX_PAGE_NODES = 200_000;
 export const MAX_PAGE_BYTES = 32 * 1024 * 1024;
-/** The ceiling for a whole build: far above any real site (a 20,000-page site with its own header and footer uses a few percent of it). */
-export const MAX_SITE_NODES = 1_000_000_000;
-export const MAX_SITE_BYTES = 8 * 1024 * 1024 * 1024;
+/**
+ * The ceiling for a whole build: above any real site (a 20,000-page site with its own header and footer of 150 parts and 3 KB each
+ * uses about half of it), and low enough that a hostile theme cannot keep the (synchronous) build busy for more than a few seconds.
+ */
+export const MAX_SITE_NODES = 50_000_000;
+export const MAX_SITE_BYTES = 1024 * 1024 * 1024;
 export const newRenderBudget = (): RenderBudget => ({ nodes: 0, bytes: 0, totalNodes: 0, totalBytes: 0 });
 /** Starts the budget of the next page: the page counters go back to zero, the totals stay. */
 export function startPageBudget(b: RenderBudget): void {

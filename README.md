@@ -744,8 +744,8 @@ from a template (`{{link}}`, ...) is normalised after substitution; a result tha
 or a relative address with a `..` segment (also `%2e%2e`), is replaced by `#` with a warning. `{{link}}` etc. wrap the whole value, so the normalised text is what is written.
 
 **Limits.** 64 KB template, each depth 3, nesting 6, at most 2000 iterations per `{{#each}}` (and the rows of the data, checked), 256 KB of own output per
-template (the output of `{{children}}` is not counted twice), and a work budget **per page** (header, footer and every block of that page): 2,000,000 nodes visited and 32 MB
-produced, reset for each page. One ceiling for the whole build (1,000,000,000 nodes, 8 GB) only stops a runaway loop; a 20,000-page site with its own header and footer is far below it.
+template (the output of `{{children}}` is not counted twice), and a work budget **per page** (header, footer and every block of that page): 200,000 nodes visited and 32 MB
+produced, reset for each page. One ceiling for the whole build (50,000,000 nodes, 1 GB) bounds what a hostile theme can make a build do (a few seconds of CPU at most; hosts still run `buildSite` off the request path); a 20,000-page site with its own header and footer uses about half of it.
 Exceeding one is a build error (`template_output_limit`, `template_iteration_limit`, `site_render_limit`) naming the block; nothing is cut silently.
 A port must keep every pass over a template or package input linear in its size.
 

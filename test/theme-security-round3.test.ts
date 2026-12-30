@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { compileTemplate } from '../src/block-template';
 import { checkBlockMarkup, checkBuiltScripts } from '../src/script-forms';
 import type { BlockNode, BlockPack, Field, SiteBundle } from '../src/types';
-import { block, doc, renderBundles } from '../scripts/fixtures';
+import { renderBundles } from '../scripts/fixtures';
 import { buildSite, processCss } from '../src';
+import { MAX_PAGE_NODES, MAX_SITE_BYTES, MAX_SITE_NODES } from '../src/block-template';
+import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
 import { blockMarkupCases } from '../scripts/site-theme-security-cases';
 import { catalog } from '../src/catalog';
 
@@ -190,5 +192,29 @@ describe('N5: the checker and the build agree on a < inside an attribute value',
         expect(codes('<div title="{{x}} < b">x</div>', false)).toContain('less_than_in_attribute');
         expect(codes('<div title="a &lt; b">x</div>', false)).toEqual([]);
         expect(codes('<div><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" alt=""></div>', false)).toEqual([]);
+    });
+});
+
+describe('N6: the render budget bounds the work of a hostile theme to seconds', () => {
+    const hostile = (copies: number, pages: number): SiteBundle => {
+        // the reviewer input: 24 rows, 1990 empty {{#if}} per row, one own block copied `copies` times per page
+        const tpl = '<div>{{#each l}}' + '{{#if y}}{{/if}}'.repeat(1990) + '{{/each}}</div>';
+        const rows = Array.from({ length: 24 }, () => ({ y: 'a' }));
+        return makeBundle(
+            { homePageId: 'P0' },
+            Array.from({ length: pages }, (_, i) => makePage(`P${i}`, i === 0 ? '/' : `/p${i}`, `P${i}`, doc(...Array.from({ length: copies }, (_, k) => block(`b${i}-${k}`, 'shop:y', { l: rows }))))),
+            { packs: [{ id: 'shop', name: 'Shop', blocks: [{ type: 'shop:y', name: 'Y', category: 'Shop', template: 'blocks/y.html', fields: [{ name: 'l', label: 'L', type: 'list', itemFields: [{ name: 'y', label: 'Y', type: 'string' }] }] }], css: [], js: [], files: [{ path: 'blocks/y.html', content: tpl }] }] },
+        );
+    };
+    it('the limits are what a real page needs, not what a build can survive', () => {
+        expect(MAX_PAGE_NODES).toBeLessThanOrEqual(200_000);
+        expect(MAX_SITE_NODES).toBeLessThanOrEqual(50_000_000);
+        expect(MAX_SITE_BYTES).toBeLessThanOrEqual(1024 * 1024 * 1024);
+    });
+    it('the reviewer input (41 copies of 47,760 parts on one page, 1.96 million parts) is refused on the first page', () => {
+        expect(() => buildSite(hostile(41, 20))).toThrow(/site_render_limit.*one page visited more than 200000 parts/);
+    });
+    it('a page of a size a real theme reaches still builds (about 48,000 parts)', () => {
+        expect(() => buildSite(hostile(1, 1))).not.toThrow();
     });
 });
