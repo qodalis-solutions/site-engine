@@ -3552,6 +3552,271 @@
     "warnings": []
   },
   {
+    "name": "N5: a data: svg image with a <",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<img src=\"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>\" alt=\"\">",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "less_than_in_attribute",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "N5: a < in a title",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div title=\"a < b\">x</div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [
+      {
+        "code": "less_than_in_attribute",
+        "line": 1
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "name": "N5: &lt; in a title and a percent-encoded data: svg",
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string"
+      },
+      {
+        "name": "note",
+        "label": "Note",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "markdown"
+      },
+      {
+        "name": "count",
+        "label": "Count",
+        "type": "number"
+      },
+      {
+        "name": "on",
+        "label": "On",
+        "type": "boolean"
+      },
+      {
+        "name": "tone",
+        "label": "Tone",
+        "type": "select",
+        "options": [
+          {
+            "value": "a",
+            "label": "A"
+          },
+          {
+            "value": "b",
+            "label": "B"
+          }
+        ],
+        "default": "a"
+      },
+      {
+        "name": "cta",
+        "label": "Link",
+        "type": "link"
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "media"
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "list",
+        "itemFields": [
+          {
+            "name": "label",
+            "label": "Label",
+            "type": "string"
+          },
+          {
+            "name": "href",
+            "label": "Href",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "target",
+        "label": "Target",
+        "type": "anchorRef"
+      }
+    ],
+    "container": false,
+    "template": "<div title=\"a &lt; b\"><img src=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E\" alt=\"\"></div>",
+    "files": [
+      "assets/x.svg"
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  {
     "name": "else outside if",
     "fields": [
       {

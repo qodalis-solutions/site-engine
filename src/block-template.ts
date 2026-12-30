@@ -590,6 +590,10 @@ function checkHtml(text: string, phs: Ph[], lineOf: (offset: number) => number):
             err('unknown_attribute', `The attribute ${name.slice(0, 30)} is not one the engine allows on <${local}>: a template may use the global attributes (class, id, title, lang, dir, role, tabindex, hidden, aria-*, data-*) and the usual ones of the element.`, at);
             return none;
         }
+        if (parts.some((p) => 's' in p && p.s.includes('<'))) {
+            err('less_than_in_attribute', `The value of ${name.slice(0, 30)} holds a "<": write &lt; (the build refuses a raw < in an attribute, and percent-encode it, %3C, in a data: address).`, at);
+            return none;
+        }
         if (lname === 'referrerpolicy' || lname === 'crossorigin') {
             const value = parts.map((p) => ('s' in p ? p.s : '\uE100')).join('').toLowerCase();
             if (lname === 'referrerpolicy' ? !REFERRER_POLICIES.has(value) : value !== '' && value !== 'anonymous') {

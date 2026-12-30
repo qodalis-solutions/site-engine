@@ -178,3 +178,17 @@ describe('N4: a stylesheet ends at the top level, after a rule or an at-rule sta
         }
     });
 });
+
+describe('N5: the checker and the build agree on a < inside an attribute value', () => {
+    it('the reviewer input: a data: svg image whose value holds a <', () => {
+        const src = '<div><img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>" alt=""></div>';
+        expect(codes(src, false)).toContain('less_than_in_attribute');
+    });
+    it('any attribute, quoted either way, is refused; &lt; is the way to write it', () => {
+        expect(codes('<div title="a < b">x</div>', false)).toContain('less_than_in_attribute');
+        expect(codes("<div title='a <b'>x</div>", false)).toContain('less_than_in_attribute');
+        expect(codes('<div title="{{x}} < b">x</div>', false)).toContain('less_than_in_attribute');
+        expect(codes('<div title="a &lt; b">x</div>', false)).toEqual([]);
+        expect(codes('<div><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E" alt=""></div>', false)).toEqual([]);
+    });
+});
