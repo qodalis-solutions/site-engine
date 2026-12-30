@@ -1,0 +1,34 @@
+{
+  "name": "Call to action: ticket",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "section-31",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "cta-30",
+          "type": "cta",
+          "settings": {
+            "variant": "split",
+            "title": "Gift a whole table",
+            "text": "Four mugs, four bowls, a candle and a tea towel in one box, tied with twine. Ask for a gift set and we will price it for you.",
+            "primaryLabel": "Ask for a gift set",
+            "primaryLink": {
+              "type": "page",
+              "pageId": "contact"
+            },
+            "secondaryLabel": "",
+            "style": "card"
+          },
+          "variant": "ticket"
+        }
+      ]
+    }
+  ]
+}

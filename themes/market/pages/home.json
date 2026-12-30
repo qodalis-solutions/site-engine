@@ -1,0 +1,610 @@
+{
+  "name": "Home",
+  "description": "A shop window: promo hero, promises, featured products, categories, a made-to-order call to action, customer words and numbers.",
+  "slug": "/",
+  "seo": {
+    "title": "Tilde Goods: handmade homeware",
+    "description": "Ceramics, wool throws and candles from a two-person studio. Browse the shop window and ask about anything."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-77",
+        "type": "hero",
+        "settings": {
+          "variant": "image-right",
+          "eyebrow": "Handmade homeware · Kettlebrook",
+          "title": "Small-batch things for a lived-in home",
+          "text": "Tilde Goods is a two-person studio making ceramics, wool throws and candles by hand. Everything on these pages is in the workshop right now. Ask us about any of it.",
+          "image": "assets/hero-shelf.svg",
+          "primaryLabel": "Shop the collection",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "shop"
+          },
+          "secondaryLabel": "Meet the makers",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "about"
+          }
+        },
+        "variant": "window"
+      },
+      {
+        "id": "section-79",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "features-78",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "sparkle",
+                  "title": "Made by two pairs of hands",
+                  "text": "Every piece is thrown, woven or poured in our own studio."
+                },
+                {
+                  "icon": "gift",
+                  "title": "Wrapped with care",
+                  "text": "Recycled card, paper twine, a handwritten note on request."
+                },
+                {
+                  "icon": "leaf",
+                  "title": "Kind to the planet",
+                  "text": "Local clay, lambswool and soy wax. No plastic in the box."
+                }
+              ]
+            },
+            "variant": "strip"
+          }
+        ]
+      },
+      {
+        "id": "section-87",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "heading-80",
+            "type": "heading",
+            "settings": {
+              "text": "Fresh from the workshop",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "buttons-81",
+            "type": "buttons",
+            "settings": {
+              "align": "left",
+              "items": [
+                {
+                  "label": "All",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  },
+                  "style": "secondary"
+                },
+                {
+                  "label": "Ceramics",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  },
+                  "style": "secondary"
+                },
+                {
+                  "label": "Textiles",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  },
+                  "style": "secondary"
+                },
+                {
+                  "label": "Candles",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  },
+                  "style": "secondary"
+                }
+              ]
+            },
+            "variant": "chips"
+          },
+          {
+            "id": "grid-86",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "marketproduc-82",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/mug-clay.svg",
+                  "tint": "peach",
+                  "name": "Hand-thrown mug",
+                  "note": "Stoneware, 320 ml, glazed inside and out.",
+                  "price": "€28",
+                  "linkLabel": "See the mug",
+                  "link": {
+                    "type": "page",
+                    "pageId": "product"
+                  },
+                  "badge": "New",
+                  "variants": [
+                    {
+                      "name": "Tomato",
+                      "tone": "tomato"
+                    },
+                    {
+                      "name": "Clay",
+                      "tone": "clay"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-83",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/bowl-sage.svg",
+                  "tint": "sage",
+                  "name": "Speckle bowl",
+                  "note": "Deep enough for soup, pretty enough for lemons.",
+                  "price": "€42",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "oldPrice": "€48",
+                  "badge": "Low stock",
+                  "variants": [
+                    {
+                      "name": "Teal",
+                      "tone": "teal"
+                    },
+                    {
+                      "name": "Sage",
+                      "tone": "sage"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-84",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/throw-stripe.svg",
+                  "tint": "butter",
+                  "name": "Striped wool throw",
+                  "note": "Lambswool from a mill two valleys away. Woven in five weeks.",
+                  "price": "€96",
+                  "linkLabel": "Buy in the web shop",
+                  "link": {
+                    "type": "url",
+                    "url": "https://shop.tildegoods.example/striped-throw"
+                  },
+                  "badge": "Made to order",
+                  "variants": [
+                    {
+                      "name": "Sun and tomato",
+                      "tone": "sun"
+                    },
+                    {
+                      "name": "Navy",
+                      "tone": "navy"
+                    },
+                    {
+                      "name": "Teal",
+                      "tone": "teal"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-85",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/candle-amber.svg",
+                  "tint": "blush",
+                  "name": "Small-batch candle",
+                  "note": "Soy wax in a re-usable glass jar. Burns for about 40 hours.",
+                  "price": "€22",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "variants": [
+                    {
+                      "name": "Fig and cedar",
+                      "tone": "clay"
+                    },
+                    {
+                      "name": "Orange peel",
+                      "tone": "sun"
+                    },
+                    {
+                      "name": "Plain linen",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-94",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "heading-88",
+            "type": "heading",
+            "settings": {
+              "text": "And for the table",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "grid-93",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "marketproduc-89",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/plates-set.svg",
+                  "tint": "lilac",
+                  "name": "Dinner plates, set of 3",
+                  "note": "Stoneware, 26 cm, stackable. Oven and dishwasher safe.",
+                  "price": "€64",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "badge": "Made to order",
+                  "variants": [
+                    {
+                      "name": "Tomato",
+                      "tone": "tomato"
+                    },
+                    {
+                      "name": "Teal",
+                      "tone": "teal"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-90",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/vase-bud.svg",
+                  "tint": "sky",
+                  "name": "Cobalt bud vase",
+                  "note": "One stem, three stems, or a handful of dried grass.",
+                  "price": "€36",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "variants": [
+                    {
+                      "name": "Cobalt",
+                      "tone": "navy"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-91",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/towels-hung.svg",
+                  "tint": "sage",
+                  "name": "Linen tea towels, pair",
+                  "note": "Washed linen that gets softer every time.",
+                  "price": "€24",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "badge": "New",
+                  "variants": [
+                    {
+                      "name": "Sun",
+                      "tone": "sun"
+                    },
+                    {
+                      "name": "Navy",
+                      "tone": "navy"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-92",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/cushion-block.svg",
+                  "tint": "peach",
+                  "name": "Block-print cushion",
+                  "note": "Cotton cover printed by hand, feather inner included.",
+                  "price": "€54",
+                  "linkLabel": "Buy in the web shop",
+                  "link": {
+                    "type": "url",
+                    "url": "https://shop.tildegoods.example/block-print-cushion"
+                  },
+                  "variants": [
+                    {
+                      "name": "Teal",
+                      "tone": "teal"
+                    },
+                    {
+                      "name": "Tomato",
+                      "tone": "tomato"
+                    },
+                    {
+                      "name": "Sun",
+                      "tone": "sun"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-96",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "cards-95",
+            "type": "cards",
+            "settings": {
+              "variant": "grid",
+              "title": "Shop by room and by hand",
+              "text": "Four little corners of the workshop. Pick one and wander.",
+              "columns": "4",
+              "style": "plain",
+              "items": [
+                {
+                  "title": "Ceramics",
+                  "text": "Mugs, bowls, plates and vases, thrown and glazed in the studio.",
+                  "image": "assets/mug-clay.svg",
+                  "linkLabel": "Shop ceramics",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  }
+                },
+                {
+                  "title": "Textiles",
+                  "text": "Wool throws, block-print cushions and linen tea towels.",
+                  "image": "assets/throw-stripe.svg",
+                  "linkLabel": "Shop textiles",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  }
+                },
+                {
+                  "title": "Candles",
+                  "text": "Soy wax poured by hand in jars you can keep and refill.",
+                  "image": "assets/candle-amber.svg",
+                  "linkLabel": "Shop candles",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  }
+                },
+                {
+                  "title": "Gifts",
+                  "text": "Pairs, sets and small things that wrap well. We will tie the twine.",
+                  "image": "assets/parcel-twine.svg",
+                  "linkLabel": "Shop gifts",
+                  "link": {
+                    "type": "page",
+                    "pageId": "shop"
+                  }
+                }
+              ]
+            },
+            "variant": "tile"
+          }
+        ]
+      },
+      {
+        "id": "cta-97",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Not sure what to pick?",
+          "text": "Tell us the room, the colours and the budget. We will send three ideas, no pressure.",
+          "primaryLabel": "Ask the studio",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Delivery and stockists",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "delivery"
+          },
+          "style": "band"
+        },
+        "variant": "band"
+      },
+      {
+        "id": "section-99",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "testimonials-98",
+            "type": "testimonials",
+            "settings": {
+              "variant": "cards",
+              "title": "What customers say",
+              "columns": "3",
+              "items": [
+                {
+                  "quote": "The mug arrived wrapped like a present. It has been through the dishwasher forty times and still looks new.",
+                  "name": "Marta Ilves",
+                  "role": "Bought the Tomato mug"
+                },
+                {
+                  "quote": "I asked about a throw in my kitchen colours and had photographs from the loom within a week. Worth the wait.",
+                  "name": "Oskar Venn",
+                  "role": "Ordered a made-to-order throw"
+                },
+                {
+                  "quote": "Gave the candle to my sister and was told off for not buying her three. The jar is now her pen pot.",
+                  "name": "Priya Doran",
+                  "role": "Gift buyer"
+                }
+              ]
+            },
+            "variant": "bubbles"
+          }
+        ]
+      },
+      {
+        "id": "section-101",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-100",
+            "type": "stats",
+            "settings": {
+              "variant": "cards",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "2,300+",
+                  "label": "Mugs thrown since 2019"
+                },
+                {
+                  "value": "14",
+                  "label": "Shops that stock us"
+                },
+                {
+                  "value": "5 wks",
+                  "label": "Average for a made-to-order piece"
+                },
+                {
+                  "value": "4.9/5",
+                  "label": "Average rating from buyers"
+                }
+              ]
+            },
+            "variant": "pills"
+          }
+        ]
+      },
+      {
+        "id": "section-103",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-102",
+            "type": "cta",
+            "settings": {
+              "variant": "split",
+              "title": "Gift a whole table",
+              "text": "Four mugs, four bowls, a candle and a tea towel in one box, tied with twine. Ask for a gift set and we will price it for you.",
+              "primaryLabel": "Ask for a gift set",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "",
+              "style": "card"
+            },
+            "variant": "ticket"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Hero: shelf banner",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-12",
+      "type": "hero",
+      "settings": {
+        "variant": "image-behind",
+        "eyebrow": "Autumn shelf",
+        "title": "The shelf is full of mugs, bowls and candles",
+        "text": "A new batch comes out of the kiln every second Thursday. This autumn: deep-glazed mugs, speckle bowls and a candle that smells of fig wood.",
+        "image": "assets/hero-shelf.svg",
+        "primaryLabel": "Browse the autumn shelf",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "shop"
+        },
+        "secondaryLabel": "Delivery and stockists",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "delivery"
+        }
+      },
+      "variant": "shelf"
+    }
+  ]
+}

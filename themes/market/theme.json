@@ -1,0 +1,598 @@
+{
+  "api": 1,
+  "id": "market",
+  "name": "Market",
+  "version": "3.1.1",
+  "author": "Qodalis Solutions",
+  "description": "A bright, tidy shop window for makers and small brands: product grids on tinted tiles, price tags, badges, category chips, a promo bar and pill buttons. No cart and no checkout: products link to \"Ask about this\" or an outside shop. Fonts: Outfit (headings) and DM Sans (text), SIL Open Font License 1.1 (texts in licenses/), self-hosted from @fontsource-variable.",
+  "license": "MIT",
+  "engine": "^3.1.0",
+  "tokens": {
+    "colors": {
+      "background": "#fffdf8",
+      "surface": "#fbf0e2",
+      "text": "#201a17",
+      "muted": "#62564d",
+      "primary": "#cb2d19",
+      "primaryText": "#ffffff",
+      "border": "#eadccb"
+    },
+    "darkMode": "auto",
+    "darkColors": {
+      "background": "#171210",
+      "surface": "#221a17",
+      "text": "#f8efe6",
+      "muted": "#c2b4a8",
+      "primary": "#ff8168",
+      "primaryText": "#1b0904",
+      "border": "#3a2d27"
+    },
+    "fontBody": "humanist",
+    "fontHeading": "geometric",
+    "scale": "regular",
+    "radius": 18,
+    "containerWidth": 1200,
+    "buttonStyle": "solid",
+    "buttons": "pill",
+    "shadow": "sm",
+    "density": "normal",
+    "headingWeight": 600,
+    "palette": [
+      {
+        "id": "sun",
+        "name": "Sun",
+        "light": "#ffc933",
+        "dark": "#ffc933"
+      },
+      {
+        "id": "peach",
+        "name": "Peach",
+        "light": "#fde3d6",
+        "dark": "#3a241c"
+      },
+      {
+        "id": "butter",
+        "name": "Butter",
+        "light": "#fff0bf",
+        "dark": "#3a3216"
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "light": "#dbe9dc",
+        "dark": "#1f3025"
+      },
+      {
+        "id": "sky",
+        "name": "Sky",
+        "light": "#d9e8f2",
+        "dark": "#1c2c38"
+      },
+      {
+        "id": "lilac",
+        "name": "Lilac",
+        "light": "#e6dcf5",
+        "dark": "#2c2440"
+      },
+      {
+        "id": "blush",
+        "name": "Blush",
+        "light": "#f9dcdf",
+        "dark": "#3a2227"
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "light": "#2a1f1a",
+        "dark": "#f8efe6"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "tokens": {}
+    },
+    {
+      "id": "teal",
+      "name": "Teal",
+      "tokens": {
+        "colors": {
+          "background": "#fbfdfa",
+          "surface": "#e8f3ef",
+          "text": "#14201e",
+          "muted": "#4b5f5b",
+          "primary": "#0a7068",
+          "primaryText": "#ffffff",
+          "border": "#d3e4df"
+        },
+        "darkColors": {
+          "background": "#0f1615",
+          "surface": "#172321",
+          "text": "#e9f5f2",
+          "muted": "#a9c1bc",
+          "primary": "#4fd1c1",
+          "primaryText": "#04201c",
+          "border": "#26403b"
+        }
+      }
+    },
+    {
+      "id": "violet",
+      "name": "Violet",
+      "tokens": {
+        "colors": {
+          "background": "#fdfcff",
+          "surface": "#f0eafb",
+          "text": "#1c1726",
+          "muted": "#5a5169",
+          "primary": "#6538cc",
+          "primaryText": "#ffffff",
+          "border": "#ddd3f1"
+        },
+        "darkColors": {
+          "background": "#14111b",
+          "surface": "#1e1928",
+          "text": "#f1ecfa",
+          "muted": "#b9afcc",
+          "primary": "#b79cff",
+          "primaryText": "#150a2e",
+          "border": "#352b49"
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Outfit",
+      "file": "fonts/outfit.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    },
+    {
+      "family": "DM Sans",
+      "file": "fonts/dm-sans.woff2",
+      "weight": "100 900",
+      "style": "normal"
+    }
+  ],
+  "css": [
+    "css/market.css"
+  ],
+  "js": [
+    "js/market.js"
+  ],
+  "blockStyles": {
+    "hero": [
+      {
+        "id": "window",
+        "name": "Shop window",
+        "className": "mk-hero-window"
+      },
+      {
+        "id": "band",
+        "name": "Bold band",
+        "className": "mk-hero-band"
+      },
+      {
+        "id": "shelf",
+        "name": "Shelf banner",
+        "className": "mk-hero-shelf"
+      }
+    ],
+    "features": [
+      {
+        "id": "strip",
+        "name": "Promise strip",
+        "className": "mk-features-strip"
+      },
+      {
+        "id": "tiles",
+        "name": "Tinted tiles",
+        "className": "mk-features-tiles"
+      },
+      {
+        "id": "outlined",
+        "name": "Dashed boxes",
+        "className": "mk-features-outlined"
+      }
+    ],
+    "cards": [
+      {
+        "id": "tile",
+        "name": "Tinted tiles",
+        "className": "mk-cards-tile"
+      },
+      {
+        "id": "outlined",
+        "name": "Outlined",
+        "className": "mk-cards-outlined"
+      },
+      {
+        "id": "label",
+        "name": "Picture and label",
+        "className": "mk-cards-label"
+      }
+    ],
+    "pricing": [
+      {
+        "id": "tags",
+        "name": "Price tags",
+        "className": "mk-pricing-tags"
+      },
+      {
+        "id": "rows",
+        "name": "Dashed rows",
+        "className": "mk-pricing-rows"
+      }
+    ],
+    "stats": [
+      {
+        "id": "pills",
+        "name": "Tinted pills",
+        "className": "mk-stats-pills"
+      },
+      {
+        "id": "strip",
+        "name": "Dashed strip",
+        "className": "mk-stats-strip"
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "bubbles",
+        "name": "Speech bubbles",
+        "className": "mk-quotes-bubbles"
+      },
+      {
+        "id": "pull",
+        "name": "Marker pull quote",
+        "className": "mk-quotes-pull"
+      }
+    ],
+    "quote": [
+      {
+        "id": "marker",
+        "name": "Marker quote",
+        "className": "mk-quote-marker"
+      }
+    ],
+    "cta": [
+      {
+        "id": "band",
+        "name": "Colour band",
+        "className": "mk-cta-band"
+      },
+      {
+        "id": "ticket",
+        "name": "Ticket",
+        "className": "mk-cta-ticket"
+      }
+    ],
+    "logos": [
+      {
+        "id": "chips",
+        "name": "Pill chips",
+        "className": "mk-logos-chips"
+      }
+    ],
+    "gallery": [
+      {
+        "id": "tiles",
+        "name": "Rounded tiles",
+        "className": "mk-gallery-tiles"
+      },
+      {
+        "id": "mosaic",
+        "name": "Mosaic with a lead",
+        "className": "mk-gallery-mosaic"
+      }
+    ],
+    "faq": [
+      {
+        "id": "cards",
+        "name": "Soft cards",
+        "className": "mk-faq-cards"
+      },
+      {
+        "id": "plain",
+        "name": "Dashed lines",
+        "className": "mk-faq-plain"
+      }
+    ],
+    "table": [
+      {
+        "id": "plain",
+        "name": "Dashed rows",
+        "className": "mk-table-plain"
+      },
+      {
+        "id": "price",
+        "name": "Price column",
+        "className": "mk-table-price"
+      }
+    ],
+    "form": [
+      {
+        "id": "card",
+        "name": "Soft card",
+        "className": "mk-form-card"
+      }
+    ],
+    "banner": [
+      {
+        "id": "promo",
+        "name": "Promo bar",
+        "className": "mk-promo"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "chips",
+        "name": "Category chips",
+        "className": "mk-chips"
+      },
+      {
+        "id": "nav",
+        "name": "Header button",
+        "className": "mk-nav-cta"
+      }
+    ],
+    "container": [
+      {
+        "id": "stack",
+        "name": "Stacked header",
+        "className": "mk-header-stack"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "market:product",
+      "name": "Product card",
+      "category": "Market",
+      "icon": "tag",
+      "description": "A product with a picture on a tinted tile, name, price tag, an old price, a badge, colour swatches with names and a link such as \"Ask about this\".",
+      "template": "blocks/product.html",
+      "fields": [
+        {
+          "name": "image",
+          "label": "Picture",
+          "type": "media"
+        },
+        {
+          "name": "tint",
+          "label": "Tile tint behind the picture",
+          "type": "select",
+          "default": "peach",
+          "options": [
+            {
+              "value": "peach",
+              "label": "Peach"
+            },
+            {
+              "value": "butter",
+              "label": "Butter"
+            },
+            {
+              "value": "sage",
+              "label": "Sage"
+            },
+            {
+              "value": "sky",
+              "label": "Sky"
+            },
+            {
+              "value": "lilac",
+              "label": "Lilac"
+            },
+            {
+              "value": "blush",
+              "label": "Blush"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true,
+          "maxLength": 90
+        },
+        {
+          "name": "note",
+          "label": "Short description",
+          "type": "string",
+          "maxLength": 160
+        },
+        {
+          "name": "price",
+          "label": "Price (as shown)",
+          "type": "string",
+          "maxLength": 20
+        },
+        {
+          "name": "oldPrice",
+          "label": "Old price (struck through)",
+          "type": "string",
+          "maxLength": 20
+        },
+        {
+          "name": "badge",
+          "label": "Badge (for example New, Low stock, Made to order)",
+          "type": "string",
+          "maxLength": 24
+        },
+        {
+          "name": "variants",
+          "label": "Colours or variants",
+          "type": "list",
+          "maxItems": 8,
+          "itemLabel": "name",
+          "itemFields": [
+            {
+              "name": "name",
+              "label": "Name shown next to the swatch",
+              "type": "string",
+              "required": true,
+              "maxLength": 40
+            },
+            {
+              "name": "tone",
+              "label": "Swatch colour",
+              "type": "select",
+              "default": "clay",
+              "options": [
+                {
+                  "value": "tomato",
+                  "label": "Tomato red"
+                },
+                {
+                  "value": "clay",
+                  "label": "Clay"
+                },
+                {
+                  "value": "sun",
+                  "label": "Sun yellow"
+                },
+                {
+                  "value": "sage",
+                  "label": "Sage green"
+                },
+                {
+                  "value": "teal",
+                  "label": "Teal"
+                },
+                {
+                  "value": "navy",
+                  "label": "Navy"
+                },
+                {
+                  "value": "cream",
+                  "label": "Cream"
+                },
+                {
+                  "value": "blush",
+                  "label": "Blush pink"
+                },
+                {
+                  "value": "lilac",
+                  "label": "Lilac"
+                },
+                {
+                  "value": "ink",
+                  "label": "Ink black"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "link",
+          "label": "Link (a page, a contact page or an external shop)",
+          "type": "link"
+        },
+        {
+          "name": "linkLabel",
+          "label": "Link text",
+          "type": "string",
+          "maxLength": 40,
+          "default": "Ask about this"
+        }
+      ]
+    },
+    {
+      "type": "market:pricelist",
+      "name": "Price list",
+      "category": "Market",
+      "icon": "tag",
+      "description": "A price list in groups: a row with a group title starts a group, the rows after it hold an item, an optional detail and a price, joined by a dotted leader.",
+      "template": "blocks/pricelist.html",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "type": "string",
+          "maxLength": 90
+        },
+        {
+          "name": "note",
+          "label": "Note",
+          "type": "string",
+          "maxLength": 240
+        },
+        {
+          "name": "rows",
+          "label": "Rows (a row with a group title starts a new group)",
+          "type": "list",
+          "maxItems": 40,
+          "itemLabel": "item",
+          "itemFields": [
+            {
+              "name": "group",
+              "label": "Group title (leave the rest of the row empty)",
+              "type": "string",
+              "maxLength": 60
+            },
+            {
+              "name": "item",
+              "label": "Item",
+              "type": "string",
+              "maxLength": 80
+            },
+            {
+              "name": "detail",
+              "label": "Detail",
+              "type": "string",
+              "maxLength": 120
+            },
+            {
+              "name": "price",
+              "label": "Price (as shown)",
+              "type": "string",
+              "maxLength": 24
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    "header-classic",
+    "header-stacked",
+    "footer-columns",
+    "footer-mini"
+  ],
+  "pages": [
+    "home",
+    "shop",
+    "product",
+    "about",
+    "delivery",
+    "contact"
+  ],
+  "sections": [
+    "hero-window",
+    "hero-band",
+    "hero-shelf",
+    "category-tiles",
+    "featured-products",
+    "promises",
+    "testimonials",
+    "stats",
+    "cta-band",
+    "cta-ticket",
+    "faq",
+    "stockists",
+    "delivery",
+    "gallery",
+    "contact",
+    "price-list"
+  ],
+  "defaults": {
+    "header": "header-classic",
+    "footer": "footer-columns",
+    "home": "home"
+  }
+}

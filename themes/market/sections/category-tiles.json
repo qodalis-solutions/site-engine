@@ -1,0 +1,71 @@
+{
+  "name": "Categories: tinted tiles",
+  "category": "Cards",
+  "blocks": [
+    {
+      "id": "section-14",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "cards-13",
+          "type": "cards",
+          "settings": {
+            "variant": "grid",
+            "title": "Shop by room and by hand",
+            "text": "Four little corners of the workshop. Pick one and wander.",
+            "columns": "4",
+            "style": "plain",
+            "items": [
+              {
+                "title": "Ceramics",
+                "text": "Mugs, bowls, plates and vases, thrown and glazed in the studio.",
+                "image": "assets/mug-clay.svg",
+                "linkLabel": "Shop ceramics",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                }
+              },
+              {
+                "title": "Textiles",
+                "text": "Wool throws, block-print cushions and linen tea towels.",
+                "image": "assets/throw-stripe.svg",
+                "linkLabel": "Shop textiles",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                }
+              },
+              {
+                "title": "Candles",
+                "text": "Soy wax poured by hand in jars you can keep and refill.",
+                "image": "assets/candle-amber.svg",
+                "linkLabel": "Shop candles",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                }
+              },
+              {
+                "title": "Gifts",
+                "text": "Pairs, sets and small things that wrap well. We will tie the twine.",
+                "image": "assets/parcel-twine.svg",
+                "linkLabel": "Shop gifts",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                }
+              }
+            ]
+          },
+          "variant": "tile"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "footer",
+  "name": "Compact footer",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "container-76",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "start",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "logo-73",
+            "type": "logo",
+            "settings": {
+              "image": "assets/mark-tilde.svg",
+              "text": "Tilde Goods",
+              "size": "medium"
+            }
+          },
+          {
+            "id": "menu-74",
+            "type": "menu",
+            "settings": {
+              "menu": "footer",
+              "layout": "inline",
+              "align": "center"
+            }
+          },
+          {
+            "id": "richText-75",
+            "type": "richText",
+            "settings": {
+              "body": "© 2026 Tilde Goods, 7 Alder Row, Kettlebrook. Handmade, in small batches.",
+              "align": "center",
+              "width": "normal"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

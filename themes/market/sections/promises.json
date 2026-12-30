@@ -1,0 +1,44 @@
+{
+  "name": "Promises: strip",
+  "category": "Features",
+  "blocks": [
+    {
+      "id": "section-24",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "small"
+      },
+      "children": [
+        {
+          "id": "features-23",
+          "type": "features",
+          "settings": {
+            "variant": "grid",
+            "title": "",
+            "columns": "3",
+            "items": [
+              {
+                "icon": "sparkle",
+                "title": "Made by two pairs of hands",
+                "text": "Every piece is thrown, woven or poured in our own studio."
+              },
+              {
+                "icon": "gift",
+                "title": "Wrapped with care",
+                "text": "Recycled card, paper twine, a handwritten note on request."
+              },
+              {
+                "icon": "leaf",
+                "title": "Kind to the planet",
+                "text": "Local clay, lambswool and soy wax. No plastic in the box."
+              }
+            ]
+          },
+          "variant": "strip"
+        }
+      ]
+    }
+  ]
+}

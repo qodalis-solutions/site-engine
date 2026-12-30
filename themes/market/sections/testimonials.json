@@ -1,0 +1,44 @@
+{
+  "name": "Testimonials: speech bubbles",
+  "category": "Testimonials",
+  "blocks": [
+    {
+      "id": "section-26",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "testimonials-25",
+          "type": "testimonials",
+          "settings": {
+            "variant": "cards",
+            "title": "What customers say",
+            "columns": "3",
+            "items": [
+              {
+                "quote": "The mug arrived wrapped like a present. It has been through the dishwasher forty times and still looks new.",
+                "name": "Marta Ilves",
+                "role": "Bought the Tomato mug"
+              },
+              {
+                "quote": "I asked about a throw in my kitchen colours and had photographs from the loom within a week. Worth the wait.",
+                "name": "Oskar Venn",
+                "role": "Ordered a made-to-order throw"
+              },
+              {
+                "quote": "Gave the candle to my sister and was told off for not buying her three. The jar is now her pen pot.",
+                "name": "Priya Doran",
+                "role": "Gift buyer"
+              }
+            ]
+          },
+          "variant": "bubbles"
+        }
+      ]
+    }
+  ]
+}

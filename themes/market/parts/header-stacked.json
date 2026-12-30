@@ -1,0 +1,54 @@
+{
+  "kind": "header",
+  "name": "Stacked header with centred menu",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "banner-55",
+        "type": "banner",
+        "settings": {
+          "tone": "info",
+          "text": "Free delivery over €80 · New autumn shelf is in the workshop.",
+          "linkLabel": "See what is new",
+          "link": {
+            "type": "page",
+            "pageId": "shop"
+          }
+        },
+        "variant": "promo"
+      },
+      {
+        "id": "container-58",
+        "type": "container",
+        "settings": {
+          "direction": "column",
+          "align": "center",
+          "justify": "start",
+          "wrap": false
+        },
+        "children": [
+          {
+            "id": "logo-56",
+            "type": "logo",
+            "settings": {
+              "image": "assets/mark-tilde.svg",
+              "text": "Tilde Goods",
+              "size": "large"
+            }
+          },
+          {
+            "id": "menu-57",
+            "type": "menu",
+            "settings": {
+              "menu": "header",
+              "layout": "bar",
+              "align": "center"
+            }
+          }
+        ],
+        "variant": "stack"
+      }
+    ]
+  }
+}

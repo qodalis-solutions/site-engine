@@ -1,0 +1,203 @@
+{
+  "name": "Products: featured row",
+  "category": "Products",
+  "blocks": [
+    {
+      "id": "section-22",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "heading-15",
+          "type": "heading",
+          "settings": {
+            "text": "Fresh from the workshop",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "buttons-16",
+          "type": "buttons",
+          "settings": {
+            "align": "left",
+            "items": [
+              {
+                "label": "All",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                },
+                "style": "secondary"
+              },
+              {
+                "label": "Ceramics",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                },
+                "style": "secondary"
+              },
+              {
+                "label": "Textiles",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                },
+                "style": "secondary"
+              },
+              {
+                "label": "Candles",
+                "link": {
+                  "type": "page",
+                  "pageId": "shop"
+                },
+                "style": "secondary"
+              }
+            ]
+          },
+          "variant": "chips"
+        },
+        {
+          "id": "grid-21",
+          "type": "grid",
+          "settings": {
+            "columns": "4",
+            "columnsTablet": "2",
+            "columnsMobile": "1"
+          },
+          "children": [
+            {
+              "id": "marketproduc-17",
+              "type": "market:product",
+              "settings": {
+                "image": "assets/mug-clay.svg",
+                "tint": "peach",
+                "name": "Hand-thrown mug",
+                "note": "Stoneware, 320 ml, glazed inside and out.",
+                "price": "€28",
+                "linkLabel": "See the mug",
+                "link": {
+                  "type": "page",
+                  "pageId": "product"
+                },
+                "badge": "New",
+                "variants": [
+                  {
+                    "name": "Tomato",
+                    "tone": "tomato"
+                  },
+                  {
+                    "name": "Clay",
+                    "tone": "clay"
+                  },
+                  {
+                    "name": "Cream",
+                    "tone": "cream"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "marketproduc-18",
+              "type": "market:product",
+              "settings": {
+                "image": "assets/bowl-sage.svg",
+                "tint": "sage",
+                "name": "Speckle bowl",
+                "note": "Deep enough for soup, pretty enough for lemons.",
+                "price": "€42",
+                "linkLabel": "Ask about this",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "oldPrice": "€48",
+                "badge": "Low stock",
+                "variants": [
+                  {
+                    "name": "Teal",
+                    "tone": "teal"
+                  },
+                  {
+                    "name": "Sage",
+                    "tone": "sage"
+                  },
+                  {
+                    "name": "Cream",
+                    "tone": "cream"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "marketproduc-19",
+              "type": "market:product",
+              "settings": {
+                "image": "assets/throw-stripe.svg",
+                "tint": "butter",
+                "name": "Striped wool throw",
+                "note": "Lambswool from a mill two valleys away. Woven in five weeks.",
+                "price": "€96",
+                "linkLabel": "Buy in the web shop",
+                "link": {
+                  "type": "url",
+                  "url": "https://shop.tildegoods.example/striped-throw"
+                },
+                "badge": "Made to order",
+                "variants": [
+                  {
+                    "name": "Sun and tomato",
+                    "tone": "sun"
+                  },
+                  {
+                    "name": "Navy",
+                    "tone": "navy"
+                  },
+                  {
+                    "name": "Teal",
+                    "tone": "teal"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "marketproduc-20",
+              "type": "market:product",
+              "settings": {
+                "image": "assets/candle-amber.svg",
+                "tint": "blush",
+                "name": "Small-batch candle",
+                "note": "Soy wax in a re-usable glass jar. Burns for about 40 hours.",
+                "price": "€22",
+                "linkLabel": "Ask about this",
+                "link": {
+                  "type": "page",
+                  "pageId": "contact"
+                },
+                "variants": [
+                  {
+                    "name": "Fig and cedar",
+                    "tone": "clay"
+                  },
+                  {
+                    "name": "Orange peel",
+                    "tone": "sun"
+                  },
+                  {
+                    "name": "Plain linen",
+                    "tone": "cream"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

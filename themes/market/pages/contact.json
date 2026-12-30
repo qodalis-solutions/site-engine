@@ -1,0 +1,187 @@
+{
+  "name": "Contact",
+  "description": "An enquiry form, the studio address and a price list for refills and extras.",
+  "slug": "contact",
+  "seo": {
+    "title": "Contact: Tilde Goods",
+    "description": "Ask about a piece, a custom colour or a gift box. We reply the same working day."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-185",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Contact",
+          "title": "Ask about a piece, or just say hello",
+          "text": "Tell us what caught your eye and where it will live. We reply the same working day."
+        }
+      },
+      {
+        "id": "section-191",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-190",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "form-186",
+                "type": "form",
+                "settings": {
+                  "title": "Ask about a piece",
+                  "text": "Tell us what you are looking at and where it will live. We answer every message the same working day."
+                },
+                "variant": "card"
+              },
+              {
+                "id": "container-189",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-187",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Find the studio",
+                      "level": "3",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "iconList-188",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "pin",
+                          "text": "7 Alder Row, Kettlebrook",
+                          "description": "Open studio on Saturdays, 10:00 to 16:00"
+                        },
+                        {
+                          "icon": "mail",
+                          "text": "hello@tildegoods.example",
+                          "description": "We reply the same working day"
+                        },
+                        {
+                          "icon": "phone",
+                          "text": "+44 20 7946 0118",
+                          "description": "Tuesday to Friday, 10:00 to 16:00"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-193",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "marketpricel-192",
+            "type": "market:pricelist",
+            "settings": {
+              "title": "Refills and extras",
+              "note": "Small things to keep your Tilde pieces going. Ask for any of them with your next order.",
+              "rows": [
+                {
+                  "group": "Candles"
+                },
+                {
+                  "item": "Refill pour, small jar",
+                  "price": "€14",
+                  "detail": "Bring the jar, leave with a full one"
+                },
+                {
+                  "item": "Refill pour, large jar",
+                  "price": "€22",
+                  "detail": ""
+                },
+                {
+                  "item": "Spare wick trimmer",
+                  "price": "€9",
+                  "detail": "Brass, with a leather loop"
+                },
+                {
+                  "group": "Care"
+                },
+                {
+                  "item": "Linen wash, 500 ml",
+                  "price": "€8",
+                  "detail": "Unscented, for tea towels and throws"
+                },
+                {
+                  "item": "Glaze touch-up kit",
+                  "price": "€12",
+                  "detail": "For small chips on mugs and bowls"
+                },
+                {
+                  "item": "Gift wrap and note",
+                  "price": "€3",
+                  "detail": "Recycled card, paper twine"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-195",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-194",
+            "type": "cta",
+            "settings": {
+              "variant": "split",
+              "title": "Gift a whole table",
+              "text": "Four mugs, four bowls, a candle and a tea towel in one box, tied with twine. Ask for a gift set and we will price it for you.",
+              "primaryLabel": "Ask for a gift set",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "",
+              "style": "card"
+            },
+            "variant": "ticket"
+          }
+        ]
+      }
+    ]
+  }
+}

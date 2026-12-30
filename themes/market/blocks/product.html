@@ -1,0 +1,22 @@
+<article class="mk-product" data-tint="{{tint}}">
+    {{#if image}}
+    <div class="mk-product-pic">
+        <img src="{{media image}}" alt="{{media image "alt"}}" width="480" height="480" loading="lazy">
+        {{#if badge}}<span class="mk-badge" data-badge="{{badge}}">{{badge}}</span>{{/if}}
+    </div>
+    {{else}}
+    {{#if badge}}<span class="mk-badge" data-badge="{{badge}}">{{badge}}</span>{{/if}}
+    {{/if}}
+    <h3 class="mk-product-name">{{name}}</h3>
+    {{#if note}}<p class="mk-product-note">{{note}}</p>{{/if}}
+    {{#if price}}
+    <p class="mk-price-row"><span class="mk-price">{{price}}</span>{{#if oldPrice}}<s class="mk-old"><span class="qs-sr">Was </span>{{oldPrice}}</s>{{/if}}</p>
+    {{/if}}
+    {{#if variants}}
+    <ul class="mk-sw-list" aria-label="Available in">
+        {{#each variants}}<li class="mk-sw" data-tone="{{tone}}"><span class="mk-sw-dot" aria-hidden="true"></span><span class="mk-sw-name">{{name}}</span></li>
+        {{/each}}
+    </ul>
+    {{/if}}
+    {{#if link}}<p class="mk-product-link"><a href="{{link link}}">{{linkLabel}}</a></p>{{/if}}
+</article>

@@ -1,0 +1,44 @@
+{
+  "name": "Numbers: tinted pills",
+  "category": "Stats",
+  "blocks": [
+    {
+      "id": "section-28",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "medium"
+      },
+      "children": [
+        {
+          "id": "stats-27",
+          "type": "stats",
+          "settings": {
+            "variant": "cards",
+            "columns": "4",
+            "items": [
+              {
+                "value": "2,300+",
+                "label": "Mugs thrown since 2019"
+              },
+              {
+                "value": "14",
+                "label": "Shops that stock us"
+              },
+              {
+                "value": "5 wks",
+                "label": "Average for a made-to-order piece"
+              },
+              {
+                "value": "4.9/5",
+                "label": "Average rating from buyers"
+              }
+            ]
+          },
+          "variant": "pills"
+        }
+      ]
+    }
+  ]
+}

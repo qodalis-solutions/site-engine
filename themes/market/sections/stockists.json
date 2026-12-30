@@ -1,0 +1,37 @@
+{
+  "name": "Stockists: table",
+  "category": "Table",
+  "blocks": [
+    {
+      "id": "section-36",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "heading-34",
+          "type": "heading",
+          "settings": {
+            "text": "Stockists near you",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "table-35",
+          "type": "table",
+          "settings": {
+            "caption": "Where to find Tilde Goods in a shop, and what they carry",
+            "striped": false,
+            "stickyHeader": false,
+            "body": "| Shop | Town | What they carry |\n| --- | --- | --- |\n| Fig & Fennel | Kettlebrook | Ceramics, candles |\n| The Looking Room | Aldermere | Throws, cushions, tea towels |\n| Marrow & Co. | Tern Quay | Everything, plus gift sets |\n| Hearth Row | Westholm | Candles, vases |\n| Little Kiln Gallery | Ostby | Ceramics |"
+          },
+          "variant": "plain"
+        }
+      ]
+    }
+  ]
+}

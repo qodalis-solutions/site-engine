@@ -1,0 +1,28 @@
+{
+  "name": "Hero: shop window",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-10",
+      "type": "hero",
+      "settings": {
+        "variant": "image-right",
+        "eyebrow": "Handmade homeware · Kettlebrook",
+        "title": "Small-batch things for a lived-in home",
+        "text": "Tilde Goods is a two-person studio making ceramics, wool throws and candles by hand. Everything on these pages is in the workshop right now. Ask us about any of it.",
+        "image": "assets/hero-shelf.svg",
+        "primaryLabel": "Shop the collection",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "shop"
+        },
+        "secondaryLabel": "Meet the makers",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "about"
+        }
+      },
+      "variant": "window"
+    }
+  ]
+}

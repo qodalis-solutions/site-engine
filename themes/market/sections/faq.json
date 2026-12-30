@@ -1,0 +1,44 @@
+{
+  "name": "Questions: soft cards",
+  "category": "FAQ",
+  "blocks": [
+    {
+      "id": "section-33",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "faq-32",
+          "type": "faq",
+          "settings": {
+            "variant": "columns",
+            "title": "Questions we hear a lot",
+            "items": [
+              {
+                "question": "Can I buy from this site?",
+                "answer": "Not yet. This is our window, not a checkout. Use \"Ask about this\" and we will reply the same working day, or buy at one of our stockists or in our web shop."
+              },
+              {
+                "question": "How long does a made-to-order piece take?",
+                "answer": "Three to five weeks for throws and plates. We will send photographs of the finished piece before we pack it."
+              },
+              {
+                "question": "Can I choose my own colours?",
+                "answer": "For throws, cushions and plates, yes. Send us two or three colours you like and we will mix a sample."
+              },
+              {
+                "question": "Do you accept returns?",
+                "answer": "Within 14 days for anything that was not made to order. Made-to-order pieces are yours to keep, but we will always fix a flaw."
+              }
+            ]
+          },
+          "variant": "cards"
+        }
+      ]
+    }
+  ]
+}

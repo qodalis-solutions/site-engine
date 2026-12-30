@@ -1,0 +1,27 @@
+{
+  "name": "Call to action: colour band",
+  "category": "Call to action",
+  "blocks": [
+    {
+      "id": "cta-29",
+      "type": "cta",
+      "settings": {
+        "variant": "centered",
+        "title": "Not sure what to pick?",
+        "text": "Tell us the room, the colours and the budget. We will send three ideas, no pressure.",
+        "primaryLabel": "Ask the studio",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "Delivery and stockists",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "delivery"
+        },
+        "style": "band"
+      },
+      "variant": "band"
+    }
+  ]
+}

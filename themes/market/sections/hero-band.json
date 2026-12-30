@@ -1,0 +1,27 @@
+{
+  "name": "Hero: bold band",
+  "category": "Hero",
+  "blocks": [
+    {
+      "id": "hero-11",
+      "type": "hero",
+      "settings": {
+        "variant": "centered",
+        "eyebrow": "Made to order",
+        "title": "Pick a colour. We will make it for you.",
+        "text": "Most of our throws and plates are made after you ask, in the colours you choose. Allow three to five weeks, and we will send photographs before anything is packed.",
+        "primaryLabel": "Ask about a custom piece",
+        "primaryLink": {
+          "type": "page",
+          "pageId": "contact"
+        },
+        "secondaryLabel": "See what we make",
+        "secondaryLink": {
+          "type": "page",
+          "pageId": "shop"
+        }
+      },
+      "variant": "band"
+    }
+  ]
+}

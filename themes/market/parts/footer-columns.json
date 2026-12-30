@@ -1,0 +1,171 @@
+{
+  "kind": "footer",
+  "name": "Footer in four columns",
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "columns-72",
+        "type": "columns",
+        "settings": {
+          "count": "4",
+          "gap": "large",
+          "align": "top",
+          "stackOn": "tablet"
+        },
+        "children": [
+          {
+            "id": "container-61",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "logo-59",
+                "type": "logo",
+                "settings": {
+                  "image": "assets/mark-tilde.svg",
+                  "text": "Tilde Goods",
+                  "size": "medium"
+                }
+              },
+              {
+                "id": "richText-60",
+                "type": "richText",
+                "settings": {
+                  "body": "Handmade homeware from a two-person studio in Kettlebrook: ceramics, wool throws and candles, made in small batches.",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-64",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-62",
+                "type": "heading",
+                "settings": {
+                  "text": "Shop",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "menu-63",
+                "type": "menu",
+                "settings": {
+                  "menu": "footer",
+                  "layout": "vertical",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-67",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-65",
+                "type": "heading",
+                "settings": {
+                  "text": "Help",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "richText-66",
+                "type": "richText",
+                "settings": {
+                  "body": "[Delivery and stockists](/delivery)  \n[Made to order](/contact)  \n[Care notes](/product)  \n[Ask a question](/contact)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              }
+            ]
+          },
+          {
+            "id": "container-71",
+            "type": "container",
+            "settings": {
+              "direction": "column",
+              "align": "stretch",
+              "justify": "start",
+              "wrap": false
+            },
+            "children": [
+              {
+                "id": "heading-68",
+                "type": "heading",
+                "settings": {
+                  "text": "Visit",
+                  "level": "4",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "richText-69",
+                "type": "richText",
+                "settings": {
+                  "body": "7 Alder Row, Kettlebrook  \nOpen studio Saturdays, 10:00 to 16:00  \n[hello@tildegoods.example](mailto:hello@tildegoods.example)",
+                  "align": "left",
+                  "width": "normal"
+                }
+              },
+              {
+                "id": "social-70",
+                "type": "social",
+                "settings": {
+                  "align": "left",
+                  "items": [
+                    {
+                      "network": "instagram",
+                      "link": {
+                        "type": "url",
+                        "url": "https://instagram.com/tildegoods.example"
+                      }
+                    },
+                    {
+                      "network": "mastodon",
+                      "link": {
+                        "type": "url",
+                        "url": "https://mastodon.example/@tildegoods"
+                      }
+                    },
+                    {
+                      "network": "email",
+                      "link": {
+                        "type": "url",
+                        "url": "mailto:hello@tildegoods.example"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

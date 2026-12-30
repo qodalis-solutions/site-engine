@@ -1,0 +1,10 @@
+<div class="mk-pl">
+    {{#if title}}<h2 class="mk-pl-title">{{title}}</h2>{{/if}}
+    {{#if note}}<p class="mk-pl-note">{{note}}</p>{{/if}}
+    {{#if rows}}
+    <ul class="mk-pl-rows">
+        {{#each rows}}{{#if group}}<li class="mk-pl-head"><h3 class="mk-pl-group-title">{{group}}</h3></li>{{else}}<li class="mk-pl-row"><span class="mk-pl-item">{{item}}</span><span class="mk-pl-dots" aria-hidden="true"></span><span class="mk-pl-price">{{price}}</span>{{#if detail}}<span class="mk-pl-detail">{{detail}}</span>{{/if}}</li>{{/if}}
+        {{/each}}
+    </ul>
+    {{/if}}
+</div>

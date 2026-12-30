@@ -1,0 +1,37 @@
+{
+  "name": "Delivery: price column",
+  "category": "Table",
+  "blocks": [
+    {
+      "id": "section-39",
+      "type": "section",
+      "settings": {
+        "background": "surface",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "heading-37",
+          "type": "heading",
+          "settings": {
+            "text": "Delivery",
+            "level": "2",
+            "align": "left"
+          }
+        },
+        {
+          "id": "table-38",
+          "type": "table",
+          "settings": {
+            "caption": "Prices include packaging. Orders over €80 ship free within the country.",
+            "striped": false,
+            "stickyHeader": false,
+            "body": "| Where | How long | Cost |\n| --- | --- | --- |\n| Kettlebrook (our town) | Same or next day | €4 |\n| Rest of the country | 2 to 4 working days | €7 |\n| Neighbouring countries | 4 to 7 working days | €12 |\n| Elsewhere | 7 to 14 working days | From €19 |"
+          },
+          "variant": "price"
+        }
+      ]
+    }
+  ]
+}

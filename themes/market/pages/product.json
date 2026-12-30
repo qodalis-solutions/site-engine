@@ -1,0 +1,353 @@
+{
+  "name": "Product page",
+  "description": "Large picture, facts, price tag with swatches, care notes and related products.",
+  "slug": "product",
+  "seo": {
+    "title": "Hand-thrown mug: Tilde Goods",
+    "description": "A stoneware mug in tomato glaze, 320 ml, made in batches of twelve."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-131",
+        "type": "hero",
+        "settings": {
+          "variant": "minimal",
+          "eyebrow": "Ceramics · Mugs",
+          "title": "Hand-thrown mug, Tomato",
+          "text": "A deep-glazed mug that holds a proper cup of tea and looks good doing it."
+        }
+      },
+      {
+        "id": "section-133",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "none"
+        },
+        "children": [
+          {
+            "id": "breadcrumbs-132",
+            "type": "breadcrumbs",
+            "settings": {
+              "separator": "chevron",
+              "showHome": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-139",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "columns-138",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "top",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "image-134",
+                "type": "image",
+                "settings": {
+                  "image": "assets/mug-clay.svg",
+                  "caption": "Tomato glaze with a sun-yellow band, 9 cm tall.",
+                  "width": "wide",
+                  "rounded": true
+                }
+              },
+              {
+                "id": "container-137",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "marketproduc-135",
+                    "type": "market:product",
+                    "settings": {
+                      "tint": "peach",
+                      "name": "Hand-thrown mug",
+                      "note": "Stoneware, 320 ml. Made in batches of twelve, so no two are quite the same.",
+                      "price": "€28",
+                      "badge": "New",
+                      "variants": [
+                        {
+                          "name": "Tomato",
+                          "tone": "tomato"
+                        },
+                        {
+                          "name": "Clay",
+                          "tone": "clay"
+                        },
+                        {
+                          "name": "Cream",
+                          "tone": "cream"
+                        }
+                      ],
+                      "link": {
+                        "type": "page",
+                        "pageId": "contact"
+                      },
+                      "linkLabel": "Ask about this mug"
+                    }
+                  },
+                  {
+                    "id": "iconList-136",
+                    "type": "iconList",
+                    "settings": {
+                      "title": "Facts",
+                      "columns": "1",
+                      "items": [
+                        {
+                          "icon": "check",
+                          "text": "Stoneware, glazed inside and out",
+                          "description": "Fired twice, to 1,240 degrees"
+                        },
+                        {
+                          "icon": "clock",
+                          "text": "Ships in 2 to 3 working days",
+                          "description": "Made to order in other colours: 3 to 5 weeks"
+                        },
+                        {
+                          "icon": "gift",
+                          "text": "Gift wrap on request",
+                          "description": "€3, recycled card and twine"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-141",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "small"
+        },
+        "children": [
+          {
+            "id": "tabs-140",
+            "type": "tabs",
+            "settings": {
+              "title": "",
+              "text": "",
+              "variant": "pills",
+              "items": [
+                {
+                  "label": "Care notes",
+                  "body": "Dishwasher and microwave safe. Hand washing keeps the glaze glossy for longer.\n\nAvoid sudden changes of temperature: do not pour boiling water into a cold, refrigerated mug."
+                },
+                {
+                  "label": "Size",
+                  "body": "Height 9 cm, width 8 cm without the handle, holds 320 ml. It weighs 340 g."
+                },
+                {
+                  "label": "Made by",
+                  "body": "Thrown by Noor on the wheel in Kettlebrook, glazed by Jonas. Each mug is signed with a small tilde on the foot."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-148",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "heading-142",
+            "type": "heading",
+            "settings": {
+              "text": "You may also like",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "grid-147",
+            "type": "grid",
+            "settings": {
+              "columns": "4",
+              "columnsTablet": "2",
+              "columnsMobile": "1"
+            },
+            "children": [
+              {
+                "id": "marketproduc-143",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/bowl-sage.svg",
+                  "tint": "sage",
+                  "name": "Speckle bowl",
+                  "note": "Deep enough for soup, pretty enough for lemons.",
+                  "price": "€42",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "oldPrice": "€48",
+                  "badge": "Low stock",
+                  "variants": [
+                    {
+                      "name": "Teal",
+                      "tone": "teal"
+                    },
+                    {
+                      "name": "Sage",
+                      "tone": "sage"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-144",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/plates-set.svg",
+                  "tint": "lilac",
+                  "name": "Dinner plates, set of 3",
+                  "note": "Stoneware, 26 cm, stackable. Oven and dishwasher safe.",
+                  "price": "€64",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "badge": "Made to order",
+                  "variants": [
+                    {
+                      "name": "Tomato",
+                      "tone": "tomato"
+                    },
+                    {
+                      "name": "Teal",
+                      "tone": "teal"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-145",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/candle-amber.svg",
+                  "tint": "blush",
+                  "name": "Small-batch candle",
+                  "note": "Soy wax in a re-usable glass jar. Burns for about 40 hours.",
+                  "price": "€22",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "variants": [
+                    {
+                      "name": "Fig and cedar",
+                      "tone": "clay"
+                    },
+                    {
+                      "name": "Orange peel",
+                      "tone": "sun"
+                    },
+                    {
+                      "name": "Plain linen",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "marketproduc-146",
+                "type": "market:product",
+                "settings": {
+                  "image": "assets/towels-hung.svg",
+                  "tint": "sage",
+                  "name": "Linen tea towels, pair",
+                  "note": "Washed linen that gets softer every time.",
+                  "price": "€24",
+                  "linkLabel": "Ask about this",
+                  "link": {
+                    "type": "page",
+                    "pageId": "contact"
+                  },
+                  "badge": "New",
+                  "variants": [
+                    {
+                      "name": "Sun",
+                      "tone": "sun"
+                    },
+                    {
+                      "name": "Navy",
+                      "tone": "navy"
+                    },
+                    {
+                      "name": "Cream",
+                      "tone": "cream"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cta-149",
+        "type": "cta",
+        "settings": {
+          "variant": "centered",
+          "title": "Not sure what to pick?",
+          "text": "Tell us the room, the colours and the budget. We will send three ideas, no pressure.",
+          "primaryLabel": "Ask the studio",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "Delivery and stockists",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "delivery"
+          },
+          "style": "band"
+        },
+        "variant": "band"
+      }
+    ]
+  }
+}

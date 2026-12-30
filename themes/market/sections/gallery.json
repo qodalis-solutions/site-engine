@@ -1,0 +1,60 @@
+{
+  "name": "Gallery: mosaic",
+  "category": "Gallery",
+  "blocks": [
+    {
+      "id": "section-41",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "gallery-40",
+          "type": "gallery",
+          "settings": {
+            "variant": "grid",
+            "columns": "4",
+            "images": [
+              {
+                "image": "assets/mug-clay.svg",
+                "caption": "A tomato-red mug"
+              },
+              {
+                "image": "assets/bowl-sage.svg",
+                "caption": "A teal speckle bowl"
+              },
+              {
+                "image": "assets/throw-stripe.svg",
+                "caption": "Folded striped throws"
+              },
+              {
+                "image": "assets/candle-amber.svg",
+                "caption": "Two candles in jars"
+              },
+              {
+                "image": "assets/vase-bud.svg",
+                "caption": "A cobalt bud vase"
+              },
+              {
+                "image": "assets/plates-set.svg",
+                "caption": "Three stoneware plates"
+              },
+              {
+                "image": "assets/cushion-block.svg",
+                "caption": "A block-print cushion"
+              },
+              {
+                "image": "assets/towels-hung.svg",
+                "caption": "Linen tea towels"
+              }
+            ]
+          },
+          "variant": "mosaic"
+        }
+      ]
+    }
+  ]
+}

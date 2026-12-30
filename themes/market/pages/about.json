@@ -1,0 +1,303 @@
+{
+  "name": "About the makers",
+  "description": "The studio, how the two makers work, numbers, the making steps and a gallery.",
+  "slug": "about",
+  "seo": {
+    "title": "About Tilde Goods",
+    "description": "Meet Noor and Jonas, the two makers behind Tilde Goods in Kettlebrook."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "hero-150",
+        "type": "hero",
+        "settings": {
+          "variant": "centered",
+          "eyebrow": "Made to order",
+          "title": "Pick a colour. We will make it for you.",
+          "text": "Most of our throws and plates are made after you ask, in the colours you choose. Allow three to five weeks, and we will send photographs before anything is packed.",
+          "primaryLabel": "Ask about a custom piece",
+          "primaryLink": {
+            "type": "page",
+            "pageId": "contact"
+          },
+          "secondaryLabel": "See what we make",
+          "secondaryLink": {
+            "type": "page",
+            "pageId": "shop"
+          }
+        },
+        "variant": "band"
+      },
+      {
+        "id": "section-156",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "columns-155",
+            "type": "columns",
+            "settings": {
+              "count": "2",
+              "gap": "large",
+              "align": "center",
+              "stackOn": "tablet"
+            },
+            "children": [
+              {
+                "id": "image-151",
+                "type": "image",
+                "settings": {
+                  "image": "assets/studio-wheel.svg",
+                  "caption": "The studio on Alder Row: the wheel, the kiln shelf and the finished jugs.",
+                  "width": "wide",
+                  "rounded": true
+                }
+              },
+              {
+                "id": "container-154",
+                "type": "container",
+                "settings": {
+                  "direction": "column",
+                  "align": "stretch",
+                  "justify": "start",
+                  "wrap": false
+                },
+                "children": [
+                  {
+                    "id": "heading-152",
+                    "type": "heading",
+                    "settings": {
+                      "text": "Two makers, one table",
+                      "level": "2",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "id": "richText-153",
+                    "type": "richText",
+                    "settings": {
+                      "body": "Noor Haldane throws the ceramics. Jonas Brandt weaves, prints and pours. We met at an evening class in 2018, shared a kiln for a year and rented the studio on Alder Row in 2019.\n\nWe make in small batches, so a mug you love may sell out. When it does, we will tell you when the next one is coming.",
+                      "align": "left",
+                      "width": "normal"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "section-158",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "stats-157",
+            "type": "stats",
+            "settings": {
+              "variant": "cards",
+              "columns": "4",
+              "items": [
+                {
+                  "value": "2,300+",
+                  "label": "Mugs thrown since 2019"
+                },
+                {
+                  "value": "14",
+                  "label": "Shops that stock us"
+                },
+                {
+                  "value": "5 wks",
+                  "label": "Average for a made-to-order piece"
+                },
+                {
+                  "value": "4.9/5",
+                  "label": "Average rating from buyers"
+                }
+              ]
+            },
+            "variant": "pills"
+          }
+        ]
+      },
+      {
+        "id": "section-160",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "features-159",
+            "type": "features",
+            "settings": {
+              "variant": "grid",
+              "title": "How we work",
+              "columns": "3",
+              "items": [
+                {
+                  "icon": "leaf",
+                  "title": "Local materials first",
+                  "text": "Clay from a pit eleven miles away, lambswool from a mill two valleys over, soy wax from a farm co-operative."
+                },
+                {
+                  "icon": "clock",
+                  "title": "Slow on purpose",
+                  "text": "Pieces dry for days and kilns fire twice. We would rather be late than hurry a glaze."
+                },
+                {
+                  "icon": "heart",
+                  "title": "Made to be mended",
+                  "text": "Chips, loose threads, empty jars: bring them back and we will repair or refill them."
+                }
+              ]
+            },
+            "variant": "tiles"
+          }
+        ]
+      },
+      {
+        "id": "section-162",
+        "type": "section",
+        "settings": {
+          "background": "surface",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "steps-161",
+            "type": "steps",
+            "settings": {
+              "variant": "horizontal",
+              "title": "From clay to your shelf",
+              "numbered": true,
+              "items": [
+                {
+                  "title": "Throw",
+                  "text": "Noor shapes each piece on the wheel and lets it dry for three days."
+                },
+                {
+                  "title": "Fire",
+                  "text": "A first firing, then glaze, then a second firing at 1,240 degrees."
+                },
+                {
+                  "title": "Check",
+                  "text": "Every piece is tapped, rubbed and held to the light before it is signed."
+                },
+                {
+                  "title": "Pack",
+                  "text": "Wrapped in recycled card, tied with paper twine, sent the next day."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "section-166",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "large"
+        },
+        "children": [
+          {
+            "id": "heading-163",
+            "type": "heading",
+            "settings": {
+              "text": "Around the studio",
+              "level": "2",
+              "align": "left"
+            }
+          },
+          {
+            "id": "gallery-164",
+            "type": "gallery",
+            "settings": {
+              "variant": "grid",
+              "columns": "4",
+              "images": [
+                {
+                  "image": "assets/mug-clay.svg",
+                  "caption": "A tomato-red mug"
+                },
+                {
+                  "image": "assets/bowl-sage.svg",
+                  "caption": "A teal speckle bowl"
+                },
+                {
+                  "image": "assets/throw-stripe.svg",
+                  "caption": "Folded striped throws"
+                },
+                {
+                  "image": "assets/candle-amber.svg",
+                  "caption": "Two candles in jars"
+                },
+                {
+                  "image": "assets/vase-bud.svg",
+                  "caption": "A cobalt bud vase"
+                },
+                {
+                  "image": "assets/plates-set.svg",
+                  "caption": "Three stoneware plates"
+                },
+                {
+                  "image": "assets/cushion-block.svg",
+                  "caption": "A block-print cushion"
+                },
+                {
+                  "image": "assets/towels-hung.svg",
+                  "caption": "Linen tea towels"
+                }
+              ]
+            },
+            "variant": "mosaic"
+          }
+        ]
+      },
+      {
+        "id": "section-168",
+        "type": "section",
+        "settings": {
+          "background": "none",
+          "width": "normal",
+          "padding": "medium"
+        },
+        "children": [
+          {
+            "id": "cta-167",
+            "type": "cta",
+            "settings": {
+              "variant": "split",
+              "title": "Gift a whole table",
+              "text": "Four mugs, four bowls, a candle and a tea towel in one box, tied with twine. Ask for a gift set and we will price it for you.",
+              "primaryLabel": "Ask for a gift set",
+              "primaryLink": {
+                "type": "page",
+                "pageId": "contact"
+              },
+              "secondaryLabel": "",
+              "style": "card"
+            },
+            "variant": "ticket"
+          }
+        ]
+      }
+    ]
+  }
+}

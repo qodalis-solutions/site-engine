@@ -1,0 +1,63 @@
+{
+  "name": "Price list: refills and extras",
+  "category": "Products",
+  "blocks": [
+    {
+      "id": "section-49",
+      "type": "section",
+      "settings": {
+        "background": "none",
+        "width": "normal",
+        "padding": "large"
+      },
+      "children": [
+        {
+          "id": "marketpricel-48",
+          "type": "market:pricelist",
+          "settings": {
+            "title": "Refills and extras",
+            "note": "Small things to keep your Tilde pieces going. Ask for any of them with your next order.",
+            "rows": [
+              {
+                "group": "Candles"
+              },
+              {
+                "item": "Refill pour, small jar",
+                "price": "€14",
+                "detail": "Bring the jar, leave with a full one"
+              },
+              {
+                "item": "Refill pour, large jar",
+                "price": "€22",
+                "detail": ""
+              },
+              {
+                "item": "Spare wick trimmer",
+                "price": "€9",
+                "detail": "Brass, with a leather loop"
+              },
+              {
+                "group": "Care"
+              },
+              {
+                "item": "Linen wash, 500 ml",
+                "price": "€8",
+                "detail": "Unscented, for tea towels and throws"
+              },
+              {
+                "item": "Glaze touch-up kit",
+                "price": "€12",
+                "detail": "For small chips on mugs and bowls"
+              },
+              {
+                "item": "Gift wrap and note",
+                "price": "€3",
+                "detail": "Recycled card, paper twine"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
