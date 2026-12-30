@@ -9,6 +9,7 @@ import { warningsCases } from './warnings-cases';
 import { partsCases } from './parts-cases';
 import { themeCases } from './theme-cases';
 import { validationCases } from './validation-cases';
+import { cssCases, exampleFiles, packageCases, scriptFormCases, templateCheckCases, templateRenderCases } from './site-theme-cases';
 
 export function validationVectorFile(): string {
     return JSON.stringify(validationCases(), null, 2) + '\n';
@@ -57,4 +58,16 @@ export function dataVectorFiles(): Record<string, string> {
         out[`template/${name}.json`] = json(cases);
     }
     return out;
+}
+
+/** `{ 'site-theme/packages.json': text, ... }`: theme packages, templates, stylesheets and script forms (see the README, "Site themes"). */
+export function siteThemeVectorFiles(): Record<string, string> {
+    const json = (v: unknown): string => JSON.stringify(v, null, 2) + '\n';
+    return {
+        'site-theme/packages.json': json({ base: exampleFiles(), cases: packageCases() }),
+        'site-theme/template-check.json': json(templateCheckCases()),
+        'site-theme/template-render.json': json(templateRenderCases()),
+        'site-theme/css.json': json(cssCases()),
+        'site-theme/script-forms.json': json(scriptFormCases()),
+    };
 }

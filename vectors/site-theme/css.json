@@ -1,0 +1,528 @@
+[
+  {
+    "name": "plain css is kept",
+    "css": ".a{color:#fff;margin:-1.5rem 0}@media (max-width:600px){.b>.c{width:calc(100% - 2px)}}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{color:#fff;margin:-1.5rem 0}@media (max-width:600px){.b>.c{width:calc(100% - 2px)}}"
+  },
+  {
+    "name": "a package url is rewritten",
+    "css": ".a{background:url(../assets/x.svg) no-repeat}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{background:url(\"/built/assets/x.svg\") no-repeat}"
+  },
+  {
+    "name": "a quoted url with spaces",
+    "css": ".a{background:url( \"../assets/img/y.png\" )}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{background:url(\"/built/assets/img/y.png\")}"
+  },
+  {
+    "name": "a url with a fragment",
+    "css": ".a{background:url(../assets/x.svg#top)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{background:url(\"/built/assets/x.svg#top\")}"
+  },
+  {
+    "name": "a font",
+    "css": "@font-face{font-family:\"F\";src:url(../fonts/f.woff2) format(\"woff2\")}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": "@font-face{font-family:\"F\";src:url(\"/built/fonts/f.woff2\") format(\"woff2\")}"
+  },
+  {
+    "name": "a url relative to another folder",
+    "css": ".a{background:url(../../assets/x.svg)}",
+    "baseDir": "css/deep",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{background:url(\"/built/assets/x.svg\")}"
+  },
+  {
+    "name": "a fragment of the page",
+    "css": ".a{filter:url(#blur)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a{filter:url(\"#blur\")}"
+  },
+  {
+    "name": "comments become /**/",
+    "css": "/* hi */.a{color:red/* x */}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": "/**/.a{color:red/**/}"
+  },
+  {
+    "name": "a < inside a string is escaped",
+    "css": ".a::after{content:\"</style>\"}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".a::after{content:\"\\3c /style>\"}"
+  },
+  {
+    "name": "escapes in names are written plainly",
+    "css": ".md\\:flex{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [],
+    "output": ".md\\:flex{color:red}"
+  },
+  {
+    "name": "@import",
+    "css": "@import url(a.css);",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_import",
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "@import in capitals",
+    "css": "@IMPORT \"a\";",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_import"
+    ]
+  },
+  {
+    "name": "@import written with a hex escape",
+    "css": "@\\69mport \"a\";",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_import"
+    ]
+  },
+  {
+    "name": "@import written with a long hex escape",
+    "css": "@\\000069mport \"a\";",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_import"
+    ]
+  },
+  {
+    "name": "url to another site",
+    "css": ".a{background:url(https://evil.example/x.png)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url in quotes to another site",
+    "css": ".a{background:url(\"//evil.example/x.png\")}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url with an absolute path",
+    "css": ".a{background:url(/assets/x.svg)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "javascript url",
+    "css": ".a{background:url(javascript:alert(1))}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_bad_url"
+    ]
+  },
+  {
+    "name": "javascript url with a line break",
+    "css": ".a{background:url(\"jav\\a ascript:alert(1)\")}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "data url that is not an image",
+    "css": ".a{background:url(data:text/html;base64,AAAA)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url that leaves the package",
+    "css": ".a{background:url(../../outside.png)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url with a query",
+    "css": ".a{background:url(../assets/x.svg?v=1)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url to a stylesheet",
+    "css": ".a{background:url(../css/other.css)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url to a file the package does not have",
+    "css": ".a{background:url(../assets/none.png)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_missing"
+    ]
+  },
+  {
+    "name": "url written with an escape",
+    "css": ".a{background:u\\72l(https://evil.example/x)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "url in capitals",
+    "css": ".a{background:URL(https://evil.example/x)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "comment inside url()",
+    "css": ".a{background:url(/* c */https://evil.example/x)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_bad_url"
+    ]
+  },
+  {
+    "name": "comment before the quote of a url",
+    "css": ".a{background:url(/*c*/ \"https://evil.example/x\")}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_bad_url"
+    ]
+  },
+  {
+    "name": "url with two strings",
+    "css": ".a{background:url(\"../assets/x.svg\" \"y\")}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_bad_url"
+    ]
+  },
+  {
+    "name": "url with a quote inside",
+    "css": ".a{background:url(a\"b)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_bad_url"
+    ]
+  },
+  {
+    "name": "image-set",
+    "css": ".a{background:image-set(\"https://evil.example/x.png\" 1x)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_forbidden_function"
+    ]
+  },
+  {
+    "name": "src()",
+    "css": ".a{background:src(\"https://evil.example/x\")}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_forbidden_function"
+    ]
+  },
+  {
+    "name": "attr() as an address",
+    "css": ".a{content:attr(data-x url)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_forbidden_function"
+    ]
+  },
+  {
+    "name": "expression",
+    "css": ".a{width:expression(alert(1))}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_expression"
+    ]
+  },
+  {
+    "name": "expression written with an escape",
+    "css": ".a{width:expr\\65 ssion(alert(1))}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_expression"
+    ]
+  },
+  {
+    "name": "behavior",
+    "css": ".a{behavior:url(x.htc)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_behavior",
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "-moz-binding",
+    "css": ".a{-moz-binding:url(x.xml#y)}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_behavior",
+      "css_url_external"
+    ]
+  },
+  {
+    "name": "string that never ends",
+    "css": ".a{content:\"abc;color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unterminated_string"
+    ]
+  },
+  {
+    "name": "comment that never ends",
+    "css": ".a{color:red}/* @import \"x\";",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_unterminated_comment"
+    ]
+  },
+  {
+    "name": "a < outside a string",
+    "css": ".a<b{color:red}",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_invalid_character"
+    ]
+  },
+  {
+    "name": "html comment markers",
+    "css": "<!-- .a{color:red} -->",
+    "baseDir": "css",
+    "files": [
+      "assets/x.svg",
+      "assets/img/y.png",
+      "fonts/f.woff2"
+    ],
+    "errors": [
+      "css_invalid_character"
+    ]
+  }
+]

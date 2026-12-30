@@ -1,0 +1,413 @@
+// The cases of vectors/site-theme/*.json: theme packages, templates, stylesheets and script forms. The expected errors are written by
+// hand (file and code); the tests check that the engine agrees. The servers that cannot run the engine (Python, .NET) check
+// packages with their own code and must give the same answers.
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Field } from '../src/types';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+export const EXAMPLE_DIR = join(HERE, '..', 'themes', '_example');
+
+export interface VFile {
+    path: string;
+    /** UTF-8 text, or `base64` for bytes. */
+    text?: string;
+    base64?: string;
+}
+export interface Issue {
+    path: string;
+    code: string;
+}
+export interface PackageCase {
+    name: string;
+    /** Applied to the files of `base` in order: set (replace or add; `append` adds even when the path exists) or delete. */
+    changes: Array<VFile & { delete?: true; append?: true }>;
+    errors: Issue[];
+    /** Present only when the case checks the warnings (the other cases may give warnings that are not listed). */
+    warnings?: Issue[];
+}
+
+function walk(dir: string, base = ''): VFile[] {
+    return readdirSync(dir).sort().flatMap((n) => {
+        const p = join(dir, n);
+        if (statSync(p).isDirectory()) {
+            return walk(p, base + n + '/');
+        }
+        const bytes = readFileSync(p);
+        const isText = !n.endsWith('.png');
+        return [isText ? { path: base + n, text: bytes.toString('utf8') } : { path: base + n, base64: bytes.toString('base64') }];
+    });
+}
+
+/** The files of the example theme, as the vectors carry them. */
+export function exampleFiles(): VFile[] {
+    return walk(EXAMPLE_DIR);
+}
+
+const e = (path: string, code: string): Issue => ({ path, code });
+const BASE = exampleFiles();
+const textOf = (path: string): string => BASE.find((f) => f.path === path)?.text as string;
+const jsonOf = (path: string): any => JSON.parse(textOf(path));
+const json = (path: string, fn: (j: any) => void): VFile => {
+    const j = jsonOf(path);
+    fn(j);
+    return { path, text: JSON.stringify(j, null, 2) + '\n' };
+};
+const text = (path: string, t: string): VFile => ({ path, text: t });
+const del = (path: string): { path: string; delete: true } => ({ path, delete: true });
+const add = (path: string, t: string): VFile & { append: true } => ({ path, text: t, append: true });
+const theme = (fn: (m: any) => void): VFile => json('theme.json', fn);
+const coverWith = (h: number): VFile => {
+    const bytes = Buffer.from(BASE.find((f) => f.path === 'screenshots/cover.png')?.base64 as string, 'base64');
+    bytes.writeUInt32BE(h, 20);
+    return { path: 'screenshots/cover.png', base64: bytes.toString('base64') };
+};
+const T = 'theme.json';
+const CALLOUT = 'blocks/callout.html';
+const tpl = (src: string): VFile => text(CALLOUT, src);
+const page = (fn: (j: any) => void): VFile => json('pages/home.json', fn);
+
+export function packageCases(): PackageCase[] {
+    const c = (name: string, changes: PackageCase['changes'], errors: Issue[] = [], warnings?: Issue[]): PackageCase => (warnings ? { name, changes, errors, warnings } : { name, changes, errors });
+    return [
+        c('valid example theme', [], [], []),
+        // package.json and theme.json
+        c('no package.json', [del('package.json')], [e('package.json', 'missing_file')]),
+        c('no theme.json', [del('theme.json')], [e('theme.json', 'missing_file')]),
+        c('theme.json is not JSON', [text(T, '{')], [e(T, 'invalid_json')]),
+        c('theme.json is not an object', [text(T, '[]')], [e(T, 'invalid_json')]),
+        c('package.json says another kind', [json('package.json', (j) => (j.qodalis.kind = 'dashboard'))], [e('package.json', 'invalid_kind')]),
+        c('versions disagree', [json('package.json', (j) => (j.version = '1.0.1'))], [e(T, 'version_mismatch')]),
+        c('package.json has no keyword', [json('package.json', (j) => delete j.keywords)], [], [e('package.json', 'missing_keyword')]),
+        // files
+        c('no cover', [del('screenshots/cover.png')], [e('screenshots/cover.png', 'missing_cover')]),
+        c('cover of the wrong size', [coverWith(999)], [e('screenshots/cover.png', 'cover_size')]),
+        c('cover that is not an image', [text('screenshots/cover.png', 'not a png')], [e('screenshots/cover.png', 'invalid_file')]),
+        c('a README is not part of a package', [add('readme.md', '# x')], [e('readme.md', 'unknown_file')]),
+        c('a script in assets', [add('assets/run.js', 'alert(1)')], [e('assets/run.js', 'unknown_file')]),
+        c('a file outside the folders', [add('public/index.html', '<p>x</p>')], [e('public/index.html', 'unknown_file')]),
+        c('a stylesheet that is not css', [add('css/theme.scss', 'a{b:c}')], [e('css/theme.scss', 'unknown_file')]),
+        c('path with ..', [add('assets/../x.svg', '<svg/>')], [e('assets/../x.svg', 'invalid_path')]),
+        c('absolute path', [add('/assets/x.svg', '<svg/>')], [e('/assets/x.svg', 'invalid_path')]),
+        c('uppercase in a path', [add('assets/Logo.svg', '<svg/>')], [e('assets/Logo.svg', 'invalid_path')]),
+        c('empty part in a path', [add('assets//x.svg', '<svg/>')], [e('assets//x.svg', 'invalid_path')]),
+        c('hidden file', [add('assets/.x.svg', '<svg/>')], [e('assets/.x.svg', 'invalid_path')]),
+        c('backslash in a path', [add('assets\\x.svg', '<svg/>')], [e('assets\\x.svg', 'invalid_path')]),
+        c('the same path twice', [{ path: 'assets/logo.svg', text: textOf('assets/logo.svg'), append: true }], [e('assets/logo.svg', 'duplicate_path')]),
+        c('stylesheet that is not UTF-8', [{ path: 'css/theme.css', base64: Buffer.from([0x61, 0xff, 0xfe]).toString('base64') }], [e('css/theme.css', 'invalid_encoding')]),
+        c('control character in a file', [text('js/theme.js', 'a\u0000b')], [e('js/theme.js', 'invalid_character')]),
+        c('a png that is not a png', [{ path: 'assets/x.png', text: 'GIF89a nope', append: true }], [e('assets/x.png', 'invalid_file')]),
+        c('svg with a script', [text('assets/logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')], [e('assets/logo.svg', 'unsafe_svg')]),
+        c('svg with an event handler', [text('assets/dots.svg', '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"></svg>')], [e('assets/dots.svg', 'unsafe_svg')]),
+        c('svg with a javascript address written with a character reference', [text('assets/dots.svg', '<svg xmlns="http://www.w3.org/2000/svg"><a href="&#106;avascript:alert(1)"><text>x</text></a></svg>')], [e('assets/dots.svg', 'unsafe_svg')]),
+        // theme.json
+        c('api newer than the engine', [theme((m) => (m.api = 2))], [e(T, 'unsupported_api')]),
+        c('api is not a number', [theme((m) => (m.api = 'one'))], [e(T, 'invalid_api')]),
+        c('no id', [theme((m) => delete m.id)], [e(T, 'required'), e(T, 'invalid_block_type'), e(T, 'unknown_block')]),
+        c('bad id', [theme((m) => (m.id = 'Bad_Id'))], [e(T, 'invalid_id'), e(T, 'invalid_block_type'), e(T, 'unknown_block')]),
+        c('id base is reserved', [theme((m) => (m.id = 'base'))], [e(T, 'reserved_id'), e(T, 'invalid_block_type'), e(T, 'unknown_block')]),
+        c('bad version', [theme((m) => (m.version = 'one'))], [e(T, 'invalid_version')]),
+        c('no description', [theme((m) => delete m.description)], [e(T, 'required')]),
+        c('demo is not https', [theme((m) => (m.demo = 'http://example.com'))], [e(T, 'invalid_url')]),
+        c('engine range is not a range', [theme((m) => (m.engine = '$$'))], [e(T, 'invalid_engine')]),
+        c('no tokens', [theme((m) => delete m.tokens)], [e(T, 'required')]),
+        c('a colour that is not a colour', [theme((m) => (m.tokens.colors.primary = 'blue'))], [e(T, 'invalid_type')]),
+        c('low contrast is a warning', [theme((m) => (m.tokens.colors.text = '#dddddd'))], [], [e(T, 'low_contrast')]),
+        c('custom fonts belong to sites', [theme((m) => (m.tokens.fonts = { custom: [{ id: 'x', family: 'X', media: 'M1' }] }))], [e(T, 'invalid_tokens')]),
+        c('two schemes with one id', [theme((m) => m.schemes.push({ id: 'sand', name: 'Again', tokens: {} }))], [e(T, 'duplicate_id')]),
+        c('a scheme with a bad colour', [theme((m) => (m.schemes[0].tokens.colors.text = 'x'))], [e(T, 'invalid_type')]),
+        c('a stylesheet that is not in the package', [theme((m) => m.css.push('css/nope.css'))], [e(T, 'missing_file')]),
+        c('a script listed as a stylesheet', [theme((m) => (m.css = ['js/theme.js']))], [e(T, 'wrong_file_type')]),
+        c('a stylesheet nobody lists', [add('css/extra.css', 'a{color:red}')], [], [e('css/extra.css', 'unused_file')]),
+        c('a template nobody uses', [add('blocks/orphan.html', '<p>x</p>')], [], [e('blocks/orphan.html', 'unused_file')]),
+        c('a font that is not in the package', [theme((m) => (m.fonts = [{ family: 'F', file: 'fonts/f.woff2', weight: '400', style: 'normal' }]))], [e(T, 'missing_file')]),
+        c('a font with a bad weight', [theme((m) => (m.fonts = [{ family: 'F', file: 'fonts/f.woff2', weight: 'bold', style: 'normal' }]))], [e(T, 'invalid_font')]),
+        c('part that is not in the package', [theme((m) => m.parts.push('footer'))], [e(T, 'missing_file')]),
+        c('page listed twice', [theme((m) => m.pages.push('home'))], [e(T, 'duplicate_path')]),
+        c('defaults name a part of the wrong kind', [theme((m) => (m.defaults.footer = 'header'))], [e(T, 'wrong_part_kind')]),
+        c('defaults name a page that is not there', [theme((m) => (m.defaults.home = 'nope'))], [e(T, 'unknown_page')]),
+        // own blocks
+        c('block type of another owner', [theme((m) => (m.blocks[0].type = 'other:callout'))], [e(T, 'invalid_block_type'), e(T, 'unknown_block')]),
+        c('two blocks with one type', [theme((m) => m.blocks.push(JSON.parse(JSON.stringify(m.blocks[0]))))], [e(T, 'duplicate_block')]),
+        c('a field called children', [theme((m) => (m.blocks[0].fields[0].name = 'children'))], [e(T, 'invalid_field')]),
+        c('a field of an unknown type', [theme((m) => (m.blocks[0].fields[0].type = 'video'))], [e(T, 'invalid_field')]),
+        c('a list inside a list', [theme((m) => m.blocks[0].fields[5].itemFields.push({ name: 'sub', label: 'Sub', type: 'list', itemFields: [{ name: 'x', label: 'X', type: 'string' }] }))], [e(T, 'invalid_field')]),
+        c('template at another path', [theme((m) => (m.blocks[0].template = 'blocks/other.html'))], [e(T, 'invalid_template_path')], [e(CALLOUT, 'unused_file')]),
+        c('template file missing', [del(CALLOUT)], [e(T, 'missing_file')]),
+        c('a block style for a block that does not exist', [theme((m) => (m.blockStyles.nope = [{ id: 'a', name: 'A', className: 'a' }]))], [e(T, 'unknown_block')]),
+        c('a block style with five class names', [theme((m) => (m.blockStyles.hero[0].className = 'a b c d e'))], [e(T, 'invalid_block_style')]),
+        c('two block styles with one id', [theme((m) => m.blockStyles.hero.push({ id: 'split', name: 'Again', className: 'again' }))], [e(T, 'duplicate_id')]),
+        // templates
+        c('template: script element', [tpl('<div>{{title}}</div><script>alert(1)</script>')], [e(CALLOUT, 'forbidden_element')]),
+        c('template: event handler', [tpl('<div onclick="x()">{{title}}</div>')], [e(CALLOUT, 'event_handler_attribute')]),
+        c('template: style attribute', [tpl('<div style="color:red">{{title}}</div>')], [e(CALLOUT, 'style_attribute')]),
+        c('template: javascript address', [tpl('<a href="javascript:alert(1)">{{title}}</a>')], [e(CALLOUT, 'unsafe_url')]),
+        c('template: data address on a link', [tpl('<a href="data:text/html,x">{{title}}</a>')], [e(CALLOUT, 'unsafe_url')]),
+        c('template: a field as the whole address', [tpl('<a href="{{title}}">x</a>')], [e(CALLOUT, 'unsafe_url_template')]),
+        c('template: unknown field', [tpl('<p>{{nope}}</p>')], [e(CALLOUT, 'unknown_field')]),
+        c('template: link helper on a text field', [tpl('<a href="{{link title}}">x</a>')], [e(CALLOUT, 'wrong_field_type')]),
+        c('template: raw output', [tpl('<p>{{{title}}}</p>')], [e(CALLOUT, 'template_raw_output')]),
+        c('template: unclosed if', [tpl('{{#if title}}<p>x</p>')], [e(CALLOUT, 'template_unbalanced')]),
+        c('template: comment', [tpl('<!-- x --><p>{{title}}</p>')], [e(CALLOUT, 'template_markup_declaration')]),
+        c('template: asset that is not in the package', [tpl('<img src="{{asset "assets/none.svg"}}" alt="">')], [e(CALLOUT, 'missing_file')]),
+        c('template: a tag inside an element name', [tpl('<{{title}}>x</{{title}}>')], [e(CALLOUT, 'template_tag_in_markup'), e(CALLOUT, 'template_markup_declaration')]),
+        c('template: unbalanced elements are a warning', [tpl('<div><span>{{title}}</div>{{children}}')], [], [e(CALLOUT, 'unbalanced_element')]),
+        // stylesheets
+        c('css: @import', [text('css/theme.css', '@import url(other.css);')], [e('css/theme.css', 'css_import'), e('css/theme.css', 'css_url_external')]),
+        c('css: @import written with an escape', [text('css/theme.css', '@\\69mport "x";')], [e('css/theme.css', 'css_import')]),
+        c('css: url to another site', [text('css/theme.css', 'a{background:url(https://evil.example/x.png)}')], [e('css/theme.css', 'css_url_external')]),
+        c('css: url written with an escape', [text('css/theme.css', 'a{background:u\\72l(https://evil.example/x.png)}')], [e('css/theme.css', 'css_url_external')]),
+        c('css: url to a file that is not in the package', [text('css/theme.css', 'a{background:url(../assets/none.png)}')], [e('css/theme.css', 'css_url_missing')]),
+        c('css: expression', [text('css/theme.css', 'a{width:expression(alert(1))}')], [e('css/theme.css', 'css_expression')]),
+        c('css: behavior', [text('css/theme.css', 'a{behavior:url(x.htc)}')], [e('css/theme.css', 'css_behavior'), e('css/theme.css', 'css_url_external')]),
+        c('css: string that never ends', [text('css/theme.css', 'a{content:"x}')], [e('css/theme.css', 'css_unterminated_string')]),
+        // documents
+        c('page with a block type nobody has', [page((j) => (j.document.blocks[0].type = 'nope'))], [e('pages/home.json', 'unknown_block')]),
+        c('page with a block of another plugin is a warning', [page((j) => (j.document.blocks[0].type = 'shop:grid'))], [], [e('pages/home.json', 'foreign_block')]),
+        c('page with an image that is not in the package', [page((j) => (j.document.blocks[0].settings.image = 'assets/none.png'))], [e('pages/home.json', 'unknown_media')]),
+        c('page with a link to a page that is not in the package', [page((j) => (j.document.blocks[1].children[0].settings.cta = { type: 'page', pageId: 'gone' }))], [e('pages/home.json', 'unknown_page')]),
+        c('page with a bad slug', [page((j) => (j.slug = '/Home'))], [e('pages/home.json', 'invalid_slug')]),
+        c('page with a bad block style id', [page((j) => (j.document.blocks[0].variant = 'Not Valid'))], [e('pages/home.json', 'invalid_variant')]),
+        c('part of an unknown kind', [json('parts/header.json', (j) => (j.kind = 'sidebar'))], [e('parts/header.json', 'invalid_part'), e(T, 'wrong_part_kind')]),
+        c('section with a block that does not fit', [json('sections/features.json', (j) => (j.blocks[0].children[0].settings.columns = '9'))], [e('sections/features.json', 'invalid_option')]),
+    ];
+}
+
+// ------------------------------------------------------------------ templates
+
+export interface TemplateCheckCase {
+    name: string;
+    fields: Field[];
+    container: boolean;
+    template: string;
+    /** The package paths the template may name with `{{asset}}`. */
+    files: string[];
+    errors: Array<{ code: string; line: number }>;
+    warnings: string[];
+}
+export interface TemplateRenderCase {
+    name: string;
+    fields: Field[];
+    container: boolean;
+    template: string;
+    settings: Record<string, unknown>;
+    /** The editor's preview (adds `data-qs-field`). */
+    preview: boolean;
+    /** Fixed answers of the host: media id → { url, alt }; package path → built address; the text of `{{children}}`; a link `{type:'url'}` is its address, `{type:'page'}` is `/p/<pageId>`. */
+    env: { media: Record<string, { url: string; alt: string }>; assets: Record<string, string>; children: string };
+    output: string;
+}
+
+export const TEMPLATE_FIELDS: Field[] = [
+    { name: 'title', label: 'Title', type: 'string' },
+    { name: 'note', label: 'Note', type: 'text' },
+    { name: 'body', label: 'Body', type: 'markdown' },
+    { name: 'count', label: 'Count', type: 'number' },
+    { name: 'on', label: 'On', type: 'boolean' },
+    { name: 'tone', label: 'Tone', type: 'select', options: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }], default: 'a' },
+    { name: 'cta', label: 'Link', type: 'link' },
+    { name: 'image', label: 'Image', type: 'media' },
+    { name: 'items', label: 'Items', type: 'list', itemFields: [{ name: 'label', label: 'Label', type: 'string' }, { name: 'href', label: 'Href', type: 'link' }] },
+];
+
+export function templateCheckCases(): TemplateCheckCase[] {
+    const c = (name: string, template: string, errors: Array<[string, number]> = [], warnings: string[] = [], container = false): TemplateCheckCase => ({
+        name,
+        fields: TEMPLATE_FIELDS,
+        container,
+        template,
+        files: ['assets/x.svg'],
+        errors: errors.map(([code, line]) => ({ code, line })),
+        warnings,
+    });
+    return [
+        c('every construct', '<div class="a {{tone}}" title="{{title}}">{{md body}}<a href="{{link cta}}">x</a><img src="{{media image}}" alt="{{media image "alt"}}"><img src="{{asset "assets/x.svg"}}" alt="">{{#if on}}<b>{{count}}</b>{{else}}<i>{{note}}</i>{{/if}}{{#each items}}<li>{{@index}} {{label}}</li>{{/each}}{{children}}</div>', [], [], true),
+        c('plain text and entities', '<p>Fish &amp; chips &lt;3</p>'),
+        c('raw output', '<p>{{{title}}}</p>', [['template_raw_output', 1]]),
+        c('a helper that does not exist', '<p>{{upper title}}</p>', [['template_syntax', 1]]),
+        c('an expression', '<p>{{title + note}}</p>', [['template_syntax', 1]]),
+        c('a partial', '{{> header}}', [['template_syntax', 1]]),
+        c('unknown field on line 3', '<p>\n</p>\n<p>{{nope}}</p>', [['unknown_field', 3]]),
+        c('link helper on a text field', '<a href="{{link title}}">x</a>', [['wrong_field_type', 1]]),
+        c('media helper on a link field', '<img src="{{media cta}}" alt="">', [['wrong_field_type', 1]]),
+        c('plain value of a list', '{{items}}', [['wrong_field_type', 1]]),
+        c('each over a text field', '{{#each title}}x{{/each}}', [['wrong_field_type', 1]]),
+        c('@index outside each', '{{@index}}', [['index_outside_each', 1]]),
+        c('field of the page inside each', '{{#each items}}{{title}}{{/each}}', [['unknown_field', 1]]),
+        c('children in a block that is not a container', '{{children}}', [['children_not_allowed', 1]]),
+        c('container without children', '<div></div>', [], ['children_unused'], true),
+        c('else outside if', '{{else}}', [['template_unbalanced', 1]]),
+        c('if never closed', '<p>\n{{#if on}}\n<b>x</b>', [['template_unbalanced', 2]]),
+        c('closing the wrong block', '{{#if on}}{{/each}}', [['template_unbalanced', 1], ['template_unbalanced', 1]]),
+        c('asset outside assets/', '{{asset "css/theme.css"}}', [['template_asset_path', 1]]),
+        c('asset with ..', '{{asset "assets/../x.svg"}}', [['template_asset_path', 1]]),
+        c('asset that is not in the package', '{{asset "assets/none.svg"}}', [['missing_file', 1]]),
+        c('script element', '<script>alert(1)</script>', [['forbidden_element', 1]]),
+        c('script element in capitals', '<SCRIPT>alert(1)</SCRIPT>', [['forbidden_element', 1]]),
+        c('style element', '<style>a{}</style>', [['forbidden_element', 1]]),
+        c('iframe, object and embed', '<iframe src="/x"></iframe><object data="/x"></object><embed src="/x">', [['forbidden_element', 1], ['forbidden_element', 1], ['forbidden_element', 1]]),
+        c('base, meta and link', '<base href="/"><meta charset="x"><link rel="stylesheet" href="/x">', [['forbidden_element', 1], ['forbidden_element', 1], ['forbidden_element', 1]]),
+        c('form', '<form action="/x"><input></form>', [['forbidden_element', 1]]),
+        c('html, head and body', '<body class="x"></body>', [['forbidden_element', 1]]),
+        c('math and svg animation', '<math></math><svg><animate attributeName="href" to="javascript:alert(1)"/></svg>', [['forbidden_element', 1], ['forbidden_element', 1]]),
+        c('onclick', '<div onclick="x()">x</div>', [['event_handler_attribute', 1]]),
+        c('onerror after a slash', '<img src="a.png"/onerror=alert(1)>', [['event_handler_attribute', 1]]),
+        c('onload without a value', '<body onload>', [['forbidden_element', 1], ['event_handler_attribute', 1]]),
+        c('style attribute', '<div style="color:red">x</div>', [['style_attribute', 1]]),
+        c('srcdoc', '<div srcdoc="x">x</div>', [['forbidden_attribute', 1]]),
+        c('javascript address', '<a href="javascript:alert(1)">x</a>', [['unsafe_url', 1]]),
+        c('javascript address with a tab', '<a href="java\tscript:alert(1)">x</a>', [['unsafe_url', 1]]),
+        c('javascript address with a character reference', '<a href="&#106;avascript:alert(1)">x</a>', [['unsafe_url', 1]]),
+        c('javascript address with a named reference', '<a href="javascript&colon;alert(1)">x</a>', [['unsafe_url', 1]]),
+        c('data address on a link', '<a href="data:text/html;base64,AAAA">x</a>', [['unsafe_url', 1]]),
+        c('data address on an image', '<img src="data:image/png;base64,AAAA" alt="">'),
+        c('field as the whole address', '<a href="{{title}}">x</a>', [['unsafe_url_template', 1]]),
+        c('field after a fixed path', '<a href="/p/{{title}}">x</a><a href="#{{title}}">x</a><a href="https://example.com/?q={{title}}">x</a>'),
+        c('field after text that is not a path', '<a href="ja{{title}}">x</a>', [['unsafe_url_template', 1]]),
+        c('control tag in an address', '<a href="{{#if on}}/a{{/if}}">x</a>', [['url_control_tag', 1]]),
+        c('tag as an element name', '<{{title}}>x</{{title}}>', [['template_tag_in_markup', 1], ['template_markup_declaration', 1]]),
+        c('tag as an attribute name', '<div {{title}}>x</div>', [['template_tag_in_markup', 1]]),
+        c('tag in an unquoted value', '<div title={{title}}>x</div>', [['template_tag_in_markup', 1]]),
+        c('tag right after a <', '<{{title}}', [['template_tag_in_markup', 1]]),
+        c('comment', '<!-- x -->', [['template_markup_declaration', 1]]),
+        c('region marker of the engine', '<!--qs:list {}-->', [['template_markup_declaration', 1]]),
+        c('doctype and cdata', '<!doctype html><![CDATA[x]]>', [['template_markup_declaration', 1], ['template_markup_declaration', 1]]),
+        c('attribute written by the engine', '<div data-block-id="x" data-qs-field="y">x</div>', [['reserved_attribute', 1], ['reserved_attribute', 1]]),
+        c('control character', '<p>a\u0000b</p>', [['invalid_character', 1]]),
+        c('textarea that never ends', '<textarea>x', [['unclosed_element', 1]], ['unbalanced_element']),
+        c('elements that do not match', '<div><span>x</div>', [], ['unbalanced_element']),
+    ];
+}
+
+export function templateRenderCases(): TemplateRenderCase[] {
+    const env = { media: { m1: { url: '/media/m1/a.jpg', alt: 'A "quoted" <alt>' } }, assets: { 'assets/x.svg': '/assets/theme.0123456789ab.svg' }, children: '<i>kids</i>' };
+    const c = (name: string, template: string, settings: Record<string, unknown>, output: string, preview = false): TemplateRenderCase => ({ name, fields: TEMPLATE_FIELDS, container: true, template, settings, preview, env, output });
+    const evil = '<script>alert(1)</script>"\'&{{x}}';
+    return [
+        c('text is escaped', '<p title="{{title}}">{{title}}|{{note}}</p>', { title: evil, note: evil }, '<p title="&lt;script&gt;alert(1)&lt;/script&gt;&quot;&#39;&amp;{{x}}">&lt;script&gt;alert(1)&lt;/script&gt;&quot;&#39;&amp;{{x}}|&lt;script&gt;alert(1)&lt;/script&gt;&quot;&#39;&amp;{{x}}</p>'),
+        c('numbers and selects', '{{count}}|{{tone}}', { count: 3.5, tone: 'b' }, '3.5|b'),
+        c('a select outside its options falls back to the default', '{{tone}}', { tone: '<x>' }, 'a'),
+        c('missing values are empty', '[{{title}}][{{count}}]', {}, '[][]'),
+        c('link helper writes a checked address', '<a href="{{link cta}}">x</a>|<a href="{{link cta}}">y</a>', { cta: { type: 'url', url: 'https://a.b/?x="1"&y' } }, '<a href="https://a.b/?x=&quot;1&quot;&amp;y">x</a>|<a href="https://a.b/?x=&quot;1&quot;&amp;y">y</a>'),
+        c('link helper refuses javascript', '<a href="{{link cta}}">x</a>', { cta: { type: 'url', url: 'javascript:alert(1)' } }, '<a href="">x</a>'),
+        c('link to a page', '<a href="{{link cta}}">x</a>', { cta: { type: 'page', pageId: 'P2' } }, '<a href="/p/P2">x</a>'),
+        c('media and its alt text', '<img src="{{media image}}" alt="{{media image "alt"}}">', { image: 'm1' }, '<img src="/media/m1/a.jpg" alt="A &quot;quoted&quot; &lt;alt&gt;">'),
+        c('media that does not exist', '<img src="{{media image}}" alt="{{media image "alt"}}">', { image: 'gone' }, '<img src="" alt="">'),
+        c('asset', '<img src="{{asset "assets/x.svg"}}" alt="">', {}, '<img src="/assets/theme.0123456789ab.svg" alt="">'),
+        c('children', '<div>{{children}}</div>', {}, '<div><i>kids</i></div>'),
+        c('if and else', '{{#if title}}T{{else}}no{{/if}}|{{#if on}}1{{/if}}|{{#if cta}}L{{else}}-{{/if}}|{{#if image}}I{{else}}-{{/if}}', {}, 'no||-|-'),
+        c('if with values', '{{#if title}}T{{else}}no{{/if}}|{{#if on}}1{{/if}}|{{#if cta}}L{{else}}-{{/if}}|{{#if image}}I{{else}}-{{/if}}|{{#if count}}n{{/if}}', { title: 'x', on: true, cta: { type: 'url', url: '/a' }, image: 'm1', count: 0 }, 'T|1|L|I|n'),
+        c('white space is not a value', '{{#if title}}x{{else}}empty{{/if}}', { title: '   ' }, 'empty'),
+        c('each with @index', '{{#each items}}[{{@index}}:{{label}}{{#if href}}>{{/if}}]{{/each}}', { items: [{ label: 'a', href: { type: 'url', url: '/x' } }, { label: 'b<' }] }, '[0:a>][1:b&lt;]'),
+        c('no private marker leaks', '{{title}}', { title: 'a\u0000b' }, 'a\u0000b'),
+        c('preview: marker on an element with one field', '<h2>{{title}}</h2><p>{{title}} more</p><p>{{note}}</p><p class="x" >{{note}}</p><b>{{count}}</b>', { title: 'T', note: 'N', count: 1 }, '<h2 data-qs-field="title">T</h2><p>T more</p><p data-qs-field="note">N</p><p class="x"  data-qs-field="note">N</p><b>1</b>', true),
+        c('no marker outside the preview', '<h2>{{title}}</h2>', { title: 'T' }, '<h2>T</h2>'),
+    ];
+}
+
+// ------------------------------------------------------------------ stylesheets
+
+export interface CssCase {
+    name: string;
+    css: string;
+    baseDir: string;
+    /** Package files; a `url()` to one is rewritten to `/built/<path>`. */
+    files: string[];
+    errors: string[];
+    /** Present for valid stylesheets: the exact output. */
+    output?: string;
+}
+
+export function cssCases(): CssCase[] {
+    const files = ['assets/x.svg', 'assets/img/y.png', 'fonts/f.woff2'];
+    const bad = (name: string, css: string, ...errors: string[]): CssCase => ({ name, css, baseDir: 'css', files, errors });
+    const ok = (name: string, css: string, output: string, baseDir = 'css'): CssCase => ({ name, css, baseDir, files, errors: [], output });
+    return [
+        ok('plain css is kept', '.a{color:#fff;margin:-1.5rem 0}@media (max-width:600px){.b>.c{width:calc(100% - 2px)}}', '.a{color:#fff;margin:-1.5rem 0}@media (max-width:600px){.b>.c{width:calc(100% - 2px)}}'),
+        ok('a package url is rewritten', '.a{background:url(../assets/x.svg) no-repeat}', '.a{background:url("/built/assets/x.svg") no-repeat}'),
+        ok('a quoted url with spaces', '.a{background:url( "../assets/img/y.png" )}', '.a{background:url("/built/assets/img/y.png")}'),
+        ok('a url with a fragment', '.a{background:url(../assets/x.svg#top)}', '.a{background:url("/built/assets/x.svg#top")}'),
+        ok('a font', '@font-face{font-family:"F";src:url(../fonts/f.woff2) format("woff2")}', '@font-face{font-family:"F";src:url("/built/fonts/f.woff2") format("woff2")}'),
+        ok('a url relative to another folder', '.a{background:url(../../assets/x.svg)}', '.a{background:url("/built/assets/x.svg")}', 'css/deep'),
+        ok('a fragment of the page', '.a{filter:url(#blur)}', '.a{filter:url("#blur")}'),
+        ok('comments become /**/', '/* hi */.a{color:red/* x */}', '/**/.a{color:red/**/}'),
+        ok('a < inside a string is escaped', '.a::after{content:"</style>"}', '.a::after{content:"\\3c /style>"}'),
+        ok('escapes in names are written plainly', '.md\\:flex{color:red}', '.md\\:flex{color:red}'),
+        bad('@import', '@import url(a.css);', 'css_import', 'css_url_external'),
+        bad('@import in capitals', '@IMPORT "a";', 'css_import'),
+        bad('@import written with a hex escape', '@\\69mport "a";', 'css_import'),
+        bad('@import written with a long hex escape', '@\\000069mport "a";', 'css_import'),
+        bad('url to another site', '.a{background:url(https://evil.example/x.png)}', 'css_url_external'),
+        bad('url in quotes to another site', '.a{background:url("//evil.example/x.png")}', 'css_url_external'),
+        bad('url with an absolute path', '.a{background:url(/assets/x.svg)}', 'css_url_external'),
+        bad('javascript url', '.a{background:url(javascript:alert(1))}', 'css_bad_url'),
+        bad('javascript url with a line break', '.a{background:url("jav\\a ascript:alert(1)")}', 'css_url_external'),
+        bad('data url that is not an image', '.a{background:url(data:text/html;base64,AAAA)}', 'css_url_external'),
+        bad('url that leaves the package', '.a{background:url(../../outside.png)}', 'css_url_external'),
+        bad('url with a query', '.a{background:url(../assets/x.svg?v=1)}', 'css_url_external'),
+        bad('url to a stylesheet', '.a{background:url(../css/other.css)}', 'css_url_external'),
+        bad('url to a file the package does not have', '.a{background:url(../assets/none.png)}', 'css_url_missing'),
+        bad('url written with an escape', '.a{background:u\\72l(https://evil.example/x)}', 'css_url_external'),
+        bad('url in capitals', '.a{background:URL(https://evil.example/x)}', 'css_url_external'),
+        bad('comment inside url()', '.a{background:url(/* c */https://evil.example/x)}', 'css_bad_url'),
+        bad('comment before the quote of a url', '.a{background:url(/*c*/ "https://evil.example/x")}', 'css_bad_url'),
+        bad('url with two strings', '.a{background:url("../assets/x.svg" "y")}', 'css_bad_url'),
+        bad('url with a quote inside', '.a{background:url(a"b)}', 'css_bad_url'),
+        bad('image-set', '.a{background:image-set("https://evil.example/x.png" 1x)}', 'css_forbidden_function'),
+        bad('src()', '.a{background:src("https://evil.example/x")}', 'css_forbidden_function'),
+        bad('attr() as an address', '.a{content:attr(data-x url)}', 'css_forbidden_function'),
+        bad('expression', '.a{width:expression(alert(1))}', 'css_expression'),
+        bad('expression written with an escape', '.a{width:expr\\65 ssion(alert(1))}', 'css_expression'),
+        bad('behavior', '.a{behavior:url(x.htc)}', 'css_behavior', 'css_url_external'),
+        bad('-moz-binding', '.a{-moz-binding:url(x.xml#y)}', 'css_behavior', 'css_url_external'),
+        bad('string that never ends', '.a{content:"abc;color:red}', 'css_unterminated_string'),
+        bad('comment that never ends', '.a{color:red}/* @import "x";', 'css_unterminated_comment'),
+        bad('a < outside a string', '.a<b{color:red}', 'css_invalid_character'),
+        bad('html comment markers', '<!-- .a{color:red} -->', 'css_invalid_character'),
+    ];
+}
+
+// ------------------------------------------------------------------ script forms
+
+export interface ScriptFormCase {
+    name: string;
+    html: string;
+    /** The addresses of the scripts of the version the page was built with. */
+    allowed: string[];
+    ok: boolean;
+    code?: string;
+}
+
+export function scriptFormCases(): ScriptFormCase[] {
+    const T = '/site/assets/theme.0123456789ab.js';
+    const P = '/site/assets/pack-shop.abcdefabcdef.js';
+    const page = (head: string, body = '<p>hi</p>'): string => `<!doctype html><html><head><title>x</title>${head}</head><body>${body}</body></html>`;
+    const tag = (a: string): string => `<script src="${a}" defer></script>`;
+    const ok = (name: string, html: string, allowed: string[]): ScriptFormCase => ({ name, html, allowed, ok: true });
+    const no = (name: string, html: string, allowed: string[], code = 'script_not_allowed'): ScriptFormCase => ({ name, html, allowed, ok: false, code });
+    return [
+        ok('no script at all', page(''), []),
+        ok('the theme script', page(tag(T)), [T]),
+        ok('the theme script and a pack script', page(tag(T) + '\n' + tag(P)), [T, P]),
+        ok('an allowed script that the page does not link', page(''), [T]),
+        no('a script nobody allowed', page(tag(T)), []),
+        no('a script of another hash', page(tag('/site/assets/theme.ffffffffffff.js')), [T]),
+        no('an inline script', page('<script>alert(1)</script>'), [T]),
+        no('an inline script next to the right one', page(tag(T) + '<script>alert(1)</script>'), [T]),
+        no('async instead of defer', page(`<script src="${T}" async></script>`), [T]),
+        no('no defer', page(`<script src="${T}"></script>`), [T]),
+        no('another attribute', page(`<script src="${T}" defer onload="x()"></script>`), [T]),
+        no('type module', page(`<script type="module" src="${T}" defer></script>`), [T]),
+        no('capitals', page(`<SCRIPT src="${T}" defer></SCRIPT>`), [T]),
+        no('single quotes', page(`<script src='${T}' defer></script>`), [T]),
+        no('a script from another site', page('<script src="https://evil.example/x.js" defer></script>'), [T]),
+        no('a script at another path', page('<script src="/site/api/x.js" defer></script>'), [T]),
+        no('a script inside the body', page('', `<p>x</p><script>alert(1)</script>`), []),
+        no('a script that is not closed', page('<script src="' + T + '" defer>'), [T]),
+        no('a closing tag alone', page('</script>'), []),
+        { name: 'an allowed address that is not a script address', html: page(''), allowed: ['/site/x.js'], ok: false, code: 'invalid_script_address' },
+        { name: 'an allowed address with a quote in it', html: page(''), allowed: ['/site/assets/theme.0123456789ab.js" onload="x'], ok: false, code: 'invalid_script_address' },
+        ok('the word script in text is not a tag', page('', '<p>write &lt;script&gt; to ...</p>'), []),
+    ];
+}

@@ -6,9 +6,11 @@ Node built-in and touches no DOM (only the `site-engine` command line uses Node)
 `markdown-it`.
 
 - One implementation of every block: servers store and serve, the engine renders.
-- Output is HTML first, **no JavaScript** (`faq` and the phone menu use `<details>`, the form is a plain
-  `<form method="post">`), no `style` attributes and no inline `<style>` in built pages, so a site can be served
-  with `script-src 'none'; style-src 'self'`.
+- Output is HTML first, **no JavaScript of its own** (`faq` and the phone menu use `<details>`, the form is a plain
+  `<form method="post">`), no `style` attributes and no inline `<style>` in built pages. The engine emits only
+  `<script src defer>` tags for the script files of a site theme and of block packs (see "Site themes"); a site
+  without a theme or pack script has none and can be served with `script-src 'none'; style-src 'self'`, and one
+  with them with `script-src 'self'`.
 - Deterministic: the same bundle gives the same bytes; the order of object keys in the input does not matter.
 
 ```sh
@@ -622,6 +624,97 @@ longer than 64 → `too_long`, not a part → `unknown_part`, a part of another 
 repeats. `vectors/warnings.json` (`[{ name, bundle, warnings }]`) pins `buildSite(bundle).warnings` for it and for the fallback of an unknown part.
 A part's own document is validated once per build (or preview call), however often it is used.
 
+## Site themes
+
+A **theme package** (a folder or `.zip`) brings tokens, colour schemes, block styles, own blocks (a template language),
+a stylesheet, scripts and ready-made parts, pages and sections. The contract is in the site themes design document
+(`2026-12-30-site-themes-design.md`); this section lists what the engine does with it.
+
+```ts
+import {
+    readThemePackage, checkBlockPack, PACKAGE_LIMITS,           // packages
+    compileTemplate, renderTemplate, parseTemplate,             // the template language of own blocks
+    processCss,                                                 // the CSS checker and rewriter
+    catalogFor, baseTheme,                                      // catalogue with the own blocks; the built-in theme
+    checkBuiltScripts,                                          // the one script form of a built page
+} from '@qodalis/site-engine';
+```
+
+- `readThemePackage(files: PackageFile[], { packedSize? }): { manifest, errors, warnings, theme }`. `files` are
+  `{ path, content: Uint8Array | string }`. Issues are `{ path, code, message, field?, line? }` with the stable codes the vectors
+  pin (`unknown_file`, `invalid_path`, `missing_cover`, `forbidden_element`, `css_import`, ...). `theme` is the `BundleTheme` to put in
+  `SiteBundle.theme`, `null` when there are errors. Unknown files are errors; so is a file outside the folders of the spec.
+- `checkBlockPack(pack: BlockPack): { errors, warnings }`: the same rules for the pack a plugin registers.
+- `SiteBundle.theme?: BundleTheme`, `SiteBundle.packs?: BlockPack[]`, `BlockNode.variant?: string` (the id of a block style).
+  `catalogFor(theme?, packs?)` returns `catalog` itself without them; otherwise the catalogue with `variants` on the blocks that
+  have styles and the own blocks (`<theme id>:<name>`, `<plugin id>:<name>`) appended, theme first, then packs by id.
+- Documents that name an own block the bundle does not provide stay **valid** (checked for structure only). The preview shows
+  a placeholder, the build leaves the block out and warns `block_unavailable: ...`. A block style id that is unknown is ignored
+  when rendering; one that is not `[a-z][a-z0-9-]{0,31}` is `invalid_variant`.
+- **Building.** One stylesheet per site, `/assets/site.<hash>.css`: the engine's rules, then the theme's, then the CSS of every
+  pack that a page uses (sorted by id). Scripts: `/assets/theme.<hash12>.js` on every page (404 included) and
+  `/assets/pack-<id>.<hash12>.js` on the pages that use one of the pack's blocks, as `<script src="<basePath>/assets/..." defer></script>` in
+  the head after the stylesheet link. Referenced assets and fonts are hashed files (`/assets/theme.<hash12>.<ext>`); binary files
+  are `SiteFile`s with `encoding: 'base64'`. The same bundle gives the same bytes. Build warnings: `block_unavailable`,
+  `block_template_invalid`, `theme_css_invalid` (the stylesheet is left out), `theme_invalid`, `pack_invalid`, `asset_missing`,
+  `needs_storage` (a pack block that keeps data in the browser on a site with theme scripts). A bundle without `theme` and `packs`
+  is byte-identical to the bundles of earlier versions.
+- **Previewing.** `renderPreview(bundle, pageId, { assets })` and `renderPreviewBlock(...)` take `assets: (ref: AssetRef) => string | null`
+  (`ref` = `{ owner: 'theme' | 'pack', id, path, kind: 'asset' | 'script' }`), which gives the address of a file of the package; the CSS is
+  inline. Without a resolver images and fonts of at most 2 MB become `data:` addresses and no script is linked. Own blocks carry
+  `data-block-id` on their root and `data-qs-field="<field>"` on an element whose only content is one `{{field}}` of a `string` or
+  `text` field (top level, not in `{{#each}}`), in the preview only.
+- `baseTheme`: the built-in theme `base` (`ThemeManifest`: the tokens of `defaultTheme`, the eight presets as schemes). No files; a
+  package cannot use the id `base`.
+
+### Template language (own blocks)
+
+`{{field}}` (escaped), `{{md f}}`, `{{link f}}`, `{{media f}}`, `{{media f "alt"}}`, `{{asset "assets/x.svg"}}`, `{{children}}`,
+`{{#if f}}...{{else}}...{{/if}}`, `{{#each list}}...{{/each}}`, `{{@index}}` (0-based). Nothing else: no `{{{raw}}}`, no expressions,
+no partials. Inside `{{#each}}` only the fields of the row are visible; `{{children}}` is not allowed there. Limits: 64 KB template, each
+depth 3, nesting 6, 2000 iterations, 256 KB output. The engine writes `<div class="qs-b qs-x-<id>-<name> ..." data-block-id>` around the
+template's output, so the editor markers and block styles work whatever the template is.
+The HTML is checked without a DOM: elements and attributes are refused by a denylist (script, style, iframe, object, embed, form, base,
+meta, link, html/head/body, math, SVG animation, `on*`, `style`, `srcdoc`, `formaction`), URL attributes may not start with
+`javascript:`, `vbscript:`, `data:` (except images) and the like (after decoding character references and removing tabs and line
+breaks), a helper tag may not make an element or attribute name, comments and `<!`/`<?` are refused (they could forge the engine's region
+markers), `data-block-id` and `data-qs-*` are reserved, and a URL attribute is either one `{{link}}`/`{{media}}`/`{{asset}}` tag or
+starts with fixed text that is `/`, `#`, `?`, `mailto:`, `tel:`, `http:` or `https:`.
+
+### CSS
+
+`processCss(css, { baseDir, resolve }): { css, errors }`. A real tokenizer (comments, strings, escapes, `url()`); the output is written again
+from tokens, so what the checker sees is what the browser sees. Refused: `@import`, any `url()` that is not a package file under
+`assets/` or `fonts/` (resolved from `baseDir`, rewritten with `resolve`), a `#fragment` or a `data:image/...`, `expression()`,
+`behavior`, `-moz-binding`, `image-set()`, `src()`, `image()`, `cross-fade()`, `<` outside strings, unterminated strings and comments.
+Escapes are decoded first (`@\69mport`, `u\72l(`). Limits: 512 KB per file.
+
+### Package limits
+
+400 files, 5 MB a file, 512 KB a stylesheet or script (at most 8 of each), 40 MB unpacked, 20 MB packed; paths `[a-z0-9._/-]`, at most 160
+characters, no `..`, no hidden or empty segments. Fonts are `fonts/*.woff2`, images in `assets/` are png, jpeg, webp, gif, avif or svg
+(png/jpeg/webp are checked by their signature; svg by a best-effort checker: no script, no event handler, no `foreignObject`, no external
+address). The cover `screenshots/cover.png` is 1600x1000.
+
+### The script form of a built page
+
+`checkBuiltScripts(html, allowedAddresses): { ok, code?, scripts }`. A server that cannot render checks the HTML it stores with the same rule:
+every `<script` in the page is exactly `<script src="<address>" defer></script>` with the address one of the scripts of the version
+(`/assets/theme.<12 hex>.js`, `/assets/pack-<id>.<12 hex>.js` under the base path); any other form (inline, other attributes, `async`,
+capitals, another address) is `script_not_allowed`.
+
+### Command line
+
+```sh
+site-engine theme check <folder|file.zip>       # prints errors and warnings, exit code 1 on errors
+site-engine theme pack <folder> [--out <dir>]   # writes <id>-<version>.zip
+```
+
+`theme pack` writes a zip that is the same for the same folder: sorted entries, stored (not compressed), the timestamp 1980-01-01, mode 0644.
+Reading a zip refuses symbolic links, `..` and absolute paths, encrypted or zip64 entries, and entries that are larger than they say. The
+example theme `themes/_example` is a fixture of the tests, not a product theme.
+
+
 ## Vectors
 
 `vectors/` is committed and shipped in the package.
@@ -648,6 +741,15 @@ A part's own document is validated once per build (or preview call), however oft
   (minimal, every block, a site under `/site` with menus and a form, a non-indexable site without `baseUrl`, and `dynamic`:
   the three list layouts, a paged list at `/blog`, an item page `/blog/post` with tokens, `data-text` and `data-image`, and the sitemap region; and `dynamic-root`: an item page at the top, so its file is `/[key]`; and, from Phase 4, `designs`: every variant, styles with tablet/mobile overrides, `hideOn` in normalized form, palette colours and a dark-preset theme with custom tokens; `parts`: a header part, a footer part, a shared part used twice, a page with `header: 'none'`, a landing page and a theme with `buttons: 'outline'`).
 - `warnings.json`: see "Parts". `theme.json` (46 cases): `validateTheme(tokens, { mediaIds? })` errors, see "Theme". `parts.json`: `validateChrome` / `validateParts` cases (`fn`: `page`, `site`, `parts`; `parts` = the site's parts, id → `{ kind }`); see "Parts". `validation.json` also has the cases of the Phase 4 styles, blocks, variants, `menu` / `part` fields (`refs.menuIds`, `refs.parts`), `shared_in_part` (`page: { part }`) and the limits (500 blocks, depth 6); `normalize.json` the `hideOn` → style cases.
+
+- `site-theme/*.json` (from `scripts/site-theme-cases.ts`): `packages.json` `{ base: [{ path, text | base64 }], cases: [{ name, changes, errors, warnings? }] }`
+  (the files of the example theme, and per case the changes to apply: a file with `text`/`base64` replaces or adds, `delete: true` removes,
+  `append: true` adds even when the path exists; `errors` are `{ path, code }`, compared as sets; `warnings` only when present);
+  `template-check.json` `[{ name, fields, container, template, files, errors: [{ code, line }], warnings }]`; `template-render.json`
+  `[{ name, fields, container, template, settings, preview, env, output }]` (`env`: fixed media, asset addresses and children text; a url
+  link is its address, a page link is `/p/<pageId>`; markdown is the identity); `css.json` `[{ name, css, baseDir, files, errors, output? }]`
+  (a `url()` to a package file becomes `/built/<path>`; errors compared as sets of codes); `script-forms.json`
+  `[{ name, html, allowed, ok, code? }]`: which `<script>` forms a server must accept and which refuse.
 
 `npm run vectors` regenerates all of them from `scripts/` (`fixtures.ts`, `validation-cases.ts`: the expected
 validation errors are written by hand; the render hashes come from the engine). A test fails when the files on disk
