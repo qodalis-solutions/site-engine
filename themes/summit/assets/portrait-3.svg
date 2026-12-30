@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a white head and a lime torso in front of a magenta circle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a white head and a light grey torso in front of a pink circle">
 <rect width="800" height="800" fill="#ff2e93"/>
-<circle cx="590" cy="210" r="150" fill="#0c0e08"/><circle cx="590" cy="210" r="96" fill="#c8f000"/>
-<circle cx="400" cy="330" r="132" fill="#f5f5ee"/>
-<path d="M110 800 Q120 560 400 540 Q680 560 690 800 Z" fill="#0c0e08"/>
-<polygon points="0,800 0,620 160,800" fill="#c8f000"/>
+<circle cx="590" cy="210" r="150" fill="#0e0e0e"/><circle cx="590" cy="210" r="96" fill="#d9d9d5"/>
+<circle cx="400" cy="330" r="132" fill="#f4f4f2"/>
+<path d="M110 800 Q120 560 400 540 Q680 560 690 800 Z" fill="#0e0e0e"/>
+<polygon points="0,800 0,620 160,800" fill="#d9d9d5"/>
 </svg>

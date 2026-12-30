@@ -595,3 +595,11 @@ img { background: var(--qs-surface); }
 .qs-bg-surface .qs-plan:not(.qs-plan-hl):not(.x) { background: var(--qs-bg); }
 .qs-bg-surface .su-cards-ticket .qs-card, .qs-bg-surface .su-features-ticket .qs-feature, .qs-bg-surface .qs-quote, .qs-bg-surface .su-speaker { background: var(--qs-bg); }
 .qs-bg-surface .su-pricing-day .qs-plan:not(.qs-plan-hl) { background: var(--su-night); }
+
+/* logo rows: the last row is centred */
+@media (min-width: 641px) {
+  .qs-logo-row:not(.x) { display: flex; flex-wrap: wrap; justify-content: center; border: 0; padding: 3px 0 0 3px; }
+  .qs-logo-row:not(.x) li { flex: 0 0 25%; margin: -3px 0 0 -3px; border: 3px solid var(--su-edge); }
+  .qs-v-grid .qs-logo-row, .qs-v-boxed .qs-logo-row { display: grid; padding: 0; border-top: 3px solid var(--su-edge); border-left: 3px solid var(--su-edge); }
+  .qs-v-grid .qs-logo-row li, .qs-v-boxed .qs-logo-row li { margin: 0; border-width: 0 3px 3px 0; }
+}

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a magenta head and a white torso on a dark field with a lime wedge">
-<rect width="800" height="800" fill="#232819"/>
-<polygon points="800,0 800,800 360,800" fill="#c8f000" fill-opacity=".9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a pink head and a white torso on a dark field with a light grey wedge">
+<rect width="800" height="800" fill="#242424"/>
+<polygon points="800,0 800,800 360,800" fill="#d9d9d5" fill-opacity=".9"/>
 <circle cx="400" cy="330" r="132" fill="#ff2e93"/>
-<path d="M110 800 Q120 560 400 540 Q680 560 690 800 Z" fill="#f5f5ee"/>
-<polygon points="0,0 0,300 300,0" fill="#0c0e08"/>
+<path d="M110 800 Q120 560 400 540 Q680 560 690 800 Z" fill="#f4f4f2"/>
+<polygon points="0,0 0,300 300,0" fill="#0e0e0e"/>
 </svg>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a lime head and shoulders on a night field with white diagonal lines">
-<rect width="800" height="800" fill="#0c0e08"/>
-<polygon points="0,0 260,0 0,260" fill="#232819"/><g stroke="#454b34" stroke-width="10"><path d="M520 0L800 280"/><path d="M600 0L800 200"/><path d="M440 0L800 360"/></g>
-<circle cx="400" cy="330" r="132" fill="#c8f000"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Abstract portrait tile: a light grey head and shoulders on a night field with white diagonal lines">
+<rect width="800" height="800" fill="#0e0e0e"/>
+<polygon points="0,0 260,0 0,260" fill="#242424"/><g stroke="#4c4c4c" stroke-width="10"><path d="M520 0L800 280"/><path d="M600 0L800 200"/><path d="M440 0L800 360"/></g>
+<circle cx="400" cy="330" r="132" fill="#d9d9d5"/>
 <path d="M110 800 Q120 560 400 540 Q680 560 690 800 Z" fill="#ff2e93"/>
-<rect x="360" y="540" width="80" height="60" fill="#c8f000"/>
+<rect x="360" y="540" width="80" height="60" fill="#d9d9d5"/>
 </svg>
