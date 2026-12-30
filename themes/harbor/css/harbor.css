@@ -176,7 +176,9 @@ img { background: var(--qs-surface); }
 .qs-rounded img { border-radius: var(--hb-r-lg); }
 
 /* ---------- cards ---------- */
-.qs-card { border-radius: var(--hb-r-lg); background: transparent; box-shadow: none; }
+.qs-card { overflow: visible; border-radius: var(--hb-r-lg); background: transparent; box-shadow: none; }
+.qs-v-overlay .qs-card { overflow: hidden; }
+.qs-cards .qs-grid { gap: clamp(2.5rem, 4.5vw, 4rem) clamp(1.25rem, 2.5vw, 2rem); }
 .qs-card-img { overflow: hidden; border-radius: calc(var(--hb-r) * 1.4); }
 .qs-card-img img { aspect-ratio: 4 / 3; border-radius: 0; transition: transform .8s var(--hb-ease); }
 .qs-card:hover .qs-card-img img { transform: scale(1.04); }
@@ -299,7 +301,15 @@ img { background: var(--qs-surface); }
 .qs-plan:hover { box-shadow: var(--hb-sh-2); }
 .qs-plan-hl { background: var(--qs-surface); border-color: var(--qs-primary); box-shadow: 0 0 0 1px var(--qs-primary), var(--hb-sh-2); }
 .qs-plan-name { font-family: var(--hb-sans); font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--qs-muted); }
-.qs-price { font-weight: 400; font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); letter-spacing: -.045em; }
+.qs-plans { grid-auto-rows: auto; }
+.qs-plan { container-type: inline-size; display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+.qs-plan-name { margin-bottom: .6rem; }
+.qs-plan-price { margin-bottom: .75rem; }
+.qs-price { display: block; font-weight: 400; font-size: clamp(1.9rem, 11cqi, 3.5rem); line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+.qs-period { display: block; margin-top: .35rem; font-size: .9rem; }
+.qs-plan-features { align-self: start; margin-block: 1rem 1.5rem; }
+.qs-plan-action { align-self: end; }
+@media (max-width: 640px) { .qs-plan { grid-row: auto; grid-template-rows: none; } }
 .qs-plan-features li { border-bottom: 1px solid var(--hb-line); }
 .qs-plan-features li:last-child { border-bottom: 0; }
 .qs-plan-features li::before { border-color: var(--hb-accent); }
