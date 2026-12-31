@@ -220,6 +220,7 @@ export function zipCases(): ZipCase[] {
         refused('a name that is not utf-8', patch(one(), CD, 46, 2, 0xffff), 'invalid_path'),
         refused('a non-ASCII file name (e with acute, UTF-8)', writeZip([{ path: '\u00e9.txt', content: 'x' }]), 'invalid_path'),
         refused('a backslash in a file name', writeZip([{ path: 'a\\b.txt', content: 'x' }]), 'invalid_path'),
+        refused('a file name that starts with a byte-order mark (EF BB BF)', writeZip([{ path: '\uFEFFstyles/x.css', content: 'x' }]), 'invalid_path'),
         // the re-review (R9)
         refused('R9: a local header with another name than the directory', patch(one(), LOCAL, 30, 2, 0x4242), 'invalid_archive'),
         refused('R9: a local header with another method than the directory', patch(one(), LOCAL, 8, 2, 8), 'invalid_archive'),

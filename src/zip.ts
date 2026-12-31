@@ -80,16 +80,16 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
         const extAttr = dv.getUint32(p + 38, true);
         const local = dv.getUint32(p + 42, true);
         const nameAt = p + 46;
-        let name: string;
-        try {
-            name = new TextDecoder('utf-8', { fatal: true }).decode(buf.subarray(p + 46, p + 46 + nameLen));
-        } catch {
-            throw new ZipError('invalid_path', 'A file name in the zip is not valid UTF-8.');
-        }
-        p += 46 + nameLen + extraLen + commentLen;
-        if (/[^\x20-\x7e]|\\/.test(name)) {
+        // the bytes are checked before any decoding: TextDecoder would silently drop a leading byte-order mark
+        const nameBytes = buf.subarray(p + 46, p + 46 + nameLen);
+        if (nameBytes.some((b) => b < 0x20 || b > 0x7e || b === 0x5c)) {
             throw new ZipError('invalid_path', 'File names must be plain ASCII, without a backslash.');
         }
+        let name = '';
+        for (const b of nameBytes) {
+            name += String.fromCharCode(b);
+        }
+        p += 46 + nameLen + extraLen + commentLen;
         if (name.endsWith('/')) {
             continue;
         }

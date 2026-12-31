@@ -39,6 +39,12 @@ describe('the Node-only zip entry', () => {
         expect(r.errors.map((e) => e.code)).toEqual(['invalid_archive']);
         expect(r.theme).toBeNull();
     });
+    it('refuses a file name that starts with a byte-order mark instead of dropping it', () => {
+        const zip = writeZip([{ path: '\uFEFFstyles/x.css', content: 'x' }]);
+        expect(() => readZip(zip)).toThrow(ZipError);
+        expect(() => readZip(zip)).toThrowError(/plain ASCII/);
+        expect(readThemeZip(zip).errors.map((e) => e.code)).toEqual(['invalid_path']);
+    });
     it('exports the raw reader, writer and error', () => {
         expect(() => readZip(new Uint8Array(4))).toThrow(ZipError);
     });
