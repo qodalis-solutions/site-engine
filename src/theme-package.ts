@@ -90,6 +90,37 @@ export function pathProblem(path: unknown): string | null {
     return null;
 }
 
+/**
+ * Paths that name one file for a file system or a reader that folds ASCII case (`A`..`Z` to `a`..`z`, nothing else: paths are
+ * ASCII), or that sit below a path that is a file. Checked for the whole list, so the order does not matter; the error is on
+ * the later path (same name) or on the path below the file. Ports and the servers' tarball reader use the same rule.
+ */
+function treeProblems(paths: string[]): Array<[string, string, string]> {
+    const out: Array<[string, string, string]> = [];
+    const fold = (p: string): string => p.replace(/[A-Z]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 32));
+    const byFold = new Map<string, string>();
+    const unique: string[] = [];
+    for (const p of paths) {
+        const key = fold(p);
+        if (byFold.has(key)) {
+            out.push([p, 'duplicate_path', `${p} and ${byFold.get(key)} are the same name when case is ignored.`]);
+        } else {
+            byFold.set(key, p);
+            unique.push(p);
+        }
+    }
+    for (const p of unique) {
+        const parts = fold(p).split('/');
+        for (let i = 1; i < parts.length; i++) {
+            if (byFold.has(parts.slice(0, i).join('/'))) {
+                out.push([p, 'path_conflict', `${p} is inside ${byFold.get(parts.slice(0, i).join('/'))}, which is a file.`]);
+                break;
+            }
+        }
+    }
+    return out;
+}
+
 function kindOf(path: string): Kind | null {
     for (const [kind, re] of PATH_RULES) {
         if (re.test(path)) {
@@ -388,6 +419,10 @@ export function readThemePackage(input: PackageFile[], options: { packedSize?: n
     }
     if (total > PACKAGE_LIMITS.unpackedBytes) {
         r.err('', 'package_too_large', 'A package is at most 40 MB unpacked.');
+    }
+    for (const [path, code, message] of treeProblems([...files.keys()])) {
+        r.err(path, code, message);
+        files.delete(path);
     }
     const kinds = (k: Kind): string[] => [...files].filter(([, v]) => v.kind === k).map(([p]) => p).sort();
     if (kinds('css').length > PACKAGE_LIMITS.maxCss) {
@@ -852,6 +887,9 @@ export function checkBlockPack(pack: BlockPack): { errors: PackageIssue[]; warni
                 checkFileContent(r, path, kind, f.content);
             }
         }
+    }
+    for (const [path, code, message] of treeProblems([...files.keys()])) {
+        r.err(path, code, message);
     }
     if (files.size > PACKAGE_LIMITS.files || total > PACKAGE_LIMITS.unpackedBytes) {
         r.err('', 'package_too_large', 'A pack has at most 400 files and 40 MB.');

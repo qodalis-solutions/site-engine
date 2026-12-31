@@ -153,6 +153,8 @@ export function packCases(): PackCase[] {
     };
     return [
         { name: 'a valid pack', pack: okPack(), errors: [] },
+        { name: 'a pack with a non-ASCII path', pack: withFile('assets/\u00e9.svg', `<svg ${NS}><rect width="1" height="1"/></svg>`), errors: ['invalid_path'] },
+        { name: 'a pack with a file below a file', pack: withFile('assets/a.svg/b.svg', `<svg ${NS}><rect width="1" height="1"/></svg>`), errors: ['path_conflict'] },
         { name: 'a pack with a script svg', pack: withFile('assets/b.svg', `<svg ${NS}><script>alert(1)</script></svg>`), errors: ['unsafe_svg'] },
         { name: 'a pack with an svg that has a handler', pack: withFile('assets/b.svg', `<svg ${NS} onload="x()"/>`), errors: ['unsafe_svg'] },
         { name: 'a pack with an svg that loads another file', pack: withFile('assets/b.svg', `<svg ${NS}><image href="https://evil.example/x.png"/></svg>`), errors: ['unsafe_svg'] },
@@ -216,6 +218,8 @@ export function zipCases(): ZipCase[] {
         refused('an archive that is not a zip', new TextEncoder().encode('not a zip at all, just text of some length so the end record is searched'), 'invalid_archive'),
         refused('too many entries in the end record', patch(big(0), EOCD, 10, 2, 5000), 'too_many_files'),
         refused('a name that is not utf-8', patch(one(), CD, 46, 2, 0xffff), 'invalid_path'),
+        refused('a non-ASCII file name (e with acute, UTF-8)', writeZip([{ path: '\u00e9.txt', content: 'x' }]), 'invalid_path'),
+        refused('a backslash in a file name', writeZip([{ path: 'a\\b.txt', content: 'x' }]), 'invalid_path'),
         // the re-review (R9)
         refused('R9: a local header with another name than the directory', patch(one(), LOCAL, 30, 2, 0x4242), 'invalid_archive'),
         refused('R9: a local header with another method than the directory', patch(one(), LOCAL, 8, 2, 8), 'invalid_archive'),

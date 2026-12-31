@@ -87,6 +87,9 @@ export function readZip(buf: Uint8Array): { files: PackageFile[]; packedSize: nu
             throw new ZipError('invalid_path', 'A file name in the zip is not valid UTF-8.');
         }
         p += 46 + nameLen + extraLen + commentLen;
+        if (/[^\x20-\x7e]|\\/.test(name)) {
+            throw new ZipError('invalid_path', 'File names must be plain ASCII, without a backslash.');
+        }
         if (name.endsWith('/')) {
             continue;
         }
