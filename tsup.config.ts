@@ -5,7 +5,11 @@ export default defineConfig([
         entry: { index: 'src/index.ts' },
         format: ['cjs', 'esm'],
         dts: true,
-        clean: true,
+        // Never clean here: the three builds run in parallel and a clean (which
+        // also removes every .d.ts in dist when dts is on) would delete the
+        // declarations of a build that finished first. `npm run clean` runs once
+        // before tsup (see the build script).
+        clean: false,
         target: 'es2020',
         platform: 'neutral',
         outExtension: ({ format }) => ({ js: format === 'esm' ? '.mjs' : '.js' }),

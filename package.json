@@ -55,7 +55,7 @@
         "node": ">=20"
     },
     "scripts": {
-        "build": "tsup && node scripts/write-catalog.mjs",
+        "build": "npm run clean && tsup && node scripts/write-catalog.mjs",
         "typecheck": "tsc --noEmit",
         "test": "npm run build && vitest run",
         "vectors": "tsx scripts/vectors.ts",
