@@ -2,7 +2,7 @@
     "name": "@qodalis/site-engine",
     "version": "3.1.1",
     "description": "Rendering engine of the Qodalis site builder: validates block documents and renders pages to static HTML and CSS.",
-    "license": "MIT",
+    "license": "MIT AND OFL-1.1",
     "main": "./dist/index.js",
     "module": "./dist/index.mjs",
     "types": "./dist/index.d.ts",
@@ -58,7 +58,11 @@
         "build": "tsup && node scripts/write-catalog.mjs",
         "typecheck": "tsc --noEmit",
         "test": "npm run build && vitest run",
-        "vectors": "tsx scripts/vectors.ts"
+        "vectors": "tsx scripts/vectors.ts",
+        "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+        "check-package": "node tools/check-package.js",
+        "prepublishOnly": "npm run clean && npm run build && npm run check-package",
+        "release": "bash tools/release.sh"
     },
     "keywords": [
         "qodalis",
@@ -80,5 +84,9 @@
         "tsx": "^4.23.18",
         "typescript": "~5.9",
         "vitest": "^5.1.2"
+    },
+    "homepage": "https://github.com/qodalis-solutions/site-engine#readme",
+    "bugs": {
+        "url": "https://github.com/qodalis-solutions/site-engine/issues"
     }
 }
