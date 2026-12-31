@@ -9,4 +9,5 @@ First release of the Qodalis site engine as its own package, `@qodalis/site-engi
 - Reads and checks theme packages, from a folder or a zip file, with the limits a server applies to an uploaded package.
 - Command line `site-engine`: `build`, `theme check`, `theme preview`, and `publish`, which builds a site and uploads it to a Qodalis server.
 - Ten ready-made themes: atlas, ember, folio, harbor, lumen, manual, market, quill, summit and verde, each with its own fonts and licences.
+- The ten themes are published to npm as `@qodalis/site-theme-<id>` together with the engine, each checked and packed by `tools/publish-themes.js` first.
 - Test vectors for ports of the engine in other languages.

@@ -40,6 +40,13 @@ jobs:
             npm publish --access public
           fi
 
+      # The ten themes (themes/<id>, @qodalis/site-theme-<id>) are released with the engine and share its version.
+      # Each is checked with the engine just built, packed, checked again as packed, and that tarball is published.
+      - name: Publish the themes to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node tools/publish-themes.js
+
   release:
     name: GitHub release
     needs: deploy

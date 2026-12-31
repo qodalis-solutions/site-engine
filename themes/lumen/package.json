@@ -11,16 +11,24 @@
     "kind": "site-theme"
   },
   "license": "MIT AND OFL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qodalis-solutions/site-engine.git",
+    "directory": "themes/lumen"
+  },
+  "homepage": "https://console.qodalis.com",
   "files": [
     "theme.json",
-    "css",
-    "js",
-    "fonts",
+    "README.md",
     "assets",
     "blocks",
-    "parts",
+    "css",
+    "fonts",
+    "js",
+    "licenses",
     "pages",
-    "sections",
-    "screenshots"
+    "parts",
+    "screenshots",
+    "sections"
   ]
 }

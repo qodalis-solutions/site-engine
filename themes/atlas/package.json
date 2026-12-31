@@ -8,5 +8,25 @@
   "qodalis": {
     "kind": "site-theme"
   },
-  "license": "MIT AND OFL-1.1"
+  "license": "MIT AND OFL-1.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qodalis-solutions/site-engine.git",
+    "directory": "themes/atlas"
+  },
+  "homepage": "https://console.qodalis.com",
+  "files": [
+    "theme.json",
+    "README.md",
+    "assets",
+    "blocks",
+    "css",
+    "fonts",
+    "js",
+    "licenses",
+    "pages",
+    "parts",
+    "screenshots",
+    "sections"
+  ]
 }

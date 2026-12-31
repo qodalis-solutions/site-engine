@@ -32,3 +32,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run check-package
+      # Every theme package is checked and packed (nothing is published), so a broken one is caught before the release
+      - run: node tools/publish-themes.js --dry-run
