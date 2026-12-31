@@ -30,6 +30,8 @@ export function svgCases(): SvgCase[] {
         ok('clip, mask, pattern, marker and title', svg('<title>T</title><desc>D</desc><clipPath id="c"><rect width="5" height="5"/></clipPath><mask id="m"><rect width="5" height="5" fill="#fff"/></mask><pattern id="pt" width="2" height="2" patternUnits="userSpaceOnUse"><circle r="1"/></pattern><marker id="mk" markerWidth="2" markerHeight="2"><path d="M0 0l2 1-2 1z"/></marker><g clip-path="url(#c)" mask="url(#m)" fill="url(#pt)" marker-end="url(#mk)"><path d="M0 0L9 9" stroke="#000"/></g>')),
         ok('data and aria attributes', svg('<g data-name="a" aria-hidden="true" role="img"/>')),
         ok('xml:space and a BOM', '\uFEFF' + svg('<text xml:space="preserve" x="0" y="5">a  b</text>')),
+        ok('C2: zero-padded and hex references in text', svg('<text>&#0000000065;&#x0000042;</text>')),
+        ok('C2: a zero-padded reference to # in a use, a same-file address', '<svg xmlns="http://www.w3.org/2000/svg"><defs><path id="p" d="M0 0h5v5z"/></defs><use href="&#0000000035;p"/></svg>'),
         // the review
         bad('H1: a prefixed script', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/2000/svg"><x:script>alert(document.domain)</x:script></svg>'),
         bad('H1: a prefixed foreignObject', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/2000/svg"><x:foreignObject/></svg>'),
@@ -60,6 +62,10 @@ export function svgCases(): SvgCase[] {
         bad('a lone &', svg('<text>a & b</text>')),
         bad('a reference to a control character', svg('<text>&#1;</text>')),
         bad('a reference to 0', svg('<text>&#0;</text>')),
+        bad('C1: a zero-padded reference to 0 (10 digits)', svg('<text>&#0000000000;</text>')),
+        bad('C1: a reference of 11 digits (the check reads at most 12 characters)', svg('<text>&#00000000065;</text>')),
+        bad('C1: use with a zero-padded reference to j', svg('<use href="&#0000000106;avascript:alert(1)"/>')),
+        bad('C1: use with zero-padded references to // (another file)', svg('<use href="&#0000000047;&#0000000047;evil.example/x.svg#a"/>')),
         bad('a reference above 10FFFF', svg('<text>&#x110000;</text>')),
         bad('CDATA', svg('<text><![CDATA[x]]></text>')),
         bad('a processing instruction', svg('<?xml-stylesheet href="x.css"?><g/>')),
@@ -305,6 +311,8 @@ export function blockMarkupCases(): BlockMarkupCase[] {
         ok('N2: inline svg with self-closing shapes', '<svg viewBox="0 0 1 1"><path d="M0 0"/><g><circle r="1"/></g></svg>'),
         ok('N2: svg in a link in a list item', '<ul><li><a href="/x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h2"/></svg>Home</a></li></ul>'),
         ok('an engine marker', '<!--qs:region-->x<!--/qs:region-->'),
+        // block markup checks the tree only; addresses are checked by the template check and the built-page scan
+        ok('C2: zero-padded references in text', '<p>&#0000000065;&#x00042;</p>'),
         ok('end tags of optional elements left out', '<ul><li>a</ul>'),
         bad('N1: an li inside a li through the wrapper div', '<ul><li><div class="qs-b"><li>x</li></div></li></ul>'),
         bad('N1: a dd inside a dd through a div', '<dl><dd><div><dd>x</dd></div></dd></dl>'),
