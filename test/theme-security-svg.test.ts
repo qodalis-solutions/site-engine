@@ -58,7 +58,7 @@ describe('M4: a block pack gets the checks of a theme package', () => {
         const base = pack([{ path: 'assets/a.svg', content: '<svg xmlns="http://www.w3.org/2000/svg"/>' }]);
         expect(codes({ ...base, blocks: [{ ...base.blocks[0], needsStorage: 'yes' as unknown as boolean }] })).toContain('invalid_block');
         expect(codes({ ...base, publicRoutes: ['https://evil.example/'] })).toContain('invalid_route');
-        expect(codes({ ...base, publicRoutes: ['/api/v1/qd/site/public/shop'] })).toEqual([]);
+        expect(codes({ ...base, publicRoutes: ['/api/qd/shop/public/orders'] })).toEqual([]);
     });
 });
 

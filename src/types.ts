@@ -585,7 +585,7 @@ export interface BlockPack {
     js?: string[];
     /** The templates (`blocks/<name>.html`) and the assets the CSS and templates refer to. */
     files: PackageFile[];
-    /** Public routes the pack's scripts call (`/api/qd/store/public/`); servers put them in `connect-src`. */
+    /** Public routes the pack's scripts call (`/api/qd/<plugin>/public/`); servers put them in `connect-src`. */
     publicRoutes?: string[];
 }
 

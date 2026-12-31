@@ -925,7 +925,7 @@ export function checkBlockPack(pack: BlockPack): { errors: PackageIssue[]; warni
     }
     const routes = (pack as { publicRoutes?: unknown }).publicRoutes;
     if (routes !== undefined && (!Array.isArray(routes) || routes.length > 8 || routes.some((x) => typeof x !== 'string' || !/^\/[A-Za-z0-9._~/-]{0,200}$/.test(x)))) {
-        r.err('', 'invalid_route', 'publicRoutes is a list of at most 8 paths of the plugin (/api/v1/qd/site/public/..., a-z, 0-9, . _ ~ - /).', { field: 'publicRoutes' });
+        r.err('', 'invalid_route', 'publicRoutes is a list of at most 8 paths, each starting with / and made of A-Z, a-z, 0-9, . _ ~ - / (at most 201 characters), for example /api/qd/<plugin>/public/form.', { field: 'publicRoutes' });
     }
     if (!Array.isArray(pack.blocks) || pack.blocks.length > MAX_BLOCKS_PER_PACKAGE) {
         r.err('', 'invalid_block', `blocks is a list of at most ${MAX_BLOCKS_PER_PACKAGE} blocks.`, { field: 'blocks' });
