@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.6.0
+
+This version has no changes of its own. It is released so every Qodalis package keeps one version, together with the other Qodalis packages at 3.6.0. The ten themes are published at 3.6.0 too.
+
 ## v3.5.0
 
 This version has no changes of its own. It is released so every Qodalis package keeps one version, together with the other Qodalis packages at 3.5.0. The ten themes are published at 3.5.0 too.
