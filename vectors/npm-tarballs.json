@@ -263,6 +263,13 @@
    }
   },
   {
+   "name": "a name that is not valid UTF-8 (byte 0xff)",
+   "gzipBase64": "H4sIAAAAAAAAE+3OMQrCQBAF0BzFE5hdCbnPIkGITcgm4O11sAophajFe80fpvl/Ktd7uQ3tWNvyPI+1OUAKfde9M+wz5M0d/5zzJTWndMSYvbUuZY76b3T9ocevBwAAAAAAAAAAAPCRF4Ez4zQAKAAA",
+   "expect": {
+    "refuse": "bad_path"
+   }
+  },
+  {
    "name": "a name in NFD",
    "gzipBase64": "H4sIAAAAAAAAE+3OOwrCQBQF0CwlKzCZMLifIQQhNuIo2Lq/LCoPK9FO/BXnNPfxmnsPZdyX3dTNtZuW62auzfv1YZvzLcNjhnR3xz+lIQ9N239gy5NzPZVj1H+j6w9dfj0AAAAAAAAAAACAl6yjQ+ZnACgAAA==",
    "expect": {
