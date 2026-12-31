@@ -126,13 +126,13 @@ describe('site-engine publish', () => {
         let s = await start(() => ({ status: 403, body: { error: 'Forbidden', code: 'forbidden' } }));
         let c = io();
         expect(await main(['publish', '--server', s.url, '--token', 't', '--site', 'S1'], c.io)).toBe(1);
-        expect(c.err).toEqual(['Error: Forbidden (forbidden)']);
+        expect(c.err.filter((l) => !l.startsWith('warning: --token'))).toEqual(['Error: Forbidden (forbidden)']);
         await new Promise<void>((r) => server!.close(() => r()));
 
         s = await start((x) => (x.url.endsWith('/bundle') ? { status: 200, body: { bundle: renderBundles().minimal, stamp: 's' } } : { status: 409, body: { error: 'The site changed', code: 'stale' } }));
         c = io();
         expect(await main(['publish', '--server', s.url, '--token', 't', '--site', 'S1'], c.io)).toBe(1);
-        expect(c.err).toEqual(['Error: The site changed (stale)']);
+        expect(c.err.filter((l) => !l.startsWith('warning: --token'))).toEqual(['Error: The site changed (stale)']);
         expect(c.out).toEqual([]);
     });
 
@@ -155,7 +155,54 @@ describe('site-engine publish', () => {
         const c = io();
         expect(await main(['publish', '--server', 'http://x'], c.io)).toBe(1);
         expect(await main(['publish', '--server', 'http://127.0.0.1:1', '--token', 't', '--site', 'S'], c.io)).toBe(1);
-        expect(c.err[1]).toMatch(/^Error: /);
+        expect(c.err.find((l) => l.startsWith('Error: '))).toBeDefined();
+    });
+});
+
+describe('site-engine publish: the token and the target', () => {
+    const okFetch = (async () => new Response('{}', { status: 500 })) as typeof fetch;
+
+    it('warns once when --token is on the command line, not when the token comes from QD_TOKEN or a file', async () => {
+        const flag = io();
+        await main(['publish', '--server', 'http://127.0.0.1:1', '--token', 't', '--site', 'S'], flag.io);
+        expect(flag.err.filter((l) => l.startsWith('warning: --token'))).toHaveLength(1);
+        const env = io();
+        env.io.env = { QD_TOKEN: 't' };
+        await main(['publish', '--server', 'http://127.0.0.1:1', '--site', 'S'], env.io);
+        expect(env.err.some((l) => l.includes('process list'))).toBe(false);
+        const file = join(dir, 'token');
+        writeFileSync(file, 'from-file\n');
+        const f = io();
+        const calls: string[] = [];
+        f.io.fetch = (async (_u: unknown, init: RequestInit) => {
+            calls.push(String((init.headers as Record<string, string>).Authorization));
+            return new Response('{}', { status: 500 });
+        }) as typeof fetch;
+        await main(['publish', '--server', 'http://127.0.0.1:1', '--token-file', file, '--site', 'S'], f.io);
+        expect(calls[0]).toBe('Bearer from-file');
+        expect(f.err.some((l) => l.includes('process list'))).toBe(false);
+        const missing = io();
+        expect(await main(['publish', '--server', 'http://127.0.0.1:1', '--token-file', join(dir, 'nope'), '--site', 'S'], missing.io)).toBe(1);
+        expect(missing.err[0]).toMatch(/Cannot read --token-file/);
+    });
+
+    it('refuses http:// except for localhost and 127.0.0.1, and sends nothing', async () => {
+        for (const server of ['http://example.com', 'http://10.0.0.5:8047', 'ftp://example.com', 'not a url']) {
+            const c = io();
+            c.io.env = { QD_TOKEN: 't' };
+            c.io.fetch = (async () => {
+                throw new Error('must not be called');
+            }) as typeof fetch;
+            expect(await main(['publish', '--server', server, '--site', 'S'], c.io)).toBe(1);
+            expect(c.err.join('\n')).toMatch(/Refusing to send the token over http/);
+        }
+        for (const server of ['http://localhost:9', 'http://127.0.0.1:9', 'https://example.com']) {
+            const c = io();
+            c.io.env = { QD_TOKEN: 't' };
+            c.io.fetch = okFetch;
+            await main(['publish', '--server', server, '--site', 'S'], c.io);
+            expect(c.err.join('\n')).not.toMatch(/Refusing/);
+        }
     });
 });
 
@@ -181,6 +228,32 @@ describe('site-engine theme preview', () => {
         expect(await main(['theme', 'preview', example, '--out', mine], refused.io)).toBe(1);
         expect(refused.err.join('\n')).toContain('not made by "theme preview"');
         expect(readFileSync(join(mine, 'notes.txt'), 'utf8')).toBe('keep');
+    });
+
+    it('answers 400 to a malformed % escape and keeps serving', async () => {
+        const c = io();
+        const run = main(['theme', 'preview', example, '--port', '0'], c.io);
+        let url = '';
+        for (let i = 0; i < 100 && !url; i++) {
+            await new Promise((r) => setTimeout(r, 50));
+            url = /Serving (http:\/\/[^/]+)\//.exec(c.out.join('\n'))?.[1] ?? '';
+        }
+        expect(url).not.toBe('');
+        try {
+            const raw = await new Promise<string>((resolve, reject) => {
+                const net = require('node:net') as typeof import('node:net');
+                const sock = net.connect(Number(new URL(url).port), '127.0.0.1', () => sock.write('GET /%E0 HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n'));
+                let data = '';
+                sock.on('data', (d) => (data += d));
+                sock.on('end', () => resolve(data));
+                sock.on('error', reject);
+            });
+            expect(raw).toMatch(/^HTTP\/1\.1 400/);
+            expect((await fetch(url + '/')).status).toBe(200);
+        } finally {
+            process.emit('SIGINT');
+            expect(await run).toBe(0);
+        }
     });
 
     it('without --out uses a new temporary folder; a theme with errors builds nothing and lists them', async () => {

@@ -94,16 +94,17 @@ with a warning; text controls get `maxlength` 2000 (`textarea` 5000) when the fi
 
 ```sh
 site-engine build bundle.json --out ./site
-site-engine publish --server https://example.com --token qd_pat_... --site <siteId> [--note "text"] [--publish id,id] [--unpublish id,id]
+QD_TOKEN=qd_pat_... site-engine publish --server https://example.com --site <siteId> [--note "text"] [--publish id,id] [--unpublish id,id]
 ```
 
 `build` writes `/` as `index.html`, `/about` as `about/index.html`, `/404` as `404.html` and every other file at its
 path. `publish` is what the Console does on a server that cannot render (Python, .NET): `POST
 /api/v1/qd/site/sites/{id}/bundle`, `buildSite`, `POST /api/v1/qd/site/sites/{id}/versions` with `{ stamp, publish,
 unpublish, note, files, routes }`; it prints `Published version <n>` or the server's error and exits 1.
-`--publish` and `--unpublish` take comma-separated page ids and are sent in both requests. `--server` and `--token`
-can also come from the environment variables `QD_URL` and `QD_TOKEN`: **prefer `QD_TOKEN`**, a `--token` flag is
-visible in the process list. `build` refuses to write through an existing symbolic link below the output folder.
+`--publish` and `--unpublish` take comma-separated page ids and are sent in both requests. The token comes from the
+environment variable `QD_TOKEN` or from a file (`--token-file <file>`); `--server` may come from `QD_URL`. A `--token`
+flag still works, but prints a warning because it is visible in the process list and in shell history. The server must be
+`https://`; `http://` is accepted only for `localhost`, `127.0.0.1` and `[::1]`. `build` refuses to write through an existing symbolic link below the output folder.
 
 ## The document
 

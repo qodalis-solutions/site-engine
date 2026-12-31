@@ -22,7 +22,7 @@ const USAGE = `site-engine ${ENGINE_VERSION}
 
 Usage:
   site-engine build <bundle.json> --out <dir>
-  site-engine publish --server <url> --token <qd_pat_...> --site <id> [--note <text>]
+  site-engine publish --server <url> --site <id> [--note <text>] [--token-file <file>]  (token: QD_TOKEN)
                       [--publish <pageId,pageId>] [--unpublish <pageId,pageId>]
   site-engine theme check <folder|file.zip>
   site-engine theme pack <folder> [--out <dir>]
@@ -141,16 +141,42 @@ async function readError(res: Response): Promise<string> {
     return text.trim().slice(0, 300) || `${res.status} ${res.statusText}`;
 }
 
+/** `https://` anywhere; `http://` only for the machine itself (localhost, 127.0.0.1, ::1). */
+function isSecureTarget(server: string): boolean {
+    try {
+        const u = new URL(server);
+        if (u.protocol === 'https:') return true;
+        return u.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+    } catch {
+        return false;
+    }
+}
+
 async function publish(args: string[], io: CliIo): Promise<number> {
     const { flags } = parseArgs(args);
     const env = io.env ?? {};
     const server = flags.server || env.QD_URL;
-    const token = flags.token || env.QD_TOKEN;
+    let token = flags.token || env.QD_TOKEN;
+    if (flags['token-file']) {
+        try {
+            token = readFileSync(flags['token-file'], 'utf8').trim();
+        } catch (e) {
+            io.err(`Cannot read --token-file: ${(e as Error).message}`);
+            return 1;
+        }
+    }
     if (!server || !token || !flags.site) {
         io.err(
-            'Usage: site-engine publish --server <url> --token <qd_pat_...> --site <id> [--note <text>] [--publish <ids>] [--unpublish <ids>]\n' +
-                '(--server and --token may come from QD_URL and QD_TOKEN)',
+            'Usage: site-engine publish --server <url> --site <id> [--note <text>] [--publish <ids>] [--unpublish <ids>]\n' +
+                '(the token comes from QD_TOKEN or --token-file <file>; the server may come from QD_URL)',
         );
+        return 1;
+    }
+    if (flags.token && !flags['token-file']) {
+        io.err('warning: --token is visible to other users in the process list and in shell history; set QD_TOKEN or use --token-file instead.');
+    }
+    if (!isSecureTarget(server)) {
+        io.err('Refusing to send the token over http://: use an https:// server (http:// is accepted only for localhost and 127.0.0.1).');
         return 1;
     }
     const ids = (v: string | undefined): string[] => (v ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '');
@@ -262,7 +288,15 @@ async function themePreview(files: PackageFile[], flags: Record<string, string>,
         }
         const table = new Map(built.files.map((f) => [`/${f.path}`, f]));
         const server = createServer((req, res) => {
-            let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+            let path: string;
+            try {
+                path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+            } catch {
+                // a malformed % escape in the address
+                res.writeHead(400, { 'Content-Type': 'text/plain', 'X-Content-Type-Options': 'nosniff' });
+                res.end('Bad request');
+                return;
+            }
             if (path.endsWith('/')) path += 'index.html';
             const f = table.get(path) ?? table.get(`${path}/index.html`) ?? table.get('/404.html');
             const found = table.has(path) || table.has(`${path}/index.html`);
