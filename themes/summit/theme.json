@@ -2,7 +2,7 @@
   "api": 1,
   "id": "summit",
   "name": "Summit",
-  "version": "3.1.1",
+  "version": "3.4.0",
   "author": "Qodalis Solutions",
   "description": "A loud, energetic theme for conferences, launches, courses and meetups: saturated colour on near-black and paper white, huge dates and numerals, ticket notches, perforation lines and diagonal cuts, a schedule block and a speaker card. Fonts: Big Shoulders Display (headings) and Public Sans (text), SIL Open Font License 1.1 (texts in licenses/), self-hosted from @fontsource-variable.",
   "license": "MIT (fonts: SIL OFL 1.1)",
