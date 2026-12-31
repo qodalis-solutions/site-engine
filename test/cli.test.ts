@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -156,5 +156,45 @@ describe('site-engine publish', () => {
         expect(await main(['publish', '--server', 'http://x'], c.io)).toBe(1);
         expect(await main(['publish', '--server', 'http://127.0.0.1:1', '--token', 't', '--site', 'S'], c.io)).toBe(1);
         expect(c.err[1]).toMatch(/^Error: /);
+    });
+});
+
+describe('site-engine theme preview', () => {
+    const example = join(__dirname, '..', 'themes', '_example');
+
+    it('writes the built pages and the kitchen sink to --out, plus the media, and says where', async () => {
+        const out = join(dir, 'preview');
+        const c = io();
+        expect(await main(['theme', 'preview', example, '--out', out], c.io)).toBe(0);
+        expect(c.out.join('\n')).toContain(`Wrote ${out}`);
+        const home = readFileSync(join(out, 'index.html'), 'utf8');
+        expect(home).toContain('Hello from the example theme');
+        expect(home).toContain('A callout');
+        expect(existsSync(join(out, 'kitchen-sink', 'index.html'))).toBe(true);
+        expect(existsSync(join(out, 'media', 'logo.svg'))).toBe(true);
+        // a second run over its own output works; a folder somebody else owns is never cleared
+        expect(await main(['theme', 'preview', example, '--out', out], io().io)).toBe(0);
+        const mine = join(dir, 'mine');
+        mkdirSync(mine);
+        writeFileSync(join(mine, 'notes.txt'), 'keep');
+        const refused = io();
+        expect(await main(['theme', 'preview', example, '--out', mine], refused.io)).toBe(1);
+        expect(refused.err.join('\n')).toContain('not made by "theme preview"');
+        expect(readFileSync(join(mine, 'notes.txt'), 'utf8')).toBe('keep');
+    });
+
+    it('without --out uses a new temporary folder; a theme with errors builds nothing and lists them', async () => {
+        const c = io();
+        expect(await main(['theme', 'preview', example], c.io)).toBe(0);
+        const path = /Wrote (.+)$/m.exec(c.out.join('\n'))![1];
+        expect(existsSync(join(path, 'index.html'))).toBe(true);
+        rmSync(path, { recursive: true, force: true });
+        const broken = join(dir, 'broken');
+        cpSync(example, broken, { recursive: true });
+        writeFileSync(join(broken, 'blocks', 'callout.html'), '<script>x</script><h3>{{title}}</h3>');
+        const bad = io();
+        expect(await main(['theme', 'preview', broken, '--out', join(dir, 'never')], bad.io)).toBe(1);
+        expect(bad.err.join('\n')).toMatch(/error blocks\/callout\.html forbidden_element/);
+        expect(existsSync(join(dir, 'never'))).toBe(false);
     });
 });

@@ -1,6 +1,9 @@
-import { lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, rmSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
 import { buildSite } from './site';
+import { buildThemePreview } from './theme-preview';
 import { PACKAGE_LIMITS, readThemePackage } from './theme-package';
 import type { PackageIssue } from './theme-package';
 import { ZipError, readZip, writeZip } from './zip';
@@ -23,6 +26,7 @@ Usage:
                       [--publish <pageId,pageId>] [--unpublish <pageId,pageId>]
   site-engine theme check <folder|file.zip>
   site-engine theme pack <folder> [--out <dir>]
+  site-engine theme preview <folder|file.zip> [--out <dir>] [--port <n>]
 
 build    renders a site bundle to a folder of static files.
 publish  (--server and --token may come from QD_URL and QD_TOKEN; prefer QD_TOKEN: a flag shows in the process list)
@@ -30,7 +34,10 @@ publish  (--server and --token may come from QD_URL and QD_TOKEN; prefer QD_TOKE
          version (for servers that cannot render: Python and .NET).
 theme    check: reads a theme package (a folder or a .zip) and prints its errors and warnings; exit code 1 on errors.
          pack: checks a theme folder and writes <id>-<version>.zip (sorted entries, fixed timestamps: the same folder
-         always gives the same file).`;
+         always gives the same file).
+         preview: builds the theme's ready pages and a "Kitchen sink" page (every section, block style and own block)
+         as static files; without --port it writes them to --out (default a new temporary folder) and prints the path,
+         with --port it serves them on http://127.0.0.1:<port> until Ctrl+C.`;
 
 function parseArgs(argv: string[]): { positional: string[]; flags: Record<string, string> } {
     const positional: string[] = [];
@@ -232,12 +239,80 @@ function formatIssue(kind: 'error' | 'warning', i: PackageIssue): string {
     return `${kind} ${where}${i.field ? ` [${i.field}]` : ''} ${i.code}: ${i.message}`;
 }
 
+const MARKER = '.site-engine-preview';
+const TYPES: Record<string, string> = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2', txt: 'text/plain' };
+
+async function themePreview(files: PackageFile[], flags: Record<string, string>, io: CliIo): Promise<number> {
+    const built = buildThemePreview(files);
+    if (!built.ok) {
+        built.warnings.forEach((w) => io.err(`warning ${w.path} ${w.code}: ${w.message}`));
+        built.errors.forEach((e) => io.err(`error ${e.path} ${e.code}: ${e.message}`));
+        io.err('The theme has errors; nothing was built (see: site-engine theme check).');
+        return 1;
+    }
+    built.issues.forEach((w) => io.err(`warning ${w.path} ${w.code}: ${w.message}`));
+    built.warnings.forEach((w) => io.err(`build warning: ${w}`));
+    const bytes = (f: { content: Uint8Array | string; encoding?: string }): Uint8Array | string => (f.encoding === 'base64' ? new Uint8Array(Buffer.from(f.content as string, 'base64')) : f.content);
+    const summary = `${built.name} ${built.version}: ${built.files.length} files; pages: ${built.routes.join(' ')}`;
+    if (flags.port !== undefined) {
+        const port = Number(flags.port);
+        if (!/^\d+$/.test(flags.port) || port > 65535) {
+            io.err('--port must be a number from 0 to 65535.');
+            return 1;
+        }
+        const table = new Map(built.files.map((f) => [`/${f.path}`, f]));
+        const server = createServer((req, res) => {
+            let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
+            if (path.endsWith('/')) path += 'index.html';
+            const f = table.get(path) ?? table.get(`${path}/index.html`) ?? table.get('/404.html');
+            const found = table.has(path) || table.has(`${path}/index.html`);
+            res.writeHead(found ? 200 : 404, { 'Content-Type': TYPES[(f?.path.split('.').pop() ?? '')] ?? 'application/octet-stream', 'X-Content-Type-Options': 'nosniff' });
+            res.end(f ? Buffer.from(bytes(f) as string | Uint8Array) : 'Not found');
+        });
+        await new Promise<void>((ok, fail) => {
+            server.once('error', fail);
+            server.listen(port, '127.0.0.1', ok);
+        }).catch((e: Error) => {
+            io.err(`Cannot listen on port ${port}: ${e.message}`);
+            return 'failed';
+        });
+        if (!server.listening) return 1;
+        const address = server.address();
+        io.out(`${summary}\nServing http://127.0.0.1:${typeof address === 'object' && address ? address.port : port}/ (Ctrl+C to stop)`);
+        return new Promise<number>((done) => {
+            const stop = (): void => {
+                server.close();
+                done(0);
+            };
+            process.once('SIGINT', stop);
+            process.once('SIGTERM', stop);
+        });
+    }
+    const out = resolve(flags.out || mkdtempSync(join(tmpdir(), 'site-theme-preview-')));
+    // an existing folder is cleared only when an earlier preview made it: a preview never deletes someone's files
+    if (existsSync(out) && readdirSync(out).length > 0 && !existsSync(join(out, MARKER))) {
+        io.err(`${out} is not empty and was not made by "theme preview": give an empty or new --out folder.`);
+        return 1;
+    }
+    mkdirSync(out, { recursive: true });
+    rmSync(out, { recursive: true, force: true });
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(out, MARKER), 'written by site-engine theme preview\n');
+    for (const f of built.files) {
+        const target = join(out, f.path);
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, bytes(f));
+    }
+    io.out(`${summary}\nWrote ${out}`);
+    return 0;
+}
+
 async function theme(args: string[], io: CliIo): Promise<number> {
     const [sub, ...rest] = args;
     const { positional, flags } = parseArgs(rest);
     const target = positional[0];
-    if ((sub !== 'check' && sub !== 'pack') || !target) {
-        io.err('Usage: site-engine theme check <folder|file.zip>\n       site-engine theme pack <folder> [--out <dir>]');
+    if ((sub !== 'check' && sub !== 'pack' && sub !== 'preview') || !target) {
+        io.err('Usage: site-engine theme check <folder|file.zip>\n       site-engine theme pack <folder> [--out <dir>]\n       site-engine theme preview <folder|file.zip> [--out <dir>] [--port <n>]');
         return 1;
     }
     let loaded: { files: PackageFile[]; packedSize?: number; skipped?: string[] };
@@ -254,6 +329,9 @@ async function theme(args: string[], io: CliIo): Promise<number> {
     }
     if (loaded.skipped && loaded.skipped.length > 0) {
         io.err(`note: skipped ${loaded.skipped.join(', ')} (hidden entries, node_modules and .zip files are not part of a theme)`);
+    }
+    if (sub === 'preview') {
+        return themePreview(loaded.files, flags, io);
     }
     const result = readThemePackage(loaded.files, { packedSize: loaded.packedSize });
     result.warnings.forEach((w) => io.err(formatIssue('warning', w)));
