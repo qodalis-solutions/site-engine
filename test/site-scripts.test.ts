@@ -32,6 +32,19 @@ describe('site scripts: the model and its validation', () => {
         }
         expect(codes([ext({ src: 'https://a.example.com:8443/x.js?id=1#a' })])).toEqual([]);
     });
+    it('external: a port is 1 to 65535 in plain digits, and agrees with new URL', () => {
+        for (const p of ['1', '443', '65535']) {
+            expect(codes([ext({ src: `https://a.example.com:${p}/x.js` })]), p).toEqual([]);
+            expect(new URL(`https://a.example.com:${p}/x.js`).hostname).toBe('a.example.com');
+        }
+        for (const p of ['0', '65536', '99999', '100000', '', '+80', '08080', ' 80']) {
+            expect(codes([ext({ src: `https://a.example.com:${p}/x.js` })]), p).toContain('invalid_src');
+        }
+        expect(codes([ext({ src: 'https://[::1]:8443/x.js' })])).toContain('invalid_src');
+        const umami = (scriptUrl: string) => codes([{ id: 'p1', name: 'u', kind: 'preset', preset: 'umami', values: { websiteId: '9f3b1c2e-1a2b-4c3d-8e9f-0a1b2c3d4e5f', scriptUrl }, enabled: true, placement: 'head', pages: 'all', consent: 'none' }]);
+        expect(umami('https://u.example.org:65535/script.js')).toEqual([]);
+        expect(umami('https://u.example.org:65536/script.js')).toEqual(['invalid_preset_value']);
+    });
     it('external: the attributes are an allow-list', () => {
         expect(codes([ext({ attributes: { async: true, defer: true, type: 'module', crossorigin: 'anonymous', integrity: 'sha384-' + 'A'.repeat(64), 'data-site': 'x' } })])).toEqual([]);
         for (const attributes of [{ onload: 'x()' }, { src: 'https://x.example.com/' }, { type: 'text/javascript' }, { crossorigin: 'x' }, { 'data-qs-consent': 'x' }, { async: 'yes' }, { nonce: 'a' }, { integrity: 'md5-abc' }, { 'data-x': 'a\nb' }, { 'data-x': 'a'.repeat(501) }]) {

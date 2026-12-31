@@ -35,7 +35,7 @@ export interface SiteScriptPreset {
 export type PresetPart = { kind: 'external'; src: string; attributes: Record<string, string | true> } | { kind: 'code'; code: string };
 
 const HOST = '[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+';
-const ORIGIN = `https://${HOST}(:[0-9]{1,5})?`;
+const ORIGIN = `https://${HOST}(:(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?`;
 
 /**
  * The rule that turns a template into text, the same in every language: every `{{name}}` is replaced, in one left-to-right pass, by the

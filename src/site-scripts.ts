@@ -9,7 +9,7 @@ export const SITE_SCRIPT_CATEGORIES = ['analytics', 'marketing', 'preferences'] 
 
 const ID = /^[A-Za-z0-9_-]{1,32}$/;
 /** An absolute https address: a host with a dot, an optional port, no credentials, no white space, quote or angle bracket. */
-const HTTPS_SRC = /^https:\/\/[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+(:[0-9]{1,5})?([/?#][^\s"'<>\\`\u0000-\u001f\u007f]*)?$/;
+const HTTPS_SRC = /^https:\/\/[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+(:(?:[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?([/?#][^\s"'<>\\`\u0000-\u001f\u007f]*)?$/;
 const INTEGRITY = /^sha(?:256-[A-Za-z0-9+/]{43}=|384-[A-Za-z0-9+/]{64}|512-[A-Za-z0-9+/]{86}==)(?: sha(?:256-[A-Za-z0-9+/]{43}=|384-[A-Za-z0-9+/]{64}|512-[A-Za-z0-9+/]{86}==))*$/;
 const DATA_NAME = /^data-(?!qs-)[a-z][a-z0-9-]{0,63}$/;
 const CONTROL = /[\u0000-\u001f\u007f]/;
