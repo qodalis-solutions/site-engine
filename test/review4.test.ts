@@ -169,7 +169,7 @@ async function pressWith(answer: unknown, opts: { origin?: string; actionAttr?: 
     const form: Record<string, unknown> = {
         classList: { contains: (c: string) => c === 'qs-action' },
         getAttribute: (n: string) => (n === 'action' ? (opts.actionAttr ?? '/api/qd/site/public/sites/S1/actions/a1') : null),
-        querySelector: () => ({ disabled: false }),
+        querySelector: () => ({ disabled: false, setAttribute: () => {}, removeAttribute: () => {} }),
         nextSibling: null,
         parentNode: { insertBefore: (el: { textContent: string }) => { message = el.textContent; } },
     };

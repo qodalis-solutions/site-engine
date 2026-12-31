@@ -72,6 +72,16 @@ a:hover{text-decoration-thickness:2px}
 .qs-top{padding-inline:max(var(--qs-gutter),calc((100% - var(--qs-container))/2));padding-block:var(--qs-b-y,var(--qs-y-md))}
 .qs-nested{padding:0}
 .qs-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.qs-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+form.qs-action{display:inline-flex;margin:0;padding:0;border:0;vertical-align:middle}
+.qs-plan-action form.qs-action,.qs-form-el form.qs-action{display:flex;width:100%}
+.qs-action-msg{flex:0 1 auto;max-width:100%;align-self:center;margin-inline-start:.5rem;font-size:.95em;line-height:1.4;overflow-wrap:anywhere;color:var(--qs-muted)}
+.qs-action-ok{color:var(--qs-text);border-inline-start:3px solid #2e9b57;padding-inline-start:.6rem}
+.qs-action-fail{color:var(--qs-text);border-inline-start:3px solid #c93b3b;padding-inline-start:.6rem}
+.qs-btn[aria-busy=true]{opacity:.7;cursor:progress}
+.qs-btn:disabled{opacity:.55;cursor:not-allowed}
+.qs-btn:disabled:active{transform:none}
+.qs-btn[aria-busy=true]:disabled{opacity:.7;cursor:progress}
 .qs-prose>:first-child{margin-top:0}
 .qs-prose>:last-child{margin-bottom:0}
 .qs-prose h2,.qs-prose h3,.qs-prose h4{margin-top:1.6em}
@@ -545,7 +555,6 @@ const BLOCKS: Record<string, string> = {
 .qs-check{display:flex;align-items:flex-start;gap:.6rem;margin:0;font-weight:400}
 .qs-check input{flex:none;width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--qs-primary)}
 .qs-field-check label{margin-bottom:0}
-.qs-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .qs-form-el .qs-btn{justify-self:start}
 .qs-msg{display:none;margin:1.25rem 0 0;padding:.9rem 1.1rem;border-radius:var(--qs-radius);border:1px solid}
 .qs-msg:target{display:block}

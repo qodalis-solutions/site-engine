@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSite, checkBuiltScripts, engineScripts, placeholderActionLinks, validateDocument, validateSiteActions, catalog, readThemePackage } from '../src';
+import { buildSite, renderPreviewDocument, checkBuiltScripts, engineScripts, placeholderActionLinks, validateDocument, validateSiteActions, catalog, readThemePackage } from '../src';
 import { prepareBundle } from '../src/bundle';
 import { compileTemplate } from '../src/block-template';
 import { block, doc, makeBundle, makePage } from '../scripts/fixtures';
@@ -188,5 +188,30 @@ describe('site actions: values from the row', () => {
         const out = buildSite(b);
         expect(out.warnings.join('|')).toContain('action_row_field');
         expect(out.files.find((f) => f.path === '/')!.content).not.toContain('name="a"');
+    });
+});
+
+describe('site actions: the CSS an action form needs', () => {
+    const css = (html: string): string => (html.match(/<style[^>]*>([\s\S]*?)<\/style>/g) ?? []).join('\n');
+    it('a page with an action button and no form block carries the honeypot and action rules (built and preview)', () => {
+        const b = bundle([action()]);
+        const built = buildSite(b).files.filter((f) => f.path.endsWith('.css')).map((f) => String(f.content)).join('\n') + css(home(b));
+        const prev = css(renderPreviewDocument(b, 'P1').html);
+        for (const c of [built, prev]) {
+            expect(c).toContain('.qs-hp{position:absolute;left:-10000px');
+            expect(c).toContain('form.qs-action{');
+            expect(c).toContain('.qs-action-msg{');
+            expect(c).toContain('.qs-action-ok{');
+            expect(c).toContain('.qs-action-fail{');
+            expect(c).toContain('.qs-btn[aria-busy=true]');
+            expect(c).toContain('.qs-btn:disabled{');
+        }
+    });
+    it('the forms script marks the pending button and the message', () => {
+        const body = engineScripts.forms.body;
+        expect(body).toContain("aria-busy");
+        expect(body).toContain("aria-live");
+        expect(body).toContain('qs-action-ok');
+        expect(body).not.toContain('.style.');
     });
 });
