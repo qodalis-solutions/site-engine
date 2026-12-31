@@ -61,7 +61,7 @@
               },
               {
                 "kind": "output",
-                "text": "✓ live at https://acme-api.lumen.app in 4.1s"
+                "text": "✓ live at https://acme-api.example in 4.1s"
               }
             ]
           }
