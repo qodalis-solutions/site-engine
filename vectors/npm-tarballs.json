@@ -37,8 +37,8 @@
    }
   },
   {
-   "name": "pax header with keys other than path, linkpath and size is ignored",
-   "gzipBase64": "H4sIAAAAAAAAE+3TsQrCMBSF4c59ijxBm9Rap+6OvsKlBi0SlRohj29QROniIGkF/y/DhWS4h8DZSFhb2dqhDFkqOmrq+j6j8dT69fa4N/E0mUqX6M314mWI66fY9YOqSjnfO9ua1fP/i2VuatWdnLNH3+77fO6MSOcs3UF2tpTCB59ox8f+azPu/8LoTE3SyT/vv8wdAAAAAAAAAAAAAAAAAF+5AQFF3rIAKAAA",
+   "name": "pax header with allow-listed keys is read for its form and ignored",
+   "gzipBase64": "H4sIAAAAAAAAE+3TSwqDMBCAYdeeIidQEx9ddd9lrzCoiBRFrILHbxRqq5suilro/2WRmUGYJDhXGS65ZHnrD85WAiuJomm31nugk1c81bVdsaO2O9Gb/t5Ja9vv0esHGaOqrqzysz4939+LXRMoWVb1WEuXNeNqo/oyO2ubjHExx6Hqa7Hf1k01JsWcHH1fLDWS3qTIffG6oduox6f5t3/Xev5DHThql5n88/mXow8AAAAAAAAAAAAAAACArzwA0IHZ3AAoAAA=",
    "expect": {
     "files": {
      "a.txt": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
@@ -46,8 +46,8 @@
    }
   },
   {
-   "name": "global pax header with other keys",
-   "gzipBase64": "H4sIAAAAAAAAE+3TsQrCMBDG8c4+RV5Am9giLu6OvsLZhg6SVmqE9O1NXZQuDpJW8P9bLoTAHUe+k4Sjldr2echS0dGuLJ81mlati/J1Hu/N+D5TTbKJ3txvXvrYfo5eP2i7V1XnnG39wcVvoM6DarvaruNSVkvPhvSuUl2ksblsfPCJenzMvzbT/BdGZ2qWTP55/mXpAQAAAAAAAAAAAAAAAPCVB23lLZ4AKAAA",
+   "name": "global pax header with an allow-listed key",
+   "gzipBase64": "H4sIAAAAAAAAE+3TQQrCMBCF4aw9RU5gJ23QlXuXXmHQUEQKUiPk+EZBlG5cSFLB/9tMCIF5BN5O0zboIYxNMqVItvL+MbPpFGn963y/d/l9Z2xfLNGb6yXqmNfX2PWDWrFDPA5h49bP/1/MnQn1nHV/0j40uowpFtrxsf/ipv3vnBhbpZN/3n+dOwAAAAAAAAAAAAAAAAC+cgMDkSlRACgAAA==",
    "expect": {
     "files": {
      "a.txt": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
@@ -61,6 +61,16 @@
     "files": {
      "a.txt": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
      "b.txt": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    }
+   }
+  },
+  {
+   "name": "NFC names with accents are fine",
+   "gzipBase64": "H4sIAAAAAAAAE+3TsQ3CMBAF0IzCBCQmFvtYCCElTYRhJ5iDxbCoorQocYr3mjtdc7/5U7qM6XZth9x+3schNyvoinOMv1ksZxFme7mHEPrYHLo1wiw98yPdy/stfu1QqB2AqqZZ/1976n+v/1s41Q4AAAAAAAAAAMBfvt/GWCwAKAAA",
+   "expect": {
+    "files": {
+     "js/é.js": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "js/è.js": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
     }
    }
   },
@@ -105,6 +115,23 @@
   {
    "name": "not gzip",
    "gzipBase64": "bm90IGEgdGFyYmFsbA==",
+   "expect": {
+    "refuse": "bad_gzip"
+   }
+  },
+  {
+   "name": "two gzip members that split the tar",
+   "gzipBase64": "H4sIAAAAAAAAEytITM5OTE/VT9QrqShhoA0wAAIzExMwDQToNBAYIrGB4oYGxoYGDAoGNHIPCigtLkksAlpPD7sGIUgcaAeMggEFAJrUUfIABAAAH4sIAAAAAAAAE+3OMQ6CQBAFUI7iCXQ3Eu+zEENBQ2BNPL4TK7ElKMV7zZ9M8/9U+rEM90t3rs/a7COFW9u+M3xnyB93/HO65tyc0k57Vh5LLXPU/6LrgLp/DwAAAAAAAAAAYJMXHNkRoAAkAAA=",
+   "expect": {
+    "files": {
+     "a.txt": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+     "b.txt": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+    }
+   }
+  },
+  {
+   "name": "bytes after the gzip member",
+   "gzipBase64": "H4sIAAAAAAAAE+3OMQrCQBAF0BzFE5hdDLnPECSFjcQVPL5DKrUUEi3ea/4wzf/XmC4xn/s4tkfrtlHSOAxrps9M9eXOfy2nWrpD2WjPm/utxZL1e3T9ofj1AAAAAAAAAAAAAL7yBF7qxoUAKAAAc211Z2dsZWQ=",
    "expect": {
     "refuse": "bad_gzip"
    }
@@ -177,6 +204,83 @@
    "gzipBase64": "H4sIAAAAAAAAE+3Vuw6CMBgFYGeeomFSBkqx4uTu6CtUbbiIQGg1PL7VaFAYSAwXE8+3lMDwn6Q5/IU4nEQoaaLoWcSZm6hZ7zwj4PxxGs3T8xivn+/vGfOXbEa8/qO0XZQWpRk/xqwfRB2yl1kcZsShU2eB8e1EtZXiKEtaDTajs//BqtF/8wcw/R8u0Zs/778fkELoaFM890CWa6lcXWnLX39+qTeENXVo6M3rdlWUl3qgGd37v9V/zgLs/zGIVJZ6bstrnNqLqcMAAAAAAAAAAAAAAAAAAMDXbiaKRp4AKAAA",
    "expect": {
     "refuse": "pax_path"
+   }
+  },
+  {
+   "name": "pax key comment (not allow-listed)",
+   "gzipBase64": "H4sIAAAAAAAAE+3TsQ7CIBDG8c4+BS+gBYvGxd3RVzhb4mBoTcUE31500XRxMLQm/n8MR1jucuHbS9w5aVxfxiIXnaytfdZkWLWu7Ov+eDfprAqVb6I310uQPrUfo9cPWm5U3Xnv2rD16Ruow021XePmaSmzqWdDfmepT3J0pSxCDJl6fMy/NsP8V0YXapRM/nn+ZeoBAAAAAAAAAAAAAAAA8JU7oNneDgAoAAA=",
+   "expect": {
+    "refuse": "pax_key"
+   }
+  },
+  {
+   "name": "pax GNU.sparse.* (reviewer: bsdtar reads another file name and body)",
+   "gzipBase64": "H4sIAAAAAAAAE+3TwWrCQBDG8ZzzFHmCZHdjpZec66l48QGGOkhSE8NuKsGnNyiVkB6EQrTQ/+8yMLswsyzfWvqVylZ91kdzMYPlYnGpg2k19uV2du1bY62Jkvk2GvkKnfhh/CNm/UHOJW/vmzS04oOmtVQHX9h40i2boWvi/HXcbaTWopWPT9lpVoVMj+U+rULsluNbXmUfypMWNo+f/Vb89P2BzaHTkHZ9N8OMe/k31k3yb51zUfKQTP7z/F9jmtTSPnsTAAAAAAAAAAAAAAAA/MYZCbOeqgAoAAA=",
+   "expect": {
+    "refuse": "pax_key"
+   }
+  },
+  {
+   "name": "pax hdrcharset",
+   "gzipBase64": "H4sIAAAAAAAAE+3TsQrCMBSF4cw+RZ/AJrV1c9BJFxE3x0sbLLhIGiGPb3RRujhIUsH/y3AvWe5ZzkHC1kpnXRlUKjpa1vVzRuOpddW89se/ia9RRbpEb26DFxfP57j1gypT9J1re3GD9avNbr8+nmZTh0I2V2kvcralzH3wiW587L824/4vjFZFlk7+ef9l6gAAAAAAAAAAAAAAAAD4yh1honGmACgAAA==",
+   "expect": {
+    "refuse": "pax_key"
+   }
+  },
+  {
+   "name": "pax SCHILY.xattr",
+   "gzipBase64": "H4sIAAAAAAAAE+3ToQ7CMBSF4WqeYk/QtdvAoTAjQZCgkDfQIDCk65I+PgUDAYEg7Uj4v4p7U3OPOVuJvZOj83VUuZhk0XX3mbxOY1r72G//Nr1GVfkSPRmHID6dL3HrBzXzarfq15u9jhKC1+PgvI5LO5s6GIq4yOEsJ1eLDjFkuvGx/+at/601qirSyT/vv0wdAAAAAAAAAAAAAAAAAF+5Al0K17sAKAAA",
+   "expect": {
+    "refuse": "pax_key"
+   }
+  },
+  {
+   "name": "pax LIBARCHIVE.creationtime",
+   "gzipBase64": "H4sIAAAAAAAAE+3TvQrCMBSG4c5eRa+gTWipLg4qQgsO4uB+qEGK+EOM0Mu3FUTp4iBpBd9nOeEs34HwraXOjeyMjevAF9XI0vQxG92pVJq93u1eK61VEPq76M3t6sQ28X1k/aBkEq6K+WyzyIvtMiqtEVedT646mqkeP39kNPSV8OUi5UH2JpbI1c5Txsf+K93tf9L2v5dO/nn/ZegDAAAAAAAAAAAAAAAA8JU730qN2AAoAAA=",
+   "expect": {
+    "refuse": "pax_key"
+   }
+  },
+  {
+   "name": "global pax header with a key that is not allow-listed",
+   "gzipBase64": "H4sIAAAAAAAAE+3ToQ7CMBSF4Wmeok+w3cIYCoUZCYIEhbxhzQSGjI708RmoZQZB2pHwf+Y2NeeYc9RQO21cV4QsFhlUZfm+g+kVWY7er38rst5kpo3WaKS/e+2G+BRZP8hW5rSr94dz3rjH1i7m7oO0bnq5ausKzX3wkTI+7l/sdP8rK5lJssk/37/OXQAAAAAAAAAAAAAAAABfeQJP/5HXACgAAA==",
+   "expect": {
+    "refuse": "pax_key"
+   }
+  },
+  {
+   "name": "old GNU magic (ustar two spaces): tools read bytes 345+ as times, not as a prefix",
+   "gzipBase64": "H4sIAAAAAAAAE+3QMQrCQBAF0Bxl6xRu1KjnWRIRI2owCh7fRSxEK2HB5r3mD1N8hhlTd0i7bRymeEz702yYquKabN22z8w+M9u8zXk/Xy5WbRWa8qd8u03XdAmheO/4emx/7op3FxTrcA91/PcZAAAAAAAAAAAA/OgBt+dRjAAoAAA=",
+   "expect": {
+    "refuse": "bad_header"
+   }
+  },
+  {
+   "name": "ustar magic with another version",
+   "gzipBase64": "H4sIAAAAAAAAE+3OMQrCQBAF0D3KnkA3Er3PIMHCJiQreHyXVDGlELV4r/nDb+aPcb3HbTjGoT5r2kdpLn2/ZLPNplvdre/K6VxSLjvtefOYa0wp52/8+kPx6wEAAAAAAAAAAAB85AX+6+++ACgAAA==",
+   "expect": {
+    "refuse": "bad_header"
+   }
+  },
+  {
+   "name": "a name in NFD",
+   "gzipBase64": "H4sIAAAAAAAAE+3OOwrCQBQF0CwlKzCZMLifIQQhNuIo2Lq/LCoPK9FO/BXnNPfxmnsPZdyX3dTNtZuW62auzfv1YZvzLcNjhnR3xz+lIQ9N239gy5NzPZVj1H+j6w9dfj0AAAAAAAAAAACAl6yjQ+ZnACgAAA==",
+   "expect": {
+    "refuse": "bad_path"
+   }
+  },
+  {
+   "name": "NFD name after its NFC twin",
+   "gzipBase64": "H4sIAAAAAAAAE+3UsQ2DMBCFYUbJBMAZi32syEKCBmEYgHEyR9oMxYkGRElkm+L/mrPc3Gveje49uM5Xfai+n7IPRQS1aq3dp7pOJae3/otIY4tXHSPM1RJmN+n6FLseSHIHQFbj0X//W+McgBv9N9bQ/xRM7gAAAAAAAAAAAAAAAAD4ywYz9F1hACgAAA==",
+   "expect": {
+    "refuse": "bad_path"
+   }
+  },
+  {
+   "name": "names equal after case folding with accents",
+   "gzipBase64": "H4sIAAAAAAAAE+3TwQ1AQBCF4S1FBeywoZ6NiISLWIpQijo0ZuIkexXW4f8uM5nLvMubfDv6viuGUBx7PgTzAqtq566p4qnktutdRCpnMvtGmNgaFj/r+y9+/ZCkDoCkplv/t//03zb0/xNl6gAAAAAAAAAAAAAAAAB45AS3O2FVACgAAA==",
+   "expect": {
+    "refuse": "duplicate"
    }
   },
   {
