@@ -1037,4 +1037,23 @@ npm test          # builds, then runs vitest (validation and render vectors, sna
 npm run build     # tsup (CJS, ESM, d.ts, bin) and dist/catalog.json
 ```
 
-License: MIT.
+## License and fonts
+
+Code, templates, styles and pictures: MIT, see `LICENSE`.
+
+Fonts: the bundled themes carry self-hosted font files in `themes/<theme>/fonts/`, all under the SIL Open Font License 1.1. The licence of each font is next to it in `themes/<theme>/licenses/` and ships in the package, and each theme's `README.md` lists its fonts. That is why `package.json` says `MIT AND OFL-1.1`.
+
+| Theme | Font families |
+|---|---|
+| atlas | Atlas Sans (IBM Plex Sans subset), Atlas Serif (Source Serif 4 subset) |
+| ember | Bricolage Grotesque, Caveat, Figtree |
+| folio | Inter Tight, JetBrains Mono, Unbounded |
+| harbor | Fraunces, Hanken Grotesk |
+| lumen | Geist, Geist Mono |
+| manual | Manual Sans (Source Sans 3 subset), Manual Mono (Source Code Pro subset) |
+| market | DM Sans, Outfit |
+| quill | Instrument Sans, Newsreader |
+| summit | Big Shoulders Display, Public Sans |
+| verde | Atkinson Hyperlegible Next, Nunito |
+
+IBM Plex Sans, Source Serif 4, Source Sans 3 and Source Code Pro reserve the font names "Plex" and "Source". The files here are Latin subsets, which the licence counts as modified versions, so they are renamed (in the font files and in the themes) and carry their original copyright notices.

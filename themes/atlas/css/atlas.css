@@ -3,8 +3,8 @@
    Everything takes its colours from the --qs-* variables and the palette (--qs-pal-*), so schemes and dark mode just work. */
 
 :root {
-    --at-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
-    --at-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --at-serif: "Atlas Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    --at-sans: "Atlas Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --at-accent: var(--qs-pal-accent, var(--qs-primary));
     --at-hair: var(--qs-border);
     --at-rule: color-mix(in srgb, var(--qs-text) 82%, transparent);

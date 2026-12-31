@@ -1,12 +1,12 @@
 /* Manual: a quiet, dense theme for documentation, help centres and handbooks.
    Built on the engine's custom properties (--qs-*): the site's colour form recolours the accent (--qs-primary).
-   Fonts: Source Sans 3 (text and headings) and Source Code Pro (code), both SIL OFL, self-hosted.
+   Fonts: Manual Sans (text and headings) and Manual Mono (code), Latin subsets of Source Sans 3 and Source Code Pro renamed as the SIL OFL requires for the reserved name "Source", self-hosted.
    Layout idea: three zones on a wide screen (section navigation | text | "On this page"), made of the engine's own
    columns and container blocks; below 1200px the zones fold into the page (see "Docs layout"). */
 
 :root {
-  --mn-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mn-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mn-sans: "Manual Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mn-mono: "Manual Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* copies of the site's colours, so a block that re-colours its own subtree (the call-to-action band) can still reach them */
   --mn-text: var(--qs-text);
   --mn-muted: var(--qs-muted);

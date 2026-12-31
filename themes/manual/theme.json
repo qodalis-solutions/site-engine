@@ -164,19 +164,19 @@
   ],
   "fonts": [
     {
-      "family": "Source Sans 3",
+      "family": "Manual Sans",
       "file": "fonts/source-sans-3.woff2",
       "weight": "200 900",
       "style": "normal"
     },
     {
-      "family": "Source Sans 3",
+      "family": "Manual Sans",
       "file": "fonts/source-sans-3-italic.woff2",
       "weight": "200 900",
       "style": "italic"
     },
     {
-      "family": "Source Code Pro",
+      "family": "Manual Mono",
       "file": "fonts/source-code-pro.woff2",
       "weight": "200 900",
       "style": "normal"

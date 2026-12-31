@@ -5,7 +5,7 @@
   "version": "3.1.1",
   "author": "Qodalis Solutions",
   "description": "A dark-first theme for software and product sites: precise type, one luminous accent, bento feature grids, window-framed product shots and a terminal block.",
-  "license": "MIT",
+  "license": "MIT (fonts: SIL OFL 1.1)",
   "homepage": "https://qodalis.com",
   "engine": "^3.1.0",
   "tokens": {
