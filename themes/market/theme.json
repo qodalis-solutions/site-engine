@@ -2,7 +2,7 @@
   "api": 1,
   "id": "market",
   "name": "Market",
-  "version": "3.6.0",
+  "version": "3.6.1",
   "author": "Qodalis Solutions",
   "description": "A bright, tidy shop window for makers and small brands: product grids on tinted tiles, price tags, badges, category chips, a promo bar and pill buttons. No cart and no checkout: products link to \"Ask about this\" or an outside shop. Fonts: Outfit (headings) and DM Sans (text), SIL Open Font License 1.1 (texts in licenses/), self-hosted from @fontsource-variable.",
   "license": "MIT (fonts: SIL OFL 1.1)",
