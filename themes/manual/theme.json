@@ -2,7 +2,7 @@
   "api": 1,
   "id": "manual",
   "name": "Manual",
-  "version": "3.6.0",
+  "version": "3.6.1",
   "author": "Qodalis Solutions",
   "description": "A quiet, dense theme for documentation, help centres and handbooks: neutral greys with one calm accent, section navigation on the left, a comfortable measure for the text, “On this page” on the right, a search field in the header, callouts, numbered steps, code blocks and tables made for reading and finding.",
   "license": "MIT (fonts: SIL OFL 1.1)",
